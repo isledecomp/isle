@@ -187,11 +187,13 @@ void MxTransitionManager::DissolveTransition()
 		}
 
 		// ...then shuffle the list (to ensure that we hit each column once)
-		for (i = 0; i < 640; i++) {
+		MxU16* column = m_columnOrder;
+		for (i = 640; i > 0; i--) {
 			MxS32 swap = rand() % 640;
-			MxU16 t = m_columnOrder[i];
-			m_columnOrder[i] = m_columnOrder[swap];
+			MxU16 t = *column;
+			*column = m_columnOrder[swap];
 			m_columnOrder[swap] = t;
+			column++;
 		}
 
 		// For each scanline, pick a random X offset
@@ -325,7 +327,13 @@ void MxTransitionManager::MosaicTransition()
 					MxU8* source = (MxU8*) ddsd.lpSurface + 10 * row * ddsd.lPitch + xShift * bytesPerPixel;
 
 					// Sample byte or word depending on display mode.
-					MxU32 sample = bytesPerPixel == 1 ? *source : *(MxU16*) source;
+					MxU32 sample;
+					if (bytesPerPixel == 1) {
+						sample = *source;
+					}
+					else {
+						sample = *(MxU16*) source;
+					}
 
 					// For each of the 10 rows in the 10x10 square:
 					for (MxS32 k = 10 * row; k < 10 * row + 10; k++) {
