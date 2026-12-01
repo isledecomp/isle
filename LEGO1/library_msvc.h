@@ -100,6 +100,12 @@
 // LIBRARY: LEGO1 0x1008bcc0
 // __cexit
 
+// LIBRARY: LEGO1 0x1008bd90
+// __lockexit
+
+// LIBRARY: LEGO1 0x1008bda0
+// __unlockexit
+
 // LIBRARY: LEGO1 0x1008bdd0
 // _ftell
 
@@ -387,6 +393,15 @@
 // _siglookup
 // Not public
 
+// LIBRARY: LEGO1 0x10092380
+// ?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z
+
+// LIBRARY: LEGO1 0x100923e0
+// ?__CxxRestoreUnhandledExceptionFilter@@YAXXZ
+
+// LIBRARY: LEGO1 0x10092430
+// ?_ValidateExecute@@YAHP6GHXZ@Z
+
 // LIBRARY: LEGO1 0x10092720
 // __control87
 
@@ -514,6 +529,12 @@
 
 // LIBRARY: LEGO1 0x10096300
 // ___crtMessageBoxA
+
+// LIBRARY: LEGO1 0x100963a0
+// __onexit
+
+// LIBRARY: LEGO1 0x10096430
+// _atexit
 
 // LIBRARY: LEGO1 0x10096490
 // ___addl
