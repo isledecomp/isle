@@ -20,9 +20,9 @@ MxDSBuffer::MxDSBuffer()
 	m_pIntoBuffer = NULL;
 	m_pIntoBuffer2 = NULL;
 	m_referenceCount = 0;
-	m_unk0x14 = 0;
+	m_startOffset = 0;
 	m_unk0x18 = 0;
-	m_unk0x1c = 0;
+	m_endOffset = 0;
 	m_writeOffset = 0;
 	m_bytesRemaining = 0;
 	m_mode = e_preallocated;
@@ -49,8 +49,8 @@ MxDSBuffer::~MxDSBuffer()
 		}
 	}
 
-	m_unk0x14 = 0;
-	m_unk0x1c = 0;
+	m_startOffset = 0;
+	m_endOffset = 0;
 }
 
 // FUNCTION: LEGO1 0x100c6640
@@ -508,7 +508,7 @@ MxResult MxDSBuffer::CopyFrom(MxDSBuffer* p_buf)
 		result = SUCCESS;
 	}
 
-	m_unk0x1c = p_buf->m_unk0x1c;
+	m_endOffset = p_buf->m_endOffset;
 	return result;
 }
 

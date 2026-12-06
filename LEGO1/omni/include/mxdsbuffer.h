@@ -69,7 +69,7 @@ public:
 	MxU8* GetBuffer() { return m_pBuffer; }
 
 	// FUNCTION: BETA10 0x10164240
-	undefined4 GetStartOffset() { return m_unk0x14; }
+	undefined4 GetStartOffset() { return m_startOffset; }
 
 	// FUNCTION: BETA10 0x10156420
 	MxBool HasRef() { return m_referenceCount != 0; }
@@ -83,8 +83,8 @@ public:
 	// FUNCTION: BETA10 0x101590d0
 	MxU32 GetBytesRemaining() { return m_bytesRemaining; }
 
-	void SetStartOffset(undefined4 p_startOffset) { m_unk0x14 = p_startOffset; }
-	void SetEndOffset(undefined4 p_endOffset) { m_unk0x1c = p_endOffset; }
+	void SetStartOffset(undefined4 p_startOffset) { m_startOffset = p_startOffset; }
+	void SetEndOffset(undefined4 p_endOffset) { m_endOffset = p_endOffset; }
 
 	// FUNCTION: BETA10 0x10164260
 	void SetMode(Type p_mode) { m_mode = p_mode; }
@@ -99,9 +99,9 @@ private:
 	MxU8* m_pBuffer;                      // 0x08
 	MxU8* m_pIntoBuffer;                  // 0x0c
 	MxU8* m_pIntoBuffer2;                 // 0x10
-	undefined4 m_unk0x14;                 // 0x14
+	undefined4 m_startOffset;             // 0x14
 	undefined4 m_unk0x18;                 // 0x18
-	undefined4 m_unk0x1c;                 // 0x1c
+	undefined4 m_endOffset;               // 0x1c
 	MxU16 m_referenceCount;               // 0x20
 	Type m_mode;                          // 0x24
 	MxU32 m_writeOffset;                  // 0x28

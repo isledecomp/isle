@@ -11,7 +11,7 @@ MxDSStreamingAction::MxDSStreamingAction(MxDSAction& p_dsAction, MxU32 p_offset)
 	Init();
 
 	MxDSAction::operator=(p_dsAction);
-	m_unk0x94 = p_offset;
+	m_currentOffset = p_offset;
 	m_bufferOffset = p_offset;
 }
 
@@ -34,11 +34,11 @@ MxDSStreamingAction::MxDSStreamingAction(MxDSStreamingAction& p_dsStreamingActio
 // FUNCTION: BETA10 0x1015f41d
 MxDSStreamingAction::~MxDSStreamingAction()
 {
-	if (m_unk0xa0) {
-		delete m_unk0xa0;
+	if (m_readBuffer) {
+		delete m_readBuffer;
 	}
-	if (m_unk0xa4) {
-		delete m_unk0xa4;
+	if (m_pendingBuffer) {
+		delete m_pendingBuffer;
 	}
 	if (m_internalAction) {
 		delete m_internalAction;
@@ -49,11 +49,11 @@ MxDSStreamingAction::~MxDSStreamingAction()
 // FUNCTION: BETA10 0x1015f53c
 void MxDSStreamingAction::Init()
 {
-	m_unk0x94 = 0;
+	m_currentOffset = 0;
 	m_bufferOffset = 0;
-	m_unk0x9c = 0;
-	m_unk0xa0 = NULL;
-	m_unk0xa4 = NULL;
+	m_timeLimit = 0;
+	m_readBuffer = NULL;
+	m_pendingBuffer = NULL;
 	m_unk0xa8 = 0;
 	m_unk0xac = 2;
 	m_internalAction = NULL;
@@ -64,11 +64,11 @@ void MxDSStreamingAction::Init()
 MxDSStreamingAction* MxDSStreamingAction::CopyFrom(MxDSStreamingAction& p_dsStreamingAction)
 {
 	MxDSAction::operator=(p_dsStreamingAction);
-	m_unk0x94 = p_dsStreamingAction.m_unk0x94;
+	m_currentOffset = p_dsStreamingAction.m_currentOffset;
 	m_bufferOffset = p_dsStreamingAction.m_bufferOffset;
-	m_unk0x9c = p_dsStreamingAction.m_unk0x9c;
-	m_unk0xa0 = NULL;
-	m_unk0xa4 = NULL;
+	m_timeLimit = p_dsStreamingAction.m_timeLimit;
+	m_readBuffer = NULL;
+	m_pendingBuffer = NULL;
 	m_unk0xac = p_dsStreamingAction.m_unk0xac;
 	m_unk0xa8 = p_dsStreamingAction.m_unk0xa8;
 	SetAction(p_dsStreamingAction.m_internalAction ? p_dsStreamingAction.m_internalAction->Clone() : NULL);

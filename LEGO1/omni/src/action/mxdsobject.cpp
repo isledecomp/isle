@@ -28,8 +28,8 @@ MxDSObject::MxDSObject()
 	m_unk0x14 = 0;
 	m_objectName = NULL;
 	m_objectId = -1;
-	m_unk0x24 = -1;
-	m_unk0x28 = NULL;
+	m_instance = -1;
+	m_originPresenter = NULL;
 }
 
 // FUNCTION: LEGO1 0x100bf7e0
@@ -48,9 +48,9 @@ void MxDSObject::CopyFrom(MxDSObject& p_dsObject)
 	m_unk0x14 = p_dsObject.m_unk0x14;
 	SetObjectName(p_dsObject.m_objectName);
 	m_objectId = p_dsObject.m_objectId;
-	m_unk0x24 = p_dsObject.m_unk0x24;
+	m_instance = p_dsObject.m_instance;
 	m_atomId = p_dsObject.m_atomId;
-	m_unk0x28 = p_dsObject.m_unk0x28;
+	m_originPresenter = p_dsObject.m_originPresenter;
 }
 
 // FUNCTION: BETA10 0x10147abf
@@ -169,7 +169,7 @@ void MxDSObject::Deserialize(MxU8*& p_source, MxS16 p_flags)
 	m_objectId = *(MxU32*) p_source;
 	p_source += sizeof(m_objectId);
 
-	m_unk0x24 = p_flags;
+	m_instance = p_flags;
 }
 
 // FUNCTION: LEGO1 0x100bfa80

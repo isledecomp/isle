@@ -88,8 +88,8 @@ public:
 	// FUNCTION: BETA10 0x10017940
 	const MxAtomId& GetAtomId() { return m_atomId; }
 
-	MxS16 GetInstance() { return m_unk0x24; }
-	MxPresenter* GetOriginPresenter() { return m_unk0x28; }
+	MxS16 GetInstance() { return m_instance; }
+	MxPresenter* GetOriginPresenter() { return m_originPresenter; }
 
 	void SetType(Type p_type) { m_type = p_type; }
 
@@ -97,9 +97,9 @@ public:
 	void SetObjectId(MxU32 p_objectId) { m_objectId = p_objectId; }
 
 	// FUNCTION: BETA10 0x10039570
-	void SetInstance(MxS16 p_instance) { m_unk0x24 = p_instance; }
+	void SetInstance(MxS16 p_instance) { m_instance = p_instance; }
 
-	void SetOriginPresenter(MxPresenter* p_originPresenter) { m_unk0x28 = p_originPresenter; }
+	void SetOriginPresenter(MxPresenter* p_originPresenter) { m_originPresenter = p_originPresenter; }
 
 	void ClearAtom() { m_atomId.Clear(); }
 
@@ -108,15 +108,15 @@ public:
 	// MxDSObject::`scalar deleting destructor'
 
 protected:
-	MxU32 m_sizeOnDisk;     // 0x08
-	MxU16 m_type;           // 0x0c
-	char* m_sourceName;     // 0x10
-	undefined4 m_unk0x14;   // 0x14
-	char* m_objectName;     // 0x18
-	MxU32 m_objectId;       // 0x1c
-	MxAtomId m_atomId;      // 0x20
-	MxS16 m_unk0x24;        // 0x24
-	MxPresenter* m_unk0x28; // 0x28
+	MxU32 m_sizeOnDisk;             // 0x08
+	MxU16 m_type;                   // 0x0c
+	char* m_sourceName;             // 0x10
+	undefined4 m_unk0x14;           // 0x14
+	char* m_objectName;             // 0x18
+	MxU32 m_objectId;               // 0x1c
+	MxAtomId m_atomId;              // 0x20
+	MxS16 m_instance;               // 0x24
+	MxPresenter* m_originPresenter; // 0x28
 };
 
 MxDSObject* DeserializeDSObjectDispatch(MxU8*&, MxS16);

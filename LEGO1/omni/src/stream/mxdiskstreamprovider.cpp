@@ -300,7 +300,8 @@ MxResult MxDiskStreamProvider::ProcessBufferedData(MxDSStreamingAction* p_action
 	}
 
 	MxU32 size = (p_action->GetPendingBuffer() ? p_action->GetPendingBuffer()->GetWriteOffset() : 0) +
-				 p_action->GetReadBuffer()->GetWriteOffset() - (p_action->GetCurrentOffset() - p_action->GetBufferOffset());
+				 p_action->GetReadBuffer()->GetWriteOffset() -
+				 (p_action->GetCurrentOffset() - p_action->GetBufferOffset());
 
 	if (buffer->AllocateBuffer(size, MxDSBuffer::e_allocate) != SUCCESS) {
 		delete buffer;
