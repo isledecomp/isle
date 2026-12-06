@@ -164,7 +164,7 @@ void MxDiskStreamController::StartPendingReads()
 				return;
 			}
 
-			request->SetUnknowna0(buffer);
+			request->SetReadBuffer(buffer);
 			m_unk0x8c++;
 		}
 	}
@@ -196,8 +196,8 @@ MxDSStreamingAction* MxDiskStreamController::VTable0x28()
 		goto done;
 	}
 
-	((MxDSStreamingAction*) oldAction)->SetUnknown94(request->GetBufferOffset() + filesize);
-	((MxDSStreamingAction*) oldAction)->SetBufferOffset(((MxDSStreamingAction*) oldAction)->GetUnknown94());
+	((MxDSStreamingAction*) oldAction)->SetCurrentOffset(request->GetBufferOffset() + filesize);
+	((MxDSStreamingAction*) oldAction)->SetBufferOffset(((MxDSStreamingAction*) oldAction)->GetCurrentOffset());
 	m_unk0x3c.PushBack(oldAction);
 
 done:
@@ -233,10 +233,10 @@ MxResult MxDiskStreamController::VTable0x30(MxDSAction* p_action)
 // FUNCTION: LEGO1 0x100c7cb0
 void MxDiskStreamController::DeleteStreamingAction(MxDSStreamingAction* p_action)
 {
-	if (p_action->GetUnknowna0()) {
-		ReleaseBuffer(p_action->GetUnknowna0());
+	if (p_action->GetReadBuffer()) {
+		ReleaseBuffer(p_action->GetReadBuffer());
 	}
-	p_action->SetUnknowna0(NULL);
+	p_action->SetReadBuffer(NULL);
 	delete p_action;
 }
 
@@ -285,7 +285,7 @@ MxDSStreamingAction* MxDiskStreamController::FindNextReadyAction()
 			MxDSStreamingAction* streamingAction = (MxDSStreamingAction*) *it2;
 
 			if (streamingAction->GetObjectId() == data->GetObjectId() &&
-				streamingAction->GetUnknown24() == data->GetUnknown24() &&
+				streamingAction->GetInstance() == data->GetUnknown24() &&
 				streamingAction->GetBufferOffset() == data->GetData()) {
 				m_nextActionList.erase(it);
 
@@ -320,14 +320,14 @@ MxResult MxDiskStreamController::VTable0x20(MxDSAction* p_action)
 
 	if (entry) {
 		MxDSStreamingAction* action = new MxDSStreamingAction(*p_action, 0);
-		action->SetUnknown28(entry->GetUnknown28());
+		action->SetOriginPresenter(entry->GetOriginPresenter());
 		action->SetNotificationObject(entry->GetNotificationObject());
 		action->SetOrigin(entry->GetOrigin());
-		action->SetUnknowna0(entry->GetUnknowna4());
+		action->SetReadBuffer(entry->GetPendingBuffer());
 
 		AddLoadedAction(action);
 
-		if (VTable0x2c(p_action, entry->GetUnknown94()) != SUCCESS) {
+		if (VTable0x2c(p_action, entry->GetCurrentOffset()) != SUCCESS) {
 			return FAILURE;
 		}
 	}
@@ -397,18 +397,18 @@ MxResult MxDiskStreamController::VTable0x24(MxDSAction* p_action)
 MxResult MxDiskStreamController::ProcessLoadedAction(MxDSStreamingAction* p_action)
 {
 	AUTOLOCK(m_criticalSection);
-	MxDSBuffer* buffer = p_action->GetUnknowna0();
+	MxDSBuffer* buffer = p_action->GetReadBuffer();
 	MxDSStreamingAction* action2 = (MxDSStreamingAction*) m_list0x90.FindAndErase(p_action);
-	buffer->Seek(p_action->GetUnknown94() - p_action->GetBufferOffset());
+	buffer->Seek(p_action->GetCurrentOffset() - p_action->GetBufferOffset());
 	buffer->ProcessBuffer(this, p_action, &action2);
 
 	if (buffer->GetRefCount()) {
-		p_action->SetUnknowna0(NULL);
+		p_action->SetReadBuffer(NULL);
 		InsertToList74(buffer);
 	}
 
 	if (action2) {
-		if (action2->GetUnknowna0() == NULL) {
+		if (action2->GetReadBuffer() == NULL) {
 			DeleteStreamingAction(action2);
 		}
 		else {

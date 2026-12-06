@@ -210,7 +210,7 @@ LegoChar* LegoAnimPresenter::GetActorName(const LegoChar* p_name)
 	}
 	else {
 		LegoChar buffer[32];
-		sprintf(buffer, "%d", m_action->GetUnknown24());
+		sprintf(buffer, "%d", m_action->GetInstance());
 		str = new LegoChar[strlen(buffer) + strlen(p_name) + strlen(GetActionObjectName()) + 1];
 
 		if (str != NULL) {

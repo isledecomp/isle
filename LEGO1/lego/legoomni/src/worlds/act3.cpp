@@ -927,27 +927,27 @@ void Act3::Enable(MxBool p_enable)
 
 			m_cop1->SetTransformTime(m_cop1->GetTransformTime() + delta);
 			m_cop1->SetActorTime(m_cop1->GetActorTime() + delta);
-			m_cop1->SetUnknown0x20(m_cop1->GetUnknown0x20() + delta);
-			m_cop1->SetUnknown0x1c(m_cop1->GetUnknown0x1c() + delta);
+			m_cop1->SetEatEndTime(m_cop1->GetEatEndTime() + delta);
+			m_cop1->SetHitAnimationEndTime(m_cop1->GetHitAnimationEndTime() + delta);
 
 			m_cop2->SetTransformTime(m_cop2->GetTransformTime() + delta);
 			m_cop2->SetActorTime(m_cop2->GetActorTime() + delta);
-			m_cop2->SetUnknown0x20(m_cop2->GetUnknown0x20() + delta);
-			m_cop2->SetUnknown0x1c(m_cop2->GetUnknown0x1c() + delta);
+			m_cop2->SetEatEndTime(m_cop2->GetEatEndTime() + delta);
+			m_cop2->SetHitAnimationEndTime(m_cop2->GetHitAnimationEndTime() + delta);
 
 			m_brickster->SetTransformTime(m_brickster->GetTransformTime() + delta);
 			m_brickster->SetActorTime(m_brickster->GetActorTime() + delta);
-			m_brickster->SetUnknown0x20(m_brickster->GetUnknown0x20() + delta);
-			m_brickster->SetUnknown0x24(m_brickster->GetUnknown0x24() + delta);
-			m_brickster->SetUnknown0x50(m_brickster->GetUnknown0x50() + delta);
-			m_brickster->SetUnknown0x1c(m_brickster->GetUnknown0x1c() + delta);
+			m_brickster->SetEatEndTime(m_brickster->GetEatEndTime() + delta);
+			m_brickster->SetStateEndTime(m_brickster->GetStateEndTime() + delta);
+			m_brickster->SetShootEndTime(m_brickster->GetShootEndTime() + delta);
+			m_brickster->SetHitAnimationEndTime(m_brickster->GetHitAnimationEndTime() + delta);
 
 			m_copter->SetTransformTime(m_copter->GetTransformTime() + delta);
 			m_copter->SetActorTime(m_copter->GetActorTime() + delta);
 
 			m_shark->SetTransformTime(m_shark->GetTransformTime() + delta);
 			m_shark->SetActorTime(m_shark->GetActorTime() + delta);
-			m_shark->SetUnknown0x2c(m_shark->GetUnknown0x2c() + delta);
+			m_shark->SetEatStartTime(m_shark->GetEatStartTime() + delta);
 
 			for (i = 0; i < (MxS32) sizeOfArray(m_pizzas); i++) {
 				if (m_pizzas[i].IsValid()) {

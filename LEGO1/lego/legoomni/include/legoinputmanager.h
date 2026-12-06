@@ -111,8 +111,8 @@ public:
 	void SetWorld(LegoWorld* p_world);
 	void ClearWorld();
 
-	void SetUnknown335(MxBool p_unk0x335) { m_unk0x335 = p_unk0x335; }
-	void SetUnknown336(MxBool p_unk0x336) { m_unk0x336 = p_unk0x336; }
+	void SetButtonDownAsSpace(MxBool p_buttonDownAsSpace) { m_buttonDownAsSpace = p_buttonDownAsSpace; }
+	void SetSpaceKeyEnabled(MxBool p_spaceKeyEnabled) { m_spaceKeyEnabled = p_spaceKeyEnabled; }
 	void SetUseJoystick(MxBool p_useJoystick) { m_useJoystick = p_useJoystick; }
 	void SetJoystickIndex(MxS32 p_joystickIndex) { m_joystickIndex = p_joystickIndex; }
 
@@ -120,7 +120,7 @@ public:
 	void DisableInputProcessing()
 	{
 		m_inputProcessingDisabled = TRUE;
-		m_unk0x336 = FALSE;
+		m_spaceKeyEnabled = FALSE;
 	}
 
 	// FUNCTION: BETA10 0x10031ba0
@@ -164,8 +164,8 @@ private:
 	MxS32 m_joystickIndex;                   // 0x19c
 	JOYCAPS m_joyCaps;                       // 0x200
 	MxBool m_useJoystick;                    // 0x334
-	MxBool m_unk0x335;                       // 0x335
-	MxBool m_unk0x336;                       // 0x336
+	MxBool m_buttonDownAsSpace;              // 0x335
+	MxBool m_spaceKeyEnabled;                // 0x336
 };
 
 // TEMPLATE: LEGO1 0x10028850

@@ -31,9 +31,9 @@ public:
 		return "Act3Shark";
 	}
 
-	MxFloat GetUnknown0x2c() { return m_unk0x2c; }
+	MxFloat GetEatStartTime() { return m_eatStartTime; }
 
-	void SetUnknown0x2c(MxFloat p_unk0x2c) { m_unk0x2c = p_unk0x2c; }
+	void SetEatStartTime(MxFloat p_eatStartTime) { m_eatStartTime = p_eatStartTime; }
 
 	// SYNTHETIC: LEGO1 0x10043030
 	// Act3Shark::`scalar deleting destructor'
@@ -41,7 +41,7 @@ public:
 private:
 	list<Act3Ammo*> m_eatPizzas;    // 0x1c
 	Act3Ammo* m_nextPizza;          // 0x28
-	MxFloat m_unk0x2c;              // 0x2c
+	MxFloat m_eatStartTime;         // 0x2c
 	LegoWorld* m_world;             // 0x30
 	LegoAnimActorStruct* m_unk0x34; // 0x34
 	LegoROI* m_unk0x38;             // 0x38
@@ -68,9 +68,9 @@ public:
 		return "Act3Actor";
 	}
 
-	MxFloat GetUnknown0x1c() { return m_unk0x1c; }
+	MxFloat GetHitAnimationEndTime() { return m_hitAnimationEndTime; }
 
-	void SetUnknown0x1c(MxFloat p_unk0x1c) { m_unk0x1c = p_unk0x1c; }
+	void SetHitAnimationEndTime(MxFloat p_hitAnimationEndTime) { m_hitAnimationEndTime = p_hitAnimationEndTime; }
 
 	// SYNTHETIC: LEGO1 0x10043330
 	// Act3Actor::`scalar deleting destructor'
@@ -81,7 +81,7 @@ public:
 private:
 	static Mx3DPointFloat g_unk0x10104ef0;
 
-	MxFloat m_unk0x1c; // 0x1c
+	MxFloat m_hitAnimationEndTime; // 0x1c
 };
 
 // VTABLE: LEGO1 0x100d7750 LegoPathActor
@@ -107,9 +107,9 @@ public:
 	MxResult HitActor(LegoPathActor*, MxBool) override; // vtable+0x94
 	MxResult CalculateSpline() override;                // vtable+0x9c
 
-	MxFloat GetUnknown0x20() { return m_unk0x20; }
+	MxFloat GetEatEndTime() { return m_eatEndTime; }
 
-	void SetUnknown0x20(MxFloat p_unk0x20) { m_unk0x20 = p_unk0x20; }
+	void SetEatEndTime(MxFloat p_eatEndTime) { m_eatEndTime = p_eatEndTime; }
 
 	MxResult FUN_10040350(Act3Ammo& p_ammo, const Vector3&);
 	MxResult FUN_10040360();
@@ -118,8 +118,8 @@ public:
 	// Act3Cop::`scalar deleting destructor'
 
 private:
-	MxFloat m_unk0x20;  // 0x20
-	LegoWorld* m_world; // 0x24
+	MxFloat m_eatEndTime; // 0x20
+	LegoWorld* m_world;   // 0x24
 
 	// name verified by BETA10 0x10018aa1
 	LegoAnimActorStruct* m_eatAnim; // 0x28
@@ -145,13 +145,13 @@ public:
 	) override;                          // vtable+0x98
 	MxResult CalculateSpline() override; // vtable+0x9c
 
-	MxFloat GetUnknown0x20() { return m_unk0x20; }
-	MxFloat GetUnknown0x24() { return m_unk0x24; }
-	MxFloat GetUnknown0x50() { return m_unk0x50; }
+	MxFloat GetEatEndTime() { return m_eatEndTime; }
+	MxFloat GetStateEndTime() { return m_stateEndTime; }
+	MxFloat GetShootEndTime() { return m_shootEndTime; }
 
-	void SetUnknown0x20(MxFloat p_unk0x20) { m_unk0x20 = p_unk0x20; }
-	void SetUnknown0x24(MxFloat p_unk0x24) { m_unk0x24 = p_unk0x24; }
-	void SetUnknown0x50(MxFloat p_unk0x50) { m_unk0x50 = p_unk0x50; }
+	void SetEatEndTime(MxFloat p_eatEndTime) { m_eatEndTime = p_eatEndTime; }
+	void SetStateEndTime(MxFloat p_stateEndTime) { m_stateEndTime = p_stateEndTime; }
+	void SetShootEndTime(MxFloat p_shootEndTime) { m_shootEndTime = p_shootEndTime; }
 
 	MxResult FUN_100417a0(Act3Ammo& p_ammo, const Vector3&);
 	MxResult FUN_100417c0();
@@ -162,15 +162,15 @@ public:
 private:
 	MxS32 FUN_10042300();
 
-	MxFloat m_unk0x20;                // 0x20
-	MxFloat m_unk0x24;                // 0x24
+	MxFloat m_eatEndTime;             // 0x20
+	MxFloat m_stateEndTime;           // 0x24
 	LegoWorld* m_world;               // 0x28
 	LegoPlantInfo* m_pInfo;           // 0x2c
 	LegoBuildingInfo* m_bInfo;        // 0x30
 	LegoAnimActorStruct* m_shootAnim; // 0x34
 	undefined4 m_unk0x38;             // 0x38
 	Mx3DPointFloat m_unk0x3c;         // 0x3c
-	MxFloat m_unk0x50;                // 0x50
+	MxFloat m_shootEndTime;           // 0x50
 	MxFloat m_unk0x54;                // 0x54
 	MxU8 m_unk0x58;                   // 0x58
 };

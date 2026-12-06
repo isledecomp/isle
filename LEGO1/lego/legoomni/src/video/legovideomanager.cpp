@@ -689,7 +689,7 @@ void LegoVideoManager::FUN_1007c520()
 
 	m_displaySurface->ClearScreen();
 	InputManager()->EnableInputProcessing();
-	InputManager()->SetUnknown335(TRUE);
+	InputManager()->SetButtonDownAsSpace(TRUE);
 }
 
 extern void ViewportDestroyCallback(IDirect3DRMObject*, void*);

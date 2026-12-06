@@ -564,7 +564,7 @@ MxLong Pizza::HandleEndAction(MxEndActionNotificationParam& p_param)
 					m_duration = 2300;
 					m_state->m_state = PizzaMissionState::e_transitionToAct2;
 					InputManager()->DisableInputProcessing();
-					InputManager()->SetUnknown336(TRUE);
+					InputManager()->SetSpaceKeyEnabled(TRUE);
 					MxTrace("Pizza mission: go to Act2\n");
 				}
 

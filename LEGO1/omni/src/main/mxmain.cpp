@@ -192,7 +192,7 @@ void MxOmni::Destroy()
 	{
 		MxDSAction action;
 		action.SetObjectId(-1);
-		action.SetUnknown24(-2);
+		action.SetInstance(-2);
 		DeleteObject(action);
 	}
 
@@ -261,7 +261,7 @@ MxResult MxOmni::CreatePresenter(MxStreamController* p_controller, MxDSAction& p
 
 	if (object) {
 		if (object->AddToManager() == SUCCESS) {
-			MxPresenter* sender = p_action.GetUnknown28();
+			MxPresenter* sender = p_action.GetOriginPresenter();
 			if (!sender) {
 				sender = p_controller->GetOriginPresenter(p_action);
 			}

@@ -95,7 +95,7 @@ Mx3DPointFloat Act3Actor::g_unk0x10104ef0 = Mx3DPointFloat(0.0, 5.0, 0.0);
 // FUNCTION: BETA10 0x10017fb8
 Act3Actor::Act3Actor()
 {
-	m_unk0x1c = 0;
+	m_hitAnimationEndTime = 0;
 }
 
 // FUNCTION: LEGO1 0x1003fb70
@@ -111,7 +111,7 @@ MxU32 Act3Actor::StepState(float p_time, Matrix4& p_transform)
 	case c_ready:
 		return TRUE;
 	case c_hit:
-		m_unk0x1c = g_hitAnimationDelay + p_time;
+		m_hitAnimationEndTime = g_hitAnimationDelay + p_time;
 		m_actorState = c_hitAnimation;
 		m_actorTime += (p_time - m_transformTime) * m_worldSpeed;
 		m_transformTime = p_time;
@@ -122,7 +122,7 @@ MxU32 Act3Actor::StepState(float p_time, Matrix4& p_transform)
 
 		p_transform = m_roi->GetLocal2World();
 
-		if (m_unk0x1c > p_time) {
+		if (m_hitAnimationEndTime > p_time) {
 			Mx3DPointFloat position;
 
 			position = positionRef;
@@ -138,7 +138,7 @@ MxU32 Act3Actor::StepState(float p_time, Matrix4& p_transform)
 		}
 		else {
 			m_actorState = c_initial;
-			m_unk0x1c = 0;
+			m_hitAnimationEndTime = 0;
 
 			positionRef -= g_unk0x10104ef0;
 			m_roi->SetLocal2World(p_transform);
@@ -179,7 +179,7 @@ MxResult Act3Actor::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 // FUNCTION: BETA10 0x10018412
 Act3Cop::Act3Cop()
 {
-	m_unk0x20 = -1.0f;
+	m_eatEndTime = -1.0f;
 	m_world = NULL;
 	SetActorState(c_disabled);
 }
@@ -198,7 +198,7 @@ MxResult Act3Cop::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 
 		assert(m_world);
 		((Act3*) m_world)->EatDonut(index);
-		m_unk0x20 = m_transformTime + 2000;
+		m_eatEndTime = m_transformTime + 2000;
 		SetWorldSpeed(6.0);
 
 		assert(SoundManager()->GetCacheSoundManager());
@@ -289,9 +289,9 @@ void Act3Cop::Animate(float p_time)
 {
 	Act3Actor::Animate(p_time);
 
-	if (m_unk0x20 > 0.0f && m_unk0x20 < m_transformTime) {
+	if (m_eatEndTime > 0.0f && m_eatEndTime < m_transformTime) {
 		SetWorldSpeed(2.0f);
-		m_unk0x20 = -1.0f;
+		m_eatEndTime = -1.0f;
 	}
 
 	Act3Brickster* brickster = ((Act3*) m_world)->m_brickster;
@@ -533,12 +533,12 @@ Act3Brickster::Act3Brickster()
 	m_bInfo = NULL;
 	m_shootAnim = NULL;
 	m_unk0x38 = 0;
-	m_unk0x20 = 0.0f;
+	m_eatEndTime = 0.0f;
 	m_unk0x54 = 0.0f;
 
 	SetActorState(c_disabled);
 	m_unk0x58 = 0;
-	m_unk0x24 = 0.0f;
+	m_stateEndTime = 0.0f;
 
 	m_unk0x3c.Clear();
 }
@@ -573,7 +573,7 @@ void Act3Brickster::ParseAction(char* p_extra)
 // FUNCTION: BETA10 0x100197d7
 void Act3Brickster::Animate(float p_time)
 {
-	if (m_transformTime <= m_unk0x20 && m_unk0x20 <= p_time) {
+	if (m_transformTime <= m_eatEndTime && m_eatEndTime <= p_time) {
 		SetWorldSpeed(5.0f);
 	}
 
@@ -592,7 +592,7 @@ void Act3Brickster::Animate(float p_time)
 		break;
 	case 2:
 		m_unk0x58++;
-		m_unk0x20 = p_time + 2000.0f;
+		m_eatEndTime = p_time + 2000.0f;
 		SetWorldSpeed(3.0f);
 
 		assert(SoundManager()->GetCacheSoundManager());
@@ -609,7 +609,7 @@ void Act3Brickster::Animate(float p_time)
 	case 3:
 		assert(m_shootAnim && m_pInfo);
 
-		if (m_unk0x50 < p_time) {
+		if (m_shootEndTime < p_time) {
 			while (m_pInfo->m_counter) {
 				PlantManager()->DecrementCounter(m_pInfo->m_entity);
 			}
@@ -638,7 +638,7 @@ void Act3Brickster::Animate(float p_time)
 			assert(!m_cameraFlag);
 
 			LegoTreeNode* root = m_shootAnim->GetAnimTreePtr()->GetRoot();
-			float time = p_time - (m_unk0x50 - m_shootAnim->GetDuration());
+			float time = p_time - (m_shootEndTime - m_shootAnim->GetDuration());
 
 			for (MxS32 i = 0; i < root->GetNumChildren(); i++) {
 				LegoROI::ApplyAnimationTransformation(root->GetChild(i), local70, time, m_shootAnim->GetROIMap());
@@ -650,7 +650,7 @@ void Act3Brickster::Animate(float p_time)
 	case 4:
 		assert(m_shootAnim && m_bInfo);
 
-		if (m_unk0x50 < p_time) {
+		if (m_shootEndTime < p_time) {
 			((Act3*) m_world)->DisableHelicopterDot();
 			m_unk0x58 = 0;
 			assert(SoundManager()->GetCacheSoundManager());
@@ -685,7 +685,7 @@ void Act3Brickster::Animate(float p_time)
 			assert(!m_cameraFlag);
 
 			LegoTreeNode* root = m_shootAnim->GetAnimTreePtr()->GetRoot();
-			float time = p_time - (m_unk0x50 - m_shootAnim->GetDuration());
+			float time = p_time - (m_shootEndTime - m_shootAnim->GetDuration());
 
 			for (MxS32 i = 0; i < root->GetNumChildren(); i++) {
 				LegoROI::ApplyAnimationTransformation(root->GetChild(i), locale4, time, m_shootAnim->GetROIMap());
@@ -698,7 +698,7 @@ void Act3Brickster::Animate(float p_time)
 		if (m_grec == NULL) {
 			assert(m_shootAnim && m_pInfo);
 			m_unk0x38 = 3;
-			m_unk0x50 = p_time + m_shootAnim->GetDuration();
+			m_shootEndTime = p_time + m_shootAnim->GetDuration();
 			assert(SoundManager()->GetCacheSoundManager());
 			SoundManager()->GetCacheSoundManager()->Play("xarrow", NULL, FALSE);
 		}
@@ -710,7 +710,7 @@ void Act3Brickster::Animate(float p_time)
 		if (m_grec == NULL) {
 			assert(m_shootAnim && m_bInfo);
 			m_unk0x38 = 4;
-			m_unk0x50 = p_time + m_shootAnim->GetDuration();
+			m_shootEndTime = p_time + m_shootAnim->GetDuration();
 			assert(SoundManager()->GetCacheSoundManager());
 			SoundManager()->GetCacheSoundManager()->Play("xarrow", NULL, FALSE);
 			BuildingManager()->ScheduleAnimation(m_bInfo->entity, 0, FALSE, TRUE);
@@ -725,14 +725,14 @@ void Act3Brickster::Animate(float p_time)
 		FUN_10042300();
 		break;
 	case 8:
-		m_unk0x24 = p_time + 10000.0f;
+		m_stateEndTime = p_time + 10000.0f;
 		m_unk0x38 = 9;
 		break;
 	case 9:
-		if (m_unk0x24 < p_time) {
+		if (m_stateEndTime < p_time) {
 			FUN_100417c0();
 		}
-		else if (m_unk0x24 - 9000.0f < p_time) {
+		else if (m_stateEndTime - 9000.0f < p_time) {
 			FUN_10042300();
 		}
 		break;
@@ -801,7 +801,7 @@ MxResult Act3Brickster::FUN_100417c0()
 	Vector3 local28(local70[3]);
 	Vector3 local20(local70[2]);
 
-	if (m_unk0x58 < 8 && m_unk0x24 + 5000.0f < m_transformTime) {
+	if (m_unk0x58 < 8 && m_stateEndTime + 5000.0f < m_transformTime) {
 		float local18;
 
 		for (i = 0; i < MAX_PIZZAS; i++) {
@@ -1137,7 +1137,7 @@ MxResult Act3Brickster::CalculateSpline()
 // FUNCTION: LEGO1 0x10042ab0
 Act3Shark::Act3Shark()
 {
-	m_unk0x2c = 0.0f;
+	m_eatStartTime = 0.0f;
 	m_nextPizza = NULL;
 }
 
@@ -1158,7 +1158,7 @@ void Act3Shark::Animate(float p_time)
 		if (m_eatPizzas.size() > 0) {
 			m_nextPizza = m_eatPizzas.front();
 			m_eatPizzas.pop_front();
-			m_unk0x2c = p_time;
+			m_eatStartTime = p_time;
 			roiMap[1] = m_nextPizza->GetROI();
 			m_unk0x3c = roiMap[1]->GetLocal2World()[3];
 			roiMap[1]->SetVisibility(TRUE);
@@ -1170,10 +1170,10 @@ void Act3Shark::Animate(float p_time)
 		}
 	}
 
-	float time = m_unk0x2c + m_unk0x34->GetDuration();
+	float time = m_eatStartTime + m_unk0x34->GetDuration();
 
 	if (time > p_time) {
-		float duration = p_time - m_unk0x2c;
+		float duration = p_time - m_eatStartTime;
 
 		if (duration < 0) {
 			duration = 0;

@@ -63,7 +63,7 @@ MxDiskStreamProvider::~MxDiskStreamProvider()
 			break;
 		}
 
-		if (((MxDSStreamingAction*) action)->GetUnknowna0()->GetWriteOffset() < 0x20000) {
+		if (((MxDSStreamingAction*) action)->GetReadBuffer()->GetWriteOffset() < 0x20000) {
 			g_unk0x10102878--;
 		}
 
@@ -135,7 +135,7 @@ void MxDiskStreamProvider::VTable0x20(MxDSAction* p_action)
 				return;
 			}
 
-			if (((MxDSStreamingAction*) action)->GetUnknowna0()->GetWriteOffset() < 0x20000) {
+			if (((MxDSStreamingAction*) action)->GetReadBuffer()->GetWriteOffset() < 0x20000) {
 				g_unk0x10102878--;
 			}
 
@@ -153,7 +153,7 @@ void MxDiskStreamProvider::VTable0x20(MxDSAction* p_action)
 				return;
 			}
 
-			if (((MxDSStreamingAction*) action)->GetUnknowna0()->GetWriteOffset() < 0x20000) {
+			if (((MxDSStreamingAction*) action)->GetReadBuffer()->GetWriteOffset() < 0x20000) {
 				g_unk0x10102878--;
 			}
 
@@ -184,7 +184,7 @@ MxResult MxDiskStreamProvider::QueueWork(MxDSStreamingAction* p_action)
 		return FAILURE;
 	}
 
-	if (p_action->GetUnknown9c() > 0 && !p_action->GetUnknowna0()) {
+	if (p_action->GetTimeLimit() > 0 && !p_action->GetReadBuffer()) {
 		MxDSBuffer* buffer = new MxDSBuffer();
 
 		if (!buffer) {
@@ -196,10 +196,10 @@ MxResult MxDiskStreamProvider::QueueWork(MxDSStreamingAction* p_action)
 			return FAILURE;
 		}
 
-		p_action->SetUnknowna0(buffer);
+		p_action->SetReadBuffer(buffer);
 	}
 
-	if (p_action->GetUnknowna0()->GetWriteOffset() < 0x20000) {
+	if (p_action->GetReadBuffer()->GetWriteOffset() < 0x20000) {
 		g_unk0x10102878++;
 	}
 
@@ -242,20 +242,20 @@ void MxDiskStreamProvider::PerformWork()
 		}
 	}
 
-	if (((MxDSStreamingAction*) streamingAction)->GetUnknowna0()->GetWriteOffset() < 0x20000) {
+	if (((MxDSStreamingAction*) streamingAction)->GetReadBuffer()->GetWriteOffset() < 0x20000) {
 		g_unk0x10102878--;
 	}
 
-	buffer = ((MxDSStreamingAction*) streamingAction)->GetUnknowna0();
+	buffer = ((MxDSStreamingAction*) streamingAction)->GetReadBuffer();
 
 	if (m_pFile->GetPosition() == ((MxDSStreamingAction*) streamingAction)->GetBufferOffset() ||
 		m_pFile->Seek(((MxDSStreamingAction*) streamingAction)->GetBufferOffset(), SEEK_SET) == 0) {
-		buffer->SetUnknown14(m_pFile->GetPosition());
+		buffer->SetStartOffset(m_pFile->GetPosition());
 
 		if (m_pFile->ReadToBuffer(buffer) == SUCCESS) {
-			buffer->SetUnknown1c(m_pFile->GetPosition());
+			buffer->SetEndOffset(m_pFile->GetPosition());
 
-			if (((MxDSStreamingAction*) streamingAction)->GetUnknown9c() > 0) {
+			if (((MxDSStreamingAction*) streamingAction)->GetTimeLimit() > 0) {
 				ProcessBufferedData(((MxDSStreamingAction*) streamingAction));
 			}
 			else {
@@ -282,7 +282,7 @@ done:
 // FUNCTION: LEGO1 0x100d1af0
 MxBool MxDiskStreamProvider::CanStartWork(MxDSStreamingAction* p_action)
 {
-	if (p_action->GetUnknowna0()->GetWriteOffset() == 0x20000) {
+	if (p_action->GetReadBuffer()->GetWriteOffset() == 0x20000) {
 		return g_unk0x10102878 == 0;
 	}
 
@@ -299,8 +299,9 @@ MxResult MxDiskStreamProvider::ProcessBufferedData(MxDSStreamingAction* p_action
 		return FAILURE;
 	}
 
-	MxU32 size = (p_action->GetUnknowna4() ? p_action->GetUnknowna4()->GetWriteOffset() : 0) +
-				 p_action->GetUnknowna0()->GetWriteOffset() - (p_action->GetUnknown94() - p_action->GetBufferOffset());
+	MxU32 size = (p_action->GetPendingBuffer() ? p_action->GetPendingBuffer()->GetWriteOffset() : 0) +
+				 p_action->GetReadBuffer()->GetWriteOffset() -
+				 (p_action->GetCurrentOffset() - p_action->GetBufferOffset());
 
 	if (buffer->AllocateBuffer(size, MxDSBuffer::e_allocate) != SUCCESS) {
 		delete buffer;
@@ -309,31 +310,31 @@ MxResult MxDiskStreamProvider::ProcessBufferedData(MxDSStreamingAction* p_action
 
 	MxU8* data;
 
-	if (p_action->GetUnknowna4()) {
-		buffer->CopyFrom(p_action->GetUnknowna4());
-		data = buffer->GetBuffer() + p_action->GetUnknowna4()->GetWriteOffset();
+	if (p_action->GetPendingBuffer()) {
+		buffer->CopyFrom(p_action->GetPendingBuffer());
+		data = buffer->GetBuffer() + p_action->GetPendingBuffer()->GetWriteOffset();
 
-		memcpy(data, p_action->GetUnknowna0()->GetBuffer(), p_action->GetUnknowna0()->GetWriteOffset());
+		memcpy(data, p_action->GetReadBuffer()->GetBuffer(), p_action->GetReadBuffer()->GetWriteOffset());
 
-		delete p_action->GetUnknowna4();
+		delete p_action->GetPendingBuffer();
 	}
 	else {
 		data = buffer->GetBuffer();
 
 		memcpy(
 			data,
-			p_action->GetUnknowna0()->GetBuffer() + (p_action->GetUnknown94() - p_action->GetBufferOffset()),
+			p_action->GetReadBuffer()->GetBuffer() + (p_action->GetCurrentOffset() - p_action->GetBufferOffset()),
 			size
 		);
 	}
 
-	p_action->SetUnknowna4(buffer);
+	p_action->SetPendingBuffer(buffer);
 
 #define IntoType(p) ((MxU32*) (p))
 
 	while (data) {
 		if (*IntoType(data) != FOURCC('M', 'x', 'O', 'b') &&
-			*MxStreamChunk::IntoTime(data) > p_action->GetUnknown9c()) {
+			*MxStreamChunk::IntoTime(data) > p_action->GetTimeLimit()) {
 			*IntoType(data) = FOURCC('p', 'a', 'd', ' ');
 
 			// DECOMP: prefer order that matches retail versus beta
@@ -347,24 +348,24 @@ MxResult MxDiskStreamProvider::ProcessBufferedData(MxDSStreamingAction* p_action
 				return FAILURE;
 			}
 
-			memcpy(buffer->GetBuffer(), p_action->GetUnknowna4()->GetBuffer(), size);
-			p_action->GetUnknowna4()->SetMode(MxDSBuffer::e_allocate);
-			delete p_action->GetUnknowna4();
+			memcpy(buffer->GetBuffer(), p_action->GetPendingBuffer()->GetBuffer(), size);
+			p_action->GetPendingBuffer()->SetMode(MxDSBuffer::e_allocate);
+			delete p_action->GetPendingBuffer();
 
 			buffer->SetMode(MxDSBuffer::e_unknown);
-			p_action->SetUnknowna4(buffer);
-			MxU32 unk0x14 = p_action->GetUnknowna0()->GetUnknown14();
+			p_action->SetPendingBuffer(buffer);
+			MxU32 unk0x14 = p_action->GetReadBuffer()->GetStartOffset();
 
-			for (data = p_action->GetUnknowna0()->GetBuffer();
-				 *MxStreamChunk::IntoTime(data) <= p_action->GetUnknown9c();
+			for (data = p_action->GetReadBuffer()->GetBuffer();
+				 *MxStreamChunk::IntoTime(data) <= p_action->GetTimeLimit();
 				 data = MxDSChunk::End(data)) {
 				unk0x14 += MxDSChunk::Size(data);
 			}
 
-			p_action->SetUnknown94(unk0x14);
-			p_action->SetBufferOffset(p_action->GetUnknowna0()->GetUnknown14());
-			delete p_action->GetUnknowna0();
-			p_action->ClearUnknowna0();
+			p_action->SetCurrentOffset(unk0x14);
+			p_action->SetBufferOffset(p_action->GetReadBuffer()->GetStartOffset());
+			delete p_action->GetReadBuffer();
+			p_action->ClearReadBuffer();
 			((MxDiskStreamController*) m_pLookup)->AddRestartAction(p_action);
 			return SUCCESS;
 		}
@@ -372,7 +373,7 @@ MxResult MxDiskStreamProvider::ProcessBufferedData(MxDSStreamingAction* p_action
 		data = buffer->FindNextChunk(data);
 	}
 
-	p_action->SetUnknown94(GetFileSize() + p_action->GetBufferOffset());
+	p_action->SetCurrentOffset(GetFileSize() + p_action->GetBufferOffset());
 	p_action->SetBufferOffset(GetFileSize() + p_action->GetBufferOffset());
 	QueueWork(p_action);
 	return SUCCESS;

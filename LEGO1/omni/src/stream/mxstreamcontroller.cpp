@@ -133,7 +133,7 @@ MxResult MxStreamController::VTable0x24(MxDSAction* p_action)
 		return FAILURE;
 	}
 	else {
-		p_action->SetUnknown24(m_action0x60->GetUnknown24());
+		p_action->SetInstance(m_action0x60->GetInstance());
 		p_action->SetObjectId(m_action0x60->GetObjectId());
 		return SendDoneChunk(m_action0x60);
 	}
@@ -144,7 +144,7 @@ MxResult MxStreamController::VTable0x24(MxDSAction* p_action)
 MxResult MxStreamController::AddNextActionDataStart(MxDSAction* p_action, MxU32 p_val)
 {
 	MxNextActionDataStart* dataActionStart =
-		new MxNextActionDataStart(p_action->GetObjectId(), p_action->GetUnknown24(), p_val);
+		new MxNextActionDataStart(p_action->GetObjectId(), p_action->GetInstance(), p_val);
 	if (dataActionStart == NULL) {
 		return FAILURE;
 	}
@@ -157,7 +157,7 @@ MxResult MxStreamController::AddNextActionDataStart(MxDSAction* p_action, MxU32 
 // FUNCTION: BETA10 0x1014eb04
 MxResult MxStreamController::AddStreamingAction(MxDSAction* p_action, MxU32 p_offset)
 {
-	if (p_action->GetUnknown24() == -1) {
+	if (p_action->GetInstance() == -1) {
 		MxS16 newUnknown24 = -1;
 		MxDSObjectList::iterator it;
 
@@ -166,7 +166,7 @@ MxResult MxStreamController::AddStreamingAction(MxDSAction* p_action, MxU32 p_of
 			MxDSObject* action = *it;
 
 			if (action->GetObjectId() == p_action->GetObjectId()) {
-				newUnknown24 = Max(newUnknown24, action->GetUnknown24());
+				newUnknown24 = Max(newUnknown24, action->GetInstance());
 			}
 		}
 
@@ -177,7 +177,7 @@ MxResult MxStreamController::AddStreamingAction(MxDSAction* p_action, MxU32 p_of
 				action = *it;
 
 				if (action->GetObjectId() == p_action->GetObjectId()) {
-					newUnknown24 = Max(newUnknown24, action->GetUnknown24());
+					newUnknown24 = Max(newUnknown24, action->GetInstance());
 				}
 			}
 
@@ -192,7 +192,7 @@ MxResult MxStreamController::AddStreamingAction(MxDSAction* p_action, MxU32 p_of
 			}
 		}
 
-		p_action->SetUnknown24(newUnknown24 + 1);
+		p_action->SetInstance(newUnknown24 + 1);
 	}
 	else {
 		if (m_unk0x3c.Find(p_action)) {
@@ -241,7 +241,7 @@ MxResult MxStreamController::VTable0x30(MxDSAction* p_action)
 	MxDSObject* action = m_unk0x3c.FindAndErase(p_action);
 
 	if (action != NULL) {
-		MxNextActionDataStart* data = m_nextActionList.FindAndErase(action->GetObjectId(), action->GetUnknown24());
+		MxNextActionDataStart* data = m_nextActionList.FindAndErase(action->GetObjectId(), action->GetInstance());
 		delete action;
 		delete data;
 		result = SUCCESS;
@@ -276,7 +276,7 @@ MxPresenter* MxStreamController::GetOriginPresenter(MxDSAction& p_action)
 	if (p_action.GetObjectId() != -1) {
 		MxDSObject* action = m_unk0x3c.Find(&p_action);
 		if (action != NULL) {
-			result = action->GetUnknown28();
+			result = action->GetOriginPresenter();
 		}
 	}
 
@@ -299,7 +299,7 @@ MxResult MxStreamController::SendDoneChunk(MxDSAction* p_action)
 	chunk->SetChunkFlags(DS_CHUNK_BIT3);
 	chunk->SetObjectId(objectId);
 
-	if (chunk->SendChunk(m_subscribers, FALSE, p_action->GetUnknown24()) != SUCCESS) {
+	if (chunk->SendChunk(m_subscribers, FALSE, p_action->GetInstance()) != SUCCESS) {
 		delete chunk;
 	}
 
@@ -322,7 +322,7 @@ MxResult MxStreamController::SendDoneChunk(MxDSAction* p_action)
 // FUNCTION: BETA10 0x1014f37d
 MxNextActionDataStart* MxStreamController::FindNextActionDataStartFromStreamingAction(MxDSStreamingAction* p_action)
 {
-	return m_nextActionList.Find(p_action->GetObjectId(), p_action->GetUnknown24());
+	return m_nextActionList.Find(p_action->GetObjectId(), p_action->GetInstance());
 }
 
 // FUNCTION: LEGO1 0x100c20d0

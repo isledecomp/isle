@@ -41,8 +41,8 @@ LegoInputManager::LegoInputManager()
 	m_joyid = -1;
 	m_joystickIndex = -1;
 	m_useJoystick = FALSE;
-	m_unk0x335 = FALSE;
-	m_unk0x336 = FALSE;
+	m_buttonDownAsSpace = FALSE;
+	m_spaceKeyEnabled = FALSE;
 	m_unk0x74 = 0x19;
 	m_autoDragTime = 1000;
 }
@@ -351,8 +351,9 @@ void LegoInputManager::QueueEvent(NotificationId p_id, MxU8 p_modifier, MxLong p
 {
 	LegoEventNotificationParam param = LegoEventNotificationParam(p_id, NULL, p_modifier, p_x, p_y, p_key);
 
-	if (((!m_inputProcessingDisabled) || ((m_unk0x335 && (param.GetNotification() == c_notificationButtonDown)))) ||
-		((m_unk0x336 && (p_key == VK_SPACE)))) {
+	if (((!m_inputProcessingDisabled) ||
+		 ((m_buttonDownAsSpace && (param.GetNotification() == c_notificationButtonDown)))) ||
+		((m_spaceKeyEnabled && (p_key == VK_SPACE)))) {
 		ProcessOneEvent(param);
 	}
 }
@@ -407,7 +408,7 @@ MxBool LegoInputManager::ProcessOneEvent(LegoEventNotificationParam& p_param)
 		if (!Lego()->IsPaused()) {
 			processRoi = TRUE;
 
-			if (m_unk0x335 != 0) {
+			if (m_buttonDownAsSpace != 0) {
 				if (p_param.GetNotification() == c_notificationButtonDown) {
 					LegoEventNotificationParam notification(c_notificationKeyPress, NULL, 0, 0, 0, VK_SPACE);
 					LegoNotifyListCursor cursor(m_keyboardNotifyList);
