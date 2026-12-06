@@ -719,7 +719,7 @@ MxLong CarRace::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 					}
 
 					InputManager()->DisableInputProcessing();
-					InputManager()->SetUnknown336(TRUE);
+					InputManager()->SetSpaceKeyEnabled(TRUE);
 					VariableTable()->SetVariable(g_strHIT_WALL_SOUND, "");
 					NavController()->SetDeadZone(NavController()->GetDefaultDeadZone());
 					NavController()->SetTrackDefault(1);

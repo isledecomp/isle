@@ -194,7 +194,7 @@ MxLong RegistrationBook::HandleKeyPress(MxU8 p_key)
 		assert(m_name[0][m_cursorPos]);
 
 		if (m_name[0][m_cursorPos] != NULL) {
-			m_alphabet[key - 'A']->GetAction()->SetUnknown24(m_alphabet[key - 'A']->GetAction()->GetUnknown24() + 1);
+			m_alphabet[key - 'A']->GetAction()->SetInstance(m_alphabet[key - 'A']->GetAction()->GetInstance() + 1);
 			m_name[0][m_cursorPos]->Enable(TRUE);
 			m_name[0][m_cursorPos]->SetTickleState(MxPresenter::e_repeating);
 			m_name[0][m_cursorPos]->SetPosition(m_cursorPos * 23 + 343, 121);

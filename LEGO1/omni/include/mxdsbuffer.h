@@ -69,7 +69,7 @@ public:
 	MxU8* GetBuffer() { return m_pBuffer; }
 
 	// FUNCTION: BETA10 0x10164240
-	undefined4 GetUnknown14() { return m_unk0x14; }
+	undefined4 GetStartOffset() { return m_unk0x14; }
 
 	// FUNCTION: BETA10 0x10156420
 	MxBool HasRef() { return m_referenceCount != 0; }
@@ -83,8 +83,8 @@ public:
 	// FUNCTION: BETA10 0x101590d0
 	MxU32 GetBytesRemaining() { return m_bytesRemaining; }
 
-	void SetUnknown14(undefined4 p_unk0x14) { m_unk0x14 = p_unk0x14; }
-	void SetUnknown1c(undefined4 p_unk0x1c) { m_unk0x1c = p_unk0x1c; }
+	void SetStartOffset(undefined4 p_startOffset) { m_unk0x14 = p_startOffset; }
+	void SetEndOffset(undefined4 p_endOffset) { m_unk0x1c = p_endOffset; }
 
 	// FUNCTION: BETA10 0x10164260
 	void SetMode(Type p_mode) { m_mode = p_mode; }

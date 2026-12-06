@@ -88,8 +88,8 @@ public:
 	// FUNCTION: BETA10 0x10017940
 	const MxAtomId& GetAtomId() { return m_atomId; }
 
-	MxS16 GetUnknown24() { return m_unk0x24; }
-	MxPresenter* GetUnknown28() { return m_unk0x28; }
+	MxS16 GetInstance() { return m_unk0x24; }
+	MxPresenter* GetOriginPresenter() { return m_unk0x28; }
 
 	void SetType(Type p_type) { m_type = p_type; }
 
@@ -97,9 +97,9 @@ public:
 	void SetObjectId(MxU32 p_objectId) { m_objectId = p_objectId; }
 
 	// FUNCTION: BETA10 0x10039570
-	void SetUnknown24(MxS16 p_unk0x24) { m_unk0x24 = p_unk0x24; }
+	void SetInstance(MxS16 p_instance) { m_unk0x24 = p_instance; }
 
-	void SetUnknown28(MxPresenter* p_unk0x28) { m_unk0x28 = p_unk0x28; }
+	void SetOriginPresenter(MxPresenter* p_originPresenter) { m_unk0x28 = p_originPresenter; }
 
 	void ClearAtom() { m_atomId.Clear(); }
 

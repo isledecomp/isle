@@ -187,10 +187,10 @@ MxDSObject* MxDSObjectList::FindInternal(MxDSObject* p_action, MxBool p_delete)
 	for (iterator it = begin(); it != end(); it++) {
 #endif
 		if (p_action->GetObjectId() == -1 || p_action->GetObjectId() == (*it)->GetObjectId()) {
-			if (p_action->GetUnknown24() == -2 || p_action->GetUnknown24() == -3 ||
-				p_action->GetUnknown24() == (*it)->GetUnknown24()) {
+			if (p_action->GetInstance() == -2 || p_action->GetInstance() == -3 ||
+				p_action->GetInstance() == (*it)->GetInstance()) {
 				found = *it;
-				if (p_action->GetUnknown24() != -3) {
+				if (p_action->GetInstance() != -3) {
 					break;
 				}
 			}

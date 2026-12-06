@@ -116,11 +116,11 @@ void LegoPathStruct::HandleAction(const char* p_name, MxU32 p_data, MxBool p_sta
 	action.SetAtomId(m_atomId);
 
 	if (p_start) {
-		action.SetUnknown24(-1);
+		action.SetInstance(-1);
 		Start(&action);
 	}
 	else {
-		action.SetUnknown24(-2);
+		action.SetInstance(-2);
 		DeleteObject(action);
 	}
 }
@@ -157,7 +157,7 @@ void LegoPathStruct::PlayMusic(MxBool p_direction, MxU32 p_data)
 
 	MxDSAction action;
 	action.SetAtomId(*g_jukeboxScript);
-	action.SetUnknown24(-1);
+	action.SetInstance(-1);
 
 	assert(p_data <= sizeOfArray(triggersReff));
 

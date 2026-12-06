@@ -111,8 +111,8 @@ public:
 	void SetWorld(LegoWorld* p_world);
 	void ClearWorld();
 
-	void SetUnknown335(MxBool p_unk0x335) { m_unk0x335 = p_unk0x335; }
-	void SetUnknown336(MxBool p_unk0x336) { m_unk0x336 = p_unk0x336; }
+	void SetButtonDownAsSpace(MxBool p_buttonDownAsSpace) { m_unk0x335 = p_buttonDownAsSpace; }
+	void SetSpaceKeyEnabled(MxBool p_spaceKeyEnabled) { m_unk0x336 = p_spaceKeyEnabled; }
 	void SetUseJoystick(MxBool p_useJoystick) { m_useJoystick = p_useJoystick; }
 	void SetJoystickIndex(MxS32 p_joystickIndex) { m_joystickIndex = p_joystickIndex; }
 

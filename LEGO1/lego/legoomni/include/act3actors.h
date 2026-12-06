@@ -31,9 +31,9 @@ public:
 		return "Act3Shark";
 	}
 
-	MxFloat GetUnknown0x2c() { return m_unk0x2c; }
+	MxFloat GetEatStartTime() { return m_unk0x2c; }
 
-	void SetUnknown0x2c(MxFloat p_unk0x2c) { m_unk0x2c = p_unk0x2c; }
+	void SetEatStartTime(MxFloat p_eatStartTime) { m_unk0x2c = p_eatStartTime; }
 
 	// SYNTHETIC: LEGO1 0x10043030
 	// Act3Shark::`scalar deleting destructor'
@@ -68,9 +68,9 @@ public:
 		return "Act3Actor";
 	}
 
-	MxFloat GetUnknown0x1c() { return m_unk0x1c; }
+	MxFloat GetHitAnimationEndTime() { return m_unk0x1c; }
 
-	void SetUnknown0x1c(MxFloat p_unk0x1c) { m_unk0x1c = p_unk0x1c; }
+	void SetHitAnimationEndTime(MxFloat p_hitAnimationEndTime) { m_unk0x1c = p_hitAnimationEndTime; }
 
 	// SYNTHETIC: LEGO1 0x10043330
 	// Act3Actor::`scalar deleting destructor'
@@ -107,9 +107,9 @@ public:
 	MxResult HitActor(LegoPathActor*, MxBool) override; // vtable+0x94
 	MxResult CalculateSpline() override;                // vtable+0x9c
 
-	MxFloat GetUnknown0x20() { return m_unk0x20; }
+	MxFloat GetEatEndTime() { return m_unk0x20; }
 
-	void SetUnknown0x20(MxFloat p_unk0x20) { m_unk0x20 = p_unk0x20; }
+	void SetEatEndTime(MxFloat p_eatEndTime) { m_unk0x20 = p_eatEndTime; }
 
 	MxResult FUN_10040350(Act3Ammo& p_ammo, const Vector3&);
 	MxResult FUN_10040360();
@@ -145,13 +145,13 @@ public:
 	) override;                          // vtable+0x98
 	MxResult CalculateSpline() override; // vtable+0x9c
 
-	MxFloat GetUnknown0x20() { return m_unk0x20; }
-	MxFloat GetUnknown0x24() { return m_unk0x24; }
-	MxFloat GetUnknown0x50() { return m_unk0x50; }
+	MxFloat GetEatEndTime() { return m_unk0x20; }
+	MxFloat GetStateEndTime() { return m_unk0x24; }
+	MxFloat GetShootEndTime() { return m_unk0x50; }
 
-	void SetUnknown0x20(MxFloat p_unk0x20) { m_unk0x20 = p_unk0x20; }
-	void SetUnknown0x24(MxFloat p_unk0x24) { m_unk0x24 = p_unk0x24; }
-	void SetUnknown0x50(MxFloat p_unk0x50) { m_unk0x50 = p_unk0x50; }
+	void SetEatEndTime(MxFloat p_eatEndTime) { m_unk0x20 = p_eatEndTime; }
+	void SetStateEndTime(MxFloat p_stateEndTime) { m_unk0x24 = p_stateEndTime; }
+	void SetShootEndTime(MxFloat p_shootEndTime) { m_unk0x50 = p_shootEndTime; }
 
 	MxResult FUN_100417a0(Act3Ammo& p_ammo, const Vector3&);
 	MxResult FUN_100417c0();
