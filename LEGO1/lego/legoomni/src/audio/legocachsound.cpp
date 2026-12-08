@@ -34,7 +34,7 @@ void LegoCacheSound::Init()
 	m_looping = TRUE;
 	m_suspended = FALSE;
 	m_volume = 79;
-	m_unk0x70 = FALSE;
+	m_justStarted = FALSE;
 	m_muted = FALSE;
 }
 
@@ -203,7 +203,7 @@ MxResult LegoCacheSound::Play(const char* p_name, MxBool p_looping)
 	}
 
 	m_isPlaying = TRUE;
-	m_unk0x70 = TRUE;
+	m_justStarted = TRUE;
 	return SUCCESS;
 }
 
@@ -235,12 +235,12 @@ void LegoCacheSound::FUN_10006be0()
 		DWORD dwStatus;
 		m_directSoundBuffer->GetStatus(&dwStatus);
 
-		if (m_unk0x70) {
+		if (m_justStarted) {
 			if (dwStatus == 0) {
 				return;
 			}
 
-			m_unk0x70 = FALSE;
+			m_justStarted = FALSE;
 		}
 
 		if (dwStatus == 0) {

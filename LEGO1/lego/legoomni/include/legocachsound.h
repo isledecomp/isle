@@ -74,7 +74,7 @@ private:
 	MxBool m_looping;                        // 0x69
 	MxBool m_suspended;                      // 0x6a
 	MxS32 m_volume;                          // 0x6c
-	MxBool m_unk0x70;                        // 0x70
+	MxBool m_justStarted;                    // 0x70
 	MxString m_playingName;                  // 0x74
 	MxBool m_muted;                          // 0x84
 };

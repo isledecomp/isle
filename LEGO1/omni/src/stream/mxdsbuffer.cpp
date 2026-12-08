@@ -106,7 +106,7 @@ MxResult MxDSBuffer::ProcessBuffer(
 	MxResult result = FAILURE;
 	MxU8* data = m_pBuffer;
 
-	m_parentRequest = (MxDSStreamingAction*) p_controller->GetUnk0x3c().Find(p_action);
+	m_parentRequest = (MxDSStreamingAction*) p_controller->GetStreamingActions().Find(p_action);
 	if (m_parentRequest == NULL) {
 		return FAILURE;
 	}
