@@ -249,13 +249,13 @@ MxResult MxDSBuffer::ParseChunk(
 {
 	MxResult result = SUCCESS;
 
-	if (m_parentRequest->GetFlags() & MxDSAction::c_bit3 && m_parentRequest->GetUnknowna8() &&
+	if (m_parentRequest->GetFlags() & MxDSAction::c_bit3 && m_parentRequest->GetTimeOffset() &&
 		p_header->GetTime() < 0) {
 		delete p_header;
 		return SUCCESS;
 	}
 
-	p_header->SetTime(p_header->GetTime() + m_parentRequest->GetUnknowna8());
+	p_header->SetTime(p_header->GetTime() + m_parentRequest->GetTimeOffset());
 
 	if (p_header->GetChunkFlags() & DS_CHUNK_SPLIT) {
 		MxU32 length = p_header->GetLength() + MxDSChunk::GetHeaderSize() + 8;

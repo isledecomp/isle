@@ -29,7 +29,7 @@ void LegoCacheSound::Init()
 {
 	m_directSoundBuffer = NULL;
 	m_data = NULL;
-	m_unk0x58 = FALSE;
+	m_isPlaying = FALSE;
 	memset(&m_wfx, 0, sizeof(m_wfx));
 	m_looping = TRUE;
 	m_unk0x6a = FALSE;
@@ -94,7 +94,7 @@ MxResult LegoCacheSound::Create(
 		CopyData(p_data, p_dataSize);
 	}
 
-	m_unk0x48 = GetBaseFilename(p_mediaSrcPath);
+	m_name = GetBaseFilename(p_mediaSrcPath);
 	m_wfx = *p_pwfx;
 	return SUCCESS;
 }
@@ -133,7 +133,7 @@ LegoCacheSound* LegoCacheSound::Clone()
 	LegoCacheSound* pnew = new LegoCacheSound();
 	assert(pnew);
 
-	MxResult result = pnew->Create(&m_wfx, m_unk0x48, m_volume, m_data, m_dataSize);
+	MxResult result = pnew->Create(&m_wfx, m_name, m_volume, m_data, m_dataSize);
 	if (result == SUCCESS) {
 		return pnew;
 	}
@@ -202,7 +202,7 @@ MxResult LegoCacheSound::Play(const char* p_name, MxBool p_looping)
 		m_looping = TRUE;
 	}
 
-	m_unk0x58 = TRUE;
+	m_isPlaying = TRUE;
 	m_unk0x70 = TRUE;
 	return SUCCESS;
 }
@@ -218,7 +218,7 @@ void LegoCacheSound::Stop()
 		m_directSoundBuffer->Stop();
 	}
 
-	m_unk0x58 = FALSE;
+	m_isPlaying = FALSE;
 	m_unk0x6a = FALSE;
 
 	m_sound.Reset();
@@ -250,7 +250,7 @@ void LegoCacheSound::FUN_10006be0()
 				m_unk0x74 = "";
 			}
 
-			m_unk0x58 = FALSE;
+			m_isPlaying = FALSE;
 			return;
 		}
 	}

@@ -68,7 +68,7 @@ public:
 	void SetShading(LegoU8 p_shading) { m_shading = p_shading; }
 
 	// FUNCTION: BETA10 0x1018e760
-	LegoU8 GetUnknown0x0d() { return m_unk0x0d; }
+	LegoU8 GetMaterialFlag() { return m_materialFlag; }
 
 	// FUNCTION: BETA10 0x1018e780
 	const LegoChar* GetTextureName() { return m_textureName; }
@@ -89,7 +89,7 @@ protected:
 	LegoColor m_color;               // 0x04
 	LegoFloat m_alpha;               // 0x08
 	LegoU8 m_shading;                // 0x0c
-	LegoU8 m_unk0x0d;                // 0x0d
+	LegoU8 m_materialFlag;           // 0x0d
 	LegoMeshUnkComponent* m_unk0x10; // 0x10 - unused, except in destructor
 	undefined4 m_unk0x14;            // 0x14 - unused
 	LegoChar* m_textureName;         // 0x18

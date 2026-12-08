@@ -381,7 +381,7 @@ LegoResult LegoLOD::Read(Tgl::Renderer* p_renderer, LegoTextureContainer* p_text
 			// clang-format on
 		}
 
-		if (legoMesh->GetUnknown0x0d() > 0) {
+		if (legoMesh->GetMaterialFlag() > 0) {
 			GetMeshData(&d3dmesh, index, m_melems[meshIndex].m_tglMesh);
 			d3dmesh->SetGroupMaterial(index, g_lodMaterial);
 		}

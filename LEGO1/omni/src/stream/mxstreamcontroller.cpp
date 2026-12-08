@@ -186,7 +186,7 @@ MxResult MxStreamController::AddStreamingAction(MxDSAction* p_action, MxU32 p_of
 					MxDSSubscriber* subscriber = *it;
 
 					if (subscriber->GetObjectId() == p_action->GetObjectId()) {
-						newUnknown24 = Max(newUnknown24, subscriber->GetUnknown48());
+						newUnknown24 = Max(newUnknown24, subscriber->GetInstance());
 					}
 				}
 			}
@@ -335,7 +335,7 @@ MxBool MxStreamController::IsStoped(MxDSObject* p_obj)
 		MxTrace(
 			"Subscriber for action (stream %d, instance %d) from %s is still here.\n",
 			subscriber->GetObjectId(),
-			subscriber->GetUnknown48(),
+			subscriber->GetInstance(),
 			GetAtom().GetInternal()
 		);
 		return FALSE;
@@ -360,7 +360,7 @@ MxBool MxStreamController::IsStoped(MxDSObject* p_obj)
 MxNextActionDataStart* MxNextActionDataStartList::Find(MxU32 p_id, MxS16 p_value)
 {
 	for (iterator it = begin(); it != end(); it++) {
-		if (p_id == (*it)->GetObjectId() && p_value == (*it)->GetUnknown24()) {
+		if (p_id == (*it)->GetObjectId() && p_value == (*it)->GetInstance()) {
 			return *it;
 		}
 	}
@@ -375,7 +375,7 @@ MxNextActionDataStart* MxNextActionDataStartList::FindAndErase(MxU32 p_id, MxS16
 	MxNextActionDataStart* match = NULL;
 
 	for (iterator it = begin(); it != end(); it++) {
-		if (p_id == (*it)->GetObjectId() && (p_value == -2 || p_value == (*it)->GetUnknown24())) {
+		if (p_id == (*it)->GetObjectId() && (p_value == -2 || p_value == (*it)->GetInstance())) {
 			match = *it;
 			erase(it);
 			break;

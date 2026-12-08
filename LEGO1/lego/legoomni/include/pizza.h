@@ -88,7 +88,7 @@ public:
 		IsleScript::Script* GetActions() { return m_actions; }
 
 		// FUNCTION: BETA10 0x100ef7b0
-		IsleScript::Script GetUnknownFinishAction() { return m_actions[m_numActions + 2]; }
+		IsleScript::Script GetDeclineAction() { return m_actions[m_numActions + 2]; }
 
 		// FUNCTION: BETA10 0x100ef7e0
 		MxLong GetTimeoutTime() { return m_finishTimes[3]; }

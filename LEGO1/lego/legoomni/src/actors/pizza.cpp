@@ -469,7 +469,7 @@ MxResult Pizza::Tickle()
 				m_mission->UpdateScore(LegoState::e_grey);
 				m_state->m_state = PizzaMissionState::e_timeoutAcceptingQuest;
 				AnimationManager()->FUN_1005f6d0(TRUE);
-				PlayAction(m_mission->GetUnknownFinishAction(), TRUE);
+				PlayAction(m_mission->GetDeclineAction(), TRUE);
 				MxTrace("Pizza mission: timeout, declining\n");
 			}
 		}

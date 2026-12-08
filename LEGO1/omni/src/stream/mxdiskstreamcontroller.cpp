@@ -285,7 +285,7 @@ MxDSStreamingAction* MxDiskStreamController::FindNextReadyAction()
 			MxDSStreamingAction* streamingAction = (MxDSStreamingAction*) *it2;
 
 			if (streamingAction->GetObjectId() == data->GetObjectId() &&
-				streamingAction->GetInstance() == data->GetUnknown24() &&
+				streamingAction->GetInstance() == data->GetInstance() &&
 				streamingAction->GetBufferOffset() == data->GetData()) {
 				m_nextActionList.erase(it);
 

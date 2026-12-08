@@ -39,8 +39,8 @@ public:
 	virtual void Destroy();                            // vtable+0x18
 	virtual void FUN_10006cd0(undefined4, undefined4); // vtable+0x1c
 
-	const MxString& GetUnknown0x48() const { return m_unk0x48; }
-	const MxBool GetUnknown0x58() const { return m_unk0x58; }
+	const MxString& GetName() const { return m_name; }
+	const MxBool GetIsPlaying() const { return m_isPlaying; }
 
 	LegoCacheSound* Clone();
 	MxResult Play(const char* p_name, MxBool p_looping);
@@ -68,8 +68,8 @@ private:
 	Lego3DSound m_sound;                     // 0x10
 	MxU8* m_data;                            // 0x40
 	MxU32 m_dataSize;                        // 0x44
-	MxString m_unk0x48;                      // 0x48
-	MxBool m_unk0x58;                        // 0x58
+	MxString m_name;                         // 0x48
+	MxBool m_isPlaying;                      // 0x58
 	PCMWAVEFORMAT m_wfx;                     // 0x59
 	MxBool m_looping;                        // 0x69
 	MxBool m_unk0x6a;                        // 0x6a

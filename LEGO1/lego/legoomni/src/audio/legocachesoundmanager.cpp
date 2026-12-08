@@ -39,7 +39,7 @@ MxResult LegoCacheSoundManager::Tickle()
 	for (Set100d6b4c::iterator setIter = m_set.begin(); setIter != m_set.end(); setIter++) {
 #endif
 		LegoCacheSound* sound = (*setIter).GetSound();
-		if (sound->GetUnknown0x58()) {
+		if (sound->GetIsPlaying()) {
 			sound->FUN_10006be0();
 		}
 	}
@@ -50,7 +50,7 @@ MxResult LegoCacheSoundManager::Tickle()
 	while (listIter != m_list.end()) {
 		sound = (*listIter).GetSound();
 
-		if (sound->GetUnknown0x58()) {
+		if (sound->GetIsPlaying()) {
 			sound->FUN_10006be0();
 			listIter++;
 		}
@@ -89,7 +89,7 @@ LegoCacheSound* LegoCacheSoundManager::ManageSoundEntry(LegoCacheSound* p_sound)
 	if (it != m_set.end()) {
 		LegoCacheSound* sound = (*it).GetSound();
 
-		if (sound->GetUnknown0x58()) {
+		if (sound->GetIsPlaying()) {
 			m_list.push_back(LegoCacheSoundEntry(p_sound));
 			return p_sound;
 		}
@@ -123,7 +123,7 @@ LegoCacheSound* LegoCacheSoundManager::Play(LegoCacheSound* p_sound, const char*
 		return NULL;
 	}
 
-	if (p_sound->GetUnknown0x58()) {
+	if (p_sound->GetIsPlaying()) {
 		LegoCacheSound* clone = p_sound->Clone();
 
 		if (clone) {
