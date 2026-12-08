@@ -32,7 +32,7 @@ void LegoCacheSound::Init()
 	m_isPlaying = FALSE;
 	memset(&m_wfx, 0, sizeof(m_wfx));
 	m_looping = TRUE;
-	m_unk0x6a = FALSE;
+	m_suspended = FALSE;
 	m_volume = 79;
 	m_unk0x70 = FALSE;
 	m_muted = FALSE;
@@ -153,11 +153,11 @@ MxResult LegoCacheSound::Play(const char* p_name, MxBool p_looping)
 		return FAILURE;
 	}
 
-	m_unk0x6a = FALSE;
+	m_suspended = FALSE;
 	m_sound.FUN_10011a60(m_directSoundBuffer, p_name);
 
 	if (p_name != NULL) {
-		m_unk0x74 = p_name;
+		m_playingName = p_name;
 	}
 
 	DWORD dwStatus;
@@ -219,11 +219,11 @@ void LegoCacheSound::Stop()
 	}
 
 	m_isPlaying = FALSE;
-	m_unk0x6a = FALSE;
+	m_suspended = FALSE;
 
 	m_sound.Reset();
-	if (m_unk0x74.GetLength() != 0) {
-		m_unk0x74 = "";
+	if (m_playingName.GetLength() != 0) {
+		m_playingName = "";
 	}
 }
 
@@ -246,8 +246,8 @@ void LegoCacheSound::FUN_10006be0()
 		if (dwStatus == 0) {
 			m_directSoundBuffer->Stop();
 			m_sound.Reset();
-			if (m_unk0x74.GetLength() != 0) {
-				m_unk0x74 = "";
+			if (m_playingName.GetLength() != 0) {
+				m_playingName = "";
 			}
 
 			m_isPlaying = FALSE;
@@ -255,20 +255,20 @@ void LegoCacheSound::FUN_10006be0()
 		}
 	}
 
-	if (m_unk0x74.GetLength() == 0) {
+	if (m_playingName.GetLength() == 0) {
 		return;
 	}
 
 	if (!m_muted) {
 		if (!m_sound.UpdatePosition(m_directSoundBuffer)) {
-			if (!m_unk0x6a) {
+			if (!m_suspended) {
 				m_directSoundBuffer->Stop();
-				m_unk0x6a = TRUE;
+				m_suspended = TRUE;
 			}
 		}
-		else if (m_unk0x6a) {
+		else if (m_suspended) {
 			m_directSoundBuffer->Play(0, 0, m_looping);
-			m_unk0x6a = FALSE;
+			m_suspended = FALSE;
 		}
 	}
 }

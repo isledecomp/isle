@@ -158,7 +158,7 @@ MxResult MxStreamController::AddNextActionDataStart(MxDSAction* p_action, MxU32 
 MxResult MxStreamController::AddStreamingAction(MxDSAction* p_action, MxU32 p_offset)
 {
 	if (p_action->GetInstance() == -1) {
-		MxS16 newUnknown24 = -1;
+		MxS16 maxInstance = -1;
 		MxDSObjectList::iterator it;
 
 		// These loops might be a template function in the list classes
@@ -166,33 +166,33 @@ MxResult MxStreamController::AddStreamingAction(MxDSAction* p_action, MxU32 p_of
 			MxDSObject* action = *it;
 
 			if (action->GetObjectId() == p_action->GetObjectId()) {
-				newUnknown24 = Max(newUnknown24, action->GetInstance());
+				maxInstance = Max(maxInstance, action->GetInstance());
 			}
 		}
 
-		if (newUnknown24 == -1) {
+		if (maxInstance == -1) {
 			MxDSObject* action;
 
 			for (it = m_unk0x3c.begin(); it != m_unk0x3c.end(); it++) {
 				action = *it;
 
 				if (action->GetObjectId() == p_action->GetObjectId()) {
-					newUnknown24 = Max(newUnknown24, action->GetInstance());
+					maxInstance = Max(maxInstance, action->GetInstance());
 				}
 			}
 
-			if (newUnknown24 == -1) {
+			if (maxInstance == -1) {
 				for (MxDSSubscriberList::iterator it = m_subscribers.begin(); it != m_subscribers.end(); it++) {
 					MxDSSubscriber* subscriber = *it;
 
 					if (subscriber->GetObjectId() == p_action->GetObjectId()) {
-						newUnknown24 = Max(newUnknown24, subscriber->GetInstance());
+						maxInstance = Max(maxInstance, subscriber->GetInstance());
 					}
 				}
 			}
 		}
 
-		p_action->SetInstance(newUnknown24 + 1);
+		p_action->SetInstance(maxInstance + 1);
 	}
 	else {
 		if (m_unk0x3c.Find(p_action)) {

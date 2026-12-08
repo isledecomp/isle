@@ -72,10 +72,10 @@ private:
 	MxBool m_isPlaying;                      // 0x58
 	PCMWAVEFORMAT m_wfx;                     // 0x59
 	MxBool m_looping;                        // 0x69
-	MxBool m_unk0x6a;                        // 0x6a
+	MxBool m_suspended;                      // 0x6a
 	MxS32 m_volume;                          // 0x6c
 	MxBool m_unk0x70;                        // 0x70
-	MxString m_unk0x74;                      // 0x74
+	MxString m_playingName;                  // 0x74
 	MxBool m_muted;                          // 0x84
 };
 
