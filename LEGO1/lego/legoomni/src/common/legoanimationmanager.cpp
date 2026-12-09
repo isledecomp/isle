@@ -1054,7 +1054,7 @@ MxResult LegoAnimationManager::FUN_100605e0(
 			m_lastAnimTime = Timer()->GetTime();
 
 			if (p_bool5) {
-				FUN_100648f0(tranInfo, m_lastAnimTime);
+				StartCameraTransition(tranInfo, m_lastAnimTime);
 			}
 			else if (p_unk0x0a) {
 				LegoPathActor* actor = UserActor();
@@ -1264,7 +1264,7 @@ void LegoAnimationManager::CameraTriggerFire(LegoPathActor* p_actor, MxBool, MxU
 // FUNCTION: BETA10 0x100422cc
 void LegoAnimationManager::FUN_10061010(MxBool p_und)
 {
-	FUN_10064b50(-1);
+	UpdateCameraTransition(-1);
 
 	if (m_tranInfoList != NULL) {
 		LegoTranInfoListCursor cursor(m_tranInfoList);
@@ -1304,7 +1304,7 @@ inline void RestoreBackgroundVolume(MxBool p_lowered)
 void LegoAnimationManager::FUN_10061010(MxBool p_und)
 {
 	MxBool animRunning = FALSE;
-	FUN_10064b50(-1);
+	UpdateCameraTransition(-1);
 
 	if (m_tranInfoList != NULL) {
 		LegoTranInfoListCursor cursor(m_tranInfoList);
@@ -1484,7 +1484,7 @@ MxLong LegoAnimationManager::Notify(MxParam& p_param)
 		while (cursor.Next(tranInfo)) {
 			if (tranInfo->m_index == index) {
 				if (m_transitionActive && m_transitionInfo == tranInfo) {
-					FUN_10064b50(-1);
+					UpdateCameraTransition(-1);
 				}
 
 				if (tranInfo->m_flags & LegoTranInfo::c_bit2) {
@@ -1589,7 +1589,7 @@ MxResult LegoAnimationManager::Tickle()
 	MxLong time = Timer()->GetTime();
 	float speed = actor->GetWorldSpeed();
 
-	FUN_10064b50(time);
+	UpdateCameraTransition(time);
 
 	if (!m_animRunning && time - m_lastAnimTime > 10000 && speed < g_unk0x100f74b0[0][0] &&
 		speed > g_unk0x100f74b0[5][0]) {
@@ -2866,7 +2866,7 @@ MxResult LegoAnimationManager::FUN_10064880(const char* p_name, MxS32 p_unk0x0c,
 
 // FUNCTION: LEGO1 0x100648f0
 // FUNCTION: BETA10 0x10045daf
-void LegoAnimationManager::FUN_100648f0(LegoTranInfo* p_tranInfo, MxLong p_time)
+void LegoAnimationManager::StartCameraTransition(LegoTranInfo* p_tranInfo, MxLong p_time)
 {
 	if (
 #ifndef BETA10
@@ -2910,7 +2910,7 @@ void LegoAnimationManager::FUN_100648f0(LegoTranInfo* p_tranInfo, MxLong p_time)
 
 // FUNCTION: LEGO1 0x10064b50
 // FUNCTION: BETA10 0x10045f14
-void LegoAnimationManager::FUN_10064b50(MxLong p_time)
+void LegoAnimationManager::UpdateCameraTransition(MxLong p_time)
 {
 	if (m_transitionActive && m_transitionInfo != NULL) {
 		MxMatrix mat;

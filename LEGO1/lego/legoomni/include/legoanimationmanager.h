@@ -255,8 +255,8 @@ private:
 		MxS32 p_unk0x10,
 		float p_speed
 	);
-	void FUN_100648f0(LegoTranInfo* p_tranInfo, MxLong p_time);
-	void FUN_10064b50(MxLong p_time);
+	void StartCameraTransition(LegoTranInfo* p_tranInfo, MxLong p_time);
+	void UpdateCameraTransition(MxLong p_time);
 
 	LegoOmni::World m_worldId;                      // 0x08
 	MxU16 m_animCount;                              // 0x0c
