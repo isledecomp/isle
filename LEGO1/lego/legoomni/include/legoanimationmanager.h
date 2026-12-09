@@ -116,7 +116,7 @@ public:
 	// SIZE 0x08
 	struct Vehicle {
 		const char* m_name; // 0x00
-		MxBool m_unk0x04;   // 0x04
+		MxBool m_available; // 0x04
 		MxBool m_inUse;     // 0x05
 	};
 
@@ -186,7 +186,7 @@ public:
 	void CameraTriggerFire(LegoPathActor* p_actor, MxBool, MxU32 p_location, MxBool p_bool);
 	void FUN_10061010(MxBool p_und);
 	LegoTranInfo* GetTranInfo(MxU32 p_index);
-	void FUN_10062770();
+	void LoadTransitionSounds();
 	void PurgeExtra(MxBool p_und);
 	void AddExtra(MxS32 p_location, MxBool p_und);
 	void FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* p_presenter);
@@ -194,7 +194,7 @@ public:
 	MxResult FUN_10064670(Vector3* p_position);
 	MxResult FUN_10064740(Vector3* p_position);
 	MxResult FUN_10064880(const char* p_name, MxS32 p_unk0x0c, MxS32 p_unk0x10);
-	MxBool FUN_10064ee0(MxU32 p_objectId);
+	MxBool IsAnimationDone(MxU32 p_objectId);
 
 	static void configureLegoAnimationManager(MxS32 p_legoAnimationManagerConfig);
 
@@ -214,10 +214,10 @@ private:
 		MxBool p_bool4,
 		MxBool p_bool5
 	);
-	MxResult FUN_100609f0(MxU32 p_objectId, MxMatrix* p_matrix, MxBool p_und1, MxBool p_und2);
+	MxResult StartActionByObjectId(MxU32 p_objectId, MxMatrix* p_matrix, MxBool p_und1, MxBool p_und2);
 	void DeleteAnimations();
 	void FUN_10061530();
-	MxResult FUN_100617c0(MxS32 p_unk0x08, MxU16& p_unk0x0e, MxU16& p_unk0x10);
+	MxResult GetAnimationRange(MxS32 p_unk0x08, MxU16& p_unk0x0e, MxU16& p_unk0x10);
 	MxU16 FUN_10062110(
 		LegoROI* p_roi,
 		Vector3& p_direction,
@@ -230,14 +230,14 @@ private:
 	MxS8 GetCharacterIndex(const char* p_name);
 	MxBool FUN_100623a0(AnimInfo& p_info);
 	MxBool ModelExists(AnimInfo& p_info, const char* p_name);
-	void FUN_10062580(AnimInfo& p_info);
-	MxBool FUN_10062650(Mx3DPointFloat& p_position, float p_und, LegoROI* p_roi);
-	MxBool FUN_10062710(AnimInfo& p_info);
+	void ReleaseModels(AnimInfo& p_info);
+	MxBool IsROIInRange(Mx3DPointFloat& p_position, float p_und, LegoROI* p_roi);
+	MxBool IsAnimationUnavailable(AnimInfo& p_info);
 	MxBool FUN_10062e20(LegoROI* p_roi, LegoAnimPresenter* p_presenter);
 	void FUN_10063950(LegoROI* p_roi);
 	void FUN_10063aa0();
 	MxBool FUN_10063b90(LegoWorld* p_world, LegoExtraActor* p_actor, MxU8 p_mood, MxU32 p_characterId);
-	void FUN_10063d10();
+	void UpdateExtras();
 	void FUN_10063e40(LegoAnimPresenter* p_presenter);
 	MxBool FUN_10063fb0(LegoLocation::Boundary& p_hl, LegoWorld* p_world);
 	MxBool FUN_10064010(LegoPathBoundary* p_boundary, LegoOrientedEdge* p_edge, float p_destScale);

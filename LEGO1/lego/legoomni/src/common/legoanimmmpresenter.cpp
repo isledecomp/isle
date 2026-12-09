@@ -122,7 +122,7 @@ MxResult LegoAnimMMPresenter::StartAction(MxStreamController* p_controller, MxDS
 // FUNCTION: BETA10 0x1004c01a
 void LegoAnimMMPresenter::EndAction()
 {
-	if (m_tranInfo != NULL && m_tranInfo->m_unk0x15 && m_tranInfo->m_soundPresenters != NULL &&
+	if (m_tranInfo != NULL && m_tranInfo->m_enableSound && m_tranInfo->m_soundPresenters != NULL &&
 		m_tranInfo->m_soundPresenters[1] != NULL) {
 		m_tranInfo->m_soundPresenters[1]->Enable(FALSE);
 		m_tranInfo->m_soundPresenters[1]->Enable(TRUE);
@@ -150,7 +150,7 @@ void LegoAnimMMPresenter::ReadyTickle()
 {
 	ParseExtra();
 
-	if (m_tranInfo != NULL && m_tranInfo->m_unk0x15 && m_tranInfo->m_soundPresenters != NULL &&
+	if (m_tranInfo != NULL && m_tranInfo->m_enableSound && m_tranInfo->m_soundPresenters != NULL &&
 		m_tranInfo->m_soundPresenters[0] != NULL) {
 		m_tranInfo->m_soundPresenters[0]->Enable(FALSE);
 		m_tranInfo->m_soundPresenters[0]->Enable(TRUE);
@@ -346,7 +346,7 @@ MxBool LegoAnimMMPresenter::FUN_1004b580(MxLong p_time)
 {
 	switch (m_unk0x59) {
 	case 0:
-		if (m_tranInfo != NULL && m_tranInfo->m_unk0x15 != FALSE && m_tranInfo->m_soundDelays != NULL &&
+		if (m_tranInfo != NULL && m_tranInfo->m_enableSound != FALSE && m_tranInfo->m_soundDelays != NULL &&
 			m_tranInfo->m_soundDelays[0] > p_time) {
 			return FALSE;
 		}

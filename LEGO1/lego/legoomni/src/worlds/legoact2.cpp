@@ -191,7 +191,7 @@ MxResult LegoAct2::Tickle()
 		break;
 	case LegoAct2::e_holdingSpeech:
 		if (g_bricksterSpeech) {
-			if (AnimationManager()->FUN_10064ee0(g_bricksterSpeech)) {
+			if (AnimationManager()->IsAnimationDone(g_bricksterSpeech)) {
 				Disable(FALSE, LegoOmni::c_disableInput | LegoOmni::c_disable3d | LegoOmni::c_clearScreen);
 				g_bricksterSpeech = (Act2mainScript::Script) 0;
 			}

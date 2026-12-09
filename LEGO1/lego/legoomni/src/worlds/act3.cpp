@@ -712,7 +712,7 @@ MxResult Act3::Tickle()
 	}
 
 	if (m_explanationAnimation != (Act3Script::Script) 0) {
-		if (AnimationManager()->FUN_10064ee0(m_explanationAnimation)) {
+		if (AnimationManager()->IsAnimationDone(m_explanationAnimation)) {
 			Disable(FALSE, LegoOmni::c_disableInput | LegoOmni::c_disable3d | LegoOmni::c_clearScreen);
 			TickleManager()->UnregisterClient(this);
 			m_explanationAnimation = (Act3Script::Script) 0;

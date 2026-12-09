@@ -31,7 +31,7 @@ struct LegoTranInfo {
 		m_soundPresenters = NULL;
 		m_soundDelays = NULL;
 		m_presenter = NULL;
-		m_unk0x15 = TRUE;
+		m_enableSound = TRUE;
 		m_unk0x28 = TRUE;
 		m_unk0x29 = TRUE;
 		m_flags = 0;
@@ -47,7 +47,7 @@ struct LegoTranInfo {
 	MxU8 m_unk0x10;                   // 0x10
 	MxS16 m_location;                 // 0x12
 	MxBool m_unk0x14;                 // 0x14
-	MxBool m_unk0x15;                 // 0x15
+	MxBool m_enableSound;              // 0x15
 	MxU32 m_objectId;                 // 0x18
 	MxPresenter** m_soundPresenters;  // 0x1c
 	MxLong* m_soundDelays;            // 0x20
