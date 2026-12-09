@@ -87,7 +87,7 @@ private:
 	MxDirect3D* m_direct3d;               // 0x74
 	undefined4 m_unk0x78[27];             // 0x78
 	MxBool m_render3d;                    // 0xe4
-	MxBool m_unk0xe5;                     // 0xe5
+	MxBool m_2dMode;                      // 0xe5
 	MxBool m_unk0xe6;                     // 0xe6
 	PALETTEENTRY m_paletteEntries[256];   // 0xe7
 	LegoPhonemeList* m_phonemeRefList;    // 0x4e8

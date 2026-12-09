@@ -125,7 +125,7 @@ public:
 		LegoROI* roi;        // 0x00
 		MxS32 m_characterId; // 0x04
 		MxLong m_spawnTime;  // 0x08
-		MxBool m_unk0x0c;    // 0x0c
+		MxBool m_active;     // 0x0c
 		MxBool m_unk0x0d;    // 0x0d
 		float m_speed;       // 0x10
 		MxBool m_hasVehicle; // 0x14
@@ -260,12 +260,12 @@ private:
 
 	LegoOmni::World m_worldId;                      // 0x08
 	MxU16 m_animCount;                              // 0x0c
-	MxU16 m_unk0x0e;                                // 0x0e
-	MxU16 m_unk0x10;                                // 0x10
+	MxU16 m_animRangeStart;                         // 0x0e
+	MxU16 m_animRangeEnd;                           // 0x10
 	AnimInfo* m_anims;                              // 0x14
-	undefined2 m_unk0x18;                           // 0x18
-	MxBool m_unk0x1a;                               // 0x1a
-	MxU32 m_unk0x1c;                                // 0x1c
+	undefined2 m_animIndex;                         // 0x18
+	MxBool m_animSequenceActive;                    // 0x1a
+	MxU32 m_indexCounter;                           // 0x1c
 	LegoTranInfoList* m_tranInfoList;               // 0x20
 	LegoTranInfoList* m_tranInfoList2;              // 0x24
 	MxPresenter* m_soundPresenters[2];              // 0x28
@@ -286,7 +286,7 @@ private:
 	MxU32 m_numAllowedExtras;                       // 0x418
 	MxU32 m_maxAllowedExtras;                       // 0x41c
 	AnimState* m_animState;                         // 0x420
-	LegoROIList* m_unk0x424;                        // 0x424
+	LegoROIList* m_roiList;                         // 0x424
 	MxBool m_suspendedEnableCamAnims;               // 0x428
 	MxBool m_suspendedExtrasEnabled;                // 0x429
 	MxBool m_suspendedAnimationsActive;             // 0x42a

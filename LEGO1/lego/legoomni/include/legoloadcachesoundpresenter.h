@@ -40,7 +40,7 @@ private:
 	MxU8* m_data;                  // 0x70
 	MxU8* m_pData;                 // 0x74
 	MxU32 m_dataSize;              // 0x78
-	MxBool m_unk0x7c;              // 0x7c
+	MxBool m_dataHandled;         // 0x7c
 	PCMWAVEFORMAT m_pcmWaveFormat; // 0x7d
 };
 

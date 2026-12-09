@@ -37,7 +37,7 @@ LegoInputManager::LegoInputManager()
 	m_directInput = NULL;
 	m_directInputDevice = NULL;
 	m_kbStateSuccess = FALSE;
-	m_unk0x195 = 0;
+	m_shiftDrag = 0;
 	m_joyid = -1;
 	m_joystickIndex = -1;
 	m_useJoystick = FALSE;
@@ -381,7 +381,7 @@ MxBool LegoInputManager::ProcessOneEvent(LegoEventNotificationParam& p_param)
 	if (p_param.GetNotification() == c_notificationKeyPress) {
 		if (!Lego()->IsPaused() || p_param.GetKey() == VK_PAUSE) {
 			if (p_param.GetKey() == VK_SHIFT) {
-				if (m_unk0x195) {
+				if (m_shiftDrag) {
 					m_dragging = FALSE;
 					p_param.SetNotification(c_notificationDragEnd);
 
@@ -390,7 +390,7 @@ MxBool LegoInputManager::ProcessOneEvent(LegoEventNotificationParam& p_param)
 					}
 				}
 
-				m_unk0x195 = !m_unk0x195;
+				m_shiftDrag = !m_shiftDrag;
 				return TRUE;
 			}
 
@@ -424,8 +424,8 @@ MxBool LegoInputManager::ProcessOneEvent(LegoEventNotificationParam& p_param)
 				return TRUE;
 			}
 
-			if (m_unk0x195 && p_param.GetNotification() == c_notificationButtonDown) {
-				m_unk0x195 = 0;
+			if (m_shiftDrag && p_param.GetNotification() == c_notificationButtonDown) {
+				m_shiftDrag = 0;
 				return TRUE;
 			}
 
@@ -525,13 +525,13 @@ MxBool LegoInputManager::FUN_1005cdf0(LegoEventNotificationParam& p_param)
 		m_leftButtonDown = FALSE;
 		break;
 	case c_notificationMouseMove:
-		if (m_unk0x195) {
+		if (m_shiftDrag) {
 			p_param.SetModifier(LegoEventNotificationParam::c_lButtonState);
 		}
 
-		if ((m_unk0x195 || m_leftButtonDown) && p_param.GetModifier() & LegoEventNotificationParam::c_lButtonState) {
+		if ((m_shiftDrag || m_leftButtonDown) && p_param.GetModifier() & LegoEventNotificationParam::c_lButtonState) {
 			if (!m_dragging) {
-				if (m_unk0x195) {
+				if (m_shiftDrag) {
 					m_x = p_param.GetX();
 					m_y = p_param.GetY();
 				}
@@ -540,7 +540,7 @@ MxBool LegoInputManager::FUN_1005cdf0(LegoEventNotificationParam& p_param)
 				MxS32 diffY = p_param.GetY() - m_y;
 				MxS32 t = diffX * diffX + diffY * diffY;
 
-				if (m_unk0x195 || t > m_dragThreshold) {
+				if (m_shiftDrag || t > m_dragThreshold) {
 					StopAutoDragTimer();
 					m_dragging = TRUE;
 					p_param.SetNotification(c_notificationDragStart);

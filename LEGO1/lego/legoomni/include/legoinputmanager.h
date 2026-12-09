@@ -159,7 +159,7 @@ private:
 	IDirectInputDevice* m_directInputDevice; // 0x90
 	MxBool m_kbStateSuccess;                 // 0x94
 	MxU8 m_keyboardState[256];               // 0x95
-	MxBool m_unk0x195;                       // 0x195
+	MxBool m_shiftDrag;                      // 0x195
 	MxS32 m_joyid;                           // 0x198
 	MxS32 m_joystickIndex;                   // 0x19c
 	JOYCAPS m_joyCaps;                       // 0x200
