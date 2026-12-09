@@ -25,11 +25,11 @@ struct LegoAnimActorStruct {
 	LegoROI** GetROIMap() { return m_roiMap; }
 
 	// TODO: Possibly private
-	float m_worldSpeed;           // 0x00
-	LegoAnim* m_AnimTreePtr;      // 0x04
-	LegoROI** m_roiMap;           // 0x08
-	MxU32 m_numROIs;              // 0x0c
-	vector<undefined*> m_unk0x10; // 0x10
+	float m_worldSpeed;                // 0x00
+	LegoAnim* m_AnimTreePtr;           // 0x04
+	LegoROI** m_roiMap;                // 0x08
+	MxU32 m_numROIs;                   // 0x0c
+	vector<undefined*> m_distanceKeys; // 0x10
 };
 
 // VTABLE: LEGO1 0x100d5440 LegoPathActor

@@ -655,7 +655,7 @@ MxLong Act3::Notify(MxParam& p_param)
 				m_state->m_state = Act3State::e_initial;
 				Disable(TRUE, LegoOmni::c_disableInput | LegoOmni::c_disable3d | LegoOmni::c_clearScreen);
 				m_copter->HandleClick();
-				m_copter->m_state->m_unk0x08 = 1;
+				m_copter->m_state->m_state = 1;
 				m_copter->HandleEndAnim((LegoEndAnimNotificationParam&) param);
 			}
 			break;
@@ -803,9 +803,9 @@ void Act3::GoodEnding(const Matrix4& p_destination)
 	DebugCopter(
 		m_copter->GetROI()->GetLocal2World(),
 		p_destination,
-		m_copter->m_unk0x160,
-		m_copter->m_unk0x1a8,
-		m_copter->m_unk0x1f4
+		m_copter->m_startPosition,
+		m_copter->m_endPosition,
+		m_copter->m_quatTransform
 	);
 #else
 	m_state->m_state = Act3State::e_goodEnding;
@@ -886,9 +886,9 @@ void Act3::BadEnding(const Matrix4& p_destination)
 	DebugCopter(
 		m_copter->GetROI()->GetLocal2World(),
 		p_destination,
-		m_copter->m_unk0x160,
-		m_copter->m_unk0x1a8,
-		m_copter->m_unk0x1f4
+		m_copter->m_startPosition,
+		m_copter->m_endPosition,
+		m_copter->m_quatTransform
 	);
 }
 

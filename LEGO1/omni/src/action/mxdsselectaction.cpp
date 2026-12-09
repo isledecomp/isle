@@ -14,28 +14,28 @@ DECOMP_SIZE_ASSERT(MxListEntry<MxString>, 0x18)
 MxDSSelectAction::MxDSSelectAction()
 {
 	m_type = e_selectAction;
-	m_unk0xac = new MxStringList;
+	m_choiceList = new MxStringList;
 }
 
 // FUNCTION: LEGO1 0x100cb8d0
 // FUNCTION: BETA10 0x1015a5fd
 MxDSSelectAction::~MxDSSelectAction()
 {
-	delete m_unk0xac;
+	delete m_choiceList;
 }
 
 // FUNCTION: LEGO1 0x100cb950
 // FUNCTION: BETA10 0x1015a6ae
 void MxDSSelectAction::CopyFrom(MxDSSelectAction& p_dsSelectAction)
 {
-	m_unk0x9c = p_dsSelectAction.m_unk0x9c;
+	m_variableName = p_dsSelectAction.m_variableName;
 
-	m_unk0xac->DeleteAll();
+	m_choiceList->DeleteAll();
 
-	MxStringListCursor cursor(p_dsSelectAction.m_unk0xac);
+	MxStringListCursor cursor(p_dsSelectAction.m_choiceList);
 	MxString string;
 	while (cursor.Next(string)) {
-		m_unk0xac->Append(string);
+		m_choiceList->Append(string);
 	}
 }
 
@@ -75,9 +75,9 @@ MxU32 MxDSSelectAction::GetSizeOnDisk()
 {
 	MxU32 totalSizeOnDisk = MxDSParallelAction::GetSizeOnDisk();
 
-	totalSizeOnDisk += strlen(m_unk0x9c.GetData()) + 1;
+	totalSizeOnDisk += strlen(m_variableName.GetData()) + 1;
 
-	MxStringListCursor cursor(m_unk0xac);
+	MxStringListCursor cursor(m_choiceList);
 	MxString string;
 	while (cursor.Next(string)) {
 		totalSizeOnDisk += strlen(string.GetData()) + 1;
@@ -101,14 +101,14 @@ void MxDSSelectAction::Deserialize(MxU8*& p_source, MxS16 p_flags)
 	MxU32 extraFlag = *(MxU32*) (p_source + 4) & 1;
 	p_source += 12;
 
-	m_unk0x9c = (char*) p_source;
+	m_variableName = (char*) p_source;
 
-	if (strnicmp(m_unk0x9c.GetData(), "RANDOM_", strlen("RANDOM_")) != 0) {
+	if (strnicmp(m_variableName.GetData(), "RANDOM_", strlen("RANDOM_")) != 0) {
 		string = VariableTable()->GetVariable((char*) p_source);
 	}
 	else {
 		char buffer[10];
-		MxS16 value = atoi(&m_unk0x9c.GetData()[strlen("RANDOM_")]);
+		MxS16 value = atoi(&m_variableName.GetData()[strlen("RANDOM_")]);
 
 		srand(Timer()->GetTime());
 		MxS32 random = rand() % value;
@@ -122,7 +122,7 @@ void MxDSSelectAction::Deserialize(MxU8*& p_source, MxS16 p_flags)
 
 	if (count) {
 		MxS32 index = -1;
-		m_unk0xac->DeleteAll();
+		m_choiceList->DeleteAll();
 
 		MxS32 i;
 		for (i = 0; i < count; i++) {
@@ -130,7 +130,7 @@ void MxDSSelectAction::Deserialize(MxU8*& p_source, MxS16 p_flags)
 				index = i;
 			}
 
-			m_unk0xac->Append((char*) p_source);
+			m_choiceList->Append((char*) p_source);
 			p_source += strlen((char*) p_source) + 1;
 		}
 

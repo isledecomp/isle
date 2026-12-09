@@ -82,14 +82,14 @@ private:
 	MxBool FUN_1004b6d0(MxLong p_time);
 
 	LegoAnimPresenter* m_presenter; // 0x4c
-	MxLong m_unk0x50;               // 0x50
+	MxLong m_startTime;             // 0x50
 	undefined4 m_unk0x54;           // 0x54
-	MxU8 m_unk0x58;                 // 0x58
+	MxU8 m_stage;                   // 0x58
 	MxU8 m_unk0x59;                 // 0x59
 	MxU32 m_animmanId;              // 0x5c
 	LegoTranInfo* m_tranInfo;       // 0x60
 	LegoWorld* m_world;             // 0x64
-	MxMatrix* m_unk0x68;            // 0x68
+	MxMatrix* m_roiTransforms;      // 0x68
 	LegoROI** m_roiMap;             // 0x6c
 	MxU32 m_roiMapSize;             // 0x70
 };

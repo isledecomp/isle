@@ -148,11 +148,11 @@ private:
 	LegoEventQueue* m_eventQueue;            // 0x68
 	MxS32 m_x;                               // 0x6c
 	MxS32 m_y;                               // 0x70
-	MxS32 m_unk0x74;                         // 0x74
+	MxS32 m_dragThreshold;                   // 0x74
 	UINT m_autoDragTimerID;                  // 0x78
 	UINT m_autoDragTime;                     // 0x7c
-	MxBool m_unk0x80;                        // 0x80
-	MxBool m_unk0x81;                        // 0x81
+	MxBool m_dragging;                       // 0x80
+	MxBool m_leftButtonDown;                 // 0x81
 	LegoControlManager* m_controlManager;    // 0x84
 	MxBool m_inputProcessingDisabled;        // 0x88
 	IDirectInput* m_directInput;             // 0x8c

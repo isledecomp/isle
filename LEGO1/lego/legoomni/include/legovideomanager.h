@@ -103,13 +103,13 @@ private:
 	MxS32 m_cursorY;                      // 0x510
 	LPDIRECTDRAWSURFACE m_cursorSurface;  // 0x514
 	RECT m_cursorRect;                    // 0x518
-	LPDIRECTDRAWSURFACE m_unk0x528;       // 0x528
+	LPDIRECTDRAWSURFACE m_fpsSurface;     // 0x528
 	MxBool m_drawFPS;                     // 0x52c
 	RECT m_fpsRect;                       // 0x530
 	HFONT m_arialFont;                    // 0x540
 	SIZE m_fpsSize;                       // 0x544
-	MxFloat m_unk0x54c;                   // 0x54c
-	MxFloat m_unk0x550;                   // 0x550
+	MxFloat m_fpsLastTime;                // 0x54c
+	MxFloat m_fpsFrameCount;              // 0x550
 	MxBool m_unk0x554;                    // 0x554
 	MxBool m_paused;                      // 0x555
 	D3DVALUE m_back;                      // 0x558

@@ -27,12 +27,12 @@ LegoInputManager::LegoInputManager()
 	m_world = NULL;
 	m_camera = NULL;
 	m_eventQueue = NULL;
-	m_unk0x80 = FALSE;
+	m_dragging = FALSE;
 	m_autoDragTimerID = 0;
 	m_x = 0;
 	m_y = 0;
 	m_controlManager = NULL;
-	m_unk0x81 = FALSE;
+	m_leftButtonDown = FALSE;
 	m_inputProcessingDisabled = FALSE;
 	m_directInput = NULL;
 	m_directInputDevice = NULL;
@@ -43,7 +43,7 @@ LegoInputManager::LegoInputManager()
 	m_useJoystick = FALSE;
 	m_buttonDownAsSpace = FALSE;
 	m_spaceKeyEnabled = FALSE;
-	m_unk0x74 = 0x19;
+	m_dragThreshold = 0x19;
 	m_autoDragTime = 1000;
 }
 
@@ -382,7 +382,7 @@ MxBool LegoInputManager::ProcessOneEvent(LegoEventNotificationParam& p_param)
 		if (!Lego()->IsPaused() || p_param.GetKey() == VK_PAUSE) {
 			if (p_param.GetKey() == VK_SHIFT) {
 				if (m_unk0x195) {
-					m_unk0x80 = FALSE;
+					m_dragging = FALSE;
 					p_param.SetNotification(c_notificationDragEnd);
 
 					if (m_camera) {
@@ -460,8 +460,8 @@ MxBool LegoInputManager::ProcessOneEvent(LegoEventNotificationParam& p_param)
 					MxBool result = m_controlManager->HandleButtonDown(p_param, NULL);
 					StopAutoDragTimer();
 
-					m_unk0x80 = FALSE;
-					m_unk0x81 = FALSE;
+					m_dragging = FALSE;
+					m_leftButtonDown = FALSE;
 					return result;
 				}
 			}
@@ -503,34 +503,34 @@ MxBool LegoInputManager::FUN_1005cdf0(LegoEventNotificationParam& p_param)
 	case c_notificationButtonDown:
 		m_x = p_param.GetX();
 		m_y = p_param.GetY();
-		m_unk0x80 = FALSE;
-		m_unk0x81 = TRUE;
+		m_dragging = FALSE;
+		m_leftButtonDown = TRUE;
 		StartAutoDragTimer();
 		break;
 	case c_notificationButtonUp:
 		StopAutoDragTimer();
 
-		if (m_unk0x80) {
+		if (m_dragging) {
 			p_param.SetNotification(c_notificationDragEnd);
 			result = TRUE;
 		}
-		else if (m_unk0x81) {
+		else if (m_leftButtonDown) {
 			p_param.SetX(m_x);
 			p_param.SetY(m_y);
 			p_param.SetNotification(c_notificationClick);
 			result = TRUE;
 		}
 
-		m_unk0x80 = FALSE;
-		m_unk0x81 = FALSE;
+		m_dragging = FALSE;
+		m_leftButtonDown = FALSE;
 		break;
 	case c_notificationMouseMove:
 		if (m_unk0x195) {
 			p_param.SetModifier(LegoEventNotificationParam::c_lButtonState);
 		}
 
-		if ((m_unk0x195 || m_unk0x81) && p_param.GetModifier() & LegoEventNotificationParam::c_lButtonState) {
-			if (!m_unk0x80) {
+		if ((m_unk0x195 || m_leftButtonDown) && p_param.GetModifier() & LegoEventNotificationParam::c_lButtonState) {
+			if (!m_dragging) {
 				if (m_unk0x195) {
 					m_x = p_param.GetX();
 					m_y = p_param.GetY();
@@ -540,9 +540,9 @@ MxBool LegoInputManager::FUN_1005cdf0(LegoEventNotificationParam& p_param)
 				MxS32 diffY = p_param.GetY() - m_y;
 				MxS32 t = diffX * diffX + diffY * diffY;
 
-				if (m_unk0x195 || t > m_unk0x74) {
+				if (m_unk0x195 || t > m_dragThreshold) {
 					StopAutoDragTimer();
-					m_unk0x80 = TRUE;
+					m_dragging = TRUE;
 					p_param.SetNotification(c_notificationDragStart);
 					result = TRUE;
 					p_param.SetX(m_x);
@@ -559,8 +559,8 @@ MxBool LegoInputManager::FUN_1005cdf0(LegoEventNotificationParam& p_param)
 		if (p_param.GetModifier() == m_autoDragTimerID) {
 			StopAutoDragTimer();
 
-			if (m_unk0x81) {
-				m_unk0x80 = TRUE;
+			if (m_leftButtonDown) {
+				m_dragging = TRUE;
 				p_param.SetX(m_x);
 				p_param.SetY(m_y);
 				p_param.SetModifier(LegoEventNotificationParam::c_lButtonState);
@@ -568,7 +568,7 @@ MxBool LegoInputManager::FUN_1005cdf0(LegoEventNotificationParam& p_param)
 				result = TRUE;
 			}
 			else {
-				m_unk0x80 = FALSE;
+				m_dragging = FALSE;
 			}
 		}
 		break;

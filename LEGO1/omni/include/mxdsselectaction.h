@@ -41,8 +41,8 @@ public:
 	// MxDSSelectAction::`scalar deleting destructor'
 
 private:
-	MxString m_unk0x9c;
-	MxStringList* m_unk0xac;
+	MxString m_variableName;
+	MxStringList* m_choiceList;
 };
 
 // SYNTHETIC: LEGO1 0x100cbbd0

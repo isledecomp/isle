@@ -100,11 +100,11 @@ MxResult MxSmk::LoadHeader(MxU8* p_data, MxSmk* p_mxSmk)
 	);
 
 	size = SmackGetSizeDeltas(smackTag->Width, smackTag->Height) + 32;
-	p_mxSmk->m_unk0x6b4 = new MxU8[size];
-	memset(p_mxSmk->m_unk0x6b4, 0, size);
+	p_mxSmk->m_frameBuffer = new MxU8[size];
+	memset(p_mxSmk->m_frameBuffer, 0, size);
 
 	width = p_mxSmk->m_smackTag.Width;
-	data = (MxU32*) p_mxSmk->m_unk0x6b4;
+	data = (MxU32*) p_mxSmk->m_frameBuffer;
 
 	*data = 1;
 	data++;
@@ -152,8 +152,8 @@ void MxSmk::Destroy(MxSmk* p_mxSmk)
 	if (p_mxSmk->m_huffmanTables) {
 		delete[] p_mxSmk->m_huffmanTables;
 	}
-	if (p_mxSmk->m_unk0x6b4) {
-		delete[] p_mxSmk->m_unk0x6b4;
+	if (p_mxSmk->m_frameBuffer) {
+		delete[] p_mxSmk->m_frameBuffer;
 	}
 }
 
@@ -169,7 +169,7 @@ MxResult MxSmk::LoadFrame(
 )
 {
 	p_bitmapInfo->m_bmiHeader.biHeight = -MxBitmap::HeightAbs(p_bitmapInfo->m_bmiHeader.biHeight);
-	*(MxU8**) (p_mxSmk->m_unk0x6b4 + 4) = p_bitmapData;
+	*(MxU8**) (p_mxSmk->m_frameBuffer + 4) = p_bitmapData;
 
 	// Reference: https://wiki.multimedia.cx/index.php/Smacker#Palette_Chunk
 	if (p_paletteChanged) {
@@ -218,13 +218,13 @@ MxResult MxSmk::LoadFrame(
 		p_chunkData += *p_chunkData * 4;
 	}
 
-	SmackDoFrameToBuffer(p_chunkData, p_mxSmk->m_huffmanTables, p_mxSmk->m_unk0x6b4);
+	SmackDoFrameToBuffer(p_chunkData, p_mxSmk->m_huffmanTables, p_mxSmk->m_frameBuffer);
 
 	MxU16 und = 1;
 	u32 smackRect[4];
 	MxRect32 rect;
 
-	while (GetRect(p_mxSmk->m_unk0x6b4, &und, smackRect, &rect)) {
+	while (GetRect(p_mxSmk->m_frameBuffer, &und, smackRect, &rect)) {
 		MxRect32* newRect = new MxRect32(rect);
 		p_list->Append(newRect);
 	}
@@ -234,7 +234,7 @@ MxResult MxSmk::LoadFrame(
 
 // FUNCTION: LEGO1 0x100c6050
 // FUNCTION: BETA10 0x10152739
-MxBool MxSmk::GetRect(MxU8* p_unk0x6b4, MxU16* p_und, u32* p_smackRect, MxRect32* p_rect)
+MxBool MxSmk::GetRect(MxU8* p_frameBuffer, MxU16* p_und, u32* p_smackRect, MxRect32* p_rect)
 {
 	u32 left, bottom, top, right;
 
@@ -243,7 +243,7 @@ MxBool MxSmk::GetRect(MxU8* p_unk0x6b4, MxU16* p_und, u32* p_smackRect, MxRect32
 	}
 
 	if (*p_und == 1) {
-		if (!SmackGetRect(p_unk0x6b4, p_smackRect)) {
+		if (!SmackGetRect(p_frameBuffer, p_smackRect)) {
 			return FALSE;
 		}
 		*p_und = 2;
@@ -254,7 +254,7 @@ MxBool MxSmk::GetRect(MxU8* p_unk0x6b4, MxU16* p_und, u32* p_smackRect, MxRect32
 	right = p_smackRect[2] + p_smackRect[0];
 	bottom = p_smackRect[3] + p_smackRect[1];
 
-	while (SmackGetRect(p_unk0x6b4, p_smackRect)) {
+	while (SmackGetRect(p_frameBuffer, p_smackRect)) {
 		if (left > p_smackRect[0]) {
 			left = p_smackRect[0];
 		}

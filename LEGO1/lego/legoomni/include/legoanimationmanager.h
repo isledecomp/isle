@@ -37,15 +37,15 @@ struct AnimInfo {
 	MxS16 m_location;      // 0x08
 	MxBool m_unk0x0a;      // 0x0a
 	MxU8 m_unk0x0b;        // 0x0b
-	MxU8 m_unk0x0c;        // 0x0c
+	MxU8 m_actorMask;      // 0x0c
 	MxU8 m_unk0x0d;        // 0x0d
 	float m_unk0x10[4];    // 0x10
 	MxU8 m_modelCount;     // 0x20
-	MxU16 m_unk0x22;       // 0x22
+	MxU16 m_playCount;     // 0x22
 	ModelInfo* models;     // 0x24
 	MxS8 m_characterIndex; // 0x28
-	MxBool m_unk0x29;      // 0x29
-	MxS8 m_unk0x2a[3];     // 0x2a
+	MxBool m_enabled;      // 0x29
+	MxS8 m_vehicleIds[3];  // 0x2a
 };
 
 // VTABLE: LEGO1 0x100d8d80
@@ -84,7 +84,7 @@ private:
 
 	// appears to store the length of m_animSaveInfo
 	MxU32 m_numAnims; // 0x0c
-	// dynamically sized array of MxU16, corresponding to AnimInfo::m_unk0x22
+	// dynamically sized array of MxU16, corresponding to AnimInfo::m_playCount
 	MxU16* m_animSaveInfo; // 0x10
 
 	MxU32 m_numCams; // 0x14
@@ -99,36 +99,36 @@ class LegoAnimationManager : public MxCore {
 public:
 	// SIZE 0x18
 	struct Character {
-		const char* m_name;  // 0x00
-		MxBool m_inExtras;   // 0x04
-		MxS8 m_vehicleId;    // 0x05
-		undefined m_unk0x06; // 0x06 (unused?)
-		MxBool m_unk0x07;    // 0x07
-		MxBool m_unk0x08;    // 0x08
-		MxBool m_unk0x09;    // 0x09
-		MxS32 m_unk0x0c;     // 0x0c
-		MxS32 m_unk0x10;     // 0x10
-		MxBool m_active;     // 0x14
-		MxU8 m_unk0x15;      // 0x15
-		MxS8 m_unk0x16;      // 0x16
+		const char* m_name;        // 0x00
+		MxBool m_inExtras;         // 0x04
+		MxS8 m_vehicleId;          // 0x05
+		undefined m_unk0x06;       // 0x06 (unused?)
+		MxBool m_unk0x07;          // 0x07
+		MxBool m_enabled;          // 0x08
+		MxBool m_unk0x09;          // 0x09
+		MxS32 m_unk0x0c;           // 0x0c
+		MxS32 m_unk0x10;           // 0x10
+		MxBool m_active;           // 0x14
+		MxU8 m_vehicleProbability; // 0x15
+		MxS8 m_cycleIndex;         // 0x16
 	};
 
 	// SIZE 0x08
 	struct Vehicle {
 		const char* m_name; // 0x00
 		MxBool m_unk0x04;   // 0x04
-		MxBool m_unk0x05;   // 0x05
+		MxBool m_inUse;     // 0x05
 	};
 
 	// SIZE 0x18
 	struct Extra {
 		LegoROI* roi;        // 0x00
 		MxS32 m_characterId; // 0x04
-		MxLong m_unk0x08;    // 0x08
+		MxLong m_spawnTime;  // 0x08
 		MxBool m_unk0x0c;    // 0x0c
 		MxBool m_unk0x0d;    // 0x0d
 		float m_speed;       // 0x10
-		MxBool m_unk0x14;    // 0x14
+		MxBool m_hasVehicle; // 0x14
 	};
 
 	enum PlayMode {
@@ -160,16 +160,16 @@ public:
 	void Reset(MxBool p_und);
 	void Suspend();
 	void Resume();
-	void FUN_1005f6d0(MxBool p_unk0x400);
+	void FUN_1005f6d0(MxBool p_enable);
 	void EnableCamAnims(MxBool p_enableCamAnims);
 	MxResult LoadWorldInfo(LegoOmni::World p_worldId);
 	MxBool FindVehicle(const char* p_name, MxU32& p_index);
 	MxResult ReadAnimInfo(LegoStorage* p_storage, AnimInfo* p_info);
 	MxResult ReadModelInfo(LegoStorage* p_storage, ModelInfo* p_info);
 	void FUN_10060480(const LegoChar* p_characterNames[], MxU32 p_numCharacterNames);
-	void FUN_100604d0(MxBool p_unk0x08);
+	void FUN_100604d0(MxBool p_enabled);
 	void FUN_100604f0(MxS32 p_objectIds[], MxU32 p_numObjectIds);
-	void FUN_10060540(MxBool p_unk0x29);
+	void FUN_10060540(MxBool p_enabled);
 	void FUN_10060570(MxBool p_unk0x1a);
 	MxResult StartEntityAction(MxDSAction& p_dsAction, LegoEntity* p_entity);
 	MxResult FUN_10060dc0(
@@ -224,8 +224,8 @@ private:
 		Vector3& p_position,
 		LegoPathBoundary* p_boundary,
 		float p_speed,
-		MxU8 p_unk0x0c,
-		MxBool p_unk0x14
+		MxU8 p_actorMask,
+		MxBool p_hasVehicle
 	);
 	MxS8 GetCharacterIndex(const char* p_name);
 	MxBool FUN_100623a0(AnimInfo& p_info);
@@ -255,49 +255,49 @@ private:
 		MxS32 p_unk0x10,
 		float p_speed
 	);
-	void FUN_100648f0(LegoTranInfo* p_tranInfo, MxLong p_unk0x404);
+	void FUN_100648f0(LegoTranInfo* p_tranInfo, MxLong p_time);
 	void FUN_10064b50(MxLong p_time);
 
-	LegoOmni::World m_worldId;          // 0x08
-	MxU16 m_animCount;                  // 0x0c
-	MxU16 m_unk0x0e;                    // 0x0e
-	MxU16 m_unk0x10;                    // 0x10
-	AnimInfo* m_anims;                  // 0x14
-	undefined2 m_unk0x18;               // 0x18
-	MxBool m_unk0x1a;                   // 0x1a
-	MxU32 m_unk0x1c;                    // 0x1c
-	LegoTranInfoList* m_tranInfoList;   // 0x20
-	LegoTranInfoList* m_tranInfoList2;  // 0x24
-	MxPresenter* m_unk0x28[2];          // 0x28
-	MxLong m_unk0x30[2];                // 0x30
-	MxBool m_unk0x38;                   // 0x38
-	MxBool m_animRunning;               // 0x39
-	MxBool m_enableCamAnims;            // 0x3a
-	Extra m_extras[40];                 // 0x3c
-	MxU32 m_lastExtraCharacterId;       // 0x3fc
-	MxBool m_unk0x400;                  // 0x400
-	MxBool m_unk0x401;                  // 0x401
-	MxBool m_unk0x402;                  // 0x402
-	MxLong m_unk0x404;                  // 0x404
-	MxLong m_unk0x408;                  // 0x408
-	MxLong m_unk0x40c;                  // 0x40c
-	MxLong m_unk0x410;                  // 0x410
-	MxU32 m_unk0x414;                   // 0x414
-	MxU32 m_numAllowedExtras;           // 0x418
-	MxU32 m_maxAllowedExtras;           // 0x41c
-	AnimState* m_animState;             // 0x420
-	LegoROIList* m_unk0x424;            // 0x424
-	MxBool m_suspendedEnableCamAnims;   // 0x428
-	MxBool m_unk0x429;                  // 0x429
-	MxBool m_unk0x42a;                  // 0x42a
-	MxBool m_suspended;                 // 0x42b
-	LegoTranInfo* m_unk0x42c;           // 0x42c
-	MxBool m_unk0x430;                  // 0x430
-	MxLong m_unk0x434;                  // 0x434
-	MxLong m_unk0x438;                  // 0x438
-	MxMatrix m_unk0x43c;                // 0x43c
-	MxMatrix m_unk0x484;                // 0x484
-	MxQuaternionTransformer m_unk0x4cc; // 0x4cc
+	LegoOmni::World m_worldId;                      // 0x08
+	MxU16 m_animCount;                              // 0x0c
+	MxU16 m_unk0x0e;                                // 0x0e
+	MxU16 m_unk0x10;                                // 0x10
+	AnimInfo* m_anims;                              // 0x14
+	undefined2 m_unk0x18;                           // 0x18
+	MxBool m_unk0x1a;                               // 0x1a
+	MxU32 m_unk0x1c;                                // 0x1c
+	LegoTranInfoList* m_tranInfoList;               // 0x20
+	LegoTranInfoList* m_tranInfoList2;              // 0x24
+	MxPresenter* m_soundPresenters[2];              // 0x28
+	MxLong m_soundDelays[2];                        // 0x30
+	MxBool m_soundsReady;                           // 0x38
+	MxBool m_animRunning;                           // 0x39
+	MxBool m_enableCamAnims;                        // 0x3a
+	Extra m_extras[40];                             // 0x3c
+	MxU32 m_lastExtraCharacterId;                   // 0x3fc
+	MxBool m_extrasEnabled;                         // 0x400
+	MxBool m_unk0x401;                              // 0x401
+	MxBool m_animationsActive;                      // 0x402
+	MxLong m_lastAnimTime;                          // 0x404
+	MxLong m_lastExtraSpawnTime;                    // 0x408
+	MxLong m_lastExtraUpdateTime;                   // 0x40c
+	MxLong m_extraSpawnInterval;                    // 0x410
+	MxU32 m_extraCount;                             // 0x414
+	MxU32 m_numAllowedExtras;                       // 0x418
+	MxU32 m_maxAllowedExtras;                       // 0x41c
+	AnimState* m_animState;                         // 0x420
+	LegoROIList* m_unk0x424;                        // 0x424
+	MxBool m_suspendedEnableCamAnims;               // 0x428
+	MxBool m_suspendedExtrasEnabled;                // 0x429
+	MxBool m_suspendedAnimationsActive;             // 0x42a
+	MxBool m_suspended;                             // 0x42b
+	LegoTranInfo* m_transitionInfo;                 // 0x42c
+	MxBool m_transitionActive;                      // 0x430
+	MxLong m_transitionStartTime;                   // 0x434
+	MxLong m_transitionEndTime;                     // 0x438
+	MxMatrix m_transitionStartMatrix;               // 0x43c
+	MxMatrix m_transitionEndMatrix;                 // 0x484
+	MxQuaternionTransformer m_transitionQuaternion; // 0x4cc
 };
 
 // TEMPLATE: LEGO1 0x10061750

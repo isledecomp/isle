@@ -236,7 +236,7 @@ void Act3Cop::ParseAction(char* p_extra)
 		assert(g_copDest[i].m_boundary);
 
 		if (g_copDest[i].m_boundary) {
-			Mx3DPointFloat point(g_copDest[i].m_unk0x08[0], g_copDest[i].m_unk0x08[1], g_copDest[i].m_unk0x08[2]);
+			Mx3DPointFloat point(g_copDest[i].m_position[0], g_copDest[i].m_position[1], g_copDest[i].m_position[2]);
 			LegoPathBoundary* boundary = g_copDest[i].m_boundary;
 
 			for (MxS32 j = 0; j < boundary->GetNumEdges(); j++) {
@@ -254,7 +254,7 @@ void Act3Cop::ParseAction(char* p_extra)
 				continue;
 			}
 
-			g_copDest[i].m_unk0x08[1] = -(boundary0x14->index_operator(3) + boundary0x14->index_operator(0) * point[0] +
+			g_copDest[i].m_position[1] = -(boundary0x14->index_operator(3) + boundary0x14->index_operator(0) * point[0] +
 										  boundary0x14->index_operator(2) * point[2]) /
 										boundary0x14->index_operator(1);
 
@@ -266,7 +266,7 @@ void Act3Cop::ParseAction(char* p_extra)
 				point[2],
 				boundary->GetName(),
 				point[0],
-				g_copDest[i].m_unk0x08[1],
+				g_copDest[i].m_position[1],
 				point[2]
 			);
 		}
@@ -417,9 +417,9 @@ MxResult Act3Cop::FUN_10040360()
 
 	if (grec == NULL) {
 		MxS32 random = rand() % (MxS32) sizeOfArray(g_copDest);
-		Vector3 localf8(g_copDest[random].m_unk0x08);
+		Vector3 localf8(g_copDest[random].m_position);
 		MxFloat local100;
-		Vector3 local108(g_copDest[random].m_unk0x14);
+		Vector3 local108(g_copDest[random].m_direction);
 
 		grec = new LegoPathEdgeContainer();
 		LegoPathBoundary* boundary = g_copDest[random].m_boundary;
@@ -532,15 +532,15 @@ Act3Brickster::Act3Brickster()
 	m_pInfo = NULL;
 	m_bInfo = NULL;
 	m_shootAnim = NULL;
-	m_unk0x38 = 0;
+	m_state = 0;
 	m_eatEndTime = 0.0f;
-	m_unk0x54 = 0.0f;
+	m_nextHitSoundTime = 0.0f;
 
 	SetActorState(c_disabled);
-	m_unk0x58 = 0;
+	m_pizzasEaten = 0;
 	m_stateEndTime = 0.0f;
 
-	m_unk0x3c.Clear();
+	m_buildingPosition.Clear();
 }
 
 // FUNCTION: LEGO1 0x10040f20
@@ -577,27 +577,27 @@ void Act3Brickster::Animate(float p_time)
 		SetWorldSpeed(5.0f);
 	}
 
-	if (m_unk0x38 != 3 && m_unk0x38 != 4) {
+	if (m_state != 3 && m_state != 4) {
 		Act3Actor::Animate(p_time);
 	}
 
-	if (m_unk0x54 < p_time) {
+	if (m_nextHitSoundTime < p_time) {
 		((Act3*) m_world)->TriggerHitSound(5);
-		m_unk0x54 = p_time + 15000.0f;
+		m_nextHitSoundTime = p_time + 15000.0f;
 	}
 
-	switch (m_unk0x38) {
+	switch (m_state) {
 	case 1:
 		FUN_100417c0();
 		break;
 	case 2:
-		m_unk0x58++;
+		m_pizzasEaten++;
 		m_eatEndTime = p_time + 2000.0f;
 		SetWorldSpeed(3.0f);
 
 		assert(SoundManager()->GetCacheSoundManager());
 
-		if (m_unk0x58 >= 8) {
+		if (m_pizzasEaten >= 8) {
 			((Act3*) m_world)->TriggerHitSound(6);
 		}
 		else {
@@ -616,7 +616,7 @@ void Act3Brickster::Animate(float p_time)
 
 			assert(SoundManager()->GetCacheSoundManager());
 			SoundManager()->GetCacheSoundManager()->Play("thpt", NULL, FALSE);
-			m_unk0x58 = 0;
+			m_pizzasEaten = 0;
 			FUN_100417c0();
 		}
 		else {
@@ -652,7 +652,7 @@ void Act3Brickster::Animate(float p_time)
 
 		if (m_shootEndTime < p_time) {
 			((Act3*) m_world)->DisableHelicopterDot();
-			m_unk0x58 = 0;
+			m_pizzasEaten = 0;
 			assert(SoundManager()->GetCacheSoundManager());
 			SoundManager()->GetCacheSoundManager()->Play("thpt", NULL, FALSE);
 
@@ -676,7 +676,7 @@ void Act3Brickster::Animate(float p_time)
 			local80 = local94;
 			assert(m_bInfo->entity && m_bInfo->entity->GetROI());
 
-			local80 -= m_unk0x3c;
+			local80 -= m_buildingPosition;
 			local80.Unitize();
 			local88.EqualsCross(local9c, local80);
 			local88.Unitize();
@@ -697,7 +697,7 @@ void Act3Brickster::Animate(float p_time)
 	case 5:
 		if (m_grec == NULL) {
 			assert(m_shootAnim && m_pInfo);
-			m_unk0x38 = 3;
+			m_state = 3;
 			m_shootEndTime = p_time + m_shootAnim->GetDuration();
 			assert(SoundManager()->GetCacheSoundManager());
 			SoundManager()->GetCacheSoundManager()->Play("xarrow", NULL, FALSE);
@@ -709,12 +709,12 @@ void Act3Brickster::Animate(float p_time)
 	case 6:
 		if (m_grec == NULL) {
 			assert(m_shootAnim && m_bInfo);
-			m_unk0x38 = 4;
+			m_state = 4;
 			m_shootEndTime = p_time + m_shootAnim->GetDuration();
 			assert(SoundManager()->GetCacheSoundManager());
 			SoundManager()->GetCacheSoundManager()->Play("xarrow", NULL, FALSE);
 			BuildingManager()->ScheduleAnimation(m_bInfo->entity, 0, FALSE, TRUE);
-			m_unk0x3c = m_bInfo->entity->GetROI()->GetLocal2World()[3];
+			m_buildingPosition = m_bInfo->entity->GetROI()->GetLocal2World()[3];
 		}
 		else {
 			FUN_10042300();
@@ -726,7 +726,7 @@ void Act3Brickster::Animate(float p_time)
 		break;
 	case 8:
 		m_stateEndTime = p_time + 10000.0f;
-		m_unk0x38 = 9;
+		m_state = 9;
 		break;
 	case 9:
 		if (m_stateEndTime < p_time) {
@@ -764,7 +764,7 @@ MxResult Act3Brickster::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 				a3->EatPizza(index);
 			}
 
-			m_unk0x38 = 2;
+			m_state = 2;
 			return SUCCESS;
 		}
 		else {
@@ -779,7 +779,7 @@ MxResult Act3Brickster::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 // FUNCTION: BETA10 0x1001a3cf
 MxResult Act3Brickster::FUN_100417a0(Act3Ammo& p_ammo, const Vector3&)
 {
-	if (m_unk0x58 < 8) {
+	if (m_pizzasEaten < 8) {
 		return FUN_100417c0();
 	}
 
@@ -792,7 +792,7 @@ MxResult Act3Brickster::FUN_100417c0()
 {
 	m_pInfo = NULL;
 	m_bInfo = NULL;
-	m_unk0x38 = 0;
+	m_state = 0;
 	MxS32 i;
 	LegoPathEdgeContainer* grec = NULL;
 	Act3* a3 = (Act3*) m_world;
@@ -801,7 +801,7 @@ MxResult Act3Brickster::FUN_100417c0()
 	Vector3 local28(local70[3]);
 	Vector3 local20(local70[2]);
 
-	if (m_unk0x58 < 8 && m_stateEndTime + 5000.0f < m_transformTime) {
+	if (m_pizzasEaten < 8 && m_stateEndTime + 5000.0f < m_transformTime) {
 		float local18;
 
 		for (i = 0; i < MAX_PIZZAS; i++) {
@@ -1002,10 +1002,10 @@ MxResult Act3Brickster::FUN_100417c0()
 		CalculateSpline();
 
 		if (m_pInfo != NULL) {
-			m_unk0x38 = 5;
+			m_state = 5;
 		}
 		else if (m_bInfo != NULL) {
-			m_unk0x38 = 6;
+			m_state = 6;
 		}
 	}
 
@@ -1045,7 +1045,7 @@ MxS32 Act3Brickster::FUN_10042300()
 	}
 
 	if (local24[local1c] < 225.0f) {
-		m_unk0x38 = 8;
+		m_state = 8;
 
 		if (m_grec != NULL) {
 			delete m_grec;
@@ -1115,7 +1115,7 @@ MxS32 Act3Brickster::FUN_10042300()
 // FUNCTION: BETA10 0x1001b6e2
 void Act3Brickster::SwitchBoundary(LegoPathBoundary*& p_boundary, LegoOrientedEdge*& p_edge, float& p_unk0xe4)
 {
-	if (m_unk0x38 != 8) {
+	if (m_state != 8) {
 		m_boundary->SwitchBoundary(this, p_boundary, p_edge, p_unk0xe4);
 	}
 }
@@ -1152,7 +1152,7 @@ MxResult Act3Shark::EatPizza(Act3Ammo* p_ammo)
 // FUNCTION: LEGO1 0x10042d40
 void Act3Shark::Animate(float p_time)
 {
-	LegoROI** roiMap = m_unk0x34->GetROIMap();
+	LegoROI** roiMap = m_eatAnim->GetROIMap();
 
 	if (m_nextPizza == NULL) {
 		if (m_eatPizzas.size() > 0) {
@@ -1160,7 +1160,7 @@ void Act3Shark::Animate(float p_time)
 			m_eatPizzas.pop_front();
 			m_eatStartTime = p_time;
 			roiMap[1] = m_nextPizza->GetROI();
-			m_unk0x3c = roiMap[1]->GetLocal2World()[3];
+			m_pizzaPosition = roiMap[1]->GetLocal2World()[3];
 			roiMap[1]->SetVisibility(TRUE);
 			roiMap[2]->SetVisibility(TRUE);
 		}
@@ -1170,7 +1170,7 @@ void Act3Shark::Animate(float p_time)
 		}
 	}
 
-	float time = m_eatStartTime + m_unk0x34->GetDuration();
+	float time = m_eatStartTime + m_eatAnim->GetDuration();
 
 	if (time > p_time) {
 		float duration = p_time - m_eatStartTime;
@@ -1179,18 +1179,18 @@ void Act3Shark::Animate(float p_time)
 			duration = 0;
 		}
 
-		if (m_unk0x34->GetDuration() < duration) {
-			duration = m_unk0x34->GetDuration();
+		if (m_eatAnim->GetDuration() < duration) {
+			duration = m_eatAnim->GetDuration();
 		}
 
 		MxMatrix mat;
 		mat.SetIdentity();
 
 		Vector3 vec(mat[3]);
-		vec = m_unk0x3c;
+		vec = m_pizzaPosition;
 
-		LegoTreeNode* node = m_unk0x34->GetAnimTreePtr()->GetRoot();
-		LegoROI::ApplyAnimationTransformation(node, mat, duration, m_unk0x34->GetROIMap());
+		LegoTreeNode* node = m_eatAnim->GetAnimTreePtr()->GetRoot();
+		LegoROI::ApplyAnimationTransformation(node, mat, duration, m_eatAnim->GetROIMap());
 	}
 	else {
 		roiMap[1] = m_unk0x38;
@@ -1229,8 +1229,8 @@ void Act3Shark::ParseAction(char* p_extra)
 	}
 
 	((Act3*) m_world)->SetShark(this);
-	m_unk0x34 = m_animMaps[0];
-	m_unk0x38 = m_unk0x34->m_roiMap[1];
+	m_eatAnim = m_animMaps[0];
+	m_unk0x38 = m_eatAnim->m_roiMap[1];
 	m_unk0x38->SetVisibility(FALSE);
 	m_world->PlaceActor(this);
 }
