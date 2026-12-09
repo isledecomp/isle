@@ -27,7 +27,7 @@ struct ModelInfo {
 	float m_location[3];  // 0x08
 	float m_direction[3]; // 0x14
 	float m_up[3];        // 0x20
-	MxU8 m_unk0x2c;       // 0x2c
+	MxU8 m_isVehicle;     // 0x2c
 };
 
 // SIZE 0x30
@@ -35,7 +35,7 @@ struct AnimInfo {
 	char* animName;        // 0x00
 	MxU32 m_objectId;      // 0x04
 	MxS16 m_location;      // 0x08
-	MxBool m_unk0x0a;      // 0x0a
+	MxBool m_hasUserActor; // 0x0a
 	MxU8 m_unk0x0b;        // 0x0b
 	MxU8 m_actorMask;      // 0x0c
 	MxU8 m_unk0x0d;        // 0x0d

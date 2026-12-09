@@ -723,7 +723,7 @@ MxResult LegoAnimationManager::LoadWorldInfo(LegoOmni::World p_worldId)
 			for (MxS32 m = 0; m < m_anims[j].m_modelCount; m++) {
 				MxU32 n;
 
-				if (FindVehicle(m_anims[j].models[m].modelName, n) && m_anims[j].models[m].m_unk0x2c) {
+				if (FindVehicle(m_anims[j].models[m].modelName, n) && m_anims[j].models[m].m_isVehicle) {
 					m_anims[j].m_vehicleIds[count++] = n;
 					if (count > 3) {
 						break;
@@ -805,7 +805,7 @@ MxResult LegoAnimationManager::ReadAnimInfo(LegoStorage* p_storage, AnimInfo* p_
 	if (p_storage->Read(&p_info->m_location, sizeof(MxS16)) == FAILURE) {
 		goto done;
 	}
-	if (p_storage->Read(&p_info->m_unk0x0a, sizeof(MxU8)) == FAILURE) {
+	if (p_storage->Read(&p_info->m_hasUserActor, sizeof(MxU8)) == FAILURE) {
 		goto done;
 	}
 	if (p_storage->Read(&p_info->m_unk0x0b, sizeof(MxU8)) == FAILURE) {
@@ -875,7 +875,7 @@ MxResult LegoAnimationManager::ReadModelInfo(LegoStorage* p_storage, ModelInfo* 
 	if (p_storage->Read(p_info->m_up, 3 * sizeof(float)) != SUCCESS) {
 		goto done;
 	}
-	if (p_storage->Read(&p_info->m_unk0x2c, sizeof(MxU8)) == FAILURE) {
+	if (p_storage->Read(&p_info->m_isVehicle, sizeof(MxU8)) == FAILURE) {
 		goto done;
 	}
 
@@ -1022,7 +1022,7 @@ MxResult LegoAnimationManager::StartAnimation(
 		tranInfo->m_unk0x10 = 0;
 		tranInfo->m_roi = p_roi;
 		tranInfo->m_location = m_anims[p_index].m_location;
-		tranInfo->m_unk0x14 = p_unk0x0a;
+		tranInfo->m_hasUserActor = p_unk0x0a;
 		tranInfo->m_objectId = animInfo.m_objectId;
 		tranInfo->m_enableSound = p_bool2;
 
@@ -1088,7 +1088,7 @@ MxResult LegoAnimationManager::StartActionByObjectId(MxU32 p_objectId, MxMatrix*
 	info->m_unk0x10 = 0;
 	info->m_roi = NULL;
 	info->m_location = -1;
-	info->m_unk0x14 = FALSE;
+	info->m_hasUserActor = FALSE;
 	info->m_objectId = p_objectId;
 
 	if (p_matrix != NULL) {
@@ -1194,7 +1194,7 @@ MxResult LegoAnimationManager::FUN_10060dc0(
 
 			switch (p_param4) {
 			case e_unk0:
-				unk0x0a = m_anims[i].m_unk0x0a;
+				unk0x0a = m_anims[i].m_hasUserActor;
 				break;
 			case e_unk1:
 				unk0x0a = TRUE;
@@ -1253,7 +1253,7 @@ void LegoAnimationManager::CameraTriggerFire(LegoPathActor* p_actor, MxBool, MxU
 			}
 
 			if (success) {
-				StartAnimation(index, m_anims[index].m_unk0x0a, NULL, TRUE, NULL, FALSE, TRUE, TRUE, TRUE);
+				StartAnimation(index, m_anims[index].m_hasUserActor, NULL, TRUE, NULL, FALSE, TRUE, TRUE, TRUE);
 				location->m_unk0x5c = TRUE;
 			}
 		}
@@ -1271,20 +1271,20 @@ void LegoAnimationManager::FUN_10061010(MxBool p_und)
 		LegoTranInfo* tranInfo;
 
 		while (cursor.Next(tranInfo)) {
-			if (tranInfo->m_unk0x14 && tranInfo->m_location != -1) {
+			if (tranInfo->m_hasUserActor && tranInfo->m_location != -1) {
 				MxTrace("Releasing user from %d\n", tranInfo->m_objectId);
 
 				if (tranInfo->m_presenter != NULL) {
 					tranInfo->m_presenter->FUN_1004b8c0();
 				}
 
-				tranInfo->m_unk0x14 = FALSE;
+				tranInfo->m_hasUserActor = FALSE;
 			}
 			else {
 				MxTrace("Stopping %d\n", tranInfo->m_objectId);
 
 				if (tranInfo->m_presenter != NULL) {
-					tranInfo->m_presenter->FUN_1004b840();
+					tranInfo->m_presenter->FinishAction();
 				}
 			}
 		}
@@ -1317,7 +1317,7 @@ void LegoAnimationManager::FUN_10061010(MxBool p_und)
 				MxBool flags2 = (MxBool) (*flagsPtr & LegoTranInfo::c_bit2);
 
 				// LINE: LEGO1 0x100610e6
-				if (tranInfo->m_unk0x14 && tranInfo->m_location != -1 && p_und) {
+				if (tranInfo->m_hasUserActor && tranInfo->m_location != -1 && p_und) {
 					if (tranInfo->m_presenter->GetPresenter() &&
 						tranInfo->m_presenter->GetPresenter()->GetAnimation() &&
 						tranInfo->m_presenter->GetPresenter()->GetAnimation()->GetCamAnim()) {
@@ -1326,15 +1326,15 @@ void LegoAnimationManager::FUN_10061010(MxBool p_und)
 							*flagsPtr &= ~LegoTranInfo::c_bit2;
 						}
 
-						tranInfo->m_presenter->FUN_1004b840();
-						tranInfo->m_unk0x14 = FALSE;
+						tranInfo->m_presenter->FinishAction();
+						tranInfo->m_hasUserActor = FALSE;
 					}
 					else {
 						MxTrace("Releasing user from %d\n", tranInfo->m_objectId);
 						// LINE: LEGO1 0x10061137
 						tranInfo->m_presenter->FUN_1004b8c0();
 						animRunning = TRUE;
-						tranInfo->m_unk0x14 = FALSE;
+						tranInfo->m_hasUserActor = FALSE;
 					}
 				}
 				else {
@@ -1345,7 +1345,7 @@ void LegoAnimationManager::FUN_10061010(MxBool p_und)
 					}
 
 					MxTrace("Stopping %d\n", tranInfo->m_objectId);
-					tranInfo->m_presenter->FUN_1004b840();
+					tranInfo->m_presenter->FinishAction();
 				}
 			}
 			else {
@@ -1383,7 +1383,7 @@ void LegoAnimationManager::FUN_10061530()
 						tranInfo->m_flags &= ~LegoTranInfo::c_bit2;
 					}
 
-					tranInfo->m_presenter->FUN_1004b840();
+					tranInfo->m_presenter->FinishAction();
 					cursor.Detach();
 				}
 			}
@@ -2872,7 +2872,7 @@ void LegoAnimationManager::StartCameraTransition(LegoTranInfo* p_tranInfo, MxLon
 #ifndef BETA10
 		m_animationsActive &&
 #endif
-			p_tranInfo->m_unk0x14) {
+			p_tranInfo->m_hasUserActor) {
 		p_tranInfo->m_flags |= LegoTranInfo::c_bit1;
 		m_transitionActive = TRUE;
 		m_transitionInfo = p_tranInfo;
@@ -2961,7 +2961,7 @@ MxBool LegoAnimationManager::IsAnimationDone(MxU32 p_objectId)
 		while (cursor.Next(tranInfo)) {
 			if (tranInfo->m_animInfo->m_objectId == p_objectId) {
 				if (tranInfo->m_presenter) {
-					return tranInfo->m_presenter->FUN_1004b830();
+					return tranInfo->m_presenter->IsStageComplete();
 				}
 				else {
 					return FALSE;
