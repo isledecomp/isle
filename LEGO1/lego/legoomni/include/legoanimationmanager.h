@@ -39,7 +39,7 @@ struct AnimInfo {
 	MxU8 m_unk0x0b;        // 0x0b
 	MxU8 m_actorMask;      // 0x0c
 	MxU8 m_unk0x0d;        // 0x0d
-	float m_unk0x10[4];    // 0x10
+	float m_bounds[4];     // 0x10
 	MxU8 m_modelCount;     // 0x20
 	MxU16 m_playCount;     // 0x22
 	ModelInfo* models;     // 0x24
@@ -103,7 +103,7 @@ public:
 		MxBool m_inExtras;         // 0x04
 		MxS8 m_vehicleId;          // 0x05
 		undefined m_unk0x06;       // 0x06 (unused?)
-		MxBool m_unk0x07;          // 0x07
+		MxBool m_available;        // 0x07
 		MxBool m_enabled;          // 0x08
 		MxBool m_unk0x09;          // 0x09
 		MxS32 m_unk0x0c;           // 0x0c
@@ -166,11 +166,11 @@ public:
 	MxBool FindVehicle(const char* p_name, MxU32& p_index);
 	MxResult ReadAnimInfo(LegoStorage* p_storage, AnimInfo* p_info);
 	MxResult ReadModelInfo(LegoStorage* p_storage, ModelInfo* p_info);
-	void FUN_10060480(const LegoChar* p_characterNames[], MxU32 p_numCharacterNames);
-	void FUN_100604d0(MxBool p_enabled);
-	void FUN_100604f0(MxS32 p_objectIds[], MxU32 p_numObjectIds);
-	void FUN_10060540(MxBool p_enabled);
-	void FUN_10060570(MxBool p_unk0x1a);
+	void EnableCharacters(const LegoChar* p_characterNames[], MxU32 p_numCharacterNames);
+	void EnableAllCharacters(MxBool p_enabled);
+	void EnableAnimations(MxS32 p_objectIds[], MxU32 p_numObjectIds);
+	void EnableAllAnimations(MxBool p_enabled);
+	void SetAnimSequenceActive(MxBool p_unk0x1a);
 	MxResult StartEntityAction(MxDSAction& p_dsAction, LegoEntity* p_entity);
 	MxResult FUN_10060dc0(
 		MxU32 p_objectId,
@@ -203,7 +203,7 @@ public:
 
 private:
 	void Init();
-	MxResult FUN_100605e0(
+	MxResult StartAnimation(
 		MxU32 p_index,
 		MxBool p_unk0x0a,
 		MxMatrix* p_matrix,

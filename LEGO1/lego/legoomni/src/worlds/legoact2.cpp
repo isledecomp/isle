@@ -207,8 +207,8 @@ MxResult LegoAct2::Tickle()
 
 		AnimationManager()->EnableCamAnims(TRUE);
 		AnimationManager()->FUN_1005f6d0(TRUE);
-		AnimationManager()->FUN_100604f0(g_animationsBricksterIsLoose, sizeOfArray(g_animationsBricksterIsLoose));
-		AnimationManager()->FUN_10060480(g_charactersBricksterIsLoose, sizeOfArray(g_charactersBricksterIsLoose));
+		AnimationManager()->EnableAnimations(g_animationsBricksterIsLoose, sizeOfArray(g_animationsBricksterIsLoose));
+		AnimationManager()->EnableCharacters(g_charactersBricksterIsLoose, sizeOfArray(g_charactersBricksterIsLoose));
 		break;
 	case LegoAct2::e_explaining:
 		m_timeSinceLastStage += 50;
@@ -417,8 +417,8 @@ MxLong LegoAct2::HandleEndAction(MxEndActionNotificationParam& p_param)
 			((LegoPathActor*) m_pepper->GetEntity())->SetActorState(LegoPathActor::c_disabled);
 			AnimationManager()->EnableCamAnims(TRUE);
 			AnimationManager()->FUN_1005f6d0(TRUE);
-			AnimationManager()->FUN_100604f0(g_animationsAfterChase, sizeOfArray(g_animationsAfterChase));
-			AnimationManager()->FUN_10060480(g_charactersAfterChase, sizeOfArray(g_charactersAfterChase));
+			AnimationManager()->EnableAnimations(g_animationsAfterChase, sizeOfArray(g_animationsAfterChase));
+			AnimationManager()->EnableCharacters(g_charactersAfterChase, sizeOfArray(g_charactersAfterChase));
 			break;
 		case LegoAct2::e_distributeRemainingBricks: {
 			LegoROI* roi;
@@ -715,8 +715,8 @@ void LegoAct2::DisableAnimations()
 	if (AnimationManager()) {
 		AnimationManager()->Suspend();
 		AnimationManager()->Resume();
-		AnimationManager()->FUN_10060540(FALSE);
-		AnimationManager()->FUN_100604d0(FALSE);
+		AnimationManager()->EnableAllAnimations(FALSE);
+		AnimationManager()->EnableAllCharacters(FALSE);
 		AnimationManager()->EnableCamAnims(FALSE);
 		AnimationManager()->FUN_1005f6d0(FALSE);
 	}
