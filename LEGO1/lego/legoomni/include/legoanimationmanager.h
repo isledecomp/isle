@@ -216,7 +216,7 @@ private:
 	);
 	MxResult StartActionByObjectId(MxU32 p_objectId, MxMatrix* p_matrix, MxBool p_und1, MxBool p_und2);
 	void DeleteAnimations();
-	void FUN_10061530();
+	void FlushTransitionInfos();
 	MxResult GetAnimationRange(MxS32 p_unk0x08, MxU16& p_unk0x0e, MxU16& p_unk0x10);
 	MxU16 FindBestAnimation(
 		LegoROI* p_roi,
@@ -228,7 +228,7 @@ private:
 		MxBool p_hasVehicle
 	);
 	MxS8 GetCharacterIndex(const char* p_name);
-	MxBool FUN_100623a0(AnimInfo& p_info);
+	MxBool HasOverlappingActor(AnimInfo& p_info);
 	MxBool ModelExists(AnimInfo& p_info, const char* p_name);
 	void ReleaseModels(AnimInfo& p_info);
 	MxBool IsROIInRange(Mx3DPointFloat& p_position, float p_und, LegoROI* p_roi);

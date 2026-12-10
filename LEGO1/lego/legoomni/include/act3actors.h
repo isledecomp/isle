@@ -79,7 +79,7 @@ public:
 	// Act3Actor::~Act3Actor
 
 private:
-	static Mx3DPointFloat g_unk0x10104ef0;
+	static Mx3DPointFloat g_positionOffset;
 
 	MxFloat m_hitAnimationEndTime; // 0x1c
 };

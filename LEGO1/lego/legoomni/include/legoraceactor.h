@@ -49,7 +49,7 @@ public:
 private:
 	MxFloat m_hitAnimationEndTime; // 0x08
 
-	static Mx3DPointFloat g_unk0x10102b08;
+	static Mx3DPointFloat g_positionOffset;
 };
 
 // GLOBAL: LEGO1 0x100d5b68

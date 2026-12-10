@@ -26,7 +26,7 @@ LegoLocomotionAnimPresenter* m_disAnimP = NULL;
 MxS32 g_hitCounter = 0;
 
 // GLOBAL: LEGO1 0x10104c18
-Mx3DPointFloat g_unk0x10104c18 = Mx3DPointFloat(0.0f, 2.5f, 0.0f);
+Mx3DPointFloat g_positionOffset = Mx3DPointFloat(0.0f, 2.5f, 0.0f);
 
 // FUNCTION: LEGO1 0x1002a500
 // FUNCTION: BETA10 0x10080908
@@ -104,7 +104,7 @@ MxU32 LegoExtraActor::StepState(float p_time, Matrix4& p_transform)
 		else {
 			m_actorState = c_initial;
 			m_scheduledTime = 0.0f;
-			positionRef -= g_unk0x10104c18;
+			positionRef -= g_positionOffset;
 			m_roi->SetLocal2World(p_transform);
 			return TRUE;
 		}
@@ -265,7 +265,7 @@ MxResult LegoExtraActor::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 			Mx3DPointFloat dir = p_actor->GetWorldDirection();
 			MxMatrix matrix3 = MxMatrix(roi->GetLocal2World());
 			Vector3 positionRef(matrix3[3]);
-			positionRef += g_unk0x10104c18;
+			positionRef += g_positionOffset;
 			roi->SetLocal2World(matrix3);
 
 			float dotX = dir.Dot(dir, Mx3DPointFloat(1.0f, 0, 0));

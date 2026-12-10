@@ -58,7 +58,7 @@ DECOMP_SIZE_ASSERT(AnimInfo, 0x30)
 DECOMP_SIZE_ASSERT(ModelInfo, 0x30)
 
 // GLOBAL: LEGO1 0x100d8b28
-const MxU8 g_unk0x100d8b28[] = {0, 1, 2, 4, 8, 16};
+const MxU8 g_actorMasks[] = {0, 1, 2, 4, 8, 16};
 
 // GLOBAL: LEGO1 0x100f6d20
 LegoAnimationManager::Vehicle g_vehicles[] = {
@@ -315,7 +315,7 @@ LegoAnimationManager::Character g_characters[47] = {
 };
 
 // GLOBAL: LEGO1 0x100f74b0
-float g_unk0x100f74b0[6][3] = {
+float g_speedDistanceTable[6][3] = {
 	{10.0f, -1.0f, 1.0f},
 	{7.0f, 144.0f, 100.0f},
 	{5.0f, 100.0f, 36.0f},
@@ -332,7 +332,7 @@ MxS32 g_legoAnimationManagerConfig = 1;
 undefined4 g_unk0x100f74fc = 0;
 
 // GLOBAL: LEGO1 0x100f7500
-float g_unk0x100f7500 = 0.1f;
+float g_averageFrameTime = 0.1f;
 
 // GLOBAL: LEGO1 0x100f7504
 MxS32 g_pathWalkingModeSelector = 0;
@@ -1005,7 +1005,7 @@ MxResult LegoAnimationManager::StartAnimation(
 				return FAILURE;
 			}
 
-			if (FUN_100623a0(animInfo)) {
+			if (HasOverlappingActor(animInfo)) {
 				return FAILURE;
 			}
 
@@ -1243,7 +1243,7 @@ void LegoAnimationManager::CameraTriggerFire(LegoPathActor* p_actor, MxBool, MxU
 			for (i = unk0x0e; i <= unk0x10; i++) {
 				AnimInfo& animInfo = m_anims[i];
 
-				if ((p_bool || !FUN_100623a0(animInfo)) && !IsAnimationUnavailable(animInfo) && animInfo.m_enabled &&
+				if ((p_bool || !HasOverlappingActor(animInfo)) && !IsAnimationUnavailable(animInfo) && animInfo.m_enabled &&
 					animInfo.m_playCount < unk0x22 && (animInfo.m_playCount == 0 || *animInfo.animName != 'i') &&
 					*animInfo.animName != 'I') {
 					index = i;
@@ -1367,7 +1367,7 @@ void LegoAnimationManager::StopAnimations(MxBool p_und)
 #endif
 
 // FUNCTION: LEGO1 0x10061530
-void LegoAnimationManager::FUN_10061530()
+void LegoAnimationManager::FlushTransitionInfos()
 {
 	if (m_tranInfoList2 != NULL) {
 		LegoTranInfoListCursor cursor(m_tranInfoList2);
@@ -1533,7 +1533,7 @@ MxLong LegoAnimationManager::Notify(MxParam& p_param)
 // FUNCTION: BETA10 0x1004293c
 MxResult LegoAnimationManager::Tickle()
 {
-	FUN_10061530();
+	FlushTransitionInfos();
 
 	if (!m_animationsActive) {
 		return SUCCESS;
@@ -1591,8 +1591,8 @@ MxResult LegoAnimationManager::Tickle()
 
 	UpdateCameraTransition(time);
 
-	if (!m_animRunning && time - m_lastAnimTime > 10000 && speed < g_unk0x100f74b0[0][0] &&
-		speed > g_unk0x100f74b0[5][0]) {
+	if (!m_animRunning && time - m_lastAnimTime > 10000 && speed < g_speedDistanceTable[0][0] &&
+		speed > g_speedDistanceTable[5][0]) {
 		LegoPathBoundary* boundary = actor->GetBoundary();
 
 		Mx3DPointFloat position(roi->GetWorldPosition());
@@ -1602,7 +1602,7 @@ MxResult LegoAnimationManager::Tickle()
 		MxU8 actorId = GameState()->GetActorId();
 
 		if (actorId <= LegoActor::e_laura) {
-			unk0x0c = g_unk0x100d8b28[actorId];
+			unk0x0c = g_actorMasks[actorId];
 		}
 
 		for (MxS32 i = 0; i < (MxS32) sizeOfArray(m_extras); i++) {
@@ -1643,12 +1643,12 @@ MxResult LegoAnimationManager::Tickle()
 	double elapsedSeconds = VideoManager()->GetElapsedSeconds();
 
 	if (elapsedSeconds < 1.0 && elapsedSeconds > 0.01) {
-		g_unk0x100f7500 = (g_unk0x100f7500 * 2.0 + elapsedSeconds) / 3.0;
+		g_averageFrameTime = (g_averageFrameTime * 2.0 + elapsedSeconds) / 3.0;
 
 		if (elapsedSeconds > 0.2 && m_numAllowedExtras > 2) {
 			m_numAllowedExtras--;
 		}
-		else if (g_unk0x100f7500 < 0.16 && m_numAllowedExtras < m_maxAllowedExtras) {
+		else if (g_averageFrameTime < 0.16 && m_numAllowedExtras < m_maxAllowedExtras) {
 			m_numAllowedExtras++;
 		}
 	}
@@ -1681,10 +1681,10 @@ MxU16 LegoAnimationManager::FindBestAnimation(
 				float len = position.LenSquared();
 				float min, max;
 
-				for (MxU32 i = 0; i < sizeOfArray(g_unk0x100f74b0); i++) {
-					if (g_unk0x100f74b0[i][0] < p_speed) {
-						max = g_unk0x100f74b0[i][1];
-						min = g_unk0x100f74b0[i][2];
+				for (MxU32 i = 0; i < sizeOfArray(g_speedDistanceTable); i++) {
+					if (g_speedDistanceTable[i][0] < p_speed) {
+						max = g_speedDistanceTable[i][1];
+						min = g_speedDistanceTable[i][2];
 						break;
 					}
 				}
@@ -1750,7 +1750,7 @@ MxS8 LegoAnimationManager::GetCharacterIndex(const char* p_name)
 
 // FUNCTION: LEGO1 0x100623a0
 // FUNCTION: BETA10 0x10043342
-MxBool LegoAnimationManager::FUN_100623a0(AnimInfo& p_info)
+MxBool LegoAnimationManager::HasOverlappingActor(AnimInfo& p_info)
 {
 	LegoWorld* world = CurrentWorld();
 
@@ -1866,7 +1866,7 @@ MxBool LegoAnimationManager::IsAnimationUnavailable(AnimInfo& p_info)
 	MxU8 actorId = GameState()->GetActorId();
 
 	if (actorId <= LegoActor::e_laura) {
-		und = g_unk0x100d8b28[actorId];
+		und = g_actorMasks[actorId];
 	}
 
 	if (!(und & p_info.m_actorMask)) {

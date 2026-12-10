@@ -89,7 +89,7 @@ Act3Cop::Act3CopDest g_copDest[5] = {
 
 // Initialized at LEGO1 0x1003fa20
 // GLOBAL: LEGO1 0x10104ef0
-Mx3DPointFloat Act3Actor::g_unk0x10104ef0 = Mx3DPointFloat(0.0, 5.0, 0.0);
+Mx3DPointFloat Act3Actor::g_positionOffset = Mx3DPointFloat(0.0, 5.0, 0.0);
 
 // FUNCTION: LEGO1 0x1003fa50
 // FUNCTION: BETA10 0x10017fb8
@@ -140,7 +140,7 @@ MxU32 Act3Actor::StepState(float p_time, Matrix4& p_transform)
 			m_actorState = c_initial;
 			m_hitAnimationEndTime = 0;
 
-			positionRef -= g_unk0x10104ef0;
+			positionRef -= g_positionOffset;
 			m_roi->SetLocal2World(p_transform);
 			m_roi->WrappedUpdateWorldData();
 			return TRUE;
@@ -164,7 +164,7 @@ MxResult Act3Actor::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 
 		local2world = roi->GetLocal2World();
 
-		Vector3(local2world[3]) += g_unk0x10104ef0;
+		Vector3(local2world[3]) += g_positionOffset;
 
 		roi->SetLocal2World(local2world);
 		roi->WrappedUpdateWorldData();
