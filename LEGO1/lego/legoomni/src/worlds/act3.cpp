@@ -582,7 +582,7 @@ MxLong Act3::Notify(MxParam& p_param)
 					action.SetObjectId(Act3Script::c_pzhitdn_PlayWav);
 
 					BackgroundAudioManager()->PlayMusic(action, 5, MxPresenter::e_repeating);
-					m_brickster->FUN_100417c0();
+					m_brickster->SelectNextTarget();
 
 					m_cop1->SetActorState(LegoPathActor::c_initial);
 					m_cop1->SetWorldSpeed(2.0f);

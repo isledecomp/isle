@@ -203,7 +203,7 @@ MxResult Act3Cop::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 
 		assert(SoundManager()->GetCacheSoundManager());
 		SoundManager()->GetCacheSoundManager()->Play("eatdn", NULL, FALSE);
-		FUN_10040360();
+		SelectNextDestination();
 	}
 	else {
 		if (((Act3*) m_world)->m_brickster->GetROI() != roi) {
@@ -309,13 +309,13 @@ void Act3Cop::Animate(float p_time)
 
 		if (distance < 25.0f) {
 			brickster->SetActorState(c_disabled);
-			FUN_10040360();
+			SelectNextDestination();
 			return;
 		}
 	}
 
 	if (m_grec == NULL) {
-		FUN_10040360();
+		SelectNextDestination();
 	}
 }
 
@@ -323,12 +323,12 @@ void Act3Cop::Animate(float p_time)
 // FUNCTION: BETA10 0x10018c4a
 MxResult Act3Cop::FUN_10040350(Act3Ammo& p_ammo, const Vector3&)
 {
-	return FUN_10040360();
+	return SelectNextDestination();
 }
 
 // FUNCTION: LEGO1 0x10040360
 // FUNCTION: BETA10 0x10018c6a
-MxResult Act3Cop::FUN_10040360()
+MxResult Act3Cop::SelectNextDestination()
 {
 	LegoPathEdgeContainer* grec = NULL;
 	Act3* a3 = (Act3*) m_world;
@@ -517,7 +517,7 @@ MxResult Act3Cop::CalculateSpline()
 		delete m_grec;
 		m_grec = NULL;
 		m_transformTime = Timer()->GetTime();
-		FUN_10040360();
+		SelectNextDestination();
 		return SUCCESS;
 	}
 
@@ -588,7 +588,7 @@ void Act3Brickster::Animate(float p_time)
 
 	switch (m_state) {
 	case 1:
-		FUN_100417c0();
+		SelectNextTarget();
 		break;
 	case 2:
 		m_pizzasEaten++;
@@ -604,7 +604,7 @@ void Act3Brickster::Animate(float p_time)
 			SoundManager()->GetCacheSoundManager()->Play("eatpz", NULL, FALSE);
 		}
 
-		FUN_100417c0();
+		SelectNextTarget();
 		break;
 	case 3:
 		assert(m_shootAnim && m_pInfo);
@@ -617,7 +617,7 @@ void Act3Brickster::Animate(float p_time)
 			assert(SoundManager()->GetCacheSoundManager());
 			SoundManager()->GetCacheSoundManager()->Play("thpt", NULL, FALSE);
 			m_pizzasEaten = 0;
-			FUN_100417c0();
+			SelectNextTarget();
 		}
 		else {
 			MxMatrix local70;
@@ -662,7 +662,7 @@ void Act3Brickster::Animate(float p_time)
 				}
 			}
 
-			FUN_100417c0();
+			SelectNextTarget();
 		}
 		else {
 			MxMatrix locale4;
@@ -730,7 +730,7 @@ void Act3Brickster::Animate(float p_time)
 		break;
 	case 9:
 		if (m_stateEndTime < p_time) {
-			FUN_100417c0();
+			SelectNextTarget();
 		}
 		else if (m_stateEndTime - 9000.0f < p_time) {
 			FUN_10042300();
@@ -780,7 +780,7 @@ MxResult Act3Brickster::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 MxResult Act3Brickster::FUN_100417a0(Act3Ammo& p_ammo, const Vector3&)
 {
 	if (m_pizzasEaten < 8) {
-		return FUN_100417c0();
+		return SelectNextTarget();
 	}
 
 	return SUCCESS;
@@ -788,7 +788,7 @@ MxResult Act3Brickster::FUN_100417a0(Act3Ammo& p_ammo, const Vector3&)
 
 // FUNCTION: LEGO1 0x100417c0
 // FUNCTION: BETA10 0x1001a407
-MxResult Act3Brickster::FUN_100417c0()
+MxResult Act3Brickster::SelectNextTarget()
 {
 	m_pInfo = NULL;
 	m_bInfo = NULL;
@@ -1062,7 +1062,7 @@ MxS32 Act3Brickster::FUN_10042300()
 		LegoOrientedEdge* maxE = NULL;
 		boundaries[0] = m_boundary;
 
-		if (m_destEdge->FUN_10048c40(local38)) {
+		if (m_destEdge->IsPointOnEdge(local38)) {
 			boundaries[1] = (LegoPathBoundary*) m_destEdge->OtherFace(m_boundary);
 		}
 		else {

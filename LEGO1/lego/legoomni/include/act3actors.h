@@ -112,7 +112,7 @@ public:
 	void SetEatEndTime(MxFloat p_eatEndTime) { m_eatEndTime = p_eatEndTime; }
 
 	MxResult FUN_10040350(Act3Ammo& p_ammo, const Vector3&);
-	MxResult FUN_10040360();
+	MxResult SelectNextDestination();
 
 	// SYNTHETIC: LEGO1 0x10043120
 	// Act3Cop::`scalar deleting destructor'
@@ -154,7 +154,7 @@ public:
 	void SetShootEndTime(MxFloat p_shootEndTime) { m_shootEndTime = p_shootEndTime; }
 
 	MxResult FUN_100417a0(Act3Ammo& p_ammo, const Vector3&);
-	MxResult FUN_100417c0();
+	MxResult SelectNextTarget();
 
 	// SYNTHETIC: LEGO1 0x10043250
 	// Act3Brickster::`scalar deleting destructor'

@@ -388,7 +388,7 @@ MxU32 LegoPathBoundary::BETA_100b23bb(const Vector3& p_position, LegoOrientedEdg
 {
 	for (MxS32 i = 0; i < m_numEdges; i++) {
 		LegoOrientedEdge* edge = (LegoOrientedEdge*) m_edges[i];
-		if (edge->FUN_10048c40(p_position)) {
+		if (edge->IsPointOnEdge(p_position)) {
 			p_edge = edge;
 			return TRUE;
 		}
