@@ -35,7 +35,7 @@ public:
 	MxDSBuffer* GetPendingBuffer() { return m_pendingBuffer; }
 
 	// FUNCTION: BETA10 0x10159190
-	MxLong GetUnknowna8() { return m_unk0xa8; }
+	MxLong GetTimeOffset() { return m_timeOffset; }
 
 	MxDSAction* GetAction() { return m_internalAction; }
 
@@ -70,7 +70,7 @@ private:
 	MxS32 m_timeLimit;            // 0x9c
 	MxDSBuffer* m_readBuffer;     // 0xa0
 	MxDSBuffer* m_pendingBuffer;  // 0xa4
-	MxLong m_unk0xa8;             // 0xa8
+	MxLong m_timeOffset;          // 0xa8
 	undefined2 m_unk0xac;         // 0xac
 	MxDSAction* m_internalAction; // 0xb0
 };

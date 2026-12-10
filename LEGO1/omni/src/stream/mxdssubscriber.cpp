@@ -8,7 +8,7 @@ DECOMP_SIZE_ASSERT(MxDSSubscriberList, 0x0c)
 // FUNCTION: LEGO1 0x100b7bb0
 MxDSSubscriber::MxDSSubscriber()
 {
-	m_unk0x48 = -1;
+	m_instance = -1;
 	m_objectId = -1;
 	m_pendingChunkCursor = NULL;
 	m_consumedChunkCursor = NULL;
@@ -35,10 +35,10 @@ MxDSSubscriber::~MxDSSubscriber()
 }
 
 // FUNCTION: LEGO1 0x100b7ed0
-MxResult MxDSSubscriber::Create(MxStreamController* p_controller, MxU32 p_objectId, MxS16 p_unk0x48)
+MxResult MxDSSubscriber::Create(MxStreamController* p_controller, MxU32 p_objectId, MxS16 p_instance)
 {
 	m_objectId = p_objectId;
-	m_unk0x48 = p_unk0x48;
+	m_instance = p_instance;
 
 	if (!p_controller) {
 		return FAILURE;
@@ -143,7 +143,7 @@ MxDSSubscriber* MxDSSubscriberList::Find(MxDSObject* p_object)
 {
 	for (iterator it = begin(); it != end(); it++) {
 		if (p_object->GetObjectId() == -1 || p_object->GetObjectId() == (*it)->GetObjectId()) {
-			if (p_object->GetInstance() == -2 || p_object->GetInstance() == (*it)->GetUnknown48()) {
+			if (p_object->GetInstance() == -2 || p_object->GetInstance() == (*it)->GetInstance()) {
 				return *it;
 			}
 		}

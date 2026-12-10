@@ -19,7 +19,7 @@ public:
 	enum {
 		e_exitToClose = 0,
 		e_newState = 1,
-		e_unknown3 = 3,
+		e_idle = 3,
 		e_unknown4 = 4,
 		e_introduction = 5,
 		e_explainQuestShort = 6,

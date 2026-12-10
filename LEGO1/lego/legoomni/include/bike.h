@@ -36,7 +36,7 @@ public:
 	// Bike::`scalar deleting destructor'
 
 private:
-	// TODO: Bike fields
+	// 4 unused bytes, no Bike/IslePathActor code in offset 0x160
 	undefined m_unk0x160[4];
 };
 

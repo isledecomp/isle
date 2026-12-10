@@ -237,7 +237,7 @@ void CalculateViewFromAnimation(LegoAnimPresenter* p_presenter)
 // FUNCTION: BETA10 0x100d3e50
 Extra::ActionType MatchActionString(const char* p_str)
 {
-	Extra::ActionType result = Extra::ActionType::e_unknown;
+	Extra::ActionType result = Extra::ActionType::e_unrecognized;
 
 	if (!_strcmpi("openram", p_str)) {
 		result = Extra::ActionType::e_openram;
@@ -649,9 +649,9 @@ void EnableAnimations(MxBool p_enable)
 		AnimationManager()->Resume();
 	}
 
-	AnimationManager()->FUN_1005f6d0(p_enable);
-	AnimationManager()->FUN_10060540(p_enable);
-	AnimationManager()->FUN_100604d0(p_enable);
+	AnimationManager()->SetExtrasEnabled(p_enable);
+	AnimationManager()->EnableAllAnimations(p_enable);
+	AnimationManager()->EnableAllCharacters(p_enable);
 }
 
 // FUNCTION: LEGO1 0x1003ef40

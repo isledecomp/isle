@@ -43,9 +43,9 @@ private:
 	Act3Ammo* m_nextPizza;          // 0x28
 	MxFloat m_eatStartTime;         // 0x2c
 	LegoWorld* m_world;             // 0x30
-	LegoAnimActorStruct* m_unk0x34; // 0x34
+	LegoAnimActorStruct* m_eatAnim; // 0x34
 	LegoROI* m_unk0x38;             // 0x38
-	Mx3DPointFloat m_unk0x3c;       // 0x3c
+	Mx3DPointFloat m_pizzaPosition; // 0x3c
 };
 
 // VTABLE: LEGO1 0x100d7668 LegoPathActor
@@ -79,7 +79,7 @@ public:
 	// Act3Actor::~Act3Actor
 
 private:
-	static Mx3DPointFloat g_unk0x10104ef0;
+	static Mx3DPointFloat g_positionOffset;
 
 	MxFloat m_hitAnimationEndTime; // 0x1c
 };
@@ -96,8 +96,8 @@ public:
 		// name verified by BETA10 0x100187cb
 		LegoPathBoundary* m_boundary; // 0x04
 
-		MxFloat m_unk0x08[3]; // 0x08
-		MxFloat m_unk0x14[3]; // 0x14
+		MxFloat m_position[3];  // 0x08
+		MxFloat m_direction[3]; // 0x14
 	};
 
 	Act3Cop();
@@ -111,8 +111,8 @@ public:
 
 	void SetEatEndTime(MxFloat p_eatEndTime) { m_eatEndTime = p_eatEndTime; }
 
-	MxResult FUN_10040350(Act3Ammo& p_ammo, const Vector3&);
-	MxResult FUN_10040360();
+	MxResult HitByAmmo(Act3Ammo& p_ammo, const Vector3&);
+	MxResult SelectNextDestination();
 
 	// SYNTHETIC: LEGO1 0x10043120
 	// Act3Cop::`scalar deleting destructor'
@@ -141,7 +141,7 @@ public:
 	void SwitchBoundary(
 		LegoPathBoundary*& p_boundary,
 		LegoOrientedEdge*& p_edge,
-		float& p_unk0xe4
+		float& p_scale
 	) override;                          // vtable+0x98
 	MxResult CalculateSpline() override; // vtable+0x9c
 
@@ -153,26 +153,26 @@ public:
 	void SetStateEndTime(MxFloat p_stateEndTime) { m_stateEndTime = p_stateEndTime; }
 	void SetShootEndTime(MxFloat p_shootEndTime) { m_shootEndTime = p_shootEndTime; }
 
-	MxResult FUN_100417a0(Act3Ammo& p_ammo, const Vector3&);
-	MxResult FUN_100417c0();
+	MxResult HitByAmmo(Act3Ammo& p_ammo, const Vector3&);
+	MxResult SelectNextTarget();
 
 	// SYNTHETIC: LEGO1 0x10043250
 	// Act3Brickster::`scalar deleting destructor'
 
 private:
-	MxS32 FUN_10042300();
+	MxS32 CheckCopProximity();
 
-	MxFloat m_eatEndTime;             // 0x20
-	MxFloat m_stateEndTime;           // 0x24
-	LegoWorld* m_world;               // 0x28
-	LegoPlantInfo* m_pInfo;           // 0x2c
-	LegoBuildingInfo* m_bInfo;        // 0x30
-	LegoAnimActorStruct* m_shootAnim; // 0x34
-	undefined4 m_unk0x38;             // 0x38
-	Mx3DPointFloat m_unk0x3c;         // 0x3c
-	MxFloat m_shootEndTime;           // 0x50
-	MxFloat m_unk0x54;                // 0x54
-	MxU8 m_unk0x58;                   // 0x58
+	MxFloat m_eatEndTime;              // 0x20
+	MxFloat m_stateEndTime;            // 0x24
+	LegoWorld* m_world;                // 0x28
+	LegoPlantInfo* m_pInfo;            // 0x2c
+	LegoBuildingInfo* m_bInfo;         // 0x30
+	LegoAnimActorStruct* m_shootAnim;  // 0x34
+	undefined4 m_state;                // 0x38
+	Mx3DPointFloat m_buildingPosition; // 0x3c
+	MxFloat m_shootEndTime;            // 0x50
+	MxFloat m_nextHitSoundTime;        // 0x54
+	MxU8 m_pizzasEaten;                // 0x58
 };
 
 // FUNCTION: LEGO1 0x1003ff10

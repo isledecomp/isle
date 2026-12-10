@@ -13,7 +13,7 @@ LegoMesh::LegoMesh()
 	m_shading = e_flat;
 	m_unk0x14 = 0;
 	m_textureName = NULL;
-	m_unk0x0d = 0;
+	m_materialFlag = 0;
 	m_unk0x10 = NULL;
 	m_unk0x20 = 0;
 	m_useAlias = FALSE;
@@ -52,7 +52,7 @@ LegoResult LegoMesh::Read(LegoStorage* p_storage)
 	if ((result = p_storage->Read(&m_shading, sizeof(LegoU8))) != SUCCESS) {
 		return result;
 	}
-	if ((result = p_storage->Read(&m_unk0x0d, sizeof(LegoU8))) != SUCCESS) {
+	if ((result = p_storage->Read(&m_materialFlag, sizeof(LegoU8))) != SUCCESS) {
 		return result;
 	}
 	if ((result = p_storage->Read(&m_unk0x20, sizeof(undefined))) != SUCCESS) {

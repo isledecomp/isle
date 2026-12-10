@@ -565,10 +565,10 @@ void LegoAnimPresenter::ReleaseManagedActors()
 void LegoAnimPresenter::AppendManagedActors()
 {
 	if (m_localActors) {
-		AnimationManager()->FUN_10063270(m_managedActors, this);
+		AnimationManager()->ProcessExtraROIs(m_managedActors, this);
 	}
 	else {
-		AnimationManager()->FUN_10063780(m_managedActors);
+		AnimationManager()->CollectActorROIs(m_managedActors);
 	}
 }
 
@@ -852,7 +852,7 @@ void LegoAnimPresenter::StartingTickle()
 	ProgressTickleState(e_streaming);
 
 	if (m_compositePresenter && m_compositePresenter->IsA("LegoAnimMMPresenter")) {
-		m_localActors = ((LegoAnimMMPresenter*) m_compositePresenter)->FUN_1004b8b0();
+		m_localActors = ((LegoAnimMMPresenter*) m_compositePresenter)->GetLocalActors();
 		m_compositePresenter->AdvanceSerialAction(this);
 	}
 

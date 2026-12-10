@@ -102,7 +102,7 @@ void Helicopter::Exit()
 		}
 	}
 
-	m_state->m_unk0x08 = 0;
+	m_state->m_state = 0;
 	RemoveFromCurrentWorld(m_script, IsleScript::c_HelicopterDashboard_Bitmap);
 	RemoveFromCurrentWorld(m_script, IsleScript::c_HelicopterArms_Ctl);
 	RemoveFromCurrentWorld(m_script, IsleScript::c_Helicopter_TakeOff_Ctl);
@@ -113,7 +113,7 @@ void Helicopter::Exit()
 	RemoveFromCurrentWorld(m_script, 0x1d);
 	RemoveFromCurrentWorld(m_script, 0x1e);
 	RemoveFromCurrentWorld(m_script, 0x1f);
-	AnimationManager()->FUN_1005f6d0(TRUE);
+	AnimationManager()->SetExtrasEnabled(TRUE);
 	ControlManager()->Unregister(this);
 }
 
@@ -130,7 +130,7 @@ MxLong Helicopter::HandleClick()
 		assert(m_world);
 	}
 
-	AnimationManager()->FUN_1005f6d0(FALSE);
+	AnimationManager()->SetExtrasEnabled(FALSE);
 
 	if (UserActor()) {
 		if (UserActor()->GetActorId() != GameState()->GetActorId()) {
@@ -141,7 +141,7 @@ MxLong Helicopter::HandleClick()
 	switch (GameState()->GetCurrentAct()) {
 	case LegoGameState::e_act1:
 		m_script = *g_isleScript;
-		AnimationManager()->FUN_10064670(NULL);
+		AnimationManager()->SpawnBrickster(NULL);
 		SpawnPlayer(
 			LegoGameState::e_helicopterLanded,
 			TRUE,
@@ -198,7 +198,7 @@ MxLong Helicopter::HandleControl(LegoControlManagerNotificationParam& p_param)
 				((Act3*) CurrentWorld())->SetDestLocation(LegoGameState::e_infomain);
 				TransitionManager()->StartTransition(MxTransitionManager::e_mosaic, 50, FALSE, FALSE);
 			}
-			else if (m_state->m_unk0x08 != 0) {
+			else if (m_state->m_state != 0) {
 				break;
 			}
 
@@ -213,9 +213,9 @@ MxLong Helicopter::HandleControl(LegoControlManagerNotificationParam& p_param)
 
 			Act1State* act1State = (Act1State*) GameState()->GetState("Act1State");
 			assert(act1State);
-			if (m_state->m_unk0x08 == 0) {
+			if (m_state->m_state == 0) {
 				act1State->m_state = Act1State::e_helicopter;
-				m_state->m_unk0x08 = 1;
+				m_state->m_state = 1;
 				m_world->RemoveActor(this);
 				InvokeAction(Extra::ActionType::e_start, script, IsleScript::c_HelicopterTakeOff_Anim, NULL);
 				SetActorState(c_initial);
@@ -229,8 +229,8 @@ MxLong Helicopter::HandleControl(LegoControlManagerNotificationParam& p_param)
 				break;
 			}
 
-			if (m_state->m_unk0x08 == 2) {
-				m_state->m_unk0x08 = 3;
+			if (m_state->m_state == 2) {
+				m_state->m_state = 3;
 				m_world->RemoveActor(this);
 				InvokeAction(Extra::ActionType::e_start, script, IsleScript::c_HelicopterLand_Anim, NULL);
 				SetActorState(c_disabled);
@@ -313,7 +313,7 @@ MxLong Helicopter::HandleEndAnim(LegoEndAnimNotificationParam& p_param)
 {
 	MxLong result = 0;
 
-	switch (m_state->m_unk0x08) {
+	switch (m_state->m_state) {
 	case 1: {
 		if (GameState()->GetCurrentAct() == LegoGameState::e_act1) {
 			Act1State* act1State = (Act1State*) GameState()->GetState("Act1State");
@@ -333,7 +333,7 @@ MxLong Helicopter::HandleEndAnim(LegoEndAnimNotificationParam& p_param)
 			);
 		}
 
-		m_state->m_unk0x08 = 2;
+		m_state->m_state = 2;
 
 		MxMatrix matrix;
 		matrix.SetIdentity();
@@ -374,7 +374,7 @@ MxLong Helicopter::HandleEndAnim(LegoEndAnimNotificationParam& p_param)
 			);
 		}
 
-		m_state->m_unk0x08 = 0;
+		m_state->m_state = 0;
 		result = 1;
 		break;
 	}
@@ -402,8 +402,8 @@ void Helicopter::ApplyTransform(Matrix4& p_transform)
 // FUNCTION: LEGO1 0x10003ee0
 void Helicopter::Animate(float p_time)
 {
-	if (m_state->m_unk0x08 == 4 || m_state->m_unk0x08 == 5) {
-		float f = m_unk0x1f0 - p_time + 3000.0f;
+	if (m_state->m_state == 4 || m_state->m_state == 5) {
+		float f = m_transitionStartTime - p_time + 3000.0f;
 		if (f >= 0) {
 			float f2 = f / -3000.0f + 1;
 			if (f2 < 0) {
@@ -414,12 +414,12 @@ void Helicopter::Animate(float p_time)
 			}
 
 			MxMatrix mat;
-			Vector3 v1(m_unk0x160[3]);
-			Vector3 v3(m_unk0x1a8[3]);
+			Vector3 v1(m_startPosition[3]);
+			Vector3 v3(m_endPosition[3]);
 			Vector3 v2(mat[3]);
 
 			mat.SetIdentity();
-			m_unk0x1f4.InterpolateToMatrix(mat, f2);
+			m_quatTransform.InterpolateToMatrix(mat, f2);
 
 			v2 = v3;
 			v2 -= v1;
@@ -429,7 +429,7 @@ void Helicopter::Animate(float p_time)
 			m_world->GetCameraController()->TransformPointOfView(mat, 0);
 		}
 		else {
-			if (m_state->m_unk0x08 == 4) {
+			if (m_state->m_state == 4) {
 				((Act3*) m_world)->TransitionToGoodEnding();
 			}
 			else {
@@ -445,22 +445,22 @@ void Helicopter::Animate(float p_time)
 }
 
 // FUNCTION: LEGO1 0x100042a0
-void Helicopter::FUN_100042a0(const Matrix4& p_matrix)
+void Helicopter::StartCameraTransition(const Matrix4& p_matrix)
 {
 	MxMatrix local48;
 	MxMatrix local90;
 
-	Vector3 vec1(local48[3]);    // local98  // esp+0x30
-	Vector3 vec2(local90[3]);    // localac  // esp+0x1c
-	Vector3 vec3(m_unk0x1a8[0]); // locala8  // esp+0x20
-	Vector3 vec4(m_unk0x1a8[1]); // localb8  // esp+0x10
-	Vector3 vec5(m_unk0x1a8[2]); // EDI
+	Vector3 vec1(local48[3]);       // local98  // esp+0x30
+	Vector3 vec2(local90[3]);       // localac  // esp+0x1c
+	Vector3 vec3(m_endPosition[0]); // locala8  // esp+0x20
+	Vector3 vec4(m_endPosition[1]); // localb8  // esp+0x10
+	Vector3 vec5(m_endPosition[2]); // EDI
 
 	// the typecast makes this function match for unknown reasons
-	Vector3 vec6((const float*) m_unk0x1a8[3]); // locala0  // esp+0x28
+	Vector3 vec6((const float*) m_endPosition[3]); // locala0  // esp+0x28
 
 	m_world->GetCameraController()->GetPointOfView(local48);
-	m_unk0x1a8.SetIdentity();
+	m_endPosition.SetIdentity();
 	local90 = p_matrix;
 
 	vec2[1] += 20.0f;
@@ -476,32 +476,32 @@ void Helicopter::FUN_100042a0(const Matrix4& p_matrix)
 	vec4.EqualsCross(vec5, vec3);
 	vec6 = vec2;
 
-	local90 = m_unk0x1a8;
-	m_unk0x160 = local48;
+	local90 = m_endPosition;
+	m_startPosition = local48;
 
 	vec1.Clear();
 	vec2.Clear();
 
-	m_unk0x1f0 = Timer()->GetTime();
+	m_transitionStartTime = Timer()->GetTime();
 
-	m_unk0x1f4.SetStartEnd(local48, local90);
-	m_unk0x1f4.NormalizeDirection();
+	m_quatTransform.SetStartEnd(local48, local90);
+	m_quatTransform.NormalizeDirection();
 }
 
 // FUNCTION: LEGO1 0x10004640
-void Helicopter::FUN_10004640(const Matrix4& p_matrix)
+void Helicopter::StartGoodEndingTransition(const Matrix4& p_matrix)
 {
-	if (m_state->m_unk0x08 != 4 && m_state->m_unk0x08 != 5) {
-		m_state->m_unk0x08 = 4;
-		FUN_100042a0(p_matrix);
+	if (m_state->m_state != 4 && m_state->m_state != 5) {
+		m_state->m_state = 4;
+		StartCameraTransition(p_matrix);
 	}
 }
 
 // FUNCTION: LEGO1 0x10004670
-void Helicopter::FUN_10004670(const Matrix4& p_matrix)
+void Helicopter::StartBadEndingTransition(const Matrix4& p_matrix)
 {
-	if (m_state->m_unk0x08 != 4 && m_state->m_unk0x08 != 5) {
-		m_state->m_unk0x08 = 5;
-		FUN_100042a0(p_matrix);
+	if (m_state->m_state != 4 && m_state->m_state != 5) {
+		m_state->m_state = 5;
+		StartCameraTransition(p_matrix);
 	}
 }

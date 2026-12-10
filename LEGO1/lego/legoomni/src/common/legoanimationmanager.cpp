@@ -58,7 +58,7 @@ DECOMP_SIZE_ASSERT(AnimInfo, 0x30)
 DECOMP_SIZE_ASSERT(ModelInfo, 0x30)
 
 // GLOBAL: LEGO1 0x100d8b28
-const MxU8 g_unk0x100d8b28[] = {0, 1, 2, 4, 8, 16};
+const MxU8 g_actorMasks[] = {0, 1, 2, 4, 8, 16};
 
 // GLOBAL: LEGO1 0x100f6d20
 LegoAnimationManager::Vehicle g_vehicles[] = {
@@ -315,7 +315,7 @@ LegoAnimationManager::Character g_characters[47] = {
 };
 
 // GLOBAL: LEGO1 0x100f74b0
-float g_unk0x100f74b0[6][3] = {
+float g_speedDistanceTable[6][3] = {
 	{10.0f, -1.0f, 1.0f},
 	{7.0f, 144.0f, 100.0f},
 	{5.0f, 100.0f, 36.0f},
@@ -332,7 +332,7 @@ MxS32 g_legoAnimationManagerConfig = 1;
 undefined4 g_unk0x100f74fc = 0;
 
 // GLOBAL: LEGO1 0x100f7500
-float g_unk0x100f7500 = 0.1f;
+float g_averageFrameTime = 0.1f;
 
 // GLOBAL: LEGO1 0x100f7504
 MxS32 g_pathWalkingModeSelector = 0;
@@ -347,9 +347,9 @@ void LegoAnimationManager::configureLegoAnimationManager(MxS32 p_legoAnimationMa
 // FUNCTION: BETA10 0x1003f940
 LegoAnimationManager::LegoAnimationManager()
 {
-	m_unk0x1c = 0;
+	m_indexCounter = 0;
 	m_animState = NULL;
-	m_unk0x424 = NULL;
+	m_roiList = NULL;
 
 	Init();
 
@@ -363,7 +363,7 @@ LegoAnimationManager::~LegoAnimationManager()
 {
 	TickleManager()->UnregisterClient(this);
 
-	FUN_10061010(FALSE);
+	StopAnimations(FALSE);
 
 	for (MxS32 i = 0; i < (MxS32) sizeOfArray(m_extras); i++) {
 		LegoROI* roi = m_extras[i].roi;
@@ -390,9 +390,9 @@ LegoAnimationManager::~LegoAnimationManager()
 
 	DeleteAnimations();
 
-	if (m_unk0x424 != NULL) {
-		FUN_10063aa0();
-		delete m_unk0x424;
+	if (m_roiList != NULL) {
+		ReleaseAllActorROIs();
+		delete m_roiList;
 	}
 
 	NotificationManager()->Unregister(this);
@@ -402,7 +402,7 @@ LegoAnimationManager::~LegoAnimationManager()
 // FUNCTION: BETA10 0x1003fbc0
 void LegoAnimationManager::Reset(MxBool p_und)
 {
-	m_unk0x402 = FALSE;
+	m_animationsActive = FALSE;
 
 	if (p_und && m_animState != NULL) {
 		m_animState->Reset();
@@ -424,8 +424,8 @@ void LegoAnimationManager::Reset(MxBool p_und)
 
 	m_suspended = suspended;
 	m_suspendedEnableCamAnims = m_enableCamAnims;
-	m_unk0x429 = m_unk0x400;
-	m_unk0x42a = m_unk0x402;
+	m_suspendedExtrasEnabled = m_extrasEnabled;
+	m_suspendedAnimationsActive = m_animationsActive;
 }
 
 // FUNCTION: LEGO1 0x1005ef10
@@ -444,11 +444,11 @@ void LegoAnimationManager::Suspend()
 	if (!m_suspended) {
 		m_suspended = TRUE;
 		m_suspendedEnableCamAnims = m_enableCamAnims;
-		m_unk0x429 = m_unk0x400;
-		m_unk0x42a = m_unk0x402;
-		m_unk0x402 = FALSE;
+		m_suspendedExtrasEnabled = m_extrasEnabled;
+		m_suspendedAnimationsActive = m_animationsActive;
+		m_animationsActive = FALSE;
 
-		FUN_10061010(FALSE);
+		StopAnimations(FALSE);
 
 		MxS32 i;
 		for (i = 0; i < (MxS32) sizeOfArray(m_extras); i++) {
@@ -465,12 +465,12 @@ void LegoAnimationManager::Suspend()
 				CharacterManager()->ReleaseActor(roi);
 			}
 
-			if (m_extras[i].m_unk0x14) {
-				m_extras[i].m_unk0x14 = FALSE;
+			if (m_extras[i].m_hasVehicle) {
+				m_extras[i].m_hasVehicle = FALSE;
 
 				MxS32 vehicleId = g_characters[m_extras[i].m_characterId].m_vehicleId;
 				if (vehicleId >= 0) {
-					g_vehicles[vehicleId].m_unk0x05 = FALSE;
+					g_vehicles[vehicleId].m_inUse = FALSE;
 
 					LegoROI* roi = Lego()->FindROI(g_vehicles[vehicleId].m_name);
 					if (roi != NULL) {
@@ -484,11 +484,11 @@ void LegoAnimationManager::Suspend()
 			m_extras[i].m_speed = -1.0f;
 		}
 
-		m_unk0x18 = 0;
-		m_unk0x1a = FALSE;
+		m_animIndex = 0;
+		m_animSequenceActive = FALSE;
 		m_enableCamAnims = FALSE;
-		m_unk0x400 = FALSE;
-		m_unk0x414 = 0;
+		m_extrasEnabled = FALSE;
+		m_extraCount = 0;
 		m_unk0x401 = FALSE;
 
 		for (i = 0; i < (MxS32) sizeOfArray(g_characters); i++) {
@@ -502,11 +502,11 @@ void LegoAnimationManager::Suspend()
 void LegoAnimationManager::Resume()
 {
 	if (m_suspended) {
-		m_unk0x408 = m_unk0x40c = m_unk0x404 = Timer()->GetTime();
-		m_unk0x410 = 5000;
+		m_lastExtraSpawnTime = m_lastExtraUpdateTime = m_lastAnimTime = Timer()->GetTime();
+		m_extraSpawnInterval = 5000;
 		m_enableCamAnims = m_suspendedEnableCamAnims;
-		m_unk0x400 = m_unk0x429;
-		m_unk0x402 = m_unk0x42a;
+		m_extrasEnabled = m_suspendedExtrasEnabled;
+		m_animationsActive = m_suspendedAnimationsActive;
 		m_suspended = FALSE;
 	}
 }
@@ -515,44 +515,44 @@ void LegoAnimationManager::Resume()
 // FUNCTION: BETA10 0x1003ffb7
 void LegoAnimationManager::Init()
 {
-	m_unk0x402 = FALSE;
+	m_animationsActive = FALSE;
 	m_worldId = LegoOmni::e_undefined;
 	m_animCount = 0;
 	m_anims = NULL;
-	m_unk0x18 = 0;
-	m_unk0x1a = FALSE;
+	m_animIndex = 0;
+	m_animSequenceActive = FALSE;
 	m_tranInfoList = NULL;
 	m_tranInfoList2 = NULL;
 	m_maxAllowedExtras = g_legoAnimationManagerConfig <= 1 ? 10 : 20;
 
 	MxS32 i;
-	for (i = 0; i < (MxS32) sizeOfArray(m_unk0x28); i++) {
-		m_unk0x28[i] = NULL;
-		m_unk0x30[i] = 0;
+	for (i = 0; i < (MxS32) sizeOfArray(m_soundPresenters); i++) {
+		m_soundPresenters[i] = NULL;
+		m_soundDelays[i] = 0;
 	}
 
 	for (i = 0; i < (MxS32) sizeOfArray(m_extras); i++) {
 		m_extras[i].roi = NULL;
 		m_extras[i].m_characterId = -1;
 		m_extras[i].m_speed = -1.0f;
-		m_extras[i].m_unk0x14 = FALSE;
+		m_extras[i].m_hasVehicle = FALSE;
 	}
 
-	m_unk0x38 = FALSE;
+	m_soundsReady = FALSE;
 	m_animRunning = FALSE;
 	m_enableCamAnims = TRUE;
 	m_lastExtraCharacterId = 0;
-	m_unk0x400 = FALSE;
-	m_unk0x414 = 0;
+	m_extrasEnabled = FALSE;
+	m_extraCount = 0;
 	m_numAllowedExtras = 5;
-	m_unk0x0e = 0;
-	m_unk0x10 = 0;
+	m_animRangeStart = 0;
+	m_animRangeEnd = 0;
 	m_unk0x401 = FALSE;
 	m_suspended = FALSE;
-	m_unk0x430 = FALSE;
-	m_unk0x42c = NULL;
-	m_unk0x408 = m_unk0x40c = m_unk0x404 = Timer()->GetTime();
-	m_unk0x410 = 5000;
+	m_transitionActive = FALSE;
+	m_transitionInfo = NULL;
+	m_lastExtraSpawnTime = m_lastExtraUpdateTime = m_lastAnimTime = Timer()->GetTime();
+	m_extraSpawnInterval = 5000;
 
 	for (i = 0; i < (MxS32) sizeOfArray(g_characters); i++) {
 		g_characters[i].m_active = FALSE;
@@ -560,29 +560,29 @@ void LegoAnimationManager::Init()
 	}
 
 	for (i = 0; i < (MxS32) sizeOfArray(g_vehicles); i++) {
-		g_vehicles[i].m_unk0x04 = FALSE;
-		g_vehicles[i].m_unk0x05 = FALSE;
+		g_vehicles[i].m_available = FALSE;
+		g_vehicles[i].m_inUse = FALSE;
 	}
 
-	if (m_unk0x424 != NULL) {
-		FUN_10063aa0();
-		delete m_unk0x424;
+	if (m_roiList != NULL) {
+		ReleaseAllActorROIs();
+		delete m_roiList;
 	}
 
-	m_unk0x424 = new LegoROIList();
+	m_roiList = new LegoROIList();
 }
 
 // FUNCTION: LEGO1 0x1005f6d0
 // FUNCTION: BETA10 0x100401e7
-void LegoAnimationManager::FUN_1005f6d0(MxBool p_unk0x400)
+void LegoAnimationManager::SetExtrasEnabled(MxBool p_enable)
 {
 	if (m_suspended) {
-		m_unk0x429 = p_unk0x400;
+		m_suspendedExtrasEnabled = p_enable;
 	}
 	else {
-		m_unk0x400 = p_unk0x400;
+		m_extrasEnabled = p_enable;
 
-		if (!p_unk0x400) {
+		if (!p_enable) {
 			PurgeExtra(TRUE);
 		}
 	}
@@ -618,15 +618,15 @@ MxResult LegoAnimationManager::LoadWorldInfo(LegoOmni::World p_worldId)
 			m_tranInfoList2 = NULL;
 		}
 
-		for (i = 0; i < (MxS32) sizeOfArray(m_unk0x28); i++) {
-			m_unk0x28[i] = NULL;
-			m_unk0x30[i] = 0;
+		for (i = 0; i < (MxS32) sizeOfArray(m_soundPresenters); i++) {
+			m_soundPresenters[i] = NULL;
+			m_soundDelays[i] = 0;
 		}
 
-		m_unk0x38 = FALSE;
+		m_soundsReady = FALSE;
 		m_animRunning = FALSE;
-		m_unk0x430 = FALSE;
-		m_unk0x42c = NULL;
+		m_transitionActive = FALSE;
+		m_transitionInfo = NULL;
 
 		for (j = 0; j < (MxS32) sizeOfArray(g_characters); j++) {
 			g_characters[j].m_active = FALSE;
@@ -703,10 +703,10 @@ MxResult LegoAnimationManager::LoadWorldInfo(LegoOmni::World p_worldId)
 			}
 
 			m_anims[j].m_characterIndex = GetCharacterIndex(m_anims[j].animName + strlen(m_anims[j].animName) - 2);
-			m_anims[j].m_unk0x29 = FALSE;
+			m_anims[j].m_enabled = FALSE;
 
 			for (k = 0; k < 3; k++) {
-				m_anims[j].m_unk0x2a[k] = -1;
+				m_anims[j].m_vehicleIds[k] = -1;
 			}
 
 			if (m_anims[j].m_location == -1) {
@@ -723,8 +723,8 @@ MxResult LegoAnimationManager::LoadWorldInfo(LegoOmni::World p_worldId)
 			for (MxS32 m = 0; m < m_anims[j].m_modelCount; m++) {
 				MxU32 n;
 
-				if (FindVehicle(m_anims[j].models[m].modelName, n) && m_anims[j].models[m].m_unk0x2c) {
-					m_anims[j].m_unk0x2a[count++] = n;
+				if (FindVehicle(m_anims[j].models[m].modelName, n) && m_anims[j].models[m].m_isVehicle) {
+					m_anims[j].m_vehicleIds[count++] = n;
 					if (count > 3) {
 						break;
 					}
@@ -737,18 +737,18 @@ MxResult LegoAnimationManager::LoadWorldInfo(LegoOmni::World p_worldId)
 		m_tranInfoList = new LegoTranInfoList();
 		m_tranInfoList2 = new LegoTranInfoList();
 
-		FUN_100617c0(-1, m_unk0x0e, m_unk0x10);
+		GetAnimationRange(-1, m_animRangeStart, m_animRangeEnd);
 
 		result = SUCCESS;
-		m_unk0x402 = TRUE;
+		m_animationsActive = TRUE;
 
 		if (m_suspended) {
 			m_suspendedEnableCamAnims = m_enableCamAnims;
-			m_unk0x429 = m_unk0x400;
-			m_unk0x42a = TRUE;
+			m_suspendedExtrasEnabled = m_extrasEnabled;
+			m_suspendedAnimationsActive = TRUE;
 			m_enableCamAnims = FALSE;
-			m_unk0x400 = FALSE;
-			m_unk0x402 = FALSE;
+			m_extrasEnabled = FALSE;
+			m_animationsActive = FALSE;
 		}
 
 		if (p_worldId == 0) {
@@ -805,21 +805,21 @@ MxResult LegoAnimationManager::ReadAnimInfo(LegoStorage* p_storage, AnimInfo* p_
 	if (p_storage->Read(&p_info->m_location, sizeof(MxS16)) == FAILURE) {
 		goto done;
 	}
-	if (p_storage->Read(&p_info->m_unk0x0a, sizeof(MxU8)) == FAILURE) {
+	if (p_storage->Read(&p_info->m_hasUserActor, sizeof(MxU8)) == FAILURE) {
 		goto done;
 	}
 	if (p_storage->Read(&p_info->m_unk0x0b, sizeof(MxU8)) == FAILURE) {
 		goto done;
 	}
-	if (p_storage->Read(&p_info->m_unk0x0c, sizeof(MxU8)) == FAILURE) {
+	if (p_storage->Read(&p_info->m_actorMask, sizeof(MxU8)) == FAILURE) {
 		goto done;
 	}
 	if (p_storage->Read(&p_info->m_unk0x0d, sizeof(MxU8)) == FAILURE) {
 		goto done;
 	}
 
-	for (i = 0; i < (MxS32) sizeOfArray(p_info->m_unk0x10); i++) {
-		if (p_storage->Read(&p_info->m_unk0x10[i], sizeof(float)) != SUCCESS) {
+	for (i = 0; i < (MxS32) sizeOfArray(p_info->m_bounds); i++) {
+		if (p_storage->Read(&p_info->m_bounds[i], sizeof(float)) != SUCCESS) {
 			goto done;
 		}
 	}
@@ -875,7 +875,7 @@ MxResult LegoAnimationManager::ReadModelInfo(LegoStorage* p_storage, ModelInfo* 
 	if (p_storage->Read(p_info->m_up, 3 * sizeof(float)) != SUCCESS) {
 		goto done;
 	}
-	if (p_storage->Read(&p_info->m_unk0x2c, sizeof(MxU8)) == FAILURE) {
+	if (p_storage->Read(&p_info->m_isVehicle, sizeof(MxU8)) == FAILURE) {
 		goto done;
 	}
 
@@ -913,12 +913,12 @@ void LegoAnimationManager::DeleteAnimations()
 
 // FUNCTION: LEGO1 0x10060480
 // FUNCTION: BETA10 0x100412a9
-void LegoAnimationManager::FUN_10060480(const LegoChar* p_characterNames[], MxU32 p_numCharacterNames)
+void LegoAnimationManager::EnableCharacters(const LegoChar* p_characterNames[], MxU32 p_numCharacterNames)
 {
 	for (MxS32 i = 0; i < p_numCharacterNames; i++) {
 		for (MxS32 j = 0; j < sizeOfArray(g_characters); j++) {
 			if (!stricmp(g_characters[j].m_name, p_characterNames[i])) {
-				g_characters[j].m_unk0x08 = TRUE;
+				g_characters[j].m_enabled = TRUE;
 			}
 		}
 	}
@@ -926,21 +926,21 @@ void LegoAnimationManager::FUN_10060480(const LegoChar* p_characterNames[], MxU3
 
 // FUNCTION: LEGO1 0x100604d0
 // FUNCTION: BETA10 0x10041335
-void LegoAnimationManager::FUN_100604d0(MxBool p_unk0x08)
+void LegoAnimationManager::EnableAllCharacters(MxBool p_enabled)
 {
 	for (MxS32 i = 0; i < (MxS32) sizeOfArray(g_characters); i++) {
-		g_characters[i].m_unk0x08 = p_unk0x08;
+		g_characters[i].m_enabled = p_enabled;
 	}
 }
 
 // FUNCTION: LEGO1 0x100604f0
 // FUNCTION: BETA10 0x1004137b
-void LegoAnimationManager::FUN_100604f0(MxS32 p_objectIds[], MxU32 p_numObjectIds)
+void LegoAnimationManager::EnableAnimations(MxS32 p_objectIds[], MxU32 p_numObjectIds)
 {
 	for (MxS32 i = 0; i < p_numObjectIds; i++) {
 		for (MxS32 j = 0; j < m_animCount; j++) {
 			if (m_anims[j].m_objectId == p_objectIds[i]) {
-				m_anims[j].m_unk0x29 = TRUE;
+				m_anims[j].m_enabled = TRUE;
 			}
 		}
 	}
@@ -948,40 +948,40 @@ void LegoAnimationManager::FUN_100604f0(MxS32 p_objectIds[], MxU32 p_numObjectId
 
 // FUNCTION: LEGO1 0x10060540
 // FUNCTION: BETA10 0x1004140f
-void LegoAnimationManager::FUN_10060540(MxBool p_unk0x29)
+void LegoAnimationManager::EnableAllAnimations(MxBool p_enabled)
 {
 	for (MxS32 i = 0; i < m_animCount; i++) {
-		m_anims[i].m_unk0x29 = p_unk0x29;
+		m_anims[i].m_enabled = p_enabled;
 	}
 }
 
 // FUNCTION: LEGO1 0x10060570
 // FUNCTION: BETA10 0x10041463
-void LegoAnimationManager::FUN_10060570(MxBool p_unk0x1a)
+void LegoAnimationManager::SetAnimSequenceActive(MxBool p_active)
 {
 	m_animRunning = FALSE;
-	m_unk0x430 = FALSE;
-	m_unk0x42c = NULL;
+	m_transitionActive = FALSE;
+	m_transitionInfo = NULL;
 
-	if (m_unk0x1a != p_unk0x1a && (m_unk0x1a = p_unk0x1a)) {
+	if (m_animSequenceActive != p_active && (m_animSequenceActive = p_active)) {
 		do {
-			if (FUN_100605e0(m_unk0x18, TRUE, NULL, TRUE, NULL, FALSE, TRUE, TRUE, TRUE) != FAILURE) {
+			if (StartAnimation(m_animIndex, TRUE, NULL, TRUE, NULL, FALSE, TRUE, TRUE, TRUE) != FAILURE) {
 				return;
 			}
 
-			m_unk0x18++;
-		} while (m_unk0x18 < m_animCount);
+			m_animIndex++;
+		} while (m_animIndex < m_animCount);
 
-		m_unk0x1a = FALSE;
-		m_unk0x18 = 0;
+		m_animSequenceActive = FALSE;
+		m_animIndex = 0;
 	}
 }
 
 // FUNCTION: LEGO1 0x100605e0
 // FUNCTION: BETA10 0x1004152b
-MxResult LegoAnimationManager::FUN_100605e0(
+MxResult LegoAnimationManager::StartAnimation(
 	MxU32 p_index,
-	MxBool p_unk0x0a,
+	MxBool p_hasUserActor,
 	MxMatrix* p_matrix,
 	MxBool p_bool1,
 	LegoROI* p_roi,
@@ -995,45 +995,45 @@ MxResult LegoAnimationManager::FUN_100605e0(
 
 	if (m_worldId != LegoOmni::e_undefined && p_index < m_animCount && m_tranInfoList != NULL) {
 		PurgeExtra(FALSE);
-		FUN_10062770();
+		LoadTransitionSounds();
 
 		MxDSAction action;
 		AnimInfo& animInfo = m_anims[p_index];
 
 		if (!p_bool1) {
-			if (m_animRunning || !animInfo.m_unk0x29) {
+			if (m_animRunning || !animInfo.m_enabled) {
 				return FAILURE;
 			}
 
-			if (FUN_100623a0(animInfo)) {
+			if (HasOverlappingActor(animInfo)) {
 				return FAILURE;
 			}
 
-			if (FUN_10062710(animInfo)) {
+			if (IsAnimationUnavailable(animInfo)) {
 				return FAILURE;
 			}
 		}
 
-		FUN_10062580(animInfo);
+		ReleaseModels(animInfo);
 
 		LegoTranInfo* tranInfo = new LegoTranInfo();
 		tranInfo->m_animInfo = &animInfo;
-		tranInfo->m_index = ++m_unk0x1c;
+		tranInfo->m_index = ++m_indexCounter;
 		tranInfo->m_unk0x10 = 0;
-		tranInfo->m_unk0x08 = p_roi;
+		tranInfo->m_roi = p_roi;
 		tranInfo->m_location = m_anims[p_index].m_location;
-		tranInfo->m_unk0x14 = p_unk0x0a;
+		tranInfo->m_hasUserActor = p_hasUserActor;
 		tranInfo->m_objectId = animInfo.m_objectId;
-		tranInfo->m_unk0x15 = p_bool2;
+		tranInfo->m_enableSound = p_bool2;
 
 		if (p_matrix != NULL) {
-			tranInfo->m_unk0x0c = new MxMatrix(*p_matrix);
+			tranInfo->m_transform = new MxMatrix(*p_matrix);
 		}
 
-		tranInfo->m_unk0x1c = m_unk0x28;
-		tranInfo->m_unk0x20 = m_unk0x30;
-		tranInfo->m_unk0x28 = p_bool3;
-		tranInfo->m_unk0x29 = p_bool4;
+		tranInfo->m_soundPresenters = m_soundPresenters;
+		tranInfo->m_soundDelays = m_soundDelays;
+		tranInfo->m_localActors = p_bool3;
+		tranInfo->m_applyLocal2World = p_bool4;
 
 		if (m_tranInfoList != NULL) {
 			m_tranInfoList->Append(tranInfo);
@@ -1050,13 +1050,13 @@ MxResult LegoAnimationManager::FUN_100605e0(
 		if (StartActionIfInitialized(action) == SUCCESS) {
 			BackgroundAudioManager()->LowerVolume();
 			tranInfo->m_flags |= LegoTranInfo::c_bit2;
-			animInfo.m_unk0x22++;
-			m_unk0x404 = Timer()->GetTime();
+			animInfo.m_playCount++;
+			m_lastAnimTime = Timer()->GetTime();
 
 			if (p_bool5) {
-				FUN_100648f0(tranInfo, m_unk0x404);
+				StartCameraTransition(tranInfo, m_lastAnimTime);
 			}
-			else if (p_unk0x0a) {
+			else if (p_hasUserActor) {
 				LegoPathActor* actor = UserActor();
 
 				if (actor != NULL) {
@@ -1075,7 +1075,7 @@ MxResult LegoAnimationManager::FUN_100605e0(
 
 // FUNCTION: LEGO1 0x100609f0
 // FUNCTION: BETA10 0x10041a38
-MxResult LegoAnimationManager::FUN_100609f0(MxU32 p_objectId, MxMatrix* p_matrix, MxBool p_und1, MxBool p_und2)
+MxResult LegoAnimationManager::StartActionByObjectId(MxU32 p_objectId, MxMatrix* p_matrix, MxBool p_und1, MxBool p_und2)
 {
 	MxResult result = FAILURE;
 	MxDSAction action;
@@ -1084,23 +1084,23 @@ MxResult LegoAnimationManager::FUN_100609f0(MxU32 p_objectId, MxMatrix* p_matrix
 
 	LegoTranInfo* info = new LegoTranInfo();
 	info->m_animInfo = NULL;
-	info->m_index = ++m_unk0x1c;
+	info->m_index = ++m_indexCounter;
 	info->m_unk0x10 = 0;
-	info->m_unk0x08 = NULL;
+	info->m_roi = NULL;
 	info->m_location = -1;
-	info->m_unk0x14 = FALSE;
+	info->m_hasUserActor = FALSE;
 	info->m_objectId = p_objectId;
 
 	if (p_matrix != NULL) {
-		info->m_unk0x0c = new MxMatrix(*p_matrix);
+		info->m_transform = new MxMatrix(*p_matrix);
 	}
 
-	FUN_10062770();
+	LoadTransitionSounds();
 
-	info->m_unk0x1c = m_unk0x28;
-	info->m_unk0x20 = m_unk0x30;
-	info->m_unk0x28 = p_und1;
-	info->m_unk0x29 = p_und2;
+	info->m_soundPresenters = m_soundPresenters;
+	info->m_soundDelays = m_soundDelays;
+	info->m_localActors = p_und1;
+	info->m_applyLocal2World = p_und2;
 
 	if (m_tranInfoList != NULL) {
 		m_tranInfoList->Append(info);
@@ -1118,7 +1118,7 @@ MxResult LegoAnimationManager::FUN_100609f0(MxU32 p_objectId, MxMatrix* p_matrix
 		BackgroundAudioManager()->LowerVolume();
 		info->m_flags |= LegoTranInfo::c_bit2;
 		m_animRunning = TRUE;
-		m_unk0x404 = Timer()->GetTime();
+		m_lastAnimTime = Timer()->GetTime();
 		result = SUCCESS;
 	}
 
@@ -1146,11 +1146,11 @@ MxResult LegoAnimationManager::StartEntityAction(MxDSAction& p_dsAction, LegoEnt
 				for (MxS32 i = 0; i < (MxS32) sizeOfArray(m_extras); i++) {
 					if (m_extras[i].roi == roi) {
 						MxS32 characterId = m_extras[i].m_characterId;
-						g_characters[characterId].m_unk0x07 = TRUE;
+						g_characters[characterId].m_available = TRUE;
 						MxS32 vehicleId = g_characters[characterId].m_vehicleId;
 
 						if (vehicleId >= 0) {
-							g_vehicles[vehicleId].m_unk0x05 = FALSE;
+							g_vehicles[vehicleId].m_inUse = FALSE;
 						}
 						break;
 					}
@@ -1168,7 +1168,7 @@ MxResult LegoAnimationManager::StartEntityAction(MxDSAction& p_dsAction, LegoEnt
 
 // FUNCTION: LEGO1 0x10060dc0
 // FUNCTION: BETA10 0x10041f2c
-MxResult LegoAnimationManager::FUN_10060dc0(
+MxResult LegoAnimationManager::StartAnimationForObject(
 	MxU32 p_objectId,
 	MxMatrix* p_matrix,
 	MxBool p_param3,
@@ -1193,10 +1193,10 @@ MxResult LegoAnimationManager::FUN_10060dc0(
 			MxBool unk0x0a;
 
 			switch (p_param4) {
-			case e_unk0:
-				unk0x0a = m_anims[i].m_unk0x0a;
+			case e_fromAnimation:
+				unk0x0a = m_anims[i].m_hasUserActor;
 				break;
-			case e_unk1:
+			case e_userActor:
 				unk0x0a = TRUE;
 				break;
 			default:
@@ -1204,13 +1204,13 @@ MxResult LegoAnimationManager::FUN_10060dc0(
 				break;
 			}
 
-			result = FUN_100605e0(i, unk0x0a, p_matrix, p_param3, p_roi, p_param6, p_param7, p_param8, p_param9);
+			result = StartAnimation(i, unk0x0a, p_matrix, p_param3, p_roi, p_param6, p_param7, p_param8, p_param9);
 			break;
 		}
 	}
 
 	if (!found && p_param3 != FALSE) {
-		result = FUN_100609f0(p_objectId, p_matrix, p_param7, p_param8);
+		result = StartActionByObjectId(p_objectId, p_matrix, p_param7, p_param8);
 	}
 
 	return result;
@@ -1234,7 +1234,7 @@ void LegoAnimationManager::CameraTriggerFire(LegoPathActor* p_actor, MxBool, MxU
 		}
 
 		MxU16 unk0x0e, unk0x10;
-		if (FUN_100617c0(p_location, unk0x0e, unk0x10) == SUCCESS) {
+		if (GetAnimationRange(p_location, unk0x0e, unk0x10) == SUCCESS) {
 			MxU16 index = unk0x0e;
 			MxBool success = FALSE;
 			MxU16 i;
@@ -1243,17 +1243,17 @@ void LegoAnimationManager::CameraTriggerFire(LegoPathActor* p_actor, MxBool, MxU
 			for (i = unk0x0e; i <= unk0x10; i++) {
 				AnimInfo& animInfo = m_anims[i];
 
-				if ((p_bool || !FUN_100623a0(animInfo)) && !FUN_10062710(animInfo) && animInfo.m_unk0x29 &&
-					animInfo.m_unk0x22 < unk0x22 && (animInfo.m_unk0x22 == 0 || *animInfo.animName != 'i') &&
-					*animInfo.animName != 'I') {
+				if ((p_bool || !HasOverlappingActor(animInfo)) && !IsAnimationUnavailable(animInfo) &&
+					animInfo.m_enabled && animInfo.m_playCount < unk0x22 &&
+					(animInfo.m_playCount == 0 || *animInfo.animName != 'i') && *animInfo.animName != 'I') {
 					index = i;
-					unk0x22 = animInfo.m_unk0x22;
+					unk0x22 = animInfo.m_playCount;
 					success = TRUE;
 				}
 			}
 
 			if (success) {
-				FUN_100605e0(index, m_anims[index].m_unk0x0a, NULL, TRUE, NULL, FALSE, TRUE, TRUE, TRUE);
+				StartAnimation(index, m_anims[index].m_hasUserActor, NULL, TRUE, NULL, FALSE, TRUE, TRUE, TRUE);
 				location->m_unk0x5c = TRUE;
 			}
 		}
@@ -1262,36 +1262,36 @@ void LegoAnimationManager::CameraTriggerFire(LegoPathActor* p_actor, MxBool, MxU
 
 #ifdef BETA10
 // FUNCTION: BETA10 0x100422cc
-void LegoAnimationManager::FUN_10061010(MxBool p_und)
+void LegoAnimationManager::StopAnimations(MxBool p_und)
 {
-	FUN_10064b50(-1);
+	UpdateCameraTransition(-1);
 
 	if (m_tranInfoList != NULL) {
 		LegoTranInfoListCursor cursor(m_tranInfoList);
 		LegoTranInfo* tranInfo;
 
 		while (cursor.Next(tranInfo)) {
-			if (tranInfo->m_unk0x14 && tranInfo->m_location != -1) {
+			if (tranInfo->m_hasUserActor && tranInfo->m_location != -1) {
 				MxTrace("Releasing user from %d\n", tranInfo->m_objectId);
 
 				if (tranInfo->m_presenter != NULL) {
-					tranInfo->m_presenter->FUN_1004b8c0();
+					tranInfo->m_presenter->RestoreUserActor();
 				}
 
-				tranInfo->m_unk0x14 = FALSE;
+				tranInfo->m_hasUserActor = FALSE;
 			}
 			else {
 				MxTrace("Stopping %d\n", tranInfo->m_objectId);
 
 				if (tranInfo->m_presenter != NULL) {
-					tranInfo->m_presenter->FUN_1004b840();
+					tranInfo->m_presenter->FinishAction();
 				}
 			}
 		}
 	}
 
 	m_animRunning = FALSE;
-	m_unk0x404 = Timer()->GetTime();
+	m_lastAnimTime = Timer()->GetTime();
 }
 #else
 inline void RestoreBackgroundVolume(MxBool p_lowered)
@@ -1301,10 +1301,10 @@ inline void RestoreBackgroundVolume(MxBool p_lowered)
 }
 
 // FUNCTION: LEGO1 0x10061010
-void LegoAnimationManager::FUN_10061010(MxBool p_und)
+void LegoAnimationManager::StopAnimations(MxBool p_und)
 {
 	MxBool animRunning = FALSE;
-	FUN_10064b50(-1);
+	UpdateCameraTransition(-1);
 
 	if (m_tranInfoList != NULL) {
 		LegoTranInfoListCursor cursor(m_tranInfoList);
@@ -1317,7 +1317,7 @@ void LegoAnimationManager::FUN_10061010(MxBool p_und)
 				MxBool flags2 = (MxBool) (*flagsPtr & LegoTranInfo::c_bit2);
 
 				// LINE: LEGO1 0x100610e6
-				if (tranInfo->m_unk0x14 && tranInfo->m_location != -1 && p_und) {
+				if (tranInfo->m_hasUserActor && tranInfo->m_location != -1 && p_und) {
 					if (tranInfo->m_presenter->GetPresenter() &&
 						tranInfo->m_presenter->GetPresenter()->GetAnimation() &&
 						tranInfo->m_presenter->GetPresenter()->GetAnimation()->GetCamAnim()) {
@@ -1326,15 +1326,15 @@ void LegoAnimationManager::FUN_10061010(MxBool p_und)
 							*flagsPtr &= ~LegoTranInfo::c_bit2;
 						}
 
-						tranInfo->m_presenter->FUN_1004b840();
-						tranInfo->m_unk0x14 = FALSE;
+						tranInfo->m_presenter->FinishAction();
+						tranInfo->m_hasUserActor = FALSE;
 					}
 					else {
 						MxTrace("Releasing user from %d\n", tranInfo->m_objectId);
 						// LINE: LEGO1 0x10061137
-						tranInfo->m_presenter->FUN_1004b8c0();
+						tranInfo->m_presenter->RestoreUserActor();
 						animRunning = TRUE;
-						tranInfo->m_unk0x14 = FALSE;
+						tranInfo->m_hasUserActor = FALSE;
 					}
 				}
 				else {
@@ -1345,7 +1345,7 @@ void LegoAnimationManager::FUN_10061010(MxBool p_und)
 					}
 
 					MxTrace("Stopping %d\n", tranInfo->m_objectId);
-					tranInfo->m_presenter->FUN_1004b840();
+					tranInfo->m_presenter->FinishAction();
 				}
 			}
 			else {
@@ -1362,12 +1362,12 @@ void LegoAnimationManager::FUN_10061010(MxBool p_und)
 	}
 
 	m_animRunning = animRunning;
-	m_unk0x404 = Timer()->GetTime();
+	m_lastAnimTime = Timer()->GetTime();
 }
 #endif
 
 // FUNCTION: LEGO1 0x10061530
-void LegoAnimationManager::FUN_10061530()
+void LegoAnimationManager::FlushTransitionInfos()
 {
 	if (m_tranInfoList2 != NULL) {
 		LegoTranInfoListCursor cursor(m_tranInfoList2);
@@ -1383,7 +1383,7 @@ void LegoAnimationManager::FUN_10061530()
 						tranInfo->m_flags &= ~LegoTranInfo::c_bit2;
 					}
 
-					tranInfo->m_presenter->FUN_1004b840();
+					tranInfo->m_presenter->FinishAction();
 					cursor.Detach();
 				}
 			}
@@ -1396,7 +1396,7 @@ void LegoAnimationManager::FUN_10061530()
 
 // FUNCTION: LEGO1 0x100617c0
 // FUNCTION: BETA10 0x1004240b
-MxResult LegoAnimationManager::FUN_100617c0(MxS32 p_location, MxU16& p_unk0x0e, MxU16& p_unk0x10)
+MxResult LegoAnimationManager::GetAnimationRange(MxS32 p_location, MxU16& p_animRangeStart, MxU16& p_animRangeEnd)
 {
 	MxResult result = FAILURE;
 	MxU16 unk0x0e = 0;
@@ -1439,8 +1439,8 @@ MxResult LegoAnimationManager::FUN_100617c0(MxS32 p_location, MxU16& p_unk0x0e, 
 	}
 
 	if (success) {
-		p_unk0x0e = unk0x0e;
-		p_unk0x10 = unk0x10;
+		p_animRangeStart = unk0x0e;
+		p_animRangeEnd = unk0x10;
 		result = SUCCESS;
 	}
 
@@ -1471,7 +1471,7 @@ MxLong LegoAnimationManager::Notify(MxParam& p_param)
 {
 	if (((MxNotificationParam&) p_param).GetSender() == this) {
 		if (((MxNotificationParam&) p_param).GetNotification() == c_notificationEndAnim) {
-			FUN_100605e0(m_unk0x18, TRUE, NULL, TRUE, NULL, FALSE, TRUE, TRUE, TRUE);
+			StartAnimation(m_animIndex, TRUE, NULL, TRUE, NULL, FALSE, TRUE, TRUE, TRUE);
 		}
 	}
 	else if (((MxNotificationParam&) p_param).GetNotification() == c_notificationEndAnim && m_tranInfoList != NULL) {
@@ -1483,8 +1483,8 @@ MxLong LegoAnimationManager::Notify(MxParam& p_param)
 
 		while (cursor.Next(tranInfo)) {
 			if (tranInfo->m_index == index) {
-				if (m_unk0x430 && m_unk0x42c == tranInfo) {
-					FUN_10064b50(-1);
+				if (m_transitionActive && m_transitionInfo == tranInfo) {
+					UpdateCameraTransition(-1);
 				}
 
 				if (tranInfo->m_flags & LegoTranInfo::c_bit2) {
@@ -1492,7 +1492,7 @@ MxLong LegoAnimationManager::Notify(MxParam& p_param)
 				}
 
 				m_animRunning = FALSE;
-				m_unk0x404 = Timer()->GetTime();
+				m_lastAnimTime = Timer()->GetTime();
 
 				found = TRUE;
 				cursor.Detach();
@@ -1513,11 +1513,11 @@ MxLong LegoAnimationManager::Notify(MxParam& p_param)
 			}
 		}
 
-		if (m_unk0x1a && found) {
-			m_unk0x18++;
+		if (m_animSequenceActive && found) {
+			m_animIndex++;
 
-			if (m_animCount <= m_unk0x18) {
-				m_unk0x1a = FALSE;
+			if (m_animCount <= m_animIndex) {
+				m_animSequenceActive = FALSE;
 			}
 			else {
 				LegoEndAnimNotificationParam param(c_notificationEndAnim, this, 0);
@@ -1533,9 +1533,9 @@ MxLong LegoAnimationManager::Notify(MxParam& p_param)
 // FUNCTION: BETA10 0x1004293c
 MxResult LegoAnimationManager::Tickle()
 {
-	FUN_10061530();
+	FlushTransitionInfos();
 
-	if (!m_unk0x402) {
+	if (!m_animationsActive) {
 		return SUCCESS;
 	}
 
@@ -1560,12 +1560,12 @@ MxResult LegoAnimationManager::Tickle()
 
 				CharacterManager()->ReleaseActor(roi);
 
-				if (m_extras[i].m_unk0x14) {
-					m_extras[i].m_unk0x14 = FALSE;
+				if (m_extras[i].m_hasVehicle) {
+					m_extras[i].m_hasVehicle = FALSE;
 
 					MxS32 vehicleId = g_characters[m_extras[i].m_characterId].m_vehicleId;
 					if (vehicleId >= 0) {
-						g_vehicles[vehicleId].m_unk0x05 = FALSE;
+						g_vehicles[vehicleId].m_inUse = FALSE;
 
 						LegoROI* roi = Lego()->FindROI(g_vehicles[vehicleId].m_name);
 						if (roi != NULL) {
@@ -1576,10 +1576,10 @@ MxResult LegoAnimationManager::Tickle()
 
 				m_extras[i].roi = NULL;
 				g_characters[m_extras[i].m_characterId].m_inExtras = FALSE;
-				g_characters[m_extras[i].m_characterId].m_unk0x07 = FALSE;
+				g_characters[m_extras[i].m_characterId].m_available = FALSE;
 				m_extras[i].m_characterId = -1;
 				m_extras[i].m_unk0x0d = FALSE;
-				m_unk0x414--;
+				m_extraCount--;
 			}
 		}
 
@@ -1589,9 +1589,10 @@ MxResult LegoAnimationManager::Tickle()
 	MxLong time = Timer()->GetTime();
 	float speed = actor->GetWorldSpeed();
 
-	FUN_10064b50(time);
+	UpdateCameraTransition(time);
 
-	if (!m_animRunning && time - m_unk0x404 > 10000 && speed < g_unk0x100f74b0[0][0] && speed > g_unk0x100f74b0[5][0]) {
+	if (!m_animRunning && time - m_lastAnimTime > 10000 && speed < g_speedDistanceTable[0][0] &&
+		speed > g_speedDistanceTable[5][0]) {
 		LegoPathBoundary* boundary = actor->GetBoundary();
 
 		Mx3DPointFloat position(roi->GetWorldPosition());
@@ -1601,21 +1602,23 @@ MxResult LegoAnimationManager::Tickle()
 		MxU8 actorId = GameState()->GetActorId();
 
 		if (actorId <= LegoActor::e_laura) {
-			unk0x0c = g_unk0x100d8b28[actorId];
+			unk0x0c = g_actorMasks[actorId];
 		}
 
 		for (MxS32 i = 0; i < (MxS32) sizeOfArray(m_extras); i++) {
 			LegoROI* roi = m_extras[i].roi;
 
 			if (roi != NULL) {
-				MxU16 result = FUN_10062110(roi, direction, position, boundary, speed, unk0x0c, m_extras[i].m_unk0x14);
+				MxU16 result =
+					FindBestAnimation(roi, direction, position, boundary, speed, unk0x0c, m_extras[i].m_hasVehicle);
 
 				if (result) {
 					MxMatrix mat;
 					mat = roi->GetLocal2World();
 
-					if (FUN_100605e0(result & USHRT_MAX, FALSE, &mat, TRUE, roi, FALSE, TRUE, TRUE, TRUE) == SUCCESS) {
-						m_unk0x404 = time;
+					if (StartAnimation(result & USHRT_MAX, FALSE, &mat, TRUE, roi, FALSE, TRUE, TRUE, TRUE) ==
+						SUCCESS) {
+						m_lastAnimTime = time;
 						return SUCCESS;
 					}
 				}
@@ -1623,31 +1626,31 @@ MxResult LegoAnimationManager::Tickle()
 		}
 	}
 
-	if (time - m_unk0x40c > 1000) {
-		FUN_10063d10();
-		m_unk0x40c = time;
+	if (time - m_lastExtraUpdateTime > 1000) {
+		UpdateExtras();
+		m_lastExtraUpdateTime = time;
 	}
 
-	if (time - m_unk0x408 < m_unk0x410) {
+	if (time - m_lastExtraSpawnTime < m_extraSpawnInterval) {
 		return SUCCESS;
 	}
 
-	m_unk0x410 = (rand() * 10000 / RAND_MAX) + 5000;
-	m_unk0x408 = time;
+	m_extraSpawnInterval = (rand() * 10000 / RAND_MAX) + 5000;
+	m_lastExtraSpawnTime = time;
 
-	if (time - m_unk0x404 > 10000) {
+	if (time - m_lastAnimTime > 10000) {
 		AddExtra(-1, FALSE);
 	}
 
 	double elapsedSeconds = VideoManager()->GetElapsedSeconds();
 
 	if (elapsedSeconds < 1.0 && elapsedSeconds > 0.01) {
-		g_unk0x100f7500 = (g_unk0x100f7500 * 2.0 + elapsedSeconds) / 3.0;
+		g_averageFrameTime = (g_averageFrameTime * 2.0 + elapsedSeconds) / 3.0;
 
 		if (elapsedSeconds > 0.2 && m_numAllowedExtras > 2) {
 			m_numAllowedExtras--;
 		}
-		else if (g_unk0x100f7500 < 0.16 && m_numAllowedExtras < m_maxAllowedExtras) {
+		else if (g_averageFrameTime < 0.16 && m_numAllowedExtras < m_maxAllowedExtras) {
 			m_numAllowedExtras++;
 		}
 	}
@@ -1657,14 +1660,14 @@ MxResult LegoAnimationManager::Tickle()
 
 // FUNCTION: LEGO1 0x10062110
 // FUNCTION: BETA10 0x10042f41
-MxU16 LegoAnimationManager::FUN_10062110(
+MxU16 LegoAnimationManager::FindBestAnimation(
 	LegoROI* p_roi,
 	Vector3& p_direction,
 	Vector3& p_position,
 	LegoPathBoundary* p_boundary,
 	float p_speed,
-	MxU8 p_unk0x0c,
-	MxBool p_unk0x14
+	MxU8 p_actorMask,
+	MxBool p_hasVehicle
 )
 {
 	LegoPathActor* actor = (LegoPathActor*) p_roi->GetEntity();
@@ -1680,10 +1683,10 @@ MxU16 LegoAnimationManager::FUN_10062110(
 				float len = position.LenSquared();
 				float min, max;
 
-				for (MxU32 i = 0; i < sizeOfArray(g_unk0x100f74b0); i++) {
-					if (g_unk0x100f74b0[i][0] < p_speed) {
-						max = g_unk0x100f74b0[i][1];
-						min = g_unk0x100f74b0[i][2];
+				for (MxU32 i = 0; i < sizeOfArray(g_speedDistanceTable); i++) {
+					if (g_speedDistanceTable[i][0] < p_speed) {
+						max = g_speedDistanceTable[i][1];
+						min = g_speedDistanceTable[i][2];
 						break;
 					}
 				}
@@ -1691,33 +1694,33 @@ MxU16 LegoAnimationManager::FUN_10062110(
 				if (len < max && len > min) {
 					MxS8 index = GetCharacterIndex(p_roi->GetName());
 
-					for (MxU16 i = m_unk0x0e; i <= m_unk0x10; i++) {
-						if (m_anims[i].m_characterIndex == index && m_anims[i].m_unk0x0c & p_unk0x0c &&
-							m_anims[i].m_unk0x29) {
+					for (MxU16 i = m_animRangeStart; i <= m_animRangeEnd; i++) {
+						if (m_anims[i].m_characterIndex == index && m_anims[i].m_actorMask & p_actorMask &&
+							m_anims[i].m_enabled) {
 							MxS32 vehicleId = g_characters[index].m_vehicleId;
 							if (vehicleId >= 0) {
 								MxBool found = FALSE;
 
-								for (MxS32 j = 0; j < (MxS32) sizeOfArray(m_anims[i].m_unk0x2a); j++) {
-									if (m_anims[i].m_unk0x2a[j] == vehicleId) {
+								for (MxS32 j = 0; j < (MxS32) sizeOfArray(m_anims[i].m_vehicleIds); j++) {
+									if (m_anims[i].m_vehicleIds[j] == vehicleId) {
 										found = TRUE;
 										break;
 									}
 								}
 
-								if (p_unk0x14 != found) {
+								if (p_hasVehicle != found) {
 									continue;
 								}
 							}
 
 							MxU16 result = i;
-							MxU16 unk0x22 = m_anims[i].m_unk0x22;
+							MxU16 unk0x22 = m_anims[i].m_playCount;
 
-							for (i = i + 1; i <= m_unk0x10; i++) {
-								if (m_anims[i].m_characterIndex == index && m_anims[i].m_unk0x0c & p_unk0x0c &&
-									m_anims[i].m_unk0x29 && m_anims[i].m_unk0x22 < unk0x22) {
+							for (i = i + 1; i <= m_animRangeEnd; i++) {
+								if (m_anims[i].m_characterIndex == index && m_anims[i].m_actorMask & p_actorMask &&
+									m_anims[i].m_enabled && m_anims[i].m_playCount < unk0x22) {
 									result = i;
-									unk0x22 = m_anims[i].m_unk0x22;
+									unk0x22 = m_anims[i].m_playCount;
 								}
 							}
 
@@ -1749,7 +1752,7 @@ MxS8 LegoAnimationManager::GetCharacterIndex(const char* p_name)
 
 // FUNCTION: LEGO1 0x100623a0
 // FUNCTION: BETA10 0x10043342
-MxBool LegoAnimationManager::FUN_100623a0(AnimInfo& p_info)
+MxBool LegoAnimationManager::HasOverlappingActor(AnimInfo& p_info)
 {
 	LegoWorld* world = CurrentWorld();
 
@@ -1757,8 +1760,8 @@ MxBool LegoAnimationManager::FUN_100623a0(AnimInfo& p_info)
 		LegoEntityList* entityList = world->GetEntityList();
 
 		if (entityList != NULL) {
-			Mx3DPointFloat position(p_info.m_unk0x10[0], p_info.m_unk0x10[1], p_info.m_unk0x10[2]);
-			float und = p_info.m_unk0x10[3];
+			Mx3DPointFloat position(p_info.m_bounds[0], p_info.m_bounds[1], p_info.m_bounds[2]);
+			float und = p_info.m_bounds[3];
 
 			LegoEntityListCursor cursor(entityList);
 			LegoEntity* entity;
@@ -1768,7 +1771,7 @@ MxBool LegoAnimationManager::FUN_100623a0(AnimInfo& p_info)
 				if (entity != actor && entity->IsA("LegoPathActor")) {
 					LegoROI* roi = entity->GetROI();
 
-					if (roi->GetVisibility() && FUN_10062650(position, und, roi)) {
+					if (roi->GetVisibility() && IsROIInRange(position, und, roi)) {
 						if (!ModelExists(p_info, roi->GetName())) {
 							return TRUE;
 						}
@@ -1801,7 +1804,7 @@ MxBool LegoAnimationManager::ModelExists(AnimInfo& p_info, const char* p_name)
 
 // FUNCTION: LEGO1 0x10062580
 // FUNCTION: BETA10 0x10043552
-void LegoAnimationManager::FUN_10062580(AnimInfo& p_info)
+void LegoAnimationManager::ReleaseModels(AnimInfo& p_info)
 {
 	ModelInfo* models = p_info.models;
 	MxU8 modelCount = p_info.m_modelCount;
@@ -1820,11 +1823,11 @@ void LegoAnimationManager::FUN_10062580(AnimInfo& p_info)
 					for (MxS32 i = 0; i < (MxS32) sizeOfArray(m_extras); i++) {
 						if (m_extras[i].roi == actor->GetROI()) {
 							MxS32 characterId = m_extras[i].m_characterId;
-							g_characters[characterId].m_unk0x07 = TRUE;
+							g_characters[characterId].m_available = TRUE;
 							MxS32 vehicleId = g_characters[characterId].m_vehicleId;
 
 							if (vehicleId >= 0) {
-								g_vehicles[vehicleId].m_unk0x05 = FALSE;
+								g_vehicles[vehicleId].m_inUse = FALSE;
 							}
 							break;
 						}
@@ -1837,7 +1840,7 @@ void LegoAnimationManager::FUN_10062580(AnimInfo& p_info)
 
 // FUNCTION: LEGO1 0x10062650
 // FUNCTION: BETA10 0x100436e2
-MxBool LegoAnimationManager::FUN_10062650(Mx3DPointFloat& p_position, float p_und, LegoROI* p_roi)
+MxBool LegoAnimationManager::IsROIInRange(Mx3DPointFloat& p_position, float p_und, LegoROI* p_roi)
 {
 	if (p_roi != NULL) {
 		Mx3DPointFloat position(p_position);
@@ -1859,16 +1862,16 @@ MxBool LegoAnimationManager::FUN_10062650(Mx3DPointFloat& p_position, float p_un
 
 // FUNCTION: LEGO1 0x10062710
 // FUNCTION: BETA10 0x10043787
-MxBool LegoAnimationManager::FUN_10062710(AnimInfo& p_info)
+MxBool LegoAnimationManager::IsAnimationUnavailable(AnimInfo& p_info)
 {
 	MxU8 und = 0;
 	MxU8 actorId = GameState()->GetActorId();
 
 	if (actorId <= LegoActor::e_laura) {
-		und = g_unk0x100d8b28[actorId];
+		und = g_actorMasks[actorId];
 	}
 
-	if (!(und & p_info.m_unk0x0c)) {
+	if (!(und & p_info.m_actorMask)) {
 		return TRUE;
 	}
 
@@ -1881,17 +1884,17 @@ MxBool LegoAnimationManager::FUN_10062710(AnimInfo& p_info)
 
 // FUNCTION: LEGO1 0x10062770
 // FUNCTION: BETA10 0x1004381a
-void LegoAnimationManager::FUN_10062770()
+void LegoAnimationManager::LoadTransitionSounds()
 {
-	if (!m_unk0x38) {
+	if (!m_soundsReady) {
 		LegoWorld* world = CurrentWorld();
 
 		if (world != NULL) {
-			m_unk0x28[1] = (MxPresenter*) world->Find("MxSoundPresenter", "TransitionSound1");
-			m_unk0x28[0] = (MxPresenter*) world->Find("MxSoundPresenter", "TransitionSound2");
-			m_unk0x30[1] = 200;
-			m_unk0x30[0] = 750;
-			m_unk0x38 = TRUE;
+			m_soundPresenters[1] = (MxPresenter*) world->Find("MxSoundPresenter", "TransitionSound1");
+			m_soundPresenters[0] = (MxPresenter*) world->Find("MxSoundPresenter", "TransitionSound2");
+			m_soundDelays[1] = 200;
+			m_soundDelays[0] = 750;
+			m_soundsReady = TRUE;
 		}
 	}
 }
@@ -1914,10 +1917,10 @@ void LegoAnimationManager::PurgeExtra(MxBool p_und)
 				MxBool maOrPa = prefix == TWOCC('m', 'a') || prefix == TWOCC('p', 'a');
 
 				if ((p_und && !maOrPa) ||
-					(g_characters[m_extras[i].m_characterId].m_unk0x10 >= 0 && time - m_extras[i].m_unk0x08 > und &&
+					(g_characters[m_extras[i].m_characterId].m_unk0x10 >= 0 && time - m_extras[i].m_spawnTime > und &&
 					 CharacterManager()->GetRefCount(roi) == 1 &&
 					 !viewManager->IsBoundingBoxInFrustum(roi->GetWorldBoundingBox()))) {
-					m_unk0x414--;
+					m_extraCount--;
 
 					LegoPathActor* actor = CharacterManager()->GetExtraActor(roi->GetName());
 					if (actor != NULL && actor->GetController() != NULL) {
@@ -1927,12 +1930,12 @@ void LegoAnimationManager::PurgeExtra(MxBool p_und)
 
 					CharacterManager()->ReleaseActor(roi);
 
-					if (m_extras[i].m_unk0x14) {
-						m_extras[i].m_unk0x14 = FALSE;
+					if (m_extras[i].m_hasVehicle) {
+						m_extras[i].m_hasVehicle = FALSE;
 
 						MxS32 vehicleId = g_characters[m_extras[i].m_characterId].m_vehicleId;
 						if (vehicleId >= 0) {
-							g_vehicles[vehicleId].m_unk0x05 = FALSE;
+							g_vehicles[vehicleId].m_inUse = FALSE;
 
 							LegoROI* roi = Lego()->FindROI(g_vehicles[vehicleId].m_name);
 							if (roi != NULL) {
@@ -1943,7 +1946,7 @@ void LegoAnimationManager::PurgeExtra(MxBool p_und)
 
 					m_extras[i].roi = NULL;
 					g_characters[m_extras[i].m_characterId].m_inExtras = FALSE;
-					g_characters[m_extras[i].m_characterId].m_unk0x07 = FALSE;
+					g_characters[m_extras[i].m_characterId].m_available = FALSE;
 					m_extras[i].m_characterId = -1;
 				}
 			}
@@ -1957,7 +1960,7 @@ void LegoAnimationManager::AddExtra(MxS32 p_location, MxBool p_und)
 {
 	LegoLocation::Boundary* boundary = NULL;
 
-	if (p_und || (!m_animRunning && m_unk0x400)) {
+	if (p_und || (!m_animRunning && m_extrasEnabled)) {
 		LegoWorld* world = CurrentWorld();
 
 		if (world != NULL) {
@@ -1991,7 +1994,7 @@ void LegoAnimationManager::AddExtra(MxS32 p_location, MxBool p_und)
 					if (p_location < 0) {
 						boundary = new LegoLocation::Boundary;
 
-						if (!FUN_10064120(boundary, pathWalkingMode == 2, bool2)) {
+						if (!FindHiddenEdgePair(boundary, pathWalkingMode == 2, bool2)) {
 							delete boundary;
 							boundary = NULL;
 						}
@@ -2000,10 +2003,11 @@ void LegoAnimationManager::AddExtra(MxS32 p_location, MxBool p_und)
 						LegoLocation* location = LegoNavController::GetLocation(p_location);
 
 						if (location != NULL) {
-							if (location->m_boundaryA.m_unk0x10 || FUN_10063fb0(location->m_boundaryA, world)) {
+							if (location->m_boundaryA.m_unk0x10 ||
+								IsLocationOutsideView(location->m_boundaryA, world)) {
 								boundary = &location->m_boundaryA;
 							}
-							else if (location->m_boundaryB.m_unk0x10 || FUN_10063fb0(location->m_boundaryB, world)) {
+							else if (location->m_boundaryB.m_unk0x10 || IsLocationOutsideView(location->m_boundaryB, world)) {
 								boundary = &location->m_boundaryB;
 							}
 						}
@@ -2031,8 +2035,8 @@ void LegoAnimationManager::AddExtra(MxS32 p_location, MxBool p_und)
 								}
 
 							tryNextCharacter:
-								if (g_characters[m_lastExtraCharacterId].m_unk0x09 &&
-									g_characters[m_lastExtraCharacterId].m_unk0x08 &&
+								if (g_characters[m_lastExtraCharacterId].m_canBeExtra &&
+									g_characters[m_lastExtraCharacterId].m_enabled &&
 									!g_characters[m_lastExtraCharacterId].m_inExtras &&
 									g_characters[m_lastExtraCharacterId].m_active == active) {
 									if (!CharacterManager()->Exists(g_characters[m_lastExtraCharacterId].m_name)) {
@@ -2072,25 +2076,26 @@ void LegoAnimationManager::AddExtra(MxS32 p_location, MxBool p_und)
 											) == SUCCESS) {
 											MxS32 vehicleId = g_characters[m_lastExtraCharacterId].m_vehicleId;
 											if (vehicleId >= 0) {
-												g_vehicles[vehicleId].m_unk0x04 =
-													rand() % 100 < g_characters[m_lastExtraCharacterId].m_unk0x15;
+												g_vehicles[vehicleId].m_available =
+													rand() % 100 <
+													g_characters[m_lastExtraCharacterId].m_vehicleProbability;
 											}
 
-											if (FUN_10063b90(
+											if (CreateExtraActorAnimation(
 													world,
 													actor,
 													CharacterManager()->GetMood(m_extras[i].roi),
 													m_lastExtraCharacterId
 												)) {
-												m_extras[i].m_unk0x14 = TRUE;
-												g_vehicles[vehicleId].m_unk0x05 = TRUE;
+												m_extras[i].m_hasVehicle = TRUE;
+												g_vehicles[vehicleId].m_inUse = TRUE;
 											}
 											else {
-												m_extras[i].m_unk0x14 = FALSE;
+												m_extras[i].m_hasVehicle = FALSE;
 											}
 
 											float speed;
-											if (m_extras[i].m_unk0x14) {
+											if (m_extras[i].m_hasVehicle) {
 												speed = ((float) (rand() * 1.5) / RAND_MAX) + 0.9;
 											}
 											else {
@@ -2101,10 +2106,10 @@ void LegoAnimationManager::AddExtra(MxS32 p_location, MxBool p_und)
 
 											m_extras[i].m_characterId = m_lastExtraCharacterId;
 											g_characters[m_lastExtraCharacterId].m_inExtras = TRUE;
-											m_extras[i].m_unk0x08 = Timer()->GetTime();
+											m_extras[i].m_spawnTime = Timer()->GetTime();
 											m_extras[i].m_speed = -1;
 											m_extras[i].m_unk0x0d = FALSE;
-											m_unk0x414++;
+											m_extraCount++;
 											return;
 										}
 										else {
@@ -2137,11 +2142,11 @@ void LegoAnimationManager::AddExtra(MxS32 p_location, MxBool p_und)
 
 // FUNCTION: LEGO1 0x10062e20
 // FUNCTION: BETA10 0x100444cb
-MxBool LegoAnimationManager::FUN_10062e20(LegoROI* p_roi, LegoAnimPresenter* p_presenter)
+MxBool LegoAnimationManager::SpawnExtraActor(LegoROI* p_roi, LegoAnimPresenter* p_presenter)
 {
 	LegoWorld* world = CurrentWorld();
 
-	if (world == NULL || m_suspended || !m_unk0x400) {
+	if (world == NULL || m_suspended || !m_extrasEnabled) {
 		return FALSE;
 	}
 
@@ -2190,14 +2195,14 @@ MxBool LegoAnimationManager::FUN_10062e20(LegoROI* p_roi, LegoAnimPresenter* p_p
 			}
 		}
 
-		if (g_characters[characterId].m_unk0x07) {
-			m_unk0x414--;
+		if (g_characters[characterId].m_available) {
+			m_extraCount--;
 
 			if (actor->GetBoundary() == NULL) {
-				g_characters[characterId].m_unk0x07 = FALSE;
+				g_characters[characterId].m_available = FALSE;
 
-				if (g_characters[characterId].m_unk0x0c < 0) {
-					g_characters[characterId].m_unk0x0c = 0;
+				if (g_characters[characterId].m_speedUpdateDelay < 0) {
+					g_characters[characterId].m_speedUpdateDelay = 0;
 				}
 
 				if (g_characters[characterId].m_unk0x10 < 0) {
@@ -2205,7 +2210,7 @@ MxBool LegoAnimationManager::FUN_10062e20(LegoROI* p_roi, LegoAnimPresenter* p_p
 				}
 
 				m_extras[i].roi = NULL;
-				g_characters[characterId].m_unk0x07 = FALSE;
+				g_characters[characterId].m_available = FALSE;
 				g_characters[characterId].m_inExtras = FALSE;
 				return FALSE;
 			}
@@ -2222,8 +2227,8 @@ MxBool LegoAnimationManager::FUN_10062e20(LegoROI* p_roi, LegoAnimPresenter* p_p
 			return FALSE;
 		}
 
-		MxBool local24 = inExtras && g_characters[characterId].m_unk0x07 &&
-						 (g_characters[characterId].m_unk0x0c < 0 || g_characters[characterId].m_unk0x10 < 0);
+		MxBool local24 = inExtras && g_characters[characterId].m_available &&
+						 (g_characters[characterId].m_speedUpdateDelay < 0 || g_characters[characterId].m_unk0x10 < 0);
 
 		MxResult result = 1; // Not a valid MxResult value
 
@@ -2257,21 +2262,21 @@ MxBool LegoAnimationManager::FUN_10062e20(LegoROI* p_roi, LegoAnimPresenter* p_p
 				actor->ClearMaps();
 			}
 
-			if (FUN_10063b90(world, actor, CharacterManager()->GetMood(p_roi), characterId)) {
-				m_extras[i].m_unk0x14 = TRUE;
+			if (CreateExtraActorAnimation(world, actor, CharacterManager()->GetMood(p_roi), characterId)) {
+				m_extras[i].m_hasVehicle = TRUE;
 			}
 			else {
-				m_extras[i].m_unk0x14 = FALSE;
+				m_extras[i].m_hasVehicle = FALSE;
 			}
 
 			result = world->PlaceActor(actor, p_presenter, position, direction);
 		}
 
-		if (result != SUCCESS && g_characters[characterId].m_unk0x07) {
+		if (result != SUCCESS && g_characters[characterId].m_available) {
 			result = world->PlaceActor(actor);
 		}
 
-		g_characters[characterId].m_unk0x07 = FALSE;
+		g_characters[characterId].m_available = FALSE;
 
 		if (result != SUCCESS) {
 			m_extras[i].roi = NULL;
@@ -2279,12 +2284,12 @@ MxBool LegoAnimationManager::FUN_10062e20(LegoROI* p_roi, LegoAnimPresenter* p_p
 		}
 		else {
 			m_extras[i].m_characterId = characterId;
-			m_extras[i].m_unk0x08 = Timer()->GetTime();
-			m_extras[i].m_unk0x0c = TRUE;
+			m_extras[i].m_spawnTime = Timer()->GetTime();
+			m_extras[i].m_active = TRUE;
 			m_extras[i].m_unk0x0d = FALSE;
 			g_characters[characterId].m_inExtras = TRUE;
 			actor->SetWorldSpeed(0.0f);
-			m_unk0x414++;
+			m_extraCount++;
 			return TRUE;
 		}
 	}
@@ -2294,7 +2299,7 @@ MxBool LegoAnimationManager::FUN_10062e20(LegoROI* p_roi, LegoAnimPresenter* p_p
 
 // FUNCTION: LEGO1 0x10063270
 // FUNCTION: BETA10 0x10044b9a
-void LegoAnimationManager::FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* p_presenter)
+void LegoAnimationManager::ProcessExtraROIs(LegoROIList* p_list, LegoAnimPresenter* p_presenter)
 {
 	if (p_list != NULL) {
 		LegoWorld* world = CurrentWorld();
@@ -2305,11 +2310,11 @@ void LegoAnimationManager::FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* 
 			roi = Lego()->FindROI(g_vehicles[i].m_name);
 
 			if (roi != NULL) {
-				if (!g_vehicles[i].m_unk0x05 && roi->GetVisibility()) {
-					g_vehicles[i].m_unk0x04 = TRUE;
+				if (!g_vehicles[i].m_inUse && roi->GetVisibility()) {
+					g_vehicles[i].m_available = TRUE;
 				}
 				else {
-					g_vehicles[i].m_unk0x04 = FALSE;
+					g_vehicles[i].m_available = FALSE;
 				}
 			}
 		}
@@ -2317,9 +2322,9 @@ void LegoAnimationManager::FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* 
 		LegoROIListCursor cursor(p_list);
 
 		while (cursor.Next(roi)) {
-			if (roi->GetVisibility() && FUN_10062e20(roi, p_presenter)) {
+			if (roi->GetVisibility() && SpawnExtraActor(roi, p_presenter)) {
 				cursor.Detach();
-				FUN_10063950(roi);
+				ReleaseActorROI(roi);
 			}
 			else {
 				LegoExtraActor* actor = CharacterManager()->GetExtraActor(roi->GetName());
@@ -2332,12 +2337,12 @@ void LegoAnimationManager::FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* 
 								actor->SetController(NULL);
 							}
 
-							if (m_extras[i].m_unk0x14) {
-								m_extras[i].m_unk0x14 = FALSE;
+							if (m_extras[i].m_hasVehicle) {
+								m_extras[i].m_hasVehicle = FALSE;
 
 								MxS32 vehicleId = g_characters[m_extras[i].m_characterId].m_vehicleId;
 								if (vehicleId >= 0) {
-									g_vehicles[vehicleId].m_unk0x05 = FALSE;
+									g_vehicles[vehicleId].m_inUse = FALSE;
 
 									LegoROI* roi = Lego()->FindROI(g_vehicles[vehicleId].m_name);
 									if (roi != NULL) {
@@ -2348,10 +2353,10 @@ void LegoAnimationManager::FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* 
 
 							m_extras[i].roi = NULL;
 							g_characters[m_extras[i].m_characterId].m_inExtras = FALSE;
-							g_characters[m_extras[i].m_characterId].m_unk0x07 = FALSE;
+							g_characters[m_extras[i].m_characterId].m_available = FALSE;
 							m_extras[i].m_characterId = -1;
 							m_extras[i].m_unk0x0d = FALSE;
-							m_unk0x414--;
+							m_extraCount--;
 							break;
 						}
 					}
@@ -2359,10 +2364,10 @@ void LegoAnimationManager::FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* 
 			}
 		}
 
-		FUN_10063e40(p_presenter);
+		ReleaseUnusedActorROIs(p_presenter);
 
 		for (i = 0; i < sizeOfArray(g_vehicles); i++) {
-			if (!g_vehicles[i].m_unk0x05) {
+			if (!g_vehicles[i].m_inUse) {
 				roi = Lego()->FindROI(g_vehicles[i].m_name);
 
 				if (roi != NULL) {
@@ -2374,9 +2379,9 @@ void LegoAnimationManager::FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* 
 }
 
 // FUNCTION: LEGO1 0x10063780
-void LegoAnimationManager::FUN_10063780(LegoROIList* p_list)
+void LegoAnimationManager::CollectActorROIs(LegoROIList* p_list)
 {
-	if (p_list != NULL && m_unk0x424 != NULL) {
+	if (p_list != NULL && m_roiList != NULL) {
 		LegoROIListCursor cursor(p_list);
 		LegoROI* roi;
 
@@ -2384,7 +2389,7 @@ void LegoAnimationManager::FUN_10063780(LegoROIList* p_list)
 			const char* name = roi->GetName();
 
 			if (CharacterManager()->IsActor(name)) {
-				m_unk0x424->Append(roi);
+				m_roiList->Append(roi);
 				cursor.Detach();
 			}
 		}
@@ -2392,10 +2397,10 @@ void LegoAnimationManager::FUN_10063780(LegoROIList* p_list)
 }
 
 // FUNCTION: LEGO1 0x10063950
-void LegoAnimationManager::FUN_10063950(LegoROI* p_roi)
+void LegoAnimationManager::ReleaseActorROI(LegoROI* p_roi)
 {
-	if (m_unk0x424 != NULL) {
-		LegoROIListCursor cursor(m_unk0x424);
+	if (m_roiList != NULL) {
+		LegoROIListCursor cursor(m_roiList);
 
 		if (cursor.Find(p_roi)) {
 			CharacterManager()->ReleaseActor(p_roi);
@@ -2405,9 +2410,9 @@ void LegoAnimationManager::FUN_10063950(LegoROI* p_roi)
 }
 
 // FUNCTION: LEGO1 0x10063aa0
-void LegoAnimationManager::FUN_10063aa0()
+void LegoAnimationManager::ReleaseAllActorROIs()
 {
-	LegoROIListCursor cursor(m_unk0x424);
+	LegoROIListCursor cursor(m_roiList);
 	LegoROI* roi;
 
 	while (cursor.Next(roi)) {
@@ -2417,23 +2422,28 @@ void LegoAnimationManager::FUN_10063aa0()
 
 // FUNCTION: LEGO1 0x10063b90
 // FUNCTION: BETA10 0x10044d46
-MxBool LegoAnimationManager::FUN_10063b90(LegoWorld* p_world, LegoExtraActor* p_actor, MxU8 p_mood, MxU32 p_characterId)
+MxBool LegoAnimationManager::CreateExtraActorAnimation(
+	LegoWorld* p_world,
+	LegoExtraActor* p_actor,
+	MxU8 p_mood,
+	MxU32 p_characterId
+)
 {
-	const char** cycles = g_cycles[g_characters[p_characterId].m_unk0x16];
+	const char** cycles = g_cycles[g_characters[p_characterId].m_cycleIndex];
 	assert(cycles);
 	const char* vehicleWC;
 	LegoLocomotionAnimPresenter* presenter;
 
-	if (g_characters[p_characterId].m_vehicleId >= 0 && g_vehicles[g_characters[p_characterId].m_vehicleId].m_unk0x04 &&
-		(vehicleWC = cycles[10]) != NULL) {
+	if (g_characters[p_characterId].m_vehicleId >= 0 &&
+		g_vehicles[g_characters[p_characterId].m_vehicleId].m_available && (vehicleWC = cycles[10]) != NULL) {
 		presenter = (LegoLocomotionAnimPresenter*) p_world->Find("LegoAnimPresenter", vehicleWC);
 
 		if (presenter != NULL) {
 			presenter->CreateROIAndBuildMap(p_actor, 1.7f);
 		}
 
-		g_vehicles[g_characters[p_characterId].m_vehicleId].m_unk0x04 = FALSE;
-		g_vehicles[g_characters[p_characterId].m_vehicleId].m_unk0x05 = TRUE;
+		g_vehicles[g_characters[p_characterId].m_vehicleId].m_available = FALSE;
+		g_vehicles[g_characters[p_characterId].m_vehicleId].m_inUse = TRUE;
 		return TRUE;
 	}
 	else {
@@ -2478,7 +2488,7 @@ MxBool LegoAnimationManager::FUN_10063b90(LegoWorld* p_world, LegoExtraActor* p_
 
 // FUNCTION: LEGO1 0x10063d10
 // FUNCTION: BETA10 0x10045034
-void LegoAnimationManager::FUN_10063d10()
+void LegoAnimationManager::UpdateExtras()
 {
 	LegoWorld* world = CurrentWorld();
 
@@ -2489,10 +2499,10 @@ void LegoAnimationManager::FUN_10063d10()
 			LegoROI* roi = m_extras[i].roi;
 
 			if (roi != NULL) {
-				if (m_extras[i].m_unk0x0c && g_characters[m_extras[i].m_characterId].m_unk0x0c >= 0 &&
-					g_characters[m_extras[i].m_characterId].m_unk0x0c < time - m_extras[i].m_unk0x08) {
+				if (m_extras[i].m_active && g_characters[m_extras[i].m_characterId].m_speedUpdateDelay >= 0 &&
+					g_characters[m_extras[i].m_characterId].m_speedUpdateDelay < time - m_extras[i].m_spawnTime) {
 
-					m_extras[i].m_unk0x0c = FALSE;
+					m_extras[i].m_active = FALSE;
 
 					const char* name = roi->GetName();
 					LegoExtraActor* actor = CharacterManager()->GetExtraActor(name);
@@ -2500,7 +2510,7 @@ void LegoAnimationManager::FUN_10063d10()
 						float speed = m_extras[i].m_speed;
 
 						if (speed < 0.0f) {
-							if (m_extras[i].m_unk0x14) {
+							if (m_extras[i].m_hasVehicle) {
 								speed = ((float) (rand() * 1.5) / RAND_MAX) + 0.9;
 							}
 							else {
@@ -2523,14 +2533,14 @@ void LegoAnimationManager::FUN_10063d10()
 }
 
 // FUNCTION: LEGO1 0x10063e40
-void LegoAnimationManager::FUN_10063e40(LegoAnimPresenter* p_presenter)
+void LegoAnimationManager::ReleaseUnusedActorROIs(LegoAnimPresenter* p_presenter)
 {
-	if (m_unk0x424 != NULL) {
-		LegoROIListCursor cursor(m_unk0x424);
+	if (m_roiList != NULL) {
+		LegoROIListCursor cursor(m_roiList);
 		LegoROI* roi;
 
 		while (cursor.Next(roi)) {
-			if (!FUN_10062e20(roi, p_presenter)) {
+			if (!SpawnExtraActor(roi, p_presenter)) {
 				CharacterManager()->ReleaseActor(roi);
 			}
 
@@ -2541,7 +2551,7 @@ void LegoAnimationManager::FUN_10063e40(LegoAnimPresenter* p_presenter)
 
 // FUNCTION: LEGO1 0x10063fb0
 // FUNCTION: BETA10 0x100452a7
-MxBool LegoAnimationManager::FUN_10063fb0(LegoLocation::Boundary& p_hl, LegoWorld* p_world)
+MxBool LegoAnimationManager::IsLocationOutsideView(LegoLocation::Boundary& p_hl, LegoWorld* p_world)
 {
 	if (p_hl.m_name != NULL) {
 		Mx3DPointFloat vec;
@@ -2551,7 +2561,7 @@ MxBool LegoAnimationManager::FUN_10063fb0(LegoLocation::Boundary& p_hl, LegoWorl
 
 		LegoOrientedEdge* pSrcE = (LegoOrientedEdge*) boundary->GetEdges()[p_hl.src];
 		assert(pSrcE);
-		return FUN_10064010(boundary, pSrcE, p_hl.m_srcScale);
+		return IsEdgePointOutsideView(boundary, pSrcE, p_hl.m_srcScale);
 	}
 
 	return FALSE;
@@ -2559,7 +2569,11 @@ MxBool LegoAnimationManager::FUN_10063fb0(LegoLocation::Boundary& p_hl, LegoWorl
 
 // FUNCTION: LEGO1 0x10064010
 // FUNCTION: BETA10 0x100453a5
-MxBool LegoAnimationManager::FUN_10064010(LegoPathBoundary* p_boundary, LegoOrientedEdge* p_edge, float p_destScale)
+MxBool LegoAnimationManager::IsEdgePointOutsideView(
+	LegoPathBoundary* p_boundary,
+	LegoOrientedEdge* p_edge,
+	float p_destScale
+)
 {
 	Mx3DPointFloat p1;
 	Vector3* v1 = p_edge->CWVertex(*p_boundary);
@@ -2589,7 +2603,7 @@ MxBool LegoAnimationManager::FUN_10064010(LegoPathBoundary* p_boundary, LegoOrie
 
 // FUNCTION: LEGO1 0x10064120
 // FUNCTION: BETA10 0x100454f5
-MxBool LegoAnimationManager::FUN_10064120(LegoLocation::Boundary* p_boundary, MxBool p_bool1, MxBool p_bool2)
+MxBool LegoAnimationManager::FindHiddenEdgePair(LegoLocation::Boundary* p_boundary, MxBool p_bool1, MxBool p_bool2)
 {
 	MxU32 local2c = 12;
 	float destScale = ((rand() * 0.5) / RAND_MAX) + 0.25;
@@ -2642,8 +2656,9 @@ MxBool LegoAnimationManager::FUN_10064120(LegoLocation::Boundary* p_boundary, Mx
 
 	while (local2c--) {
 		if (local34 != NULL) {
-			if (local34->BETA_1004a830(*boundary, LegoWEGEdge::c_bit1) && FUN_10064010(boundary, local34, destScale) &&
-				(!p_bool2 || FUN_10064010(boundary, local8, destScale))) {
+			if (local34->BETA_1004a830(*boundary, LegoWEGEdge::c_bit1) &&
+				IsEdgePointOutsideView(boundary, local34, destScale) &&
+				(!p_bool2 || IsEdgePointOutsideView(boundary, local8, destScale))) {
 				p_boundary->m_srcScale = p_boundary->m_destScale = destScale;
 				p_boundary->m_name = boundary->GetName();
 				numEdges = boundary->GetNumEdges();
@@ -2686,7 +2701,7 @@ MxBool LegoAnimationManager::FUN_10064120(LegoLocation::Boundary* p_boundary, Mx
 
 // FUNCTION: LEGO1 0x10064380
 // FUNCTION: BETA10 0x1004583a
-MxResult LegoAnimationManager::FUN_10064380(
+MxResult LegoAnimationManager::PlaceExtraActor(
 	const char* p_name,
 	const char* p_boundaryName,
 	MxS32 p_src,
@@ -2694,7 +2709,7 @@ MxResult LegoAnimationManager::FUN_10064380(
 	MxS32 p_dest,
 	float p_destScale,
 	MxU32 p_undIdx1,
-	MxS32 p_unk0x0c,
+	MxS32 p_speedUpdateDelay,
 	MxU32 p_undIdx2,
 	MxS32 p_unk0x10,
 	float p_speed
@@ -2746,7 +2761,7 @@ MxResult LegoAnimationManager::FUN_10064380(
 		m_extras[extraIndex].m_speed = p_speed;
 
 		actor = CharacterManager()->GetExtraActor(p_name);
-		m_unk0x414++;
+		m_extraCount++;
 	}
 
 	if (actor != NULL) {
@@ -2757,12 +2772,12 @@ MxResult LegoAnimationManager::FUN_10064380(
 		if (world->PlaceActor(actor, p_boundaryName, p_src, p_srcScale, p_dest, p_destScale) != SUCCESS) {
 			CharacterManager()->ReleaseActor(m_extras[i].roi);
 			m_extras[i].roi = NULL;
-			m_unk0x414--;
+			m_extraCount--;
 			return FAILURE;
 		}
 
 		MxS32 characterId = m_extras[i].m_characterId;
-		const char** cycles = g_cycles[g_characters[characterId].m_unk0x16];
+		const char** cycles = g_cycles[g_characters[characterId].m_cycleIndex];
 
 		LegoLocomotionAnimPresenter* presenter =
 			(LegoLocomotionAnimPresenter*) world->Find("LegoAnimPresenter", cycles[p_undIdx1]);
@@ -2775,11 +2790,11 @@ MxResult LegoAnimationManager::FUN_10064380(
 			presenter->CreateROIAndBuildMap(actor, 4.0f);
 		}
 
-		m_extras[i].m_unk0x08 = Timer()->GetTime();
-		m_extras[i].m_unk0x0c = TRUE;
+		m_extras[i].m_spawnTime = Timer()->GetTime();
+		m_extras[i].m_active = TRUE;
 		m_extras[i].m_speed = p_speed;
 
-		g_characters[characterId].m_unk0x0c = p_unk0x0c;
+		g_characters[characterId].m_speedUpdateDelay = p_speedUpdateDelay;
 		g_characters[characterId].m_unk0x10 = p_unk0x10;
 		g_characters[characterId].m_inExtras = TRUE;
 		return SUCCESS;
@@ -2789,7 +2804,7 @@ MxResult LegoAnimationManager::FUN_10064380(
 }
 
 // FUNCTION: LEGO1 0x10064670
-MxResult LegoAnimationManager::FUN_10064670(Vector3* p_position)
+MxResult LegoAnimationManager::SpawnBrickster(Vector3* p_position)
 {
 	MxBool success = FALSE;
 
@@ -2806,14 +2821,14 @@ MxResult LegoAnimationManager::FUN_10064670(Vector3* p_position)
 	}
 
 	if (success) {
-		return FUN_10064380("brickstr", "EDG02_95", 1, 0.5f, 3, 0.5f, rand() % 3 + 14, -1, rand() % 3, -1, 0.5f);
+		return PlaceExtraActor("brickstr", "EDG02_95", 1, 0.5f, 3, 0.5f, rand() % 3 + 14, -1, rand() % 3, -1, 0.5f);
 	}
 
 	return FAILURE;
 }
 
 // FUNCTION: LEGO1 0x10064740
-MxResult LegoAnimationManager::FUN_10064740(Vector3* p_position)
+MxResult LegoAnimationManager::SpawnMamaPapa(Vector3* p_position)
 {
 	MxBool success = FALSE;
 
@@ -2831,11 +2846,11 @@ MxResult LegoAnimationManager::FUN_10064740(Vector3* p_position)
 
 	if (success) {
 		if (GameState()->GetActorId() != LegoActor::e_mama) {
-			FUN_10064380("mama", "USR00_47", 1, 0.43f, 3, 0.84f, rand() % 3 + 13, -1, rand() % 3, -1, 0.7f);
+			PlaceExtraActor("mama", "USR00_47", 1, 0.43f, 3, 0.84f, rand() % 3 + 13, -1, rand() % 3, -1, 0.7f);
 		}
 
 		if (GameState()->GetActorId() != LegoActor::e_papa) {
-			FUN_10064380("papa", "USR00_193", 3, 0.55f, 1, 0.4f, rand() % 3 + 13, -1, rand() % 3, -1, 0.9f);
+			PlaceExtraActor("papa", "USR00_193", 3, 0.55f, 1, 0.4f, rand() % 3 + 13, -1, rand() % 3, -1, 0.9f);
 		}
 
 		return SUCCESS;
@@ -2846,14 +2861,14 @@ MxResult LegoAnimationManager::FUN_10064740(Vector3* p_position)
 
 // FUNCTION: LEGO1 0x10064880
 // FUNCTION: BETA10 0x10045d02
-MxResult LegoAnimationManager::FUN_10064880(const char* p_name, MxS32 p_unk0x0c, MxS32 p_unk0x10)
+MxResult LegoAnimationManager::SetCharacterTimeout(const char* p_name, MxS32 p_speedUpdateDelay, MxS32 p_unk0x10)
 {
 	for (MxS32 i = 0; i < (MxS32) sizeOfArray(m_extras); i++) {
 		LegoROI* roi = m_extras[i].roi;
 
 		if (roi != NULL) {
 			if (!strcmpi(roi->GetName(), p_name)) {
-				g_characters[m_extras[i].m_characterId].m_unk0x0c = p_unk0x0c;
+				g_characters[m_extras[i].m_characterId].m_speedUpdateDelay = p_speedUpdateDelay;
 				g_characters[m_extras[i].m_characterId].m_unk0x10 = p_unk0x10;
 				return SUCCESS;
 			}
@@ -2865,22 +2880,22 @@ MxResult LegoAnimationManager::FUN_10064880(const char* p_name, MxS32 p_unk0x0c,
 
 // FUNCTION: LEGO1 0x100648f0
 // FUNCTION: BETA10 0x10045daf
-void LegoAnimationManager::FUN_100648f0(LegoTranInfo* p_tranInfo, MxLong p_unk0x404)
+void LegoAnimationManager::StartCameraTransition(LegoTranInfo* p_tranInfo, MxLong p_time)
 {
 	if (
 #ifndef BETA10
-		m_unk0x402 &&
+		m_animationsActive &&
 #endif
-			p_tranInfo->m_unk0x14) {
+			p_tranInfo->m_hasUserActor) {
 		p_tranInfo->m_flags |= LegoTranInfo::c_bit1;
-		m_unk0x430 = TRUE;
-		m_unk0x42c = p_tranInfo;
-		m_unk0x434 = p_unk0x404;
-		m_unk0x438 = p_unk0x404 + 1000;
+		m_transitionActive = TRUE;
+		m_transitionInfo = p_tranInfo;
+		m_transitionStartTime = p_time;
+		m_transitionEndTime = p_time + 1000;
 
 		ViewROI* viewROI = VideoManager()->GetViewROI();
-		m_unk0x43c = viewROI->GetLocal2World();
-		p_tranInfo->m_unk0x2c = m_unk0x43c;
+		m_transitionStartMatrix = viewROI->GetLocal2World();
+		p_tranInfo->m_viewMatrix = m_transitionStartMatrix;
 
 		LegoPathActor* actor = UserActor();
 		if (actor != NULL) {
@@ -2890,14 +2905,14 @@ void LegoAnimationManager::FUN_100648f0(LegoTranInfo* p_tranInfo, MxLong p_unk0x
 
 		const LegoLocation* location = NavController()->GetLocation(p_tranInfo->m_location);
 		if (location != NULL) {
-			CalcLocalTransform(location->m_position, location->m_direction, location->m_up, m_unk0x484);
-			m_unk0x4cc.SetStartEnd(m_unk0x43c, m_unk0x484);
+			CalcLocalTransform(location->m_position, location->m_direction, location->m_up, m_transitionEndMatrix);
+			m_transitionQuaternion.SetStartEnd(m_transitionStartMatrix, m_transitionEndMatrix);
 #ifndef BETA10
-			m_unk0x4cc.NormalizeDirection();
+			m_transitionQuaternion.NormalizeDirection();
 		}
 		else {
 			p_tranInfo->m_flags &= ~LegoTranInfo::c_bit1;
-			m_unk0x430 = FALSE;
+			m_transitionActive = FALSE;
 #endif
 		}
 
@@ -2909,30 +2924,31 @@ void LegoAnimationManager::FUN_100648f0(LegoTranInfo* p_tranInfo, MxLong p_unk0x
 
 // FUNCTION: LEGO1 0x10064b50
 // FUNCTION: BETA10 0x10045f14
-void LegoAnimationManager::FUN_10064b50(MxLong p_time)
+void LegoAnimationManager::UpdateCameraTransition(MxLong p_time)
 {
-	if (m_unk0x430 && m_unk0x42c != NULL) {
+	if (m_transitionActive && m_transitionInfo != NULL) {
 		MxMatrix mat;
 
-		if (p_time < 0 || m_unk0x438 <= p_time) {
-			m_unk0x430 = FALSE;
-			m_unk0x42c->m_flags &= ~LegoTranInfo::c_bit1;
-			m_unk0x42c = NULL;
-			mat = m_unk0x484;
+		if (p_time < 0 || m_transitionEndTime <= p_time) {
+			m_transitionActive = FALSE;
+			m_transitionInfo->m_flags &= ~LegoTranInfo::c_bit1;
+			m_transitionInfo = NULL;
+			mat = m_transitionEndMatrix;
 		}
 		else {
-			float und = (float) (p_time - m_unk0x434) / (float) (m_unk0x438 - m_unk0x434);
+			float und =
+				(float) (p_time - m_transitionStartTime) / (float) (m_transitionEndTime - m_transitionStartTime);
 
 			float sub[3];
-			sub[0] = (m_unk0x484[3][0] - m_unk0x43c[3][0]) * und;
-			sub[1] = (m_unk0x484[3][1] - m_unk0x43c[3][1]) * und;
-			sub[2] = (m_unk0x484[3][2] - m_unk0x43c[3][2]) * und;
+			sub[0] = (m_transitionEndMatrix[3][0] - m_transitionStartMatrix[3][0]) * und;
+			sub[1] = (m_transitionEndMatrix[3][1] - m_transitionStartMatrix[3][1]) * und;
+			sub[2] = (m_transitionEndMatrix[3][2] - m_transitionStartMatrix[3][2]) * und;
 
-			m_unk0x4cc.InterpolateToMatrix(mat, (float) (p_time - m_unk0x434) / 1000.0f);
+			m_transitionQuaternion.InterpolateToMatrix(mat, (float) (p_time - m_transitionStartTime) / 1000.0f);
 
-			mat[3][0] = m_unk0x43c[3][0] + sub[0];
-			mat[3][1] = m_unk0x43c[3][1] + sub[1];
-			mat[3][2] = m_unk0x43c[3][2] + sub[2];
+			mat[3][0] = m_transitionStartMatrix[3][0] + sub[0];
+			mat[3][1] = m_transitionStartMatrix[3][1] + sub[1];
+			mat[3][2] = m_transitionStartMatrix[3][2] + sub[2];
 			mat[3][3] = 1.0f;
 		}
 
@@ -2951,7 +2967,7 @@ void LegoAnimationManager::FUN_10064b50(MxLong p_time)
 
 // FUNCTION: LEGO1 0x10064ee0
 // FUNCTION: BETA10 0x100461a3
-MxBool LegoAnimationManager::FUN_10064ee0(MxU32 p_objectId)
+MxBool LegoAnimationManager::IsAnimationDone(MxU32 p_objectId)
 {
 	if (m_tranInfoList != NULL) {
 		LegoTranInfoListCursor cursor(m_tranInfoList);
@@ -2960,7 +2976,7 @@ MxBool LegoAnimationManager::FUN_10064ee0(MxU32 p_objectId)
 		while (cursor.Next(tranInfo)) {
 			if (tranInfo->m_animInfo->m_objectId == p_objectId) {
 				if (tranInfo->m_presenter) {
-					return tranInfo->m_presenter->FUN_1004b830();
+					return tranInfo->m_presenter->IsStageComplete();
 				}
 				else {
 					return FALSE;
@@ -2998,7 +3014,7 @@ void AnimState::CopyToAnims(MxU32 p_numAnims, AnimInfo* p_anims, MxU32& p_outExt
 		assert(p_numAnims == m_numAnims);
 
 		for (MxS32 i = 0; i < m_numAnims; i++) {
-			p_anims[i].m_unk0x22 = m_animSaveInfo[i];
+			p_anims[i].m_playCount = m_animSaveInfo[i];
 		}
 
 		assert(m_camAnimFired && (m_numCams == LegoNavController::GetNumCameras()));
@@ -3033,7 +3049,7 @@ void AnimState::InitFromAnims(MxU32 p_numAnims, AnimInfo* p_anims, MxU32 p_extra
 	m_extraCharacterId = p_extraCharacterId;
 
 	for (MxS32 i = 0; i < m_numAnims; i++) {
-		m_animSaveInfo[i] = p_anims[i].m_unk0x22;
+		m_animSaveInfo[i] = p_anims[i].m_playCount;
 	}
 
 	for (MxS32 j = 0; j < m_numCams; j++) {

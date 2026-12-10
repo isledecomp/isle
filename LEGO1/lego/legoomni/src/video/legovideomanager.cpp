@@ -50,10 +50,10 @@ LegoVideoManager::LegoVideoManager()
 	m_cursorSurface = NULL;
 	m_fullScreenMovie = FALSE;
 	m_drawFPS = FALSE;
-	m_unk0x528 = NULL;
+	m_fpsSurface = NULL;
 	m_arialFont = NULL;
-	m_unk0xe5 = FALSE;
-	m_unk0x554 = FALSE;
+	m_mode2d = FALSE;
+	m_throttleFrameRate = FALSE;
 	m_paused = FALSE;
 }
 
@@ -239,9 +239,9 @@ void LegoVideoManager::Destroy()
 		m_cursorSurface = NULL;
 	}
 
-	if (m_unk0x528 != NULL) {
-		m_unk0x528->Release();
-		m_unk0x528 = NULL;
+	if (m_fpsSurface != NULL) {
+		m_fpsSurface->Release();
+		m_fpsSurface = NULL;
 	}
 
 	if (m_arialFont != NULL) {
@@ -286,8 +286,8 @@ void LegoVideoManager::ToggleFPS(MxBool p_visible)
 {
 	if (p_visible && !m_drawFPS) {
 		m_drawFPS = TRUE;
-		m_unk0x550 = 1.0;
-		m_unk0x54c = Timer()->GetTime();
+		m_fpsFrameCount = 1.0;
+		m_fpsLastTime = Timer()->GetTime();
 	}
 	else {
 		m_drawFPS = p_visible;
@@ -299,7 +299,7 @@ void LegoVideoManager::ToggleFPS(MxBool p_visible)
 MxResult LegoVideoManager::Tickle()
 {
 #ifndef BETA10
-	if (m_unk0x554 && !m_videoParam.Flags().GetFlipSurfaces() &&
+	if (m_throttleFrameRate && !m_videoParam.Flags().GetFlipSurfaces() &&
 		TransitionManager()->GetTransitionType() == MxTransitionManager::e_idle) {
 		Sleep(30);
 	}
@@ -328,14 +328,14 @@ MxResult LegoVideoManager::Tickle()
 	MxRect32 rect(0, 0, m_videoParam.GetRect().GetWidth() - 1, m_videoParam.GetRect().GetHeight() - 1);
 	InvalidateRect(rect);
 
-	if (!m_paused && (m_render3d || m_unk0xe5)) {
+	if (!m_paused && (m_render3d || m_mode2d)) {
 		cursor.Reset();
 
 		while (cursor.Next(presenter) && presenter->GetDisplayZ() >= 0) {
 			presenter->PutData();
 		}
 
-		if (!m_unk0xe5) {
+		if (!m_mode2d) {
 			m_3dManager->Render(0.0);
 			m_3dManager->GetLego3DView()->GetDevice()->Update();
 		}
@@ -408,7 +408,7 @@ void LegoVideoManager::DrawFPS()
 {
 	char zeros[8] = "0000.00";
 
-	if (m_unk0x528 == NULL) {
+	if (m_fpsSurface == NULL) {
 		m_arialFont = CreateFont(
 			12,
 			0,
@@ -431,10 +431,10 @@ void LegoVideoManager::DrawFPS()
 		GetTextExtentPoint(dc, zeros, strlen(zeros), &m_fpsSize);
 		ReleaseDC(NULL, dc);
 
-		m_unk0x528 = m_displaySurface->CreateOffscreenSurface(m_fpsSize.cx, m_fpsSize.cy);
+		m_fpsSurface = m_displaySurface->CreateOffscreenSurface(m_fpsSize.cx, m_fpsSize.cy);
 		SetRect(&m_fpsRect, 0, 0, m_fpsSize.cx, m_fpsSize.cy);
 
-		if (m_unk0x528 == NULL) {
+		if (m_fpsSurface == NULL) {
 			DeleteObject(m_arialFont);
 			m_arialFont = NULL;
 			return;
@@ -442,16 +442,16 @@ void LegoVideoManager::DrawFPS()
 
 		DDCOLORKEY colorKey;
 		memset(&colorKey, 0, sizeof(colorKey));
-		m_unk0x528->SetColorKey(DDCKEY_SRCBLT, &colorKey);
+		m_fpsSurface->SetColorKey(DDCKEY_SRCBLT, &colorKey);
 
 		DDSURFACEDESC surfaceDesc;
 		memset(&surfaceDesc, 0, sizeof(surfaceDesc));
 		surfaceDesc.dwSize = sizeof(surfaceDesc);
 
-		if (m_unk0x528->Lock(NULL, &surfaceDesc, DDLOCK_WAIT, NULL) != DD_OK) {
-			m_unk0x528->Release();
+		if (m_fpsSurface->Lock(NULL, &surfaceDesc, DDLOCK_WAIT, NULL) != DD_OK) {
+			m_fpsSurface->Release();
 			DeleteObject(m_arialFont);
-			m_unk0x528 = NULL;
+			m_fpsSurface = NULL;
 			m_arialFont = NULL;
 		}
 		else {
@@ -462,23 +462,23 @@ void LegoVideoManager::DrawFPS()
 				ptr += surfaceDesc.lPitch;
 			}
 
-			m_unk0x528->Unlock(surfaceDesc.lpSurface);
-			m_unk0x54c = Timer()->GetTime();
-			m_unk0x550 = 1.f;
+			m_fpsSurface->Unlock(surfaceDesc.lpSurface);
+			m_fpsLastTime = Timer()->GetTime();
+			m_fpsFrameCount = 1.f;
 		}
 	}
 	else {
-		if (Timer()->GetTime() > m_unk0x54c + 5000.f) {
+		if (Timer()->GetTime() > m_fpsLastTime + 5000.f) {
 			char buffer[32];
-			MxFloat time = (Timer()->GetTime() - m_unk0x54c) / 1000.0f;
-			MxS32 nb = sprintf(buffer, "%.02f", m_unk0x550 / time);
-			m_unk0x54c = Timer()->GetTime();
+			MxFloat time = (Timer()->GetTime() - m_fpsLastTime) / 1000.0f;
+			MxS32 nb = sprintf(buffer, "%.02f", m_fpsFrameCount / time);
+			m_fpsLastTime = Timer()->GetTime();
 
 			DDSURFACEDESC surfaceDesc;
 			memset(&surfaceDesc, 0, sizeof(surfaceDesc));
 			surfaceDesc.dwSize = sizeof(surfaceDesc);
 
-			if (m_unk0x528->Lock(NULL, &surfaceDesc, DDLOCK_WAIT, NULL) == DD_OK) {
+			if (m_fpsSurface->Lock(NULL, &surfaceDesc, DDLOCK_WAIT, NULL) == DD_OK) {
 				char* ptr = (char*) surfaceDesc.lpSurface;
 
 				for (DWORD i = 0; i < surfaceDesc.dwHeight; i++) {
@@ -486,13 +486,13 @@ void LegoVideoManager::DrawFPS()
 					ptr += surfaceDesc.lPitch;
 				}
 
-				m_unk0x528->Unlock(surfaceDesc.lpSurface);
+				m_fpsSurface->Unlock(surfaceDesc.lpSurface);
 			}
 
 			HDC dc;
-			if (m_unk0x528->GetDC(&dc) != DD_OK) {
-				m_unk0x528->Release();
-				m_unk0x528 = NULL;
+			if (m_fpsSurface->GetDC(&dc) != DD_OK) {
+				m_fpsSurface->Release();
+				m_fpsSurface = NULL;
 				DeleteObject(m_arialFont);
 				m_arialFont = NULL;
 				return;
@@ -507,16 +507,16 @@ void LegoVideoManager::DrawFPS()
 			RECT rect;
 			SetRect(&rect, 0, 0, m_fpsSize.cx, m_fpsSize.cy);
 			ExtTextOut(dc, 0, 0, ETO_OPAQUE, &rect, buffer, nb, NULL);
-			m_unk0x528->ReleaseDC(dc);
-			m_unk0x550 = 1.f;
+			m_fpsSurface->ReleaseDC(dc);
+			m_fpsFrameCount = 1.f;
 		}
 		else {
-			m_unk0x550 += 1.f;
+			m_fpsFrameCount += 1.f;
 		}
 
-		if (m_unk0x528 != NULL) {
+		if (m_fpsSurface != NULL) {
 			m_displaySurface->GetDirectDrawSurface2()
-				->BltFast(20, 20, m_unk0x528, &m_fpsRect, DDBLTFAST_WAIT | DDBLTFAST_SRCCOLORKEY);
+				->BltFast(20, 20, m_fpsSurface, &m_fpsRect, DDBLTFAST_WAIT | DDBLTFAST_SRCCOLORKEY);
 			m_3dManager->GetLego3DView()->GetView()->ForceUpdate(20, 20, m_fpsRect.right, m_fpsRect.bottom);
 		}
 	}
@@ -681,9 +681,9 @@ void LegoVideoManager::UpdateView(MxU32 p_x, MxU32 p_y, MxU32 p_width, MxU32 p_h
 }
 
 // FUNCTION: LEGO1 0x1007c520
-void LegoVideoManager::FUN_1007c520()
+void LegoVideoManager::Enter2DMode()
 {
-	m_unk0xe5 = TRUE;
+	m_mode2d = TRUE;
 	m_render3d = FALSE;
 	m_videoParam.GetPalette()->SetOverrideSkyColor(FALSE);
 

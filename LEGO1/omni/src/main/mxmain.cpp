@@ -352,10 +352,10 @@ MxLong MxOmni::HandleEndAction(MxParam& p_param)
 	MxStreamController* controller = Streamer()->GetOpenStream(action->GetAtomId().GetInternal());
 
 	if (controller != NULL) {
-		action = (MxDSAction*) controller->GetUnk0x54().Find(action);
+		action = (MxDSAction*) controller->GetPendingActions().Find(action);
 		if (action) {
 			if (ActionSourceEquals(action, "LegoLoopingAnimPresenter") == FALSE) {
-				delete controller->GetUnk0x54().FindAndErase(action);
+				delete controller->GetPendingActions().FindAndErase(action);
 			}
 		}
 	}

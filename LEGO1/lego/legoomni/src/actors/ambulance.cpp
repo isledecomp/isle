@@ -593,7 +593,7 @@ void Ambulance::Reset()
 	m_atPoliceTask = 0;
 	g_isleFlags |= Isle::c_playMusic;
 	AnimationManager()->EnableCamAnims(TRUE);
-	AnimationManager()->FUN_1005f6d0(TRUE);
+	AnimationManager()->SetExtrasEnabled(TRUE);
 	m_state->m_startTime = INT_MIN;
 	m_state = NULL;
 }
@@ -602,8 +602,17 @@ void Ambulance::Reset()
 // FUNCTION: BETA10 0x100241a0
 void Ambulance::PlayAnimation(IsleScript::Script p_objectId)
 {
-	AnimationManager()
-		->FUN_10060dc0(p_objectId, NULL, TRUE, LegoAnimationManager::e_unk0, NULL, FALSE, FALSE, FALSE, TRUE);
+	AnimationManager()->StartAnimationForObject(
+		p_objectId,
+		NULL,
+		TRUE,
+		LegoAnimationManager::e_fromAnimation,
+		NULL,
+		FALSE,
+		FALSE,
+		FALSE,
+		TRUE
+	);
 	m_lastAnimation = p_objectId;
 }
 
@@ -611,8 +620,17 @@ void Ambulance::PlayAnimation(IsleScript::Script p_objectId)
 // FUNCTION: BETA10 0x10024440
 void Ambulance::PlayFinalAnimation(IsleScript::Script p_objectId)
 {
-	AnimationManager()
-		->FUN_10060dc0(p_objectId, NULL, TRUE, LegoAnimationManager::e_unk1, NULL, FALSE, FALSE, TRUE, TRUE);
+	AnimationManager()->StartAnimationForObject(
+		p_objectId,
+		NULL,
+		TRUE,
+		LegoAnimationManager::e_userActor,
+		NULL,
+		FALSE,
+		FALSE,
+		TRUE,
+		TRUE
+	);
 	m_lastAnimation = p_objectId;
 }
 

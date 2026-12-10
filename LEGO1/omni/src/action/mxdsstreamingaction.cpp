@@ -54,7 +54,7 @@ void MxDSStreamingAction::Init()
 	m_timeLimit = 0;
 	m_readBuffer = NULL;
 	m_pendingBuffer = NULL;
-	m_unk0xa8 = 0;
+	m_timeOffset = 0;
 	m_unk0xac = 2;
 	m_internalAction = NULL;
 }
@@ -70,7 +70,7 @@ MxDSStreamingAction* MxDSStreamingAction::CopyFrom(MxDSStreamingAction& p_dsStre
 	m_readBuffer = NULL;
 	m_pendingBuffer = NULL;
 	m_unk0xac = p_dsStreamingAction.m_unk0xac;
-	m_unk0xa8 = p_dsStreamingAction.m_unk0xa8;
+	m_timeOffset = p_dsStreamingAction.m_timeOffset;
 	SetAction(p_dsStreamingAction.m_internalAction ? p_dsStreamingAction.m_internalAction->Clone() : NULL);
 
 	return this;
@@ -97,5 +97,5 @@ void MxDSStreamingAction::AdvanceToNextLoop()
 	m_loopCount--;
 
 	m_duration -= duration;
-	m_unk0xa8 += duration;
+	m_timeOffset += duration;
 }

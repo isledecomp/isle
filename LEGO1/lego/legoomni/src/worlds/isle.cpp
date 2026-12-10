@@ -509,22 +509,22 @@ MxLong Isle::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 		// These values correspond to certain paths on the island
 		switch (p_param.GetData()) {
 		case 0x12c:
-			AnimationManager()->FUN_10064670(NULL);
+			AnimationManager()->SpawnBrickster(NULL);
 			result = 1;
 			break;
 		case 0x12d:
-			AnimationManager()->FUN_10064880("brickstr", 0, 20000);
+			AnimationManager()->SetCharacterTimeout("brickstr", 0, 20000);
 			result = 1;
 			break;
 		case 0x131:
 			if (m_act1state->m_state != Act1State::e_ambulance) {
-				AnimationManager()->FUN_10064740(NULL);
+				AnimationManager()->SpawnMamaPapa(NULL);
 			}
 			result = 1;
 			break;
 		case 0x132:
-			AnimationManager()->FUN_10064880("mama", 0, 20000);
-			AnimationManager()->FUN_10064880("papa", 0, 20000);
+			AnimationManager()->SetCharacterTimeout("mama", 0, 20000);
+			AnimationManager()->SetCharacterTimeout("papa", 0, 20000);
 			result = 1;
 			break;
 		case 0x136:
@@ -725,7 +725,7 @@ void Isle::Enable(MxBool p_enable)
 			m_act1state->m_state = Act1State::e_none;
 
 			if (GameState()->m_currentArea == LegoGameState::e_pizzeriaExterior) {
-				AnimationManager()->FUN_10064740(NULL);
+				AnimationManager()->SpawnMamaPapa(NULL);
 			}
 			else if (GameState()->m_currentArea == LegoGameState::e_vehicleExited) {
 				Mx3DPointFloat position(UserActor()->GetROI()->GetWorldPosition());
@@ -733,13 +733,13 @@ void Isle::Enable(MxBool p_enable)
 				Mx3DPointFloat sub(-21.375f, 0.0f, -41.75f);
 				sub -= position;
 				if (sub.LenSquared() < 1024.0f) {
-					AnimationManager()->FUN_10064740(NULL);
+					AnimationManager()->SpawnMamaPapa(NULL);
 				}
 
 				Mx3DPointFloat sub2(98.874992f, 0.0f, -46.156292f);
 				sub2 -= position;
 				if (sub2.LenSquared() < 1024.0f) {
-					AnimationManager()->FUN_10064670(NULL);
+					AnimationManager()->SpawnBrickster(NULL);
 				}
 			}
 			break;
@@ -768,13 +768,22 @@ void Isle::Enable(MxBool p_enable)
 					break;
 				}
 
-				AnimationManager()
-					->FUN_10060dc0(script, NULL, TRUE, LegoAnimationManager::e_unk1, NULL, FALSE, FALSE, TRUE, FALSE);
+				AnimationManager()->StartAnimationForObject(
+					script,
+					NULL,
+					TRUE,
+					LegoAnimationManager::e_userActor,
+					NULL,
+					FALSE,
+					FALSE,
+					TRUE,
+					FALSE
+				);
 			}
 
 			m_act1state->m_state = Act1State::e_none;
 			EnableAnimations(FALSE);
-			AnimationManager()->FUN_10064670(NULL);
+			AnimationManager()->SpawnBrickster(NULL);
 			break;
 		}
 		case Act1State::e_transitionToRacecar: {
@@ -803,8 +812,17 @@ void Isle::Enable(MxBool p_enable)
 					break;
 				}
 
-				AnimationManager()
-					->FUN_10060dc0(script, NULL, TRUE, LegoAnimationManager::e_unk1, NULL, FALSE, FALSE, TRUE, FALSE);
+				AnimationManager()->StartAnimationForObject(
+					script,
+					NULL,
+					TRUE,
+					LegoAnimationManager::e_userActor,
+					NULL,
+					FALSE,
+					FALSE,
+					TRUE,
+					FALSE
+				);
 			}
 
 			m_act1state->m_state = Act1State::e_none;
@@ -815,7 +833,7 @@ void Isle::Enable(MxBool p_enable)
 			m_act1state->m_state = Act1State::e_towtrack;
 
 			assert(AnimationManager());
-			AnimationManager()->FUN_1005f6d0(FALSE);
+			AnimationManager()->SetExtrasEnabled(FALSE);
 			AnimationManager()->EnableCamAnims(FALSE);
 
 			g_isleFlags &= ~c_playMusic;
@@ -826,7 +844,7 @@ void Isle::Enable(MxBool p_enable)
 			m_act1state->m_state = Act1State::e_ambulance;
 
 			assert(AnimationManager());
-			AnimationManager()->FUN_1005f6d0(FALSE);
+			AnimationManager()->SetExtrasEnabled(FALSE);
 			AnimationManager()->EnableCamAnims(FALSE);
 
 			g_isleFlags &= ~c_playMusic;
@@ -1268,7 +1286,7 @@ MxBool Isle::Escape()
 
 	m_act1state->m_elevFloor = Act1State::c_floor1;
 
-	AnimationManager()->FUN_10061010(FALSE);
+	AnimationManager()->StopAnimations(FALSE);
 	DeleteObjects(&m_atomId, IsleScript::c_sba001bu_RunAnim, IsleScript::c_FNS018EN_Wav_518);
 
 	if (UserActor()) {
@@ -1315,7 +1333,7 @@ void Isle::SwitchToInfocenter()
 		}
 	}
 
-	AnimationManager()->FUN_10061010(FALSE);
+	AnimationManager()->StopAnimations(FALSE);
 
 	if (UserActor()) {
 		if (UserActor()->GetActorId() != GameState()->GetActorId()) {

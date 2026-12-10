@@ -39,7 +39,7 @@ MxStreamController::~MxStreamController()
 	}
 
 	MxDSObject* action;
-	while (m_unk0x3c.PopFront(action)) {
+	while (m_streamingActions.PopFront(action)) {
 		delete action;
 	}
 
@@ -62,9 +62,9 @@ MxStreamController::~MxStreamController()
 		m_unk0x2c = NULL;
 	}
 
-	while (!m_unk0x54.empty()) {
-		MxDSObject* object = m_unk0x54.front();
-		m_unk0x54.pop_front();
+	while (!m_pendingActions.empty()) {
+		MxDSObject* object = m_pendingActions.front();
+		m_pendingActions.pop_front();
 		delete object;
 	}
 }
@@ -127,7 +127,7 @@ MxResult MxStreamController::VTable0x24(MxDSAction* p_action)
 {
 	AUTOLOCK(m_criticalSection);
 	VTable0x30(p_action);
-	m_action0x60 = (MxDSAction*) m_unk0x54.FindAndErase(p_action);
+	m_action0x60 = (MxDSAction*) m_pendingActions.FindAndErase(p_action);
 
 	if (m_action0x60 == NULL) {
 		return FAILURE;
@@ -158,44 +158,44 @@ MxResult MxStreamController::AddNextActionDataStart(MxDSAction* p_action, MxU32 
 MxResult MxStreamController::AddStreamingAction(MxDSAction* p_action, MxU32 p_offset)
 {
 	if (p_action->GetInstance() == -1) {
-		MxS16 newUnknown24 = -1;
+		MxS16 maxInstance = -1;
 		MxDSObjectList::iterator it;
 
 		// These loops might be a template function in the list classes
-		for (it = m_unk0x54.begin(); it != m_unk0x54.end(); it++) {
+		for (it = m_pendingActions.begin(); it != m_pendingActions.end(); it++) {
 			MxDSObject* action = *it;
 
 			if (action->GetObjectId() == p_action->GetObjectId()) {
-				newUnknown24 = Max(newUnknown24, action->GetInstance());
+				maxInstance = Max(maxInstance, action->GetInstance());
 			}
 		}
 
-		if (newUnknown24 == -1) {
+		if (maxInstance == -1) {
 			MxDSObject* action;
 
-			for (it = m_unk0x3c.begin(); it != m_unk0x3c.end(); it++) {
+			for (it = m_streamingActions.begin(); it != m_streamingActions.end(); it++) {
 				action = *it;
 
 				if (action->GetObjectId() == p_action->GetObjectId()) {
-					newUnknown24 = Max(newUnknown24, action->GetInstance());
+					maxInstance = Max(maxInstance, action->GetInstance());
 				}
 			}
 
-			if (newUnknown24 == -1) {
+			if (maxInstance == -1) {
 				for (MxDSSubscriberList::iterator it = m_subscribers.begin(); it != m_subscribers.end(); it++) {
 					MxDSSubscriber* subscriber = *it;
 
 					if (subscriber->GetObjectId() == p_action->GetObjectId()) {
-						newUnknown24 = Max(newUnknown24, subscriber->GetUnknown48());
+						maxInstance = Max(maxInstance, subscriber->GetInstance());
 					}
 				}
 			}
 		}
 
-		p_action->SetInstance(newUnknown24 + 1);
+		p_action->SetInstance(maxInstance + 1);
 	}
 	else {
-		if (m_unk0x3c.Find(p_action)) {
+		if (m_streamingActions.Find(p_action)) {
 			return FAILURE;
 		}
 	}
@@ -214,7 +214,7 @@ MxResult MxStreamController::AddStreamingAction(MxDSAction* p_action, MxU32 p_of
 	MxLong time = Timer()->GetTime();
 	streamingAction->SetTimeStarted(time);
 
-	m_unk0x3c.PushBack(streamingAction);
+	m_streamingActions.PushBack(streamingAction);
 	return SUCCESS;
 }
 
@@ -238,7 +238,7 @@ MxResult MxStreamController::VTable0x30(MxDSAction* p_action)
 {
 	AUTOLOCK(m_criticalSection);
 	MxResult result = FAILURE;
-	MxDSObject* action = m_unk0x3c.FindAndErase(p_action);
+	MxDSObject* action = m_streamingActions.FindAndErase(p_action);
 
 	if (action != NULL) {
 		MxNextActionDataStart* data = m_nextActionList.FindAndErase(action->GetObjectId(), action->GetInstance());
@@ -261,7 +261,7 @@ MxResult MxStreamController::InsertActionToList54(MxDSAction* p_action)
 		return FAILURE;
 	}
 	else {
-		m_unk0x54.PushBack(action);
+		m_pendingActions.PushBack(action);
 		return SUCCESS;
 	}
 }
@@ -274,7 +274,7 @@ MxPresenter* MxStreamController::GetOriginPresenter(MxDSAction& p_action)
 	MxPresenter* result = NULL;
 
 	if (p_action.GetObjectId() != -1) {
-		MxDSObject* action = m_unk0x3c.Find(&p_action);
+		MxDSObject* action = m_streamingActions.Find(&p_action);
 		if (action != NULL) {
 			result = action->GetOriginPresenter();
 		}
@@ -335,7 +335,7 @@ MxBool MxStreamController::IsStoped(MxDSObject* p_obj)
 		MxTrace(
 			"Subscriber for action (stream %d, instance %d) from %s is still here.\n",
 			subscriber->GetObjectId(),
-			subscriber->GetUnknown48(),
+			subscriber->GetInstance(),
 			GetAtom().GetInternal()
 		);
 		return FALSE;
@@ -360,7 +360,7 @@ MxBool MxStreamController::IsStoped(MxDSObject* p_obj)
 MxNextActionDataStart* MxNextActionDataStartList::Find(MxU32 p_id, MxS16 p_value)
 {
 	for (iterator it = begin(); it != end(); it++) {
-		if (p_id == (*it)->GetObjectId() && p_value == (*it)->GetUnknown24()) {
+		if (p_id == (*it)->GetObjectId() && p_value == (*it)->GetInstance()) {
 			return *it;
 		}
 	}
@@ -375,7 +375,7 @@ MxNextActionDataStart* MxNextActionDataStartList::FindAndErase(MxU32 p_id, MxS16
 	MxNextActionDataStart* match = NULL;
 
 	for (iterator it = begin(); it != end(); it++) {
-		if (p_id == (*it)->GetObjectId() && (p_value == -2 || p_value == (*it)->GetUnknown24())) {
+		if (p_id == (*it)->GetObjectId() && (p_value == -2 || p_value == (*it)->GetInstance())) {
 			match = *it;
 			erase(it);
 			break;

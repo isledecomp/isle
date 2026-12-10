@@ -50,7 +50,7 @@ public:
 	MxResult ResetPalette(MxBool p_ignoreSkyColor);
 	MxPresenter* GetPresenterByActionObjectName(const char* p_char);
 
-	void FUN_1007c520();
+	void Enter2DMode();
 
 	Tgl::Renderer* GetRenderer() { return m_renderer; }
 
@@ -67,7 +67,7 @@ public:
 	// FUNCTION: BETA10 0x1002e290
 	void SetRender3D(MxBool p_render3d) { m_render3d = p_render3d; }
 
-	void SetUnk0x554(MxBool p_unk0x554) { m_unk0x554 = p_unk0x554; }
+	void SetThrottleFrameRate(MxBool p_throttleFrameRate) { m_throttleFrameRate = p_throttleFrameRate; }
 
 	// SYNTHETIC: LEGO1 0x1007ab20
 	// SYNTHETIC: BETA10 0x100d8040
@@ -87,7 +87,7 @@ private:
 	MxDirect3D* m_direct3d;               // 0x74
 	undefined4 m_unk0x78[27];             // 0x78
 	MxBool m_render3d;                    // 0xe4
-	MxBool m_unk0xe5;                     // 0xe5
+	MxBool m_mode2d;                      // 0xe5
 	MxBool m_unk0xe6;                     // 0xe6
 	PALETTEENTRY m_paletteEntries[256];   // 0xe7
 	LegoPhonemeList* m_phonemeRefList;    // 0x4e8
@@ -103,14 +103,14 @@ private:
 	MxS32 m_cursorY;                      // 0x510
 	LPDIRECTDRAWSURFACE m_cursorSurface;  // 0x514
 	RECT m_cursorRect;                    // 0x518
-	LPDIRECTDRAWSURFACE m_unk0x528;       // 0x528
+	LPDIRECTDRAWSURFACE m_fpsSurface;     // 0x528
 	MxBool m_drawFPS;                     // 0x52c
 	RECT m_fpsRect;                       // 0x530
 	HFONT m_arialFont;                    // 0x540
 	SIZE m_fpsSize;                       // 0x544
-	MxFloat m_unk0x54c;                   // 0x54c
-	MxFloat m_unk0x550;                   // 0x550
-	MxBool m_unk0x554;                    // 0x554
+	MxFloat m_fpsLastTime;                // 0x54c
+	MxFloat m_fpsFrameCount;              // 0x550
+	MxBool m_throttleFrameRate;           // 0x554
 	MxBool m_paused;                      // 0x555
 	D3DVALUE m_back;                      // 0x558
 	D3DVALUE m_front;                     // 0x55c

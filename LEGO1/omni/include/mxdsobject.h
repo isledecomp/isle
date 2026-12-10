@@ -64,9 +64,9 @@ public:
 		return !strcmp(p_name, MxDSObject::ClassName()) || MxCore::IsA(p_name);
 	} // vtable+0x10
 
-	virtual undefined4 VTable0x14();                            // vtable+0x14
-	virtual MxU32 GetSizeOnDisk();                              // vtable+0x18
-	virtual void Deserialize(MxU8*& p_source, MxS16 p_unk0x24); // vtable+0x1c
+	virtual undefined4 VTable0x14();                          // vtable+0x14
+	virtual MxU32 GetSizeOnDisk();                            // vtable+0x18
+	virtual void Deserialize(MxU8*& p_source, MxS16 p_flags); // vtable+0x1c
 
 	// FUNCTION: ISLE 0x401c40
 	// FUNCTION: LEGO1 0x10005530

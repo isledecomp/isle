@@ -356,7 +356,7 @@ MxU32 LegoPathBoundary::AddPresenterIfInRange(LegoAnimPresenter* p_presenter)
 
 	// TODO: This only seems to match if the type is not the same as the type of the
 	// key value of the set. Figure out which type the set (or parameter) actually uses.
-	// Also see call to .find in LegoPathController::FUN_10046050
+	// Also see call to .find in LegoPathController::PlaceActor
 	m_presenters.insert(static_cast<LegoLocomotionAnimPresenter*>(p_presenter));
 	return 1;
 }
@@ -368,7 +368,7 @@ MxU32 LegoPathBoundary::RemovePresenter(LegoAnimPresenter* p_presenter)
 	if (p_presenter != NULL) {
 		// TODO: This only seems to match if the type is not the same as the type of the
 		// key value of the set. Figure out which type the set (or parameter) actually uses.
-		// Also see call to .find in LegoPathController::FUN_10046050
+		// Also see call to .find in LegoPathController::PlaceActor
 		if (m_presenters.find(static_cast<LegoLocomotionAnimPresenter*>(p_presenter)) != m_presenters.end()) {
 			m_presenters.erase(static_cast<LegoLocomotionAnimPresenter*>(p_presenter));
 			return 1;
@@ -388,7 +388,7 @@ MxU32 LegoPathBoundary::BETA_100b23bb(const Vector3& p_position, LegoOrientedEdg
 {
 	for (MxS32 i = 0; i < m_numEdges; i++) {
 		LegoOrientedEdge* edge = (LegoOrientedEdge*) m_edges[i];
-		if (edge->FUN_10048c40(p_position)) {
+		if (edge->IsPointOnEdge(p_position)) {
 			p_edge = edge;
 			return TRUE;
 		}

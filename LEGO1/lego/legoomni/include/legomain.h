@@ -196,7 +196,7 @@ public:
 	void SetExit(MxBool p_exit) { m_exit = p_exit; }
 
 	MxResult StartActionIfInitialized(MxDSAction& p_dsAction) { return m_initialized ? Start(&p_dsAction) : SUCCESS; }
-	void SetInitialized(MxBool p_unk0x13c) { m_initialized = p_unk0x13c; }
+	void SetInitialized(MxBool p_initialized) { m_initialized = p_initialized; }
 
 	void CloseMainWindow() { PostMessage(m_windowHandle, WM_CLOSE, 0, 0); }
 

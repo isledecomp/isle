@@ -61,7 +61,7 @@ MxU32 MxStreamChunk::ReadChunkHeader(MxU8* p_chunkData)
 MxResult MxStreamChunk::SendChunk(MxDSSubscriberList& p_subscriberList, MxBool p_append, MxS16 p_obj24val)
 {
 	for (MxDSSubscriberList::iterator it = p_subscriberList.begin(); it != p_subscriberList.end(); it++) {
-		if ((*it)->GetObjectId() == m_objectId && (*it)->GetUnknown48() == p_obj24val) {
+		if ((*it)->GetObjectId() == m_objectId && (*it)->GetInstance() == p_obj24val) {
 			if (m_flags & DS_CHUNK_END_OF_STREAM && m_buffer) {
 				m_buffer->ReleaseRef(this);
 				m_buffer = NULL;

@@ -21,13 +21,13 @@ const float g_hitAnimationTimeout = 2000.0f;
 // Initialized at LEGO1 0x100145a0
 // GLOBAL: LEGO1 0x10102b08
 // GLOBAL: BETA10 0x102114a8
-Mx3DPointFloat LegoRaceActor::g_unk0x10102b08 = Mx3DPointFloat(0.0, 2.0, 0.0);
+Mx3DPointFloat LegoRaceActor::g_positionOffset = Mx3DPointFloat(0.0, 2.0, 0.0);
 
 // FUNCTION: LEGO1 0x100145d0
 LegoRaceActor::LegoRaceActor()
 {
 	m_lastPathStruct = 0;
-	m_unk0x08 = 0;
+	m_hitAnimationEndTime = 0;
 }
 
 // FUNCTION: LEGO1 0x10014750
@@ -61,7 +61,7 @@ MxU32 LegoRaceActor::StepState(float p_time, Matrix4& p_transform)
 	case c_ready:
 		return TRUE;
 	case c_hit:
-		m_unk0x08 = p_time + g_hitAnimationTimeout;
+		m_hitAnimationEndTime = p_time + g_hitAnimationTimeout;
 		m_actorState = c_hitAnimation;
 		m_actorTime += (p_time - m_transformTime) * m_worldSpeed;
 		m_transformTime = p_time;
@@ -72,7 +72,7 @@ MxU32 LegoRaceActor::StepState(float p_time, Matrix4& p_transform)
 
 		p_transform = m_roi->GetLocal2World();
 
-		if (m_unk0x08 > p_time) {
+		if (m_hitAnimationEndTime > p_time) {
 			Mx3DPointFloat position;
 
 			position = positionRef;
@@ -88,9 +88,9 @@ MxU32 LegoRaceActor::StepState(float p_time, Matrix4& p_transform)
 		}
 		else {
 			m_actorState = c_initial;
-			m_unk0x08 = 0;
+			m_hitAnimationEndTime = 0;
 
-			positionRef -= g_unk0x10102b08;
+			positionRef -= g_positionOffset;
 			m_roi->SetLocal2World(p_transform);
 			return TRUE;
 		}
@@ -114,7 +114,7 @@ MxResult LegoRaceActor::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 			assert(roi);
 			matr = roi->GetLocal2World();
 
-			Vector3(matr[3]) += g_unk0x10102b08;
+			Vector3(matr[3]) += g_positionOffset;
 
 			roi->SetLocal2World(matr);
 

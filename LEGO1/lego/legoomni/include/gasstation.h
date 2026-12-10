@@ -15,10 +15,10 @@ class MxStillPresenter;
 class GasStationState : public LegoState {
 public:
 	enum {
-		e_unknown0 = 0,
+		e_idle = 0,
 		e_newState = 1,
 		e_beforeExitingForQuest = 2,
-		e_unknown3 = 3,
+		e_entered = 3,
 		e_unknown4 = 4,
 		e_introduction = 5,
 		e_explainQuest = 6,

@@ -16,7 +16,7 @@ DECOMP_SIZE_ASSERT(LegoMouseController, 0x20)
 DECOMP_SIZE_ASSERT(LegoPointOfViewController, 0x38)
 
 // GLOBAL: LEGO1 0x100f75ac
-MxBool g_unk0x100f75ac = FALSE;
+MxBool g_navigationStuck = FALSE;
 
 //////////////////////////////////////////////////////////////////////
 
@@ -165,10 +165,10 @@ MxResult LegoPointOfViewController::Tickle()
 				pov->GetWorldVelocity()
 			);
 
-			g_unk0x100f75ac = FALSE;
+			g_navigationStuck = FALSE;
 		}
 		else {
-			if (g_unk0x100f75ac == FALSE) {
+			if (g_navigationStuck == FALSE) {
 				Mx3DPointFloat vel;
 
 				vel.Clear();
@@ -181,7 +181,7 @@ MxResult LegoPointOfViewController::Tickle()
 					pov->GetWorldVelocity()
 				);
 
-				g_unk0x100f75ac = TRUE;
+				g_navigationStuck = TRUE;
 			}
 		}
 	}

@@ -16,14 +16,14 @@ class MxMatrix;
 class LegoAnimMMPresenter : public MxCompositePresenter {
 public:
 	enum {
-		e_unk0,
+		e_gatherTransforms,
 		e_unk1,
-		e_unk2,
-		e_unk3,
+		e_waitSound,
+		e_applyTransforms,
 		e_unk4,
-		e_unk5,
-		e_unk6,
-		e_unk7
+		e_startPresenters,
+		e_waitPresenters,
+		e_placeActor
 	};
 
 	LegoAnimMMPresenter();
@@ -63,33 +63,33 @@ public:
 
 	// SYNTHETIC: LEGO1 0x1004aa40
 	// LegoAnimMMPresenter::`scalar deleting destructor'
-	MxBool FUN_1004b830();
-	void FUN_1004b840();
-	MxBool FUN_1004b8b0();
-	void FUN_1004b8c0();
+	MxBool IsStageComplete();
+	void FinishAction();
+	MxBool GetLocalActors();
+	void RestoreUserActor();
 
 	LegoAnimPresenter* GetPresenter() { return m_presenter; }
 
 private:
-	MxBool FUN_1004b450();
-	MxBool FUN_1004b530(MxLong p_time);
+	MxBool RunStages();
+	MxBool GatherROITransforms(MxLong p_time);
 	MxBool FUN_1004b570(MxLong p_time);
-	MxBool FUN_1004b580(MxLong p_time);
-	MxBool FUN_1004b5b0(MxLong p_time);
+	MxBool WaitForSoundDelay(MxLong p_time);
+	MxBool ApplyROITransforms(MxLong p_time);
 	MxBool FUN_1004b600(MxLong p_time);
-	MxBool FUN_1004b610(MxLong p_time);
-	MxBool FUN_1004b6b0(MxLong p_time);
-	MxBool FUN_1004b6d0(MxLong p_time);
+	MxBool StartChildPresenters(MxLong p_time);
+	MxBool WaitForPresenterIdle(MxLong p_time);
+	MxBool PlaceUserActor(MxLong p_time);
 
 	LegoAnimPresenter* m_presenter; // 0x4c
-	MxLong m_unk0x50;               // 0x50
+	MxLong m_startTime;             // 0x50
 	undefined4 m_unk0x54;           // 0x54
-	MxU8 m_unk0x58;                 // 0x58
+	MxU8 m_stage;                   // 0x58
 	MxU8 m_unk0x59;                 // 0x59
 	MxU32 m_animmanId;              // 0x5c
 	LegoTranInfo* m_tranInfo;       // 0x60
 	LegoWorld* m_world;             // 0x64
-	MxMatrix* m_unk0x68;            // 0x68
+	MxMatrix* m_roiTransforms;      // 0x68
 	LegoROI** m_roiMap;             // 0x6c
 	MxU32 m_roiMapSize;             // 0x70
 };

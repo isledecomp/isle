@@ -101,20 +101,20 @@ public:
 // SIZE 0x18
 class MxType4NotificationParam : public MxActionNotificationParam {
 public:
-	MxType4NotificationParam(MxCore* p_sender, MxDSAction* p_action, MxPresenter* p_unk0x14)
+	MxType4NotificationParam(MxCore* p_sender, MxDSAction* p_action, MxPresenter* p_presenter)
 		: MxActionNotificationParam(c_notificationType4, p_sender, p_action, FALSE)
 	{
-		m_unk0x14 = p_unk0x14;
+		m_presenter = p_presenter;
 	}
 
 	// FUNCTION: LEGO1 0x100b04f0
 	MxNotificationParam* Clone() const override
 	{
-		return new MxType4NotificationParam(this->m_sender, this->m_action, this->m_unk0x14);
+		return new MxType4NotificationParam(this->m_sender, this->m_action, this->m_presenter);
 	} // vtable+0x04
 
 private:
-	MxPresenter* m_unk0x14; // 0x14
+	MxPresenter* m_presenter; // 0x14
 };
 
 // SYNTHETIC: LEGO1 0x100511e0

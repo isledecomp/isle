@@ -9,8 +9,8 @@
 class MxNextActionDataStart : public MxCore {
 public:
 	// inlined constructor at 0x100c1847
-	MxNextActionDataStart(MxU32 p_objectId, MxS16 p_unk0x24, MxU32 p_data)
-		: m_objectId(p_objectId), m_unk0x24(p_unk0x24), m_data(p_data)
+	MxNextActionDataStart(MxU32 p_objectId, MxS16 p_instance, MxU32 p_data)
+		: m_objectId(p_objectId), m_instance(p_instance), m_data(p_data)
 	{
 	}
 
@@ -29,7 +29,7 @@ public:
 	}
 
 	MxU32 GetObjectId() const { return m_objectId; }
-	MxS16 GetUnknown24() const { return m_unk0x24; }
+	MxS16 GetInstance() const { return m_instance; }
 	MxU32 GetData() const { return m_data; }
 	void SetData(MxU32 p_data) { m_data = p_data; }
 
@@ -38,7 +38,7 @@ public:
 
 private:
 	MxU32 m_objectId; // 0x08
-	MxS16 m_unk0x24;  // 0x0c
+	MxS16 m_instance; // 0x0c
 	MxU32 m_data;     // 0x10
 };
 

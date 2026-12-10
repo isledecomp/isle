@@ -106,7 +106,7 @@ MxResult MxDSBuffer::ProcessBuffer(
 	MxResult result = FAILURE;
 	MxU8* data = m_pBuffer;
 
-	m_parentRequest = (MxDSStreamingAction*) p_controller->GetUnk0x3c().Find(p_action);
+	m_parentRequest = (MxDSStreamingAction*) p_controller->GetStreamingActions().Find(p_action);
 	if (m_parentRequest == NULL) {
 		return FAILURE;
 	}
@@ -249,13 +249,13 @@ MxResult MxDSBuffer::ParseChunk(
 {
 	MxResult result = SUCCESS;
 
-	if (m_parentRequest->GetFlags() & MxDSAction::c_bit3 && m_parentRequest->GetUnknowna8() &&
+	if (m_parentRequest->GetFlags() & MxDSAction::c_bit3 && m_parentRequest->GetTimeOffset() &&
 		p_header->GetTime() < 0) {
 		delete p_header;
 		return SUCCESS;
 	}
 
-	p_header->SetTime(p_header->GetTime() + m_parentRequest->GetUnknowna8());
+	p_header->SetTime(p_header->GetTime() + m_parentRequest->GetTimeOffset());
 
 	if (p_header->GetChunkFlags() & DS_CHUNK_SPLIT) {
 		MxU32 length = p_header->GetLength() + MxDSChunk::GetHeaderSize() + 8;

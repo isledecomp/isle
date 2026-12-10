@@ -35,10 +35,10 @@ LegoAnimMMPresenter::LegoAnimMMPresenter()
 	m_tranInfo = NULL;
 	m_unk0x54 = 0;
 	m_world = NULL;
-	m_unk0x68 = NULL;
+	m_roiTransforms = NULL;
 	m_roiMap = NULL;
 	m_roiMapSize = 0;
-	m_unk0x58 = e_unk0;
+	m_stage = e_gatherTransforms;
 }
 
 // FUNCTION: LEGO1 0x1004aa60
@@ -48,7 +48,7 @@ LegoAnimMMPresenter::~LegoAnimMMPresenter()
 		VideoManager()->UnregisterPresenter(*this);
 	}
 
-	delete[] m_unk0x68;
+	delete[] m_roiTransforms;
 
 	NotificationManager()->Unregister(this);
 }
@@ -122,10 +122,10 @@ MxResult LegoAnimMMPresenter::StartAction(MxStreamController* p_controller, MxDS
 // FUNCTION: BETA10 0x1004c01a
 void LegoAnimMMPresenter::EndAction()
 {
-	if (m_tranInfo != NULL && m_tranInfo->m_unk0x15 && m_tranInfo->m_unk0x1c != NULL &&
-		m_tranInfo->m_unk0x1c[1] != NULL) {
-		m_tranInfo->m_unk0x1c[1]->Enable(FALSE);
-		m_tranInfo->m_unk0x1c[1]->Enable(TRUE);
+	if (m_tranInfo != NULL && m_tranInfo->m_enableSound && m_tranInfo->m_soundPresenters != NULL &&
+		m_tranInfo->m_soundPresenters[1] != NULL) {
+		m_tranInfo->m_soundPresenters[1]->Enable(FALSE);
+		m_tranInfo->m_soundPresenters[1]->Enable(TRUE);
 	}
 
 	m_tranInfo = NULL;
@@ -150,14 +150,14 @@ void LegoAnimMMPresenter::ReadyTickle()
 {
 	ParseExtra();
 
-	if (m_tranInfo != NULL && m_tranInfo->m_unk0x15 && m_tranInfo->m_unk0x1c != NULL &&
-		m_tranInfo->m_unk0x1c[0] != NULL) {
-		m_tranInfo->m_unk0x1c[0]->Enable(FALSE);
-		m_tranInfo->m_unk0x1c[0]->Enable(TRUE);
+	if (m_tranInfo != NULL && m_tranInfo->m_enableSound && m_tranInfo->m_soundPresenters != NULL &&
+		m_tranInfo->m_soundPresenters[0] != NULL) {
+		m_tranInfo->m_soundPresenters[0]->Enable(FALSE);
+		m_tranInfo->m_soundPresenters[0]->Enable(TRUE);
 	}
 
-	if (m_tranInfo != NULL && m_tranInfo->m_unk0x0c != NULL) {
-		m_presenter->SetTransform(*m_tranInfo->m_unk0x0c);
+	if (m_tranInfo != NULL && m_tranInfo->m_transform != NULL) {
+		m_presenter->SetTransform(*m_tranInfo->m_transform);
 	}
 
 	if (m_presenter != NULL) {
@@ -172,11 +172,11 @@ void LegoAnimMMPresenter::ReadyTickle()
 void LegoAnimMMPresenter::StartingTickle()
 {
 	if (m_presenter == NULL || m_presenter->GetCurrentTickleState() == e_idle) {
-		if (m_tranInfo != NULL && m_tranInfo->m_unk0x08 != NULL) {
-			m_presenter->CopyTransform(m_tranInfo->m_unk0x08);
+		if (m_tranInfo != NULL && m_tranInfo->m_roi != NULL) {
+			m_presenter->CopyTransform(m_tranInfo->m_roi);
 		}
 
-		m_unk0x50 = Timer()->GetTime();
+		m_startTime = Timer()->GetTime();
 		ProgressTickleState(e_streaming);
 	}
 }
@@ -185,7 +185,7 @@ void LegoAnimMMPresenter::StartingTickle()
 // FUNCTION: BETA10 0x1004c372
 void LegoAnimMMPresenter::StreamingTickle()
 {
-	if (FUN_1004b450()) {
+	if (RunStages()) {
 		ProgressTickleState(e_repeating);
 	}
 }
@@ -269,49 +269,49 @@ void LegoAnimMMPresenter::ParseExtra()
 
 // FUNCTION: LEGO1 0x1004b450
 // FUNCTION: BETA10 0x1004c71d
-MxBool LegoAnimMMPresenter::FUN_1004b450()
+MxBool LegoAnimMMPresenter::RunStages()
 {
 	MxBool result = FALSE;
-	MxLong time = Timer()->GetTime() - m_unk0x50;
+	MxLong time = Timer()->GetTime() - m_startTime;
 
-	switch (m_unk0x58) {
-	case e_unk0:
-		if (!FUN_1004b530(time)) {
+	switch (m_stage) {
+	case e_gatherTransforms:
+		if (!GatherROITransforms(time)) {
 			break;
 		}
-		m_unk0x58 = e_unk1;
+		m_stage = e_unk1;
 	case e_unk1:
 		if (!FUN_1004b570(time)) {
 			break;
 		}
-		m_unk0x58 = e_unk2;
-	case e_unk2:
-		if (!FUN_1004b580(time)) {
+		m_stage = e_waitSound;
+	case e_waitSound:
+		if (!WaitForSoundDelay(time)) {
 			break;
 		}
-		m_unk0x58 = e_unk3;
-	case e_unk3:
-		if (!FUN_1004b5b0(time)) {
+		m_stage = e_applyTransforms;
+	case e_applyTransforms:
+		if (!ApplyROITransforms(time)) {
 			break;
 		}
-		m_unk0x58 = e_unk4;
+		m_stage = e_unk4;
 	case e_unk4:
 		if (!FUN_1004b600(time)) {
 			break;
 		}
-		m_unk0x58 = e_unk5;
-	case e_unk5:
-		if (!FUN_1004b610(time)) {
+		m_stage = e_startPresenters;
+	case e_startPresenters:
+		if (!StartChildPresenters(time)) {
 			break;
 		}
-		m_unk0x58 = e_unk6;
-	case e_unk6:
-		if (!FUN_1004b6b0(time)) {
+		m_stage = e_waitPresenters;
+	case e_waitPresenters:
+		if (!WaitForPresenterIdle(time)) {
 			break;
 		}
-		m_unk0x58 = e_unk7;
-	case e_unk7:
-		FUN_1004b6d0(time);
+		m_stage = e_placeActor;
+	case e_placeActor:
+		PlaceUserActor(time);
 		result = TRUE;
 	}
 
@@ -320,10 +320,10 @@ MxBool LegoAnimMMPresenter::FUN_1004b450()
 
 // FUNCTION: LEGO1 0x1004b530
 // FUNCTION: BETA10 0x1004c8c4
-MxBool LegoAnimMMPresenter::FUN_1004b530(MxLong p_time)
+MxBool LegoAnimMMPresenter::GatherROITransforms(MxLong p_time)
 {
 	if (m_presenter != NULL) {
-		m_presenter->GetTransforms(m_unk0x68, 0);
+		m_presenter->GetTransforms(m_roiTransforms, 0);
 		m_roiMap = m_presenter->GetROIMap(m_roiMapSize);
 		assert(m_roiMap);
 		assert(m_roiMapSize);
@@ -342,12 +342,12 @@ MxBool LegoAnimMMPresenter::FUN_1004b570(MxLong p_time)
 
 // FUNCTION: LEGO1 0x1004b580
 // FUNCTION: BETA10 0x1004ca3f
-MxBool LegoAnimMMPresenter::FUN_1004b580(MxLong p_time)
+MxBool LegoAnimMMPresenter::WaitForSoundDelay(MxLong p_time)
 {
 	switch (m_unk0x59) {
 	case 0:
-		if (m_tranInfo != NULL && m_tranInfo->m_unk0x15 != FALSE && m_tranInfo->m_unk0x20 != NULL &&
-			m_tranInfo->m_unk0x20[0] > p_time) {
+		if (m_tranInfo != NULL && m_tranInfo->m_enableSound != FALSE && m_tranInfo->m_soundDelays != NULL &&
+			m_tranInfo->m_soundDelays[0] > p_time) {
 			return FALSE;
 		}
 		break;
@@ -364,16 +364,16 @@ MxBool LegoAnimMMPresenter::FUN_1004b580(MxLong p_time)
 
 // FUNCTION: LEGO1 0x1004b5b0
 // FUNCTION: BETA10 0x1004cb09
-MxBool LegoAnimMMPresenter::FUN_1004b5b0(MxLong p_time)
+MxBool LegoAnimMMPresenter::ApplyROITransforms(MxLong p_time)
 {
 	switch (m_unk0x59) {
 	case 0:
-		if (m_roiMap != NULL && m_unk0x68 != NULL) {
+		if (m_roiMap != NULL && m_roiTransforms != NULL) {
 			for (MxU32 i = 0; i < m_roiMapSize; i++) {
 				LegoROI* roi = m_roiMap[i];
 
 				if (roi != NULL) {
-					roi->WrappedSetLocal2WorldWithWorldDataUpdate(m_unk0x68[i]);
+					roi->WrappedSetLocal2WorldWithWorldDataUpdate(m_roiTransforms[i]);
 				}
 			}
 		}
@@ -398,7 +398,7 @@ MxBool LegoAnimMMPresenter::FUN_1004b600(MxLong p_time)
 
 // FUNCTION: LEGO1 0x1004b610
 // FUNCTION: BETA10 0x1004cc6e
-MxBool LegoAnimMMPresenter::FUN_1004b610(MxLong p_time)
+MxBool LegoAnimMMPresenter::StartChildPresenters(MxLong p_time)
 {
 	for (MxCompositePresenterList::iterator it = m_list.begin(); it != m_list.end(); it++) {
 		if ((*it)->IsA("LegoAnimPresenter") || (*it)->IsA("LegoLoopingAnimPresenter")) {
@@ -420,7 +420,7 @@ MxBool LegoAnimMMPresenter::FUN_1004b610(MxLong p_time)
 
 // FUNCTION: LEGO1 0x1004b6b0
 // FUNCTION: BETA10 0x1004cdc5
-MxBool LegoAnimMMPresenter::FUN_1004b6b0(MxLong p_time)
+MxBool LegoAnimMMPresenter::WaitForPresenterIdle(MxLong p_time)
 {
 	if (m_presenter != NULL && m_presenter->GetCurrentTickleState() != e_idle) {
 		return FALSE;
@@ -432,10 +432,10 @@ MxBool LegoAnimMMPresenter::FUN_1004b6b0(MxLong p_time)
 
 // FUNCTION: LEGO1 0x1004b6d0
 // FUNCTION: BETA10 0x1004ce18
-MxBool LegoAnimMMPresenter::FUN_1004b6d0(MxLong p_time)
+MxBool LegoAnimMMPresenter::PlaceUserActor(MxLong p_time)
 {
 #ifdef BETA10
-	switch (m_unk0x58) {
+	switch (m_stage) {
 	case 0:
 		break;
 	case 1:
@@ -452,14 +452,14 @@ MxBool LegoAnimMMPresenter::FUN_1004b6d0(MxLong p_time)
 	LegoROI* viewROI = VideoManager()->GetViewROI();
 	LegoPathActor* actor = UserActor();
 
-	if (m_tranInfo != NULL && m_tranInfo->m_unk0x14 && m_tranInfo->m_location != -1 && actor != NULL) {
+	if (m_tranInfo != NULL && m_tranInfo->m_hasUserActor && m_tranInfo->m_location != -1 && actor != NULL) {
 		if (m_world != NULL) {
 			undefined4 und = 1;
 
 			if (m_presenter != NULL) {
 				m_world->RemoveActor(actor);
 
-				if (m_tranInfo->m_unk0x29) {
+				if (m_tranInfo->m_applyLocal2World) {
 					Mx3DPointFloat position, direction;
 
 					position = viewROI->GetWorldPosition();
@@ -474,7 +474,7 @@ MxBool LegoAnimMMPresenter::FUN_1004b6d0(MxLong p_time)
 			}
 
 			if (und != 0) {
-				viewROI->WrappedSetLocal2WorldWithWorldDataUpdate(m_tranInfo->m_unk0x2c);
+				viewROI->WrappedSetLocal2WorldWithWorldDataUpdate(m_tranInfo->m_viewMatrix);
 				VideoManager()->Get3DManager()->Moved(*viewROI);
 				m_world->PlaceActor(actor);
 			}
@@ -482,7 +482,7 @@ MxBool LegoAnimMMPresenter::FUN_1004b6d0(MxLong p_time)
 #ifdef BETA10
 			actor->ApplyLocal2World();
 #else
-			if (m_tranInfo->m_unk0x29) {
+			if (m_tranInfo->m_applyLocal2World) {
 				actor->ApplyLocal2World();
 			}
 #endif
@@ -495,14 +495,14 @@ MxBool LegoAnimMMPresenter::FUN_1004b6d0(MxLong p_time)
 }
 
 // FUNCTION: LEGO1 0x1004b830
-MxBool LegoAnimMMPresenter::FUN_1004b830()
+MxBool LegoAnimMMPresenter::IsStageComplete()
 {
-	return m_unk0x58 >= e_unk6;
+	return m_stage >= e_waitPresenters;
 }
 
 // FUNCTION: LEGO1 0x1004b840
 // FUNCTION: BETA10 0x1004d033
-void LegoAnimMMPresenter::FUN_1004b840()
+void LegoAnimMMPresenter::FinishAction()
 {
 	MxDSAction* action = m_action;
 
@@ -516,7 +516,7 @@ void LegoAnimMMPresenter::FUN_1004b840()
 		}
 	}
 
-	FUN_1004b6d0(0);
+	PlaceUserActor(0);
 	EndAction();
 
 #ifndef BETA10
@@ -528,14 +528,14 @@ void LegoAnimMMPresenter::FUN_1004b840()
 
 // FUNCTION: LEGO1 0x1004b8b0
 // FUNCTION: BETA10 0x1004d104
-MxBool LegoAnimMMPresenter::FUN_1004b8b0()
+MxBool LegoAnimMMPresenter::GetLocalActors()
 {
-	return m_tranInfo != NULL ? m_tranInfo->m_unk0x28 : TRUE;
+	return m_tranInfo != NULL ? m_tranInfo->m_localActors : TRUE;
 }
 
 // FUNCTION: LEGO1 0x1004b8c0
 // FUNCTION: BETA10 0x1004d13d
-void LegoAnimMMPresenter::FUN_1004b8c0()
+void LegoAnimMMPresenter::RestoreUserActor()
 {
-	FUN_1004b6d0(0);
+	PlaceUserActor(0);
 }
