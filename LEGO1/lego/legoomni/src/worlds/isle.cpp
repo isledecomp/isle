@@ -513,7 +513,7 @@ MxLong Isle::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 			result = 1;
 			break;
 		case 0x12d:
-			AnimationManager()->FUN_10064880("brickstr", 0, 20000);
+			AnimationManager()->SetCharacterTimeout("brickstr", 0, 20000);
 			result = 1;
 			break;
 		case 0x131:
@@ -523,8 +523,8 @@ MxLong Isle::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 			result = 1;
 			break;
 		case 0x132:
-			AnimationManager()->FUN_10064880("mama", 0, 20000);
-			AnimationManager()->FUN_10064880("papa", 0, 20000);
+			AnimationManager()->SetCharacterTimeout("mama", 0, 20000);
+			AnimationManager()->SetCharacterTimeout("papa", 0, 20000);
 			result = 1;
 			break;
 		case 0x136:

@@ -321,7 +321,7 @@ void Act3Cop::Animate(float p_time)
 
 // FUNCTION: LEGO1 0x10040350
 // FUNCTION: BETA10 0x10018c4a
-MxResult Act3Cop::FUN_10040350(Act3Ammo& p_ammo, const Vector3&)
+MxResult Act3Cop::HitByAmmo(Act3Ammo& p_ammo, const Vector3&)
 {
 	return SelectNextDestination();
 }
@@ -703,7 +703,7 @@ void Act3Brickster::Animate(float p_time)
 			SoundManager()->GetCacheSoundManager()->Play("xarrow", NULL, FALSE);
 		}
 		else {
-			FUN_10042300();
+			CheckCopProximity();
 		}
 		break;
 	case 6:
@@ -717,12 +717,12 @@ void Act3Brickster::Animate(float p_time)
 			m_buildingPosition = m_bInfo->entity->GetROI()->GetLocal2World()[3];
 		}
 		else {
-			FUN_10042300();
+			CheckCopProximity();
 		}
 		break;
 	case 7:
 	default:
-		FUN_10042300();
+		CheckCopProximity();
 		break;
 	case 8:
 		m_stateEndTime = p_time + 10000.0f;
@@ -733,7 +733,7 @@ void Act3Brickster::Animate(float p_time)
 			SelectNextTarget();
 		}
 		else if (m_stateEndTime - 9000.0f < p_time) {
-			FUN_10042300();
+			CheckCopProximity();
 		}
 		break;
 	}
@@ -777,7 +777,7 @@ MxResult Act3Brickster::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 
 // FUNCTION: LEGO1 0x100417a0
 // FUNCTION: BETA10 0x1001a3cf
-MxResult Act3Brickster::FUN_100417a0(Act3Ammo& p_ammo, const Vector3&)
+MxResult Act3Brickster::HitByAmmo(Act3Ammo& p_ammo, const Vector3&)
 {
 	if (m_pizzasEaten < 8) {
 		return SelectNextTarget();
@@ -1014,7 +1014,7 @@ MxResult Act3Brickster::SelectNextTarget()
 
 // FUNCTION: LEGO1 0x10042300
 // FUNCTION: BETA10 0x1001b017
-MxS32 Act3Brickster::FUN_10042300()
+MxS32 Act3Brickster::CheckCopProximity()
 {
 	Act3* a3 = (Act3*) m_world;
 

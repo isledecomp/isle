@@ -391,7 +391,7 @@ LegoAnimationManager::~LegoAnimationManager()
 	DeleteAnimations();
 
 	if (m_roiList != NULL) {
-		FUN_10063aa0();
+		ReleaseAllActorROIs();
 		delete m_roiList;
 	}
 
@@ -565,7 +565,7 @@ void LegoAnimationManager::Init()
 	}
 
 	if (m_roiList != NULL) {
-		FUN_10063aa0();
+		ReleaseAllActorROIs();
 		delete m_roiList;
 	}
 
@@ -1609,7 +1609,7 @@ MxResult LegoAnimationManager::Tickle()
 			LegoROI* roi = m_extras[i].roi;
 
 			if (roi != NULL) {
-				MxU16 result = FUN_10062110(roi, direction, position, boundary, speed, unk0x0c, m_extras[i].m_hasVehicle);
+				MxU16 result = FindBestAnimation(roi, direction, position, boundary, speed, unk0x0c, m_extras[i].m_hasVehicle);
 
 				if (result) {
 					MxMatrix mat;
@@ -1658,7 +1658,7 @@ MxResult LegoAnimationManager::Tickle()
 
 // FUNCTION: LEGO1 0x10062110
 // FUNCTION: BETA10 0x10042f41
-MxU16 LegoAnimationManager::FUN_10062110(
+MxU16 LegoAnimationManager::FindBestAnimation(
 	LegoROI* p_roi,
 	Vector3& p_direction,
 	Vector3& p_position,
@@ -2320,7 +2320,7 @@ void LegoAnimationManager::FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* 
 		while (cursor.Next(roi)) {
 			if (roi->GetVisibility() && FUN_10062e20(roi, p_presenter)) {
 				cursor.Detach();
-				FUN_10063950(roi);
+				ReleaseActorROI(roi);
 			}
 			else {
 				LegoExtraActor* actor = CharacterManager()->GetExtraActor(roi->GetName());
@@ -2360,7 +2360,7 @@ void LegoAnimationManager::FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* 
 			}
 		}
 
-		FUN_10063e40(p_presenter);
+		ReleaseUnusedActorROIs(p_presenter);
 
 		for (i = 0; i < sizeOfArray(g_vehicles); i++) {
 			if (!g_vehicles[i].m_inUse) {
@@ -2375,7 +2375,7 @@ void LegoAnimationManager::FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* 
 }
 
 // FUNCTION: LEGO1 0x10063780
-void LegoAnimationManager::FUN_10063780(LegoROIList* p_list)
+void LegoAnimationManager::CollectActorROIs(LegoROIList* p_list)
 {
 	if (p_list != NULL && m_roiList != NULL) {
 		LegoROIListCursor cursor(p_list);
@@ -2393,7 +2393,7 @@ void LegoAnimationManager::FUN_10063780(LegoROIList* p_list)
 }
 
 // FUNCTION: LEGO1 0x10063950
-void LegoAnimationManager::FUN_10063950(LegoROI* p_roi)
+void LegoAnimationManager::ReleaseActorROI(LegoROI* p_roi)
 {
 	if (m_roiList != NULL) {
 		LegoROIListCursor cursor(m_roiList);
@@ -2406,7 +2406,7 @@ void LegoAnimationManager::FUN_10063950(LegoROI* p_roi)
 }
 
 // FUNCTION: LEGO1 0x10063aa0
-void LegoAnimationManager::FUN_10063aa0()
+void LegoAnimationManager::ReleaseAllActorROIs()
 {
 	LegoROIListCursor cursor(m_roiList);
 	LegoROI* roi;
@@ -2524,7 +2524,7 @@ void LegoAnimationManager::UpdateExtras()
 }
 
 // FUNCTION: LEGO1 0x10063e40
-void LegoAnimationManager::FUN_10063e40(LegoAnimPresenter* p_presenter)
+void LegoAnimationManager::ReleaseUnusedActorROIs(LegoAnimPresenter* p_presenter)
 {
 	if (m_roiList != NULL) {
 		LegoROIListCursor cursor(m_roiList);
@@ -2687,7 +2687,7 @@ MxBool LegoAnimationManager::FUN_10064120(LegoLocation::Boundary* p_boundary, Mx
 
 // FUNCTION: LEGO1 0x10064380
 // FUNCTION: BETA10 0x1004583a
-MxResult LegoAnimationManager::FUN_10064380(
+MxResult LegoAnimationManager::PlaceExtraActor(
 	const char* p_name,
 	const char* p_boundaryName,
 	MxS32 p_src,
@@ -2807,7 +2807,7 @@ MxResult LegoAnimationManager::FUN_10064670(Vector3* p_position)
 	}
 
 	if (success) {
-		return FUN_10064380("brickstr", "EDG02_95", 1, 0.5f, 3, 0.5f, rand() % 3 + 14, -1, rand() % 3, -1, 0.5f);
+		return PlaceExtraActor("brickstr", "EDG02_95", 1, 0.5f, 3, 0.5f, rand() % 3 + 14, -1, rand() % 3, -1, 0.5f);
 	}
 
 	return FAILURE;
@@ -2832,11 +2832,11 @@ MxResult LegoAnimationManager::FUN_10064740(Vector3* p_position)
 
 	if (success) {
 		if (GameState()->GetActorId() != LegoActor::e_mama) {
-			FUN_10064380("mama", "USR00_47", 1, 0.43f, 3, 0.84f, rand() % 3 + 13, -1, rand() % 3, -1, 0.7f);
+			PlaceExtraActor("mama", "USR00_47", 1, 0.43f, 3, 0.84f, rand() % 3 + 13, -1, rand() % 3, -1, 0.7f);
 		}
 
 		if (GameState()->GetActorId() != LegoActor::e_papa) {
-			FUN_10064380("papa", "USR00_193", 3, 0.55f, 1, 0.4f, rand() % 3 + 13, -1, rand() % 3, -1, 0.9f);
+			PlaceExtraActor("papa", "USR00_193", 3, 0.55f, 1, 0.4f, rand() % 3 + 13, -1, rand() % 3, -1, 0.9f);
 		}
 
 		return SUCCESS;
@@ -2847,7 +2847,7 @@ MxResult LegoAnimationManager::FUN_10064740(Vector3* p_position)
 
 // FUNCTION: LEGO1 0x10064880
 // FUNCTION: BETA10 0x10045d02
-MxResult LegoAnimationManager::FUN_10064880(const char* p_name, MxS32 p_unk0x0c, MxS32 p_unk0x10)
+MxResult LegoAnimationManager::SetCharacterTimeout(const char* p_name, MxS32 p_unk0x0c, MxS32 p_unk0x10)
 {
 	for (MxS32 i = 0; i < (MxS32) sizeOfArray(m_extras); i++) {
 		LegoROI* roi = m_extras[i].roi;

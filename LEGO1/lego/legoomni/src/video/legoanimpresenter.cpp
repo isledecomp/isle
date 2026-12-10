@@ -568,7 +568,7 @@ void LegoAnimPresenter::AppendManagedActors()
 		AnimationManager()->FUN_10063270(m_managedActors, this);
 	}
 	else {
-		AnimationManager()->FUN_10063780(m_managedActors);
+		AnimationManager()->CollectActorROIs(m_managedActors);
 	}
 }
 

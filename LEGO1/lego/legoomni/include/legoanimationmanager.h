@@ -190,10 +190,10 @@ public:
 	void PurgeExtra(MxBool p_und);
 	void AddExtra(MxS32 p_location, MxBool p_und);
 	void FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* p_presenter);
-	void FUN_10063780(LegoROIList* p_list);
+	void CollectActorROIs(LegoROIList* p_list);
 	MxResult FUN_10064670(Vector3* p_position);
 	MxResult FUN_10064740(Vector3* p_position);
-	MxResult FUN_10064880(const char* p_name, MxS32 p_unk0x0c, MxS32 p_unk0x10);
+	MxResult SetCharacterTimeout(const char* p_name, MxS32 p_unk0x0c, MxS32 p_unk0x10);
 	MxBool IsAnimationDone(MxU32 p_objectId);
 
 	static void configureLegoAnimationManager(MxS32 p_legoAnimationManagerConfig);
@@ -218,7 +218,7 @@ private:
 	void DeleteAnimations();
 	void FUN_10061530();
 	MxResult GetAnimationRange(MxS32 p_unk0x08, MxU16& p_unk0x0e, MxU16& p_unk0x10);
-	MxU16 FUN_10062110(
+	MxU16 FindBestAnimation(
 		LegoROI* p_roi,
 		Vector3& p_direction,
 		Vector3& p_position,
@@ -234,15 +234,15 @@ private:
 	MxBool IsROIInRange(Mx3DPointFloat& p_position, float p_und, LegoROI* p_roi);
 	MxBool IsAnimationUnavailable(AnimInfo& p_info);
 	MxBool FUN_10062e20(LegoROI* p_roi, LegoAnimPresenter* p_presenter);
-	void FUN_10063950(LegoROI* p_roi);
-	void FUN_10063aa0();
+	void ReleaseActorROI(LegoROI* p_roi);
+	void ReleaseAllActorROIs();
 	MxBool FUN_10063b90(LegoWorld* p_world, LegoExtraActor* p_actor, MxU8 p_mood, MxU32 p_characterId);
 	void UpdateExtras();
-	void FUN_10063e40(LegoAnimPresenter* p_presenter);
+	void ReleaseUnusedActorROIs(LegoAnimPresenter* p_presenter);
 	MxBool FUN_10063fb0(LegoLocation::Boundary& p_hl, LegoWorld* p_world);
 	MxBool FUN_10064010(LegoPathBoundary* p_boundary, LegoOrientedEdge* p_edge, float p_destScale);
 	MxBool FUN_10064120(LegoLocation::Boundary* p_boundary, MxBool p_bool1, MxBool p_bool2);
-	MxResult FUN_10064380(
+	MxResult PlaceExtraActor(
 		const char* p_name,
 		const char* p_boundaryName,
 		MxS32 p_src,

@@ -727,7 +727,7 @@ MxResult Act3::Tickle()
 MxResult Act3::HitBrickster(Act3Ammo& p_ammo, const Vector3& p_param2)
 {
 	assert(m_brickster);
-	m_brickster->FUN_100417a0(p_ammo, p_param2);
+	m_brickster->HitByAmmo(p_ammo, p_param2);
 	TriggerHitSound(1);
 	return SUCCESS;
 }
@@ -739,10 +739,10 @@ MxResult Act3::HitCop(Act3Ammo& p_ammo, const Vector3& p_param2)
 	assert(m_cop1 && m_cop2);
 
 	if (!(g_copSelector & 1)) {
-		m_cop1->FUN_10040350(p_ammo, p_param2);
+		m_cop1->HitByAmmo(p_ammo, p_param2);
 	}
 	else {
-		m_cop2->FUN_10040350(p_ammo, p_param2);
+		m_cop2->HitByAmmo(p_ammo, p_param2);
 	}
 
 	TriggerHitSound(3);
