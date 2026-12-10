@@ -53,7 +53,7 @@ LegoVideoManager::LegoVideoManager()
 	m_fpsSurface = NULL;
 	m_arialFont = NULL;
 	m_2dMode = FALSE;
-	m_unk0x554 = FALSE;
+	m_throttleFrameRate = FALSE;
 	m_paused = FALSE;
 }
 
@@ -299,7 +299,7 @@ void LegoVideoManager::ToggleFPS(MxBool p_visible)
 MxResult LegoVideoManager::Tickle()
 {
 #ifndef BETA10
-	if (m_unk0x554 && !m_videoParam.Flags().GetFlipSurfaces() &&
+	if (m_throttleFrameRate && !m_videoParam.Flags().GetFlipSurfaces() &&
 		TransitionManager()->GetTransitionType() == MxTransitionManager::e_idle) {
 		Sleep(30);
 	}

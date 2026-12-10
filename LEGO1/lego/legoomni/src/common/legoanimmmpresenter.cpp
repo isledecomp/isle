@@ -38,7 +38,7 @@ LegoAnimMMPresenter::LegoAnimMMPresenter()
 	m_roiTransforms = NULL;
 	m_roiMap = NULL;
 	m_roiMapSize = 0;
-	m_stage = e_unk0;
+	m_stage = e_gatherTransforms;
 }
 
 // FUNCTION: LEGO1 0x1004aa60
@@ -275,7 +275,7 @@ MxBool LegoAnimMMPresenter::RunStages()
 	MxLong time = Timer()->GetTime() - m_startTime;
 
 	switch (m_stage) {
-	case e_unk0:
+	case e_gatherTransforms:
 		if (!GatherROITransforms(time)) {
 			break;
 		}
@@ -284,13 +284,13 @@ MxBool LegoAnimMMPresenter::RunStages()
 		if (!FUN_1004b570(time)) {
 			break;
 		}
-		m_stage = e_unk2;
-	case e_unk2:
+		m_stage = e_waitSound;
+	case e_waitSound:
 		if (!WaitForSoundDelay(time)) {
 			break;
 		}
-		m_stage = e_unk3;
-	case e_unk3:
+		m_stage = e_applyTransforms;
+	case e_applyTransforms:
 		if (!ApplyROITransforms(time)) {
 			break;
 		}
@@ -299,18 +299,18 @@ MxBool LegoAnimMMPresenter::RunStages()
 		if (!FUN_1004b600(time)) {
 			break;
 		}
-		m_stage = e_unk5;
-	case e_unk5:
+		m_stage = e_startPresenters;
+	case e_startPresenters:
 		if (!StartChildPresenters(time)) {
 			break;
 		}
-		m_stage = e_unk6;
-	case e_unk6:
+		m_stage = e_waitPresenters;
+	case e_waitPresenters:
 		if (!WaitForPresenterIdle(time)) {
 			break;
 		}
-		m_stage = e_unk7;
-	case e_unk7:
+		m_stage = e_placeActor;
+	case e_placeActor:
 		PlaceUserActor(time);
 		result = TRUE;
 	}
@@ -497,7 +497,7 @@ MxBool LegoAnimMMPresenter::PlaceUserActor(MxLong p_time)
 // FUNCTION: LEGO1 0x1004b830
 MxBool LegoAnimMMPresenter::IsStageComplete()
 {
-	return m_stage >= e_unk6;
+	return m_stage >= e_waitPresenters;
 }
 
 // FUNCTION: LEGO1 0x1004b840

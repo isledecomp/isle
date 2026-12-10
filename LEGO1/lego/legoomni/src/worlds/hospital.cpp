@@ -63,7 +63,7 @@ Hospital::~Hospital()
 	ControlManager()->Unregister(this);
 	TickleManager()->UnregisterClient(this);
 
-	m_hospitalState->m_state = HospitalState::e_unknown3;
+	m_hospitalState->m_state = HospitalState::e_idle;
 
 	NotificationManager()->Unregister(this);
 	g_animationSkipCounterHospital = 3;
@@ -89,7 +89,7 @@ MxResult Hospital::Create(MxDSAction& p_dsAction)
 		m_hospitalState->m_state = HospitalState::e_unknown4;
 	}
 	else {
-		m_hospitalState->m_state = HospitalState::e_unknown3;
+		m_hospitalState->m_state = HospitalState::e_idle;
 	}
 
 	GameState()->m_currentArea = LegoGameState::e_hospital;

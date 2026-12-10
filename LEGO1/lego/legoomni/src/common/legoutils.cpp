@@ -237,7 +237,7 @@ void CalculateViewFromAnimation(LegoAnimPresenter* p_presenter)
 // FUNCTION: BETA10 0x100d3e50
 Extra::ActionType MatchActionString(const char* p_str)
 {
-	Extra::ActionType result = Extra::ActionType::e_unknown;
+	Extra::ActionType result = Extra::ActionType::e_unrecognized;
 
 	if (!_strcmpi("openram", p_str)) {
 		result = Extra::ActionType::e_openram;

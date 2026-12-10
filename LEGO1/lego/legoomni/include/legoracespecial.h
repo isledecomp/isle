@@ -47,7 +47,7 @@ public:
 	void SwitchBoundary(
 		LegoPathBoundary*& p_boundary,
 		LegoOrientedEdge*& p_edge,
-		float& p_unk0xe4
+		float& p_scale
 	) override;                          // vtable+0x98
 	MxResult CalculateSpline() override; // vtable+0x9c
 

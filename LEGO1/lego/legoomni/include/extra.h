@@ -16,7 +16,7 @@ struct Extra {
 		e_enable,
 		e_disable,
 		e_notify,
-		e_unknown,
+		e_unrecognized,
 	};
 };
 

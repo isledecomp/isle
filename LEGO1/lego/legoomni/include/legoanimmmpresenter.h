@@ -16,14 +16,14 @@ class MxMatrix;
 class LegoAnimMMPresenter : public MxCompositePresenter {
 public:
 	enum {
-		e_unk0,
+		e_gatherTransforms,
 		e_unk1,
-		e_unk2,
-		e_unk3,
+		e_waitSound,
+		e_applyTransforms,
 		e_unk4,
-		e_unk5,
-		e_unk6,
-		e_unk7
+		e_startPresenters,
+		e_waitPresenters,
+		e_placeActor
 	};
 
 	LegoAnimMMPresenter();

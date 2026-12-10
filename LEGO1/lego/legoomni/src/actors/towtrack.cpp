@@ -579,7 +579,7 @@ void TowTrack::Reset()
 void TowTrack::PlayFinalAnimation(IsleScript::Script p_objectId)
 {
 	AnimationManager()
-		->StartAnimationForObject(p_objectId, NULL, TRUE, LegoAnimationManager::e_unk0, NULL, FALSE, FALSE, FALSE, TRUE);
+		->StartAnimationForObject(p_objectId, NULL, TRUE, LegoAnimationManager::e_fromAnimation, NULL, FALSE, FALSE, FALSE, TRUE);
 	m_lastAnimation = p_objectId;
 }
 
@@ -588,7 +588,7 @@ void TowTrack::PlayActorAnimation(IsleScript::Script p_objectId)
 {
 	AnimationManager()->SetExtrasEnabled(TRUE);
 	AnimationManager()
-		->StartAnimationForObject(p_objectId, NULL, TRUE, LegoAnimationManager::e_unk1, NULL, FALSE, TRUE, TRUE, TRUE);
+		->StartAnimationForObject(p_objectId, NULL, TRUE, LegoAnimationManager::e_userActor, NULL, FALSE, TRUE, TRUE, TRUE);
 	m_lastAnimation = p_objectId;
 }
 

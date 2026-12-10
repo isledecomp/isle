@@ -565,7 +565,7 @@ void LegoAnimPresenter::ReleaseManagedActors()
 void LegoAnimPresenter::AppendManagedActors()
 {
 	if (m_localActors) {
-		AnimationManager()->FUN_10063270(m_managedActors, this);
+		AnimationManager()->ProcessExtraROIs(m_managedActors, this);
 	}
 	else {
 		AnimationManager()->CollectActorROIs(m_managedActors);

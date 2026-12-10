@@ -169,7 +169,7 @@ void Motocycle::ActivateSceneActions()
 			IsleScript::c_sns006in_RunAnim,
 			&mat,
 			TRUE,
-			LegoAnimationManager::e_unk0,
+			LegoAnimationManager::e_fromAnimation,
 			NULL,
 			FALSE,
 			TRUE,

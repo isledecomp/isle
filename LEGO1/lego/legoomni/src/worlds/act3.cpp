@@ -692,7 +692,7 @@ void Act3::ReadyWorld()
 		m_explanationAnimation,
 		NULL,
 		TRUE,
-		LegoAnimationManager::e_unk0,
+		LegoAnimationManager::e_fromAnimation,
 		NULL,
 		TRUE,
 		FALSE,

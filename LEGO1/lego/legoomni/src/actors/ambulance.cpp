@@ -603,7 +603,7 @@ void Ambulance::Reset()
 void Ambulance::PlayAnimation(IsleScript::Script p_objectId)
 {
 	AnimationManager()
-		->StartAnimationForObject(p_objectId, NULL, TRUE, LegoAnimationManager::e_unk0, NULL, FALSE, FALSE, FALSE, TRUE);
+		->StartAnimationForObject(p_objectId, NULL, TRUE, LegoAnimationManager::e_fromAnimation, NULL, FALSE, FALSE, FALSE, TRUE);
 	m_lastAnimation = p_objectId;
 }
 
@@ -612,7 +612,7 @@ void Ambulance::PlayAnimation(IsleScript::Script p_objectId)
 void Ambulance::PlayFinalAnimation(IsleScript::Script p_objectId)
 {
 	AnimationManager()
-		->StartAnimationForObject(p_objectId, NULL, TRUE, LegoAnimationManager::e_unk1, NULL, FALSE, FALSE, TRUE, TRUE);
+		->StartAnimationForObject(p_objectId, NULL, TRUE, LegoAnimationManager::e_userActor, NULL, FALSE, FALSE, TRUE, TRUE);
 	m_lastAnimation = p_objectId;
 }
 

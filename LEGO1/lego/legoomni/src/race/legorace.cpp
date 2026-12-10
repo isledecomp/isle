@@ -586,7 +586,7 @@ void CarRace::ReadyWorld()
 	m_introAnimation = g_introAnimations[index];
 
 	AnimationManager()
-		->StartAnimationForObject(m_introAnimation, NULL, TRUE, LegoAnimationManager::e_unk0, NULL, FALSE, TRUE, FALSE, TRUE);
+		->StartAnimationForObject(m_introAnimation, NULL, TRUE, LegoAnimationManager::e_fromAnimation, NULL, FALSE, TRUE, FALSE, TRUE);
 
 	m_opponent1Locator = (MxStillPresenter*) Find("MxPresenter", "CarLocator2");
 	m_opponent1Locator->SetPosition(m_progressBarRect.GetLeft(), m_progressBarRect.GetTop());
@@ -623,7 +623,7 @@ MxLong CarRace::HandleEndAction(MxEndActionNotificationParam& p_param)
 				m_secondFinishAnimation,
 				NULL,
 				TRUE,
-				LegoAnimationManager::e_unk0,
+				LegoAnimationManager::e_fromAnimation,
 				NULL,
 				FALSE,
 				TRUE,
@@ -737,7 +737,7 @@ MxLong CarRace::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 						m_firstFinishAnimation,
 						NULL,
 						TRUE,
-						LegoAnimationManager::e_unk0,
+						LegoAnimationManager::e_fromAnimation,
 						NULL,
 						FALSE,
 						TRUE,

@@ -1164,7 +1164,7 @@ MxS32 g_nextAnimation = 0;
 MxU32 g_switchAct = FALSE;
 
 // GLOBAL: LEGO1 0x100f66bc
-LegoAnimationManager::PlayMode g_playMode = LegoAnimationManager::e_unk2;
+LegoAnimationManager::PlayMode g_playMode = LegoAnimationManager::e_noUserActor;
 
 // GLOBAL: LEGO1 0x100f66c0
 char g_debugPassword[] = "OGEL";
@@ -1901,7 +1901,7 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 								TRUE
 							);
 
-							g_playMode = LegoAnimationManager::e_unk2;
+							g_playMode = LegoAnimationManager::e_noUserActor;
 						}
 					}
 
@@ -2062,7 +2062,7 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 					}
 
 					if (g_animationCalcStep != 0) {
-						g_playMode = LegoAnimationManager::e_unk2;
+						g_playMode = LegoAnimationManager::e_noUserActor;
 					}
 
 					g_nextAnimation = 0;
@@ -2108,7 +2108,7 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 					}
 					break;
 				case VK_OEM_MINUS:
-					g_playMode = LegoAnimationManager::e_unk1;
+					g_playMode = LegoAnimationManager::e_userActor;
 					break;
 				}
 			}

@@ -67,7 +67,7 @@ public:
 	// FUNCTION: BETA10 0x1002e290
 	void SetRender3D(MxBool p_render3d) { m_render3d = p_render3d; }
 
-	void SetUnk0x554(MxBool p_unk0x554) { m_unk0x554 = p_unk0x554; }
+	void SetThrottleFrameRate(MxBool p_throttleFrameRate) { m_throttleFrameRate = p_throttleFrameRate; }
 
 	// SYNTHETIC: LEGO1 0x1007ab20
 	// SYNTHETIC: BETA10 0x100d8040
@@ -110,7 +110,7 @@ private:
 	SIZE m_fpsSize;                       // 0x544
 	MxFloat m_fpsLastTime;                // 0x54c
 	MxFloat m_fpsFrameCount;              // 0x550
-	MxBool m_unk0x554;                    // 0x554
+	MxBool m_throttleFrameRate;                    // 0x554
 	MxBool m_paused;                      // 0x555
 	D3DVALUE m_back;                      // 0x558
 	D3DVALUE m_front;                     // 0x55c

@@ -31,7 +31,7 @@ void LegoEntity::Init()
 	m_siFile = NULL;
 	m_interaction = 0;
 	m_flags = 0;
-	m_actionType = Extra::ActionType::e_unknown;
+	m_actionType = Extra::ActionType::e_unrecognized;
 	m_targetEntityId = -1;
 	m_type = e_autoROI;
 }
@@ -479,7 +479,7 @@ MxLong LegoEntity::Notify(MxParam& p_param)
 		return 0;
 	}
 
-	if (m_actionType != Extra::e_unknown) {
+	if (m_actionType != Extra::e_unrecognized) {
 		InvokeAction(m_actionType, MxAtomId(m_siFile, e_lowerCase2), m_targetEntityId, this);
 	}
 	else {

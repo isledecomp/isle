@@ -33,7 +33,7 @@ public:
 
 	undefined4 VTable0x14() override;                            // vtable+0x14
 	MxU32 GetSizeOnDisk() override;                              // vtable+0x18
-	void Deserialize(MxU8*& p_source, MxS16 p_unk0x24) override; // vtable+0x1c
+	void Deserialize(MxU8*& p_source, MxS16 p_flags) override; // vtable+0x1c
 	void SetAtomId(MxAtomId p_atomId) override;                  // vtable+0x20
 	MxDSAction* Clone() override;                                // vtable+0x2c
 	void MergeFrom(MxDSAction& p_dsAction) override;             // vtable+0x30

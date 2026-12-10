@@ -159,7 +159,7 @@ void LegoOmni::Destroy()
 
 #ifdef BETA10
 // FUNCTION: BETA10 0x100d4e5e
-void EmptyFunction(int p_unknown)
+void EmptyFunction(int p_unused)
 {
 }
 #endif

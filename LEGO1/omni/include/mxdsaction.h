@@ -50,7 +50,7 @@ public:
 
 	undefined4 VTable0x14() override;                            // vtable+0x14
 	MxU32 GetSizeOnDisk() override;                              // vtable+0x18
-	void Deserialize(MxU8*& p_source, MxS16 p_unk0x24) override; // vtable+0x1c
+	void Deserialize(MxU8*& p_source, MxS16 p_flags) override; // vtable+0x1c
 	virtual MxLong GetDuration();                                // vtable+0x24
 	virtual void SetDuration(MxLong p_duration);                 // vtable+0x28
 	virtual MxDSAction* Clone();                                 // vtable+0x2c

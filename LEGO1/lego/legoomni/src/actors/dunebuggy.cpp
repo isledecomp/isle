@@ -213,7 +213,7 @@ void DuneBuggy::ActivateSceneActions()
 			IsleScript::c_sns005in_RunAnim,
 			&mat,
 			TRUE,
-			LegoAnimationManager::e_unk0,
+			LegoAnimationManager::e_fromAnimation,
 			NULL,
 			FALSE,
 			TRUE,

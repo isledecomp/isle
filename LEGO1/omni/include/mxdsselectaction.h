@@ -33,7 +33,7 @@ public:
 	}
 
 	MxU32 GetSizeOnDisk() override;                              // vtable+0x18
-	void Deserialize(MxU8*& p_source, MxS16 p_unk0x24) override; // vtable+0x1c
+	void Deserialize(MxU8*& p_source, MxS16 p_flags) override; // vtable+0x1c
 	MxDSAction* Clone() override;                                // vtable+0x2c
 
 	// SYNTHETIC: LEGO1 0x100cb840

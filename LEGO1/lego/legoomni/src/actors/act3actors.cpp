@@ -1113,10 +1113,10 @@ MxS32 Act3Brickster::CheckCopProximity()
 
 // FUNCTION: LEGO1 0x10042990
 // FUNCTION: BETA10 0x1001b6e2
-void Act3Brickster::SwitchBoundary(LegoPathBoundary*& p_boundary, LegoOrientedEdge*& p_edge, float& p_unk0xe4)
+void Act3Brickster::SwitchBoundary(LegoPathBoundary*& p_boundary, LegoOrientedEdge*& p_edge, float& p_scale)
 {
 	if (m_state != 8) {
-		m_boundary->SwitchBoundary(this, p_boundary, p_edge, p_unk0xe4);
+		m_boundary->SwitchBoundary(this, p_boundary, p_edge, p_scale);
 	}
 }
 

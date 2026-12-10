@@ -186,7 +186,7 @@ void Jetski::ActivateSceneActions()
 					IsleScript::c_sjs007in_RunAnim,
 					&mat,
 					TRUE,
-					LegoAnimationManager::e_unk0,
+					LegoAnimationManager::e_fromAnimation,
 					NULL,
 					FALSE,
 					TRUE,
