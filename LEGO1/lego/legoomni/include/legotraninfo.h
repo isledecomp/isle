@@ -32,8 +32,8 @@ struct LegoTranInfo {
 		m_soundDelays = NULL;
 		m_presenter = NULL;
 		m_enableSound = TRUE;
-		m_unk0x28 = TRUE;
-		m_unk0x29 = TRUE;
+		m_localActors = TRUE;
+		m_applyLocal2World = TRUE;
 		m_flags = 0;
 		m_viewMatrix.SetIdentity();
 	}
@@ -52,8 +52,8 @@ struct LegoTranInfo {
 	MxPresenter** m_soundPresenters;  // 0x1c
 	MxLong* m_soundDelays;            // 0x20
 	LegoAnimMMPresenter* m_presenter; // 0x24
-	MxBool m_unk0x28;                 // 0x28
-	MxBool m_unk0x29;                 // 0x29
+	MxBool m_localActors;             // 0x28
+	MxBool m_applyLocal2World;        // 0x29
 	MxMatrix m_viewMatrix;            // 0x2c
 	MxU32 m_flags;                    // 0x74
 };

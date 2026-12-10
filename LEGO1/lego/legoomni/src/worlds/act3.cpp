@@ -638,7 +638,7 @@ MxLong Act3::Notify(MxParam& p_param)
 		case c_notificationKeyPress:
 			if (m_state->m_state == Act3State::e_ready && ((LegoEventNotificationParam&) p_param).GetKey() == ' ') {
 				assert(AnimationManager());
-				AnimationManager()->FUN_10061010(FALSE);
+				AnimationManager()->StopAnimations(FALSE);
 				return 1;
 			}
 			break;
@@ -684,11 +684,11 @@ void Act3::ReadyWorld()
 {
 	PlantManager()->SetInitialCounters();
 	BuildingManager()->SetInitialCounters();
-	AnimationManager()->FUN_1005f6d0(FALSE);
+	AnimationManager()->SetExtrasEnabled(FALSE);
 	VideoManager()->Get3DManager()->SetFrustrum(90.0f, 0.1f, 125.0f);
 
 	m_explanationAnimation = g_explanationAnimations[rand() % 3];
-	AnimationManager()->FUN_10060dc0(
+	AnimationManager()->StartAnimationForObject(
 		m_explanationAnimation,
 		NULL,
 		TRUE,
@@ -993,7 +993,7 @@ void Act3::VTable0x60()
 MxBool Act3::Escape()
 {
 	BackgroundAudioManager()->Stop();
-	AnimationManager()->FUN_10061010(FALSE);
+	AnimationManager()->StopAnimations(FALSE);
 	DeleteObjects(&m_atomId, Act3Script::c_tlp053in_RunAnim, 999);
 	m_destLocation = LegoGameState::e_infomain;
 	return TRUE;

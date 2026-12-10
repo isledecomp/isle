@@ -21,7 +21,7 @@ DECOMP_SIZE_ASSERT(JukeBoxState, 0x10)
 // FUNCTION: LEGO1 0x1005d660
 JukeBox::JukeBox()
 {
-	m_unk0x100 = 0;
+	m_disablePending = 0;
 	m_state = NULL;
 	NotificationManager()->Register(this);
 }
@@ -114,7 +114,7 @@ void JukeBox::ReadyWorld()
 		presenter->Enable(TRUE);
 	}
 
-	m_unk0x100 = 1;
+	m_disablePending = 1;
 }
 
 // FUNCTION: LEGO1 0x1005da70
@@ -246,8 +246,8 @@ MxResult JukeBox::Tickle()
 		return SUCCESS;
 	}
 
-	if (m_unk0x100 == 1) {
-		m_unk0x100 = 0;
+	if (m_disablePending == 1) {
+		m_disablePending = 0;
 		Disable(FALSE, LegoOmni::c_disableInput | LegoOmni::c_disable3d | LegoOmni::c_clearScreen);
 	}
 

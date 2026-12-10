@@ -160,7 +160,7 @@ public:
 	void Reset(MxBool p_und);
 	void Suspend();
 	void Resume();
-	void FUN_1005f6d0(MxBool p_enable);
+	void SetExtrasEnabled(MxBool p_enable);
 	void EnableCamAnims(MxBool p_enableCamAnims);
 	MxResult LoadWorldInfo(LegoOmni::World p_worldId);
 	MxBool FindVehicle(const char* p_name, MxU32& p_index);
@@ -172,7 +172,7 @@ public:
 	void EnableAllAnimations(MxBool p_enabled);
 	void SetAnimSequenceActive(MxBool p_unk0x1a);
 	MxResult StartEntityAction(MxDSAction& p_dsAction, LegoEntity* p_entity);
-	MxResult FUN_10060dc0(
+	MxResult StartAnimationForObject(
 		MxU32 p_objectId,
 		MxMatrix* p_matrix,
 		MxBool p_param3,
@@ -184,7 +184,7 @@ public:
 		MxBool p_param9
 	);
 	void CameraTriggerFire(LegoPathActor* p_actor, MxBool, MxU32 p_location, MxBool p_bool);
-	void FUN_10061010(MxBool p_und);
+	void StopAnimations(MxBool p_und);
 	LegoTranInfo* GetTranInfo(MxU32 p_index);
 	void LoadTransitionSounds();
 	void PurgeExtra(MxBool p_und);

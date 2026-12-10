@@ -769,7 +769,7 @@ void Isle::Enable(MxBool p_enable)
 				}
 
 				AnimationManager()
-					->FUN_10060dc0(script, NULL, TRUE, LegoAnimationManager::e_unk1, NULL, FALSE, FALSE, TRUE, FALSE);
+					->StartAnimationForObject(script, NULL, TRUE, LegoAnimationManager::e_unk1, NULL, FALSE, FALSE, TRUE, FALSE);
 			}
 
 			m_act1state->m_state = Act1State::e_none;
@@ -804,7 +804,7 @@ void Isle::Enable(MxBool p_enable)
 				}
 
 				AnimationManager()
-					->FUN_10060dc0(script, NULL, TRUE, LegoAnimationManager::e_unk1, NULL, FALSE, FALSE, TRUE, FALSE);
+					->StartAnimationForObject(script, NULL, TRUE, LegoAnimationManager::e_unk1, NULL, FALSE, FALSE, TRUE, FALSE);
 			}
 
 			m_act1state->m_state = Act1State::e_none;
@@ -815,7 +815,7 @@ void Isle::Enable(MxBool p_enable)
 			m_act1state->m_state = Act1State::e_towtrack;
 
 			assert(AnimationManager());
-			AnimationManager()->FUN_1005f6d0(FALSE);
+			AnimationManager()->SetExtrasEnabled(FALSE);
 			AnimationManager()->EnableCamAnims(FALSE);
 
 			g_isleFlags &= ~c_playMusic;
@@ -826,7 +826,7 @@ void Isle::Enable(MxBool p_enable)
 			m_act1state->m_state = Act1State::e_ambulance;
 
 			assert(AnimationManager());
-			AnimationManager()->FUN_1005f6d0(FALSE);
+			AnimationManager()->SetExtrasEnabled(FALSE);
 			AnimationManager()->EnableCamAnims(FALSE);
 
 			g_isleFlags &= ~c_playMusic;
@@ -1268,7 +1268,7 @@ MxBool Isle::Escape()
 
 	m_act1state->m_elevFloor = Act1State::c_floor1;
 
-	AnimationManager()->FUN_10061010(FALSE);
+	AnimationManager()->StopAnimations(FALSE);
 	DeleteObjects(&m_atomId, IsleScript::c_sba001bu_RunAnim, IsleScript::c_FNS018EN_Wav_518);
 
 	if (UserActor()) {
@@ -1315,7 +1315,7 @@ void Isle::SwitchToInfocenter()
 		}
 	}
 
-	AnimationManager()->FUN_10061010(FALSE);
+	AnimationManager()->StopAnimations(FALSE);
 
 	if (UserActor()) {
 		if (UserActor()->GetActorId() != GameState()->GetActorId()) {

@@ -209,7 +209,7 @@ void DuneBuggy::ActivateSceneActions()
 		MxMatrix mat(UserActor()->GetROI()->GetLocal2World());
 		mat.TranslateBy(mat[2][0] * 2.5, mat[2][1] + 0.7, mat[2][2] * 2.5);
 
-		AnimationManager()->FUN_10060dc0(
+		AnimationManager()->StartAnimationForObject(
 			IsleScript::c_sns005in_RunAnim,
 			&mat,
 			TRUE,

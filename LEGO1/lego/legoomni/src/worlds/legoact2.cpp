@@ -206,7 +206,7 @@ MxResult LegoAct2::Tickle()
 		StartAction(Act2mainScript::c_tja009ni_RunAnim, TRUE, TRUE, NULL, NULL, NULL);
 
 		AnimationManager()->EnableCamAnims(TRUE);
-		AnimationManager()->FUN_1005f6d0(TRUE);
+		AnimationManager()->SetExtrasEnabled(TRUE);
 		AnimationManager()->EnableAnimations(g_animationsBricksterIsLoose, sizeOfArray(g_animationsBricksterIsLoose));
 		AnimationManager()->EnableCharacters(g_charactersBricksterIsLoose, sizeOfArray(g_charactersBricksterIsLoose));
 		break;
@@ -416,7 +416,7 @@ MxLong LegoAct2::HandleEndAction(MxEndActionNotificationParam& p_param)
 			StartAction(Act2mainScript::c_tra045la_RunAnim, TRUE, TRUE, NULL, NULL, NULL);
 			((LegoPathActor*) m_pepper->GetEntity())->SetActorState(LegoPathActor::c_disabled);
 			AnimationManager()->EnableCamAnims(TRUE);
-			AnimationManager()->FUN_1005f6d0(TRUE);
+			AnimationManager()->SetExtrasEnabled(TRUE);
 			AnimationManager()->EnableAnimations(g_animationsAfterChase, sizeOfArray(g_animationsAfterChase));
 			AnimationManager()->EnableCharacters(g_charactersAfterChase, sizeOfArray(g_charactersAfterChase));
 			break;
@@ -718,7 +718,7 @@ void LegoAct2::DisableAnimations()
 		AnimationManager()->EnableAllAnimations(FALSE);
 		AnimationManager()->EnableAllCharacters(FALSE);
 		AnimationManager()->EnableCamAnims(FALSE);
-		AnimationManager()->FUN_1005f6d0(FALSE);
+		AnimationManager()->SetExtrasEnabled(FALSE);
 	}
 }
 
@@ -756,7 +756,7 @@ void LegoAct2::VTable0x60()
 MxBool LegoAct2::Escape()
 {
 	BackgroundAudioManager()->Stop();
-	AnimationManager()->FUN_10061010(FALSE);
+	AnimationManager()->StopAnimations(FALSE);
 	DeleteObjects(&m_atomId, Act2mainScript::c_snsx50bu_RunAnim, 999);
 
 	if (UserActor() != NULL) {
@@ -1164,7 +1164,7 @@ MxResult LegoAct2::StartAction(
 			MxResult result;
 
 			if (p_objectId == Act2mainScript::c_tja009ni_RunAnim) {
-				result = AnimationManager()->FUN_10060dc0(
+				result = AnimationManager()->StartAnimationForObject(
 					p_objectId,
 					pmatrix,
 					TRUE,
@@ -1177,7 +1177,7 @@ MxResult LegoAct2::StartAction(
 				);
 			}
 			else {
-				result = AnimationManager()->FUN_10060dc0(
+				result = AnimationManager()->StartAnimationForObject(
 					p_objectId,
 					pmatrix,
 					TRUE,

@@ -363,7 +363,7 @@ LegoAnimationManager::~LegoAnimationManager()
 {
 	TickleManager()->UnregisterClient(this);
 
-	FUN_10061010(FALSE);
+	StopAnimations(FALSE);
 
 	for (MxS32 i = 0; i < (MxS32) sizeOfArray(m_extras); i++) {
 		LegoROI* roi = m_extras[i].roi;
@@ -448,7 +448,7 @@ void LegoAnimationManager::Suspend()
 		m_suspendedAnimationsActive = m_animationsActive;
 		m_animationsActive = FALSE;
 
-		FUN_10061010(FALSE);
+		StopAnimations(FALSE);
 
 		MxS32 i;
 		for (i = 0; i < (MxS32) sizeOfArray(m_extras); i++) {
@@ -574,7 +574,7 @@ void LegoAnimationManager::Init()
 
 // FUNCTION: LEGO1 0x1005f6d0
 // FUNCTION: BETA10 0x100401e7
-void LegoAnimationManager::FUN_1005f6d0(MxBool p_enable)
+void LegoAnimationManager::SetExtrasEnabled(MxBool p_enable)
 {
 	if (m_suspended) {
 		m_suspendedExtrasEnabled = p_enable;
@@ -1032,8 +1032,8 @@ MxResult LegoAnimationManager::StartAnimation(
 
 		tranInfo->m_soundPresenters = m_soundPresenters;
 		tranInfo->m_soundDelays = m_soundDelays;
-		tranInfo->m_unk0x28 = p_bool3;
-		tranInfo->m_unk0x29 = p_bool4;
+		tranInfo->m_localActors = p_bool3;
+		tranInfo->m_applyLocal2World = p_bool4;
 
 		if (m_tranInfoList != NULL) {
 			m_tranInfoList->Append(tranInfo);
@@ -1099,8 +1099,8 @@ MxResult LegoAnimationManager::StartActionByObjectId(MxU32 p_objectId, MxMatrix*
 
 	info->m_soundPresenters = m_soundPresenters;
 	info->m_soundDelays = m_soundDelays;
-	info->m_unk0x28 = p_und1;
-	info->m_unk0x29 = p_und2;
+	info->m_localActors = p_und1;
+	info->m_applyLocal2World = p_und2;
 
 	if (m_tranInfoList != NULL) {
 		m_tranInfoList->Append(info);
@@ -1168,7 +1168,7 @@ MxResult LegoAnimationManager::StartEntityAction(MxDSAction& p_dsAction, LegoEnt
 
 // FUNCTION: LEGO1 0x10060dc0
 // FUNCTION: BETA10 0x10041f2c
-MxResult LegoAnimationManager::FUN_10060dc0(
+MxResult LegoAnimationManager::StartAnimationForObject(
 	MxU32 p_objectId,
 	MxMatrix* p_matrix,
 	MxBool p_param3,
@@ -1262,7 +1262,7 @@ void LegoAnimationManager::CameraTriggerFire(LegoPathActor* p_actor, MxBool, MxU
 
 #ifdef BETA10
 // FUNCTION: BETA10 0x100422cc
-void LegoAnimationManager::FUN_10061010(MxBool p_und)
+void LegoAnimationManager::StopAnimations(MxBool p_und)
 {
 	UpdateCameraTransition(-1);
 
@@ -1275,7 +1275,7 @@ void LegoAnimationManager::FUN_10061010(MxBool p_und)
 				MxTrace("Releasing user from %d\n", tranInfo->m_objectId);
 
 				if (tranInfo->m_presenter != NULL) {
-					tranInfo->m_presenter->FUN_1004b8c0();
+					tranInfo->m_presenter->RestoreUserActor();
 				}
 
 				tranInfo->m_hasUserActor = FALSE;
@@ -1301,7 +1301,7 @@ inline void RestoreBackgroundVolume(MxBool p_lowered)
 }
 
 // FUNCTION: LEGO1 0x10061010
-void LegoAnimationManager::FUN_10061010(MxBool p_und)
+void LegoAnimationManager::StopAnimations(MxBool p_und)
 {
 	MxBool animRunning = FALSE;
 	UpdateCameraTransition(-1);
@@ -1332,7 +1332,7 @@ void LegoAnimationManager::FUN_10061010(MxBool p_und)
 					else {
 						MxTrace("Releasing user from %d\n", tranInfo->m_objectId);
 						// LINE: LEGO1 0x10061137
-						tranInfo->m_presenter->FUN_1004b8c0();
+						tranInfo->m_presenter->RestoreUserActor();
 						animRunning = TRUE;
 						tranInfo->m_hasUserActor = FALSE;
 					}

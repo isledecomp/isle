@@ -311,7 +311,7 @@ MxBool LegoAnimMMPresenter::RunStages()
 		}
 		m_stage = e_unk7;
 	case e_unk7:
-		FUN_1004b6d0(time);
+		PlaceUserActor(time);
 		result = TRUE;
 	}
 
@@ -432,7 +432,7 @@ MxBool LegoAnimMMPresenter::WaitForPresenterIdle(MxLong p_time)
 
 // FUNCTION: LEGO1 0x1004b6d0
 // FUNCTION: BETA10 0x1004ce18
-MxBool LegoAnimMMPresenter::FUN_1004b6d0(MxLong p_time)
+MxBool LegoAnimMMPresenter::PlaceUserActor(MxLong p_time)
 {
 #ifdef BETA10
 	switch (m_stage) {
@@ -459,7 +459,7 @@ MxBool LegoAnimMMPresenter::FUN_1004b6d0(MxLong p_time)
 			if (m_presenter != NULL) {
 				m_world->RemoveActor(actor);
 
-				if (m_tranInfo->m_unk0x29) {
+				if (m_tranInfo->m_applyLocal2World) {
 					Mx3DPointFloat position, direction;
 
 					position = viewROI->GetWorldPosition();
@@ -482,7 +482,7 @@ MxBool LegoAnimMMPresenter::FUN_1004b6d0(MxLong p_time)
 #ifdef BETA10
 			actor->ApplyLocal2World();
 #else
-			if (m_tranInfo->m_unk0x29) {
+			if (m_tranInfo->m_applyLocal2World) {
 				actor->ApplyLocal2World();
 			}
 #endif
@@ -516,7 +516,7 @@ void LegoAnimMMPresenter::FinishAction()
 		}
 	}
 
-	FUN_1004b6d0(0);
+	PlaceUserActor(0);
 	EndAction();
 
 #ifndef BETA10
@@ -528,14 +528,14 @@ void LegoAnimMMPresenter::FinishAction()
 
 // FUNCTION: LEGO1 0x1004b8b0
 // FUNCTION: BETA10 0x1004d104
-MxBool LegoAnimMMPresenter::FUN_1004b8b0()
+MxBool LegoAnimMMPresenter::GetLocalActors()
 {
-	return m_tranInfo != NULL ? m_tranInfo->m_unk0x28 : TRUE;
+	return m_tranInfo != NULL ? m_tranInfo->m_localActors : TRUE;
 }
 
 // FUNCTION: LEGO1 0x1004b8c0
 // FUNCTION: BETA10 0x1004d13d
-void LegoAnimMMPresenter::FUN_1004b8c0()
+void LegoAnimMMPresenter::RestoreUserActor()
 {
-	FUN_1004b6d0(0);
+	PlaceUserActor(0);
 }

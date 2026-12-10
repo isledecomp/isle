@@ -649,7 +649,7 @@ void EnableAnimations(MxBool p_enable)
 		AnimationManager()->Resume();
 	}
 
-	AnimationManager()->FUN_1005f6d0(p_enable);
+	AnimationManager()->SetExtrasEnabled(p_enable);
 	AnimationManager()->EnableAllAnimations(p_enable);
 	AnimationManager()->EnableAllCharacters(p_enable);
 }
