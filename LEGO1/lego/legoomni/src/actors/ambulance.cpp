@@ -602,8 +602,17 @@ void Ambulance::Reset()
 // FUNCTION: BETA10 0x100241a0
 void Ambulance::PlayAnimation(IsleScript::Script p_objectId)
 {
-	AnimationManager()
-		->StartAnimationForObject(p_objectId, NULL, TRUE, LegoAnimationManager::e_fromAnimation, NULL, FALSE, FALSE, FALSE, TRUE);
+	AnimationManager()->StartAnimationForObject(
+		p_objectId,
+		NULL,
+		TRUE,
+		LegoAnimationManager::e_fromAnimation,
+		NULL,
+		FALSE,
+		FALSE,
+		FALSE,
+		TRUE
+	);
 	m_lastAnimation = p_objectId;
 }
 
@@ -611,8 +620,17 @@ void Ambulance::PlayAnimation(IsleScript::Script p_objectId)
 // FUNCTION: BETA10 0x10024440
 void Ambulance::PlayFinalAnimation(IsleScript::Script p_objectId)
 {
-	AnimationManager()
-		->StartAnimationForObject(p_objectId, NULL, TRUE, LegoAnimationManager::e_userActor, NULL, FALSE, FALSE, TRUE, TRUE);
+	AnimationManager()->StartAnimationForObject(
+		p_objectId,
+		NULL,
+		TRUE,
+		LegoAnimationManager::e_userActor,
+		NULL,
+		FALSE,
+		FALSE,
+		TRUE,
+		TRUE
+	);
 	m_lastAnimation = p_objectId;
 }
 

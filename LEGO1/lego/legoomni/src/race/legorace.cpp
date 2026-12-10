@@ -585,8 +585,17 @@ void CarRace::ReadyWorld()
 	MxS32 index = rand() & 7;
 	m_introAnimation = g_introAnimations[index];
 
-	AnimationManager()
-		->StartAnimationForObject(m_introAnimation, NULL, TRUE, LegoAnimationManager::e_fromAnimation, NULL, FALSE, TRUE, FALSE, TRUE);
+	AnimationManager()->StartAnimationForObject(
+		m_introAnimation,
+		NULL,
+		TRUE,
+		LegoAnimationManager::e_fromAnimation,
+		NULL,
+		FALSE,
+		TRUE,
+		FALSE,
+		TRUE
+	);
 
 	m_opponent1Locator = (MxStillPresenter*) Find("MxPresenter", "CarLocator2");
 	m_opponent1Locator->SetPosition(m_progressBarRect.GetLeft(), m_progressBarRect.GetTop());

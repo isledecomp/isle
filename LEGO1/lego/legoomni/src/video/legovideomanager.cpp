@@ -52,7 +52,7 @@ LegoVideoManager::LegoVideoManager()
 	m_drawFPS = FALSE;
 	m_fpsSurface = NULL;
 	m_arialFont = NULL;
-	m_2dMode = FALSE;
+	m_mode2d = FALSE;
 	m_throttleFrameRate = FALSE;
 	m_paused = FALSE;
 }
@@ -328,14 +328,14 @@ MxResult LegoVideoManager::Tickle()
 	MxRect32 rect(0, 0, m_videoParam.GetRect().GetWidth() - 1, m_videoParam.GetRect().GetHeight() - 1);
 	InvalidateRect(rect);
 
-	if (!m_paused && (m_render3d || m_2dMode)) {
+	if (!m_paused && (m_render3d || m_mode2d)) {
 		cursor.Reset();
 
 		while (cursor.Next(presenter) && presenter->GetDisplayZ() >= 0) {
 			presenter->PutData();
 		}
 
-		if (!m_2dMode) {
+		if (!m_mode2d) {
 			m_3dManager->Render(0.0);
 			m_3dManager->GetLego3DView()->GetDevice()->Update();
 		}
@@ -683,7 +683,7 @@ void LegoVideoManager::UpdateView(MxU32 p_x, MxU32 p_y, MxU32 p_width, MxU32 p_h
 // FUNCTION: LEGO1 0x1007c520
 void LegoVideoManager::Enter2DMode()
 {
-	m_2dMode = TRUE;
+	m_mode2d = TRUE;
 	m_render3d = FALSE;
 	m_videoParam.GetPalette()->SetOverrideSkyColor(FALSE);
 

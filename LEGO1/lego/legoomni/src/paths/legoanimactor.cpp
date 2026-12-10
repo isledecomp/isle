@@ -67,7 +67,8 @@ float LegoAnimActorStruct::GetDistance(float p_time)
 	for (i = 1; i < m_distanceKeys.size(); i++) {
 		if (((LegoDistanceKey*) m_distanceKeys[i])->GetTime() >= p_time) {
 			f = (p_time - ((LegoDistanceKey*) m_distanceKeys[i - 1])->GetTime()) /
-				(((LegoDistanceKey*) m_distanceKeys[i])->GetTime() - ((LegoDistanceKey*) m_distanceKeys[i - 1])->GetTime());
+				(((LegoDistanceKey*) m_distanceKeys[i])->GetTime() -
+				 ((LegoDistanceKey*) m_distanceKeys[i - 1])->GetTime());
 			return ((LegoDistanceKey*) m_distanceKeys[i - 1])->GetDistance() +
 				   (((LegoDistanceKey*) m_distanceKeys[i])->GetDistance() -
 					((LegoDistanceKey*) m_distanceKeys[i - 1])->GetDistance()) *

@@ -624,8 +624,17 @@ void Pizza::PlayAction(MxU32 p_objectId, MxBool p_param7)
 		InvokeAction(Extra::e_stop, *g_isleScript, m_speechAction, NULL);
 	}
 
-	AnimationManager()
-		->StartAnimationForObject(p_objectId, NULL, TRUE, LegoAnimationManager::e_fromAnimation, NULL, FALSE, p_param7, TRUE, TRUE);
+	AnimationManager()->StartAnimationForObject(
+		p_objectId,
+		NULL,
+		TRUE,
+		LegoAnimationManager::e_fromAnimation,
+		NULL,
+		FALSE,
+		p_param7,
+		TRUE,
+		TRUE
+	);
 }
 
 // FUNCTION: LEGO1 0x10039030

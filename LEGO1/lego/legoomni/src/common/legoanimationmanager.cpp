@@ -1243,9 +1243,9 @@ void LegoAnimationManager::CameraTriggerFire(LegoPathActor* p_actor, MxBool, MxU
 			for (i = unk0x0e; i <= unk0x10; i++) {
 				AnimInfo& animInfo = m_anims[i];
 
-				if ((p_bool || !HasOverlappingActor(animInfo)) && !IsAnimationUnavailable(animInfo) && animInfo.m_enabled &&
-					animInfo.m_playCount < unk0x22 && (animInfo.m_playCount == 0 || *animInfo.animName != 'i') &&
-					*animInfo.animName != 'I') {
+				if ((p_bool || !HasOverlappingActor(animInfo)) && !IsAnimationUnavailable(animInfo) &&
+					animInfo.m_enabled && animInfo.m_playCount < unk0x22 &&
+					(animInfo.m_playCount == 0 || *animInfo.animName != 'i') && *animInfo.animName != 'I') {
 					index = i;
 					unk0x22 = animInfo.m_playCount;
 					success = TRUE;
@@ -1609,13 +1609,15 @@ MxResult LegoAnimationManager::Tickle()
 			LegoROI* roi = m_extras[i].roi;
 
 			if (roi != NULL) {
-				MxU16 result = FindBestAnimation(roi, direction, position, boundary, speed, unk0x0c, m_extras[i].m_hasVehicle);
+				MxU16 result =
+					FindBestAnimation(roi, direction, position, boundary, speed, unk0x0c, m_extras[i].m_hasVehicle);
 
 				if (result) {
 					MxMatrix mat;
 					mat = roi->GetLocal2World();
 
-					if (StartAnimation(result & USHRT_MAX, FALSE, &mat, TRUE, roi, FALSE, TRUE, TRUE, TRUE) == SUCCESS) {
+					if (StartAnimation(result & USHRT_MAX, FALSE, &mat, TRUE, roi, FALSE, TRUE, TRUE, TRUE) ==
+						SUCCESS) {
 						m_lastAnimTime = time;
 						return SUCCESS;
 					}
@@ -2001,7 +2003,8 @@ void LegoAnimationManager::AddExtra(MxS32 p_location, MxBool p_und)
 						LegoLocation* location = LegoNavController::GetLocation(p_location);
 
 						if (location != NULL) {
-							if (location->m_boundaryA.m_unk0x10 || IsLocationOutsideView(location->m_boundaryA, world)) {
+							if (location->m_boundaryA.m_unk0x10 ||
+								IsLocationOutsideView(location->m_boundaryA, world)) {
 								boundary = &location->m_boundaryA;
 							}
 							else if (location->m_boundaryB.m_unk0x10 || IsLocationOutsideView(location->m_boundaryB, world)) {
@@ -2074,7 +2077,8 @@ void LegoAnimationManager::AddExtra(MxS32 p_location, MxBool p_und)
 											MxS32 vehicleId = g_characters[m_lastExtraCharacterId].m_vehicleId;
 											if (vehicleId >= 0) {
 												g_vehicles[vehicleId].m_available =
-													rand() % 100 < g_characters[m_lastExtraCharacterId].m_vehicleProbability;
+													rand() % 100 <
+													g_characters[m_lastExtraCharacterId].m_vehicleProbability;
 											}
 
 											if (CreateExtraActorAnimation(
@@ -2418,15 +2422,20 @@ void LegoAnimationManager::ReleaseAllActorROIs()
 
 // FUNCTION: LEGO1 0x10063b90
 // FUNCTION: BETA10 0x10044d46
-MxBool LegoAnimationManager::CreateExtraActorAnimation(LegoWorld* p_world, LegoExtraActor* p_actor, MxU8 p_mood, MxU32 p_characterId)
+MxBool LegoAnimationManager::CreateExtraActorAnimation(
+	LegoWorld* p_world,
+	LegoExtraActor* p_actor,
+	MxU8 p_mood,
+	MxU32 p_characterId
+)
 {
 	const char** cycles = g_cycles[g_characters[p_characterId].m_cycleIndex];
 	assert(cycles);
 	const char* vehicleWC;
 	LegoLocomotionAnimPresenter* presenter;
 
-	if (g_characters[p_characterId].m_vehicleId >= 0 && g_vehicles[g_characters[p_characterId].m_vehicleId].m_available &&
-		(vehicleWC = cycles[10]) != NULL) {
+	if (g_characters[p_characterId].m_vehicleId >= 0 &&
+		g_vehicles[g_characters[p_characterId].m_vehicleId].m_available && (vehicleWC = cycles[10]) != NULL) {
 		presenter = (LegoLocomotionAnimPresenter*) p_world->Find("LegoAnimPresenter", vehicleWC);
 
 		if (presenter != NULL) {
@@ -2560,7 +2569,11 @@ MxBool LegoAnimationManager::IsLocationOutsideView(LegoLocation::Boundary& p_hl,
 
 // FUNCTION: LEGO1 0x10064010
 // FUNCTION: BETA10 0x100453a5
-MxBool LegoAnimationManager::IsEdgePointOutsideView(LegoPathBoundary* p_boundary, LegoOrientedEdge* p_edge, float p_destScale)
+MxBool LegoAnimationManager::IsEdgePointOutsideView(
+	LegoPathBoundary* p_boundary,
+	LegoOrientedEdge* p_edge,
+	float p_destScale
+)
 {
 	Mx3DPointFloat p1;
 	Vector3* v1 = p_edge->CWVertex(*p_boundary);
@@ -2643,7 +2656,8 @@ MxBool LegoAnimationManager::FindHiddenEdgePair(LegoLocation::Boundary* p_bounda
 
 	while (local2c--) {
 		if (local34 != NULL) {
-			if (local34->BETA_1004a830(*boundary, LegoWEGEdge::c_bit1) && IsEdgePointOutsideView(boundary, local34, destScale) &&
+			if (local34->BETA_1004a830(*boundary, LegoWEGEdge::c_bit1) &&
+				IsEdgePointOutsideView(boundary, local34, destScale) &&
 				(!p_bool2 || IsEdgePointOutsideView(boundary, local8, destScale))) {
 				p_boundary->m_srcScale = p_boundary->m_destScale = destScale;
 				p_boundary->m_name = boundary->GetName();
@@ -2922,7 +2936,8 @@ void LegoAnimationManager::UpdateCameraTransition(MxLong p_time)
 			mat = m_transitionEndMatrix;
 		}
 		else {
-			float und = (float) (p_time - m_transitionStartTime) / (float) (m_transitionEndTime - m_transitionStartTime);
+			float und =
+				(float) (p_time - m_transitionStartTime) / (float) (m_transitionEndTime - m_transitionStartTime);
 
 			float sub[3];
 			sub[0] = (m_transitionEndMatrix[3][0] - m_transitionStartMatrix[3][0]) * und;

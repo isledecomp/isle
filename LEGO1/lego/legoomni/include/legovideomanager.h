@@ -87,7 +87,7 @@ private:
 	MxDirect3D* m_direct3d;               // 0x74
 	undefined4 m_unk0x78[27];             // 0x78
 	MxBool m_render3d;                    // 0xe4
-	MxBool m_2dMode;                      // 0xe5
+	MxBool m_mode2d;                      // 0xe5
 	MxBool m_unk0xe6;                     // 0xe6
 	PALETTEENTRY m_paletteEntries[256];   // 0xe7
 	LegoPhonemeList* m_phonemeRefList;    // 0x4e8
@@ -110,7 +110,7 @@ private:
 	SIZE m_fpsSize;                       // 0x544
 	MxFloat m_fpsLastTime;                // 0x54c
 	MxFloat m_fpsFrameCount;              // 0x550
-	MxBool m_throttleFrameRate;                    // 0x554
+	MxBool m_throttleFrameRate;           // 0x554
 	MxBool m_paused;                      // 0x555
 	D3DVALUE m_back;                      // 0x558
 	D3DVALUE m_front;                     // 0x55c

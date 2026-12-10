@@ -768,8 +768,17 @@ void Isle::Enable(MxBool p_enable)
 					break;
 				}
 
-				AnimationManager()
-					->StartAnimationForObject(script, NULL, TRUE, LegoAnimationManager::e_userActor, NULL, FALSE, FALSE, TRUE, FALSE);
+				AnimationManager()->StartAnimationForObject(
+					script,
+					NULL,
+					TRUE,
+					LegoAnimationManager::e_userActor,
+					NULL,
+					FALSE,
+					FALSE,
+					TRUE,
+					FALSE
+				);
 			}
 
 			m_act1state->m_state = Act1State::e_none;
@@ -803,8 +812,17 @@ void Isle::Enable(MxBool p_enable)
 					break;
 				}
 
-				AnimationManager()
-					->StartAnimationForObject(script, NULL, TRUE, LegoAnimationManager::e_userActor, NULL, FALSE, FALSE, TRUE, FALSE);
+				AnimationManager()->StartAnimationForObject(
+					script,
+					NULL,
+					TRUE,
+					LegoAnimationManager::e_userActor,
+					NULL,
+					FALSE,
+					FALSE,
+					TRUE,
+					FALSE
+				);
 			}
 
 			m_act1state->m_state = Act1State::e_none;

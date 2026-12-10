@@ -254,9 +254,10 @@ void Act3Cop::ParseAction(char* p_extra)
 				continue;
 			}
 
-			g_copDest[i].m_position[1] = -(boundary0x14->index_operator(3) + boundary0x14->index_operator(0) * point[0] +
-										  boundary0x14->index_operator(2) * point[2]) /
-										boundary0x14->index_operator(1);
+			g_copDest[i].m_position[1] =
+				-(boundary0x14->index_operator(3) + boundary0x14->index_operator(0) * point[0] +
+				  boundary0x14->index_operator(2) * point[2]) /
+				boundary0x14->index_operator(1);
 
 			MxTrace(
 				"Act3 cop destination %d (%g, %g, %g) is not on plane of boundary %s...adjusting to (%g, %g, %g)\n",

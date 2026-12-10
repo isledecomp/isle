@@ -640,9 +640,17 @@ void IslePathActor::SpawnPlayer(LegoGameState::Area p_area, MxBool p_enter, MxU8
 			}
 
 			if (state != NULL && state->m_finishedBuild && !state->m_playedExitScript) {
-				if (AnimationManager()
-						->StartAnimationForObject(anim, NULL, TRUE, LegoAnimationManager::e_fromAnimation, NULL, FALSE, TRUE, TRUE, TRUE) ==
-					SUCCESS) {
+				if (AnimationManager()->StartAnimationForObject(
+						anim,
+						NULL,
+						TRUE,
+						LegoAnimationManager::e_fromAnimation,
+						NULL,
+						FALSE,
+						TRUE,
+						TRUE,
+						TRUE
+					) == SUCCESS) {
 					state->m_playedExitScript = TRUE;
 					camAnim = FALSE;
 				}
