@@ -154,7 +154,7 @@ MxResult LegoCacheSound::Play(const char* p_name, MxBool p_looping)
 	}
 
 	m_suspended = FALSE;
-	m_sound.FUN_10011a60(m_directSoundBuffer, p_name);
+	m_sound.SetPositionSource(m_directSoundBuffer, p_name);
 
 	if (p_name != NULL) {
 		m_playingName = p_name;
@@ -229,7 +229,7 @@ void LegoCacheSound::Stop()
 
 // FUNCTION: LEGO1 0x10006be0
 // FUNCTION: BETA10 0x10066d23
-void LegoCacheSound::FUN_10006be0()
+void LegoCacheSound::UpdatePlayback()
 {
 	if (!m_looping) {
 		DWORD dwStatus;

@@ -191,8 +191,8 @@ public:
 	void AddExtra(MxS32 p_location, MxBool p_und);
 	void FUN_10063270(LegoROIList* p_list, LegoAnimPresenter* p_presenter);
 	void CollectActorROIs(LegoROIList* p_list);
-	MxResult FUN_10064670(Vector3* p_position);
-	MxResult FUN_10064740(Vector3* p_position);
+	MxResult SpawnBrickster(Vector3* p_position);
+	MxResult SpawnMamaPapa(Vector3* p_position);
 	MxResult SetCharacterTimeout(const char* p_name, MxS32 p_unk0x0c, MxS32 p_unk0x10);
 	MxBool IsAnimationDone(MxU32 p_objectId);
 

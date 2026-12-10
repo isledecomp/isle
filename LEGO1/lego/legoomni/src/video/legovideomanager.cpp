@@ -681,7 +681,7 @@ void LegoVideoManager::UpdateView(MxU32 p_x, MxU32 p_y, MxU32 p_width, MxU32 p_h
 }
 
 // FUNCTION: LEGO1 0x1007c520
-void LegoVideoManager::FUN_1007c520()
+void LegoVideoManager::Enter2DMode()
 {
 	m_2dMode = TRUE;
 	m_render3d = FALSE;

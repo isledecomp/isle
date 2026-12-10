@@ -40,7 +40,7 @@ MxResult LegoCacheSoundManager::Tickle()
 #endif
 		LegoCacheSound* sound = (*setIter).GetSound();
 		if (sound->GetIsPlaying()) {
-			sound->FUN_10006be0();
+			sound->UpdatePlayback();
 		}
 	}
 
@@ -51,7 +51,7 @@ MxResult LegoCacheSoundManager::Tickle()
 		sound = (*listIter).GetSound();
 
 		if (sound->GetIsPlaying()) {
-			sound->FUN_10006be0();
+			sound->UpdatePlayback();
 			listIter++;
 		}
 		else {

@@ -191,7 +191,7 @@ void Pizza::CreateState()
 // FUNCTION: BETA10 0x100edb81
 void Pizza::Start(IsleScript::Script p_objectId)
 {
-	AnimationManager()->FUN_10064740(NULL);
+	AnimationManager()->SpawnMamaPapa(NULL);
 	m_mission = m_state->GetMission(GameState()->GetActorId());
 	m_state->m_state = PizzaMissionState::e_introduction;
 	m_act1state->m_state = Act1State::e_pizza;

@@ -2790,7 +2790,7 @@ MxResult LegoAnimationManager::PlaceExtraActor(
 }
 
 // FUNCTION: LEGO1 0x10064670
-MxResult LegoAnimationManager::FUN_10064670(Vector3* p_position)
+MxResult LegoAnimationManager::SpawnBrickster(Vector3* p_position)
 {
 	MxBool success = FALSE;
 
@@ -2814,7 +2814,7 @@ MxResult LegoAnimationManager::FUN_10064670(Vector3* p_position)
 }
 
 // FUNCTION: LEGO1 0x10064740
-MxResult LegoAnimationManager::FUN_10064740(Vector3* p_position)
+MxResult LegoAnimationManager::SpawnMamaPapa(Vector3* p_position)
 {
 	MxBool success = FALSE;
 

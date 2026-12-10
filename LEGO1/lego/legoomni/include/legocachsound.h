@@ -45,7 +45,7 @@ public:
 	LegoCacheSound* Clone();
 	MxResult Play(const char* p_name, MxBool p_looping);
 	void Stop();
-	void FUN_10006be0();
+	void UpdatePlayback();
 	void SetDistance(MxS32 p_min, MxS32 p_max);
 	void MuteSilence(MxBool p_muted);
 	void MuteStop(MxBool p_mute);

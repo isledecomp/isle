@@ -124,7 +124,7 @@ MxLong Jetski::HandleClick()
 	GetCurrentAction().SetObjectId(-1);
 
 	AnimationManager()->SetExtrasEnabled(FALSE);
-	AnimationManager()->FUN_10064670(NULL);
+	AnimationManager()->SpawnBrickster(NULL);
 	Enter();
 	ControlManager()->Register(this);
 #endif

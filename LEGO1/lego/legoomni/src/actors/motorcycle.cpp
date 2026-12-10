@@ -112,8 +112,8 @@ MxLong Motocycle::HandleClick()
 	GetCurrentAction().SetObjectId(-1);
 
 	Vector3 position = m_roi->GetWorldPosition();
-	AnimationManager()->FUN_10064670(&position);
-	AnimationManager()->FUN_10064740(&position);
+	AnimationManager()->SpawnBrickster(&position);
+	AnimationManager()->SpawnMamaPapa(&position);
 	ControlManager()->Register(this);
 	return 1;
 }

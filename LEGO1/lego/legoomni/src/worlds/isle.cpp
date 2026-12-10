@@ -509,7 +509,7 @@ MxLong Isle::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 		// These values correspond to certain paths on the island
 		switch (p_param.GetData()) {
 		case 0x12c:
-			AnimationManager()->FUN_10064670(NULL);
+			AnimationManager()->SpawnBrickster(NULL);
 			result = 1;
 			break;
 		case 0x12d:
@@ -518,7 +518,7 @@ MxLong Isle::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 			break;
 		case 0x131:
 			if (m_act1state->m_state != Act1State::e_ambulance) {
-				AnimationManager()->FUN_10064740(NULL);
+				AnimationManager()->SpawnMamaPapa(NULL);
 			}
 			result = 1;
 			break;
@@ -725,7 +725,7 @@ void Isle::Enable(MxBool p_enable)
 			m_act1state->m_state = Act1State::e_none;
 
 			if (GameState()->m_currentArea == LegoGameState::e_pizzeriaExterior) {
-				AnimationManager()->FUN_10064740(NULL);
+				AnimationManager()->SpawnMamaPapa(NULL);
 			}
 			else if (GameState()->m_currentArea == LegoGameState::e_vehicleExited) {
 				Mx3DPointFloat position(UserActor()->GetROI()->GetWorldPosition());
@@ -733,13 +733,13 @@ void Isle::Enable(MxBool p_enable)
 				Mx3DPointFloat sub(-21.375f, 0.0f, -41.75f);
 				sub -= position;
 				if (sub.LenSquared() < 1024.0f) {
-					AnimationManager()->FUN_10064740(NULL);
+					AnimationManager()->SpawnMamaPapa(NULL);
 				}
 
 				Mx3DPointFloat sub2(98.874992f, 0.0f, -46.156292f);
 				sub2 -= position;
 				if (sub2.LenSquared() < 1024.0f) {
-					AnimationManager()->FUN_10064670(NULL);
+					AnimationManager()->SpawnBrickster(NULL);
 				}
 			}
 			break;
@@ -774,7 +774,7 @@ void Isle::Enable(MxBool p_enable)
 
 			m_act1state->m_state = Act1State::e_none;
 			EnableAnimations(FALSE);
-			AnimationManager()->FUN_10064670(NULL);
+			AnimationManager()->SpawnBrickster(NULL);
 			break;
 		}
 		case Act1State::e_transitionToRacecar: {
