@@ -930,7 +930,9 @@ MxResult Act3Brickster::SelectNextTarget()
 				}
 
 				grec = NULL;
+#ifdef BETA10
 				assert(0);
+#endif
 			}
 		}
 		else {
