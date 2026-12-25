@@ -15,8 +15,6 @@
 #include "mxtransitionmanager.h"
 #include "mxvariabletable.h"
 
-DECOMP_SIZE_ASSERT(ElevatorBottom, 0xfc)
-
 // FUNCTION: LEGO1 0x10017e90
 ElevatorBottom::ElevatorBottom()
 {
@@ -142,3 +140,5 @@ MxBool ElevatorBottom::Escape()
 	m_destLocation = LegoGameState::e_infomain;
 	return TRUE;
 }
+
+DECOMP_SIZE_ASSERT(ElevatorBottom, 0xfc)

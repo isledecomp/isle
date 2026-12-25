@@ -11,9 +11,6 @@
 #include "pizza.h"
 #include "scripts.h"
 
-DECOMP_SIZE_ASSERT(Pizzeria, 0x84)
-DECOMP_SIZE_ASSERT(PizzeriaState, 0x58)
-
 // GLOBAL: LEGO1 0x100f0ce8
 IsleScript::Script PizzeriaState::g_pepperActions[] =
 	{IsleScript::c_ppz107ma_RunAnim, IsleScript::c_ppz114pa_RunAnim, IsleScript::c_ppz114pa_RunAnim};
@@ -137,3 +134,6 @@ MxResult PizzeriaState::Serialize(LegoStorage* p_storage)
 
 	return res;
 }
+
+DECOMP_SIZE_ASSERT(Pizzeria, 0x84)
+DECOMP_SIZE_ASSERT(PizzeriaState, 0x58)
