@@ -7,8 +7,6 @@
 #include "mxpalette.h"
 #include "mxvideomanager.h"
 
-DECOMP_SIZE_ASSERT(MxFlcPresenter, 0x68);
-
 // FUNCTION: LEGO1 0x100b3310
 MxFlcPresenter::MxFlcPresenter()
 {
@@ -82,3 +80,5 @@ void MxFlcPresenter::RealizePalette()
 	MVideoManager()->RealizePalette(palette);
 	delete palette;
 }
+
+DECOMP_SIZE_ASSERT(MxFlcPresenter, 0x68);

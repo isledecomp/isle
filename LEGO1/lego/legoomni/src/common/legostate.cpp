@@ -2,9 +2,6 @@
 
 #include <stdlib.h>
 
-DECOMP_SIZE_ASSERT(LegoState, 0x08)
-DECOMP_SIZE_ASSERT(LegoState::Playlist, 0x0c)
-
 // FUNCTION: LEGO1 0x10014d00
 // FUNCTION: BETA10 0x10022580
 MxU32 LegoState::Playlist::Next()
@@ -58,3 +55,6 @@ MxBool LegoState::Playlist::Contains(MxU32 p_objectId)
 
 	return FALSE;
 }
+
+DECOMP_SIZE_ASSERT(LegoState, 0x08)
+DECOMP_SIZE_ASSERT(LegoState::Playlist, 0x0c)
