@@ -13,6 +13,7 @@
 DECOMP_SIZE_ASSERT(Lego3DSound, 0x30)
 
 // FUNCTION: LEGO1 0x10011630
+// FUNCTION: BETA10 0x100395a0
 Lego3DSound::Lego3DSound()
 {
 	Init();
@@ -25,6 +26,7 @@ Lego3DSound::~Lego3DSound()
 }
 
 // FUNCTION: LEGO1 0x10011680
+// FUNCTION: BETA10 0x100395f1
 void Lego3DSound::Init()
 {
 	m_ds3dBuffer = NULL;

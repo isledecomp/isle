@@ -14,6 +14,7 @@ LegoVertex::LegoVertex()
 }
 
 // FUNCTION: LEGO1 0x100d37c0
+// FUNCTION: BETA10 0x1018fc3b
 LegoResult LegoVertex::Read(LegoStorage* p_storage)
 {
 	LegoResult result;

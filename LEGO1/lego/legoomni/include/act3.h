@@ -66,6 +66,7 @@ public:
 		e_badEnding = 3,
 	};
 
+	// FUNCTION: BETA10 0x10016dc2
 	Act3State() { m_state = Act3State::e_initial; }
 
 	// FUNCTION: LEGO1 0x1000e2f0

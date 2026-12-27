@@ -63,6 +63,12 @@ public:
 	// SYNTHETIC: LEGO1 0x1000f680
 	// SYNTHETIC: BETA10 0x100a9d10
 	// JetskiRaceState::`scalar deleting destructor'
+
+	// SYNTHETIC: BETA10 0x100a8ea0
+	// JetskiRaceState::JetskiRaceState
+
+	// SYNTHETIC: BETA10 0x100aa310
+	// JetskiRaceState::~JetskiRaceState
 };
 
 // SYNTHETIC: LEGO1 0x1000f530

@@ -66,6 +66,7 @@ public:
 	};
 
 	// FUNCTION: LEGO1 0x10005f40
+	// FUNCTION: BETA10 0x10017a60
 	~LegoState() override {}
 
 	// FUNCTION: LEGO1 0x10005f90
@@ -102,6 +103,9 @@ public:
 
 	// SYNTHETIC: LEGO1 0x10006160
 	// LegoState::`scalar deleting destructor'
+
+	// SYNTHETIC: BETA10 0x100179d0
+	// LegoState::LegoState
 };
 
 #endif // LEGOSTATE_H

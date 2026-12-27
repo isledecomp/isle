@@ -11,6 +11,9 @@ class Act2GenActor : public LegoPathActor {
 	// SYNTHETIC: LEGO1 0x1000f5a0
 	// Act2GenActor::`scalar deleting destructor'
 
+	// SYNTHETIC: BETA10 0x100a8ce0
+	// Act2GenActor::Act2GenActor
+
 private:
 	static MxLong g_lastHitActorTime;
 };

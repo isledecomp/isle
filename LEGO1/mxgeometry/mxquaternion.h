@@ -11,6 +11,7 @@ public:
 		c_endSet = 0x02
 	};
 
+	// FUNCTION: BETA10 0x10048470
 	MxQuaternionTransformer() : m_flags(0) {}
 
 	inline long NormalizeDirection();

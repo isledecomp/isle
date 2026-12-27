@@ -19,6 +19,7 @@ class LegoROI;
 // SIZE 0x18
 class LegoROIMapList : public MxPtrList<LegoROI*> {
 public:
+	// FUNCTION: BETA10 0x1005c7e0
 	LegoROIMapList() : MxPtrList<LegoROI*>(TRUE) {}
 
 	// SYNTHETIC: LEGO1 0x1006d360

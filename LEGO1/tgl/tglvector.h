@@ -13,6 +13,7 @@ namespace Constant
 const double Pi = 3.14159265358979323846;
 };
 
+// FUNCTION: BETA10 0x1016e9e0
 inline double DegreesToRadians(double degrees)
 {
 	return Constant::Pi * (degrees / 180.0);

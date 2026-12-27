@@ -233,6 +233,7 @@ RadioState::RadioState()
 }
 
 // FUNCTION: LEGO1 0x1002d090
+// FUNCTION: BETA10 0x100f2266
 MxU32 RadioState::NextPlaylistObjectId()
 {
 	if (m_activePlaylist == 2) {

@@ -55,6 +55,7 @@ public:
 	// FUNCTION: BETA10 0x10070380
 	OrientableROI* GetParentROI() const { return m_parentROI; }
 
+	// FUNCTION: BETA10 0x1007b460
 	void SetParentROI(OrientableROI* p_parentROI) { m_parentROI = p_parentROI; }
 
 	// FUNCTION: BETA10 0x10168800

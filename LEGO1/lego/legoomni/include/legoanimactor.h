@@ -32,6 +32,9 @@ struct LegoAnimActorStruct {
 	vector<undefined*> m_distanceKeys; // 0x10
 };
 
+// SYNTHETIC: BETA10 0x1003f1f0
+// LegoAnimActorStruct::`scalar deleting destructor'
+
 // VTABLE: LEGO1 0x100d5440 LegoPathActor
 // VTABLE: LEGO1 0x100d5510 LegoAnimActor
 // VTABLE: BETA10 0x101b81d8 LegoPathActor

@@ -37,6 +37,7 @@ public:
 	// FUNCTION: BETA10 0x10159190
 	MxLong GetTimeOffset() { return m_timeOffset; }
 
+	// FUNCTION: BETA10 0x10159130
 	MxDSAction* GetAction() { return m_internalAction; }
 
 	// FUNCTION: BETA10 0x10156580

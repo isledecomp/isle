@@ -91,6 +91,7 @@ public:
 	void AdjustCounter(LegoEntity* p_entity, MxS32 p_adjust);
 	void SetInitialCounters();
 
+	// FUNCTION: BETA10 0x1007ffc0
 	static const char* GetCustomizeAnimFile() { return g_customizeAnimFile; }
 
 	// SYNTHETIC: LEGO1 0x1002f940

@@ -25,6 +25,7 @@ public:
 	}
 
 	// FUNCTION: LEGO1 0x10014b20
+	// FUNCTION: BETA10 0x100aaa60
 	MxBool IsA(const char* p_name) const override // vtable+0x10
 	{
 		return !strcmp(p_name, LegoRaceActor::ClassName()) || LegoAnimActor::IsA(p_name);

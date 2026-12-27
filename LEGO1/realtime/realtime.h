@@ -42,6 +42,9 @@ private:
 	Mx3DPointFloat max; // 0x14
 };
 
+// SYNTHETIC: BETA10 0x1004a7f0
+// BoundingBox::BoundingBox
+
 /*
  * A simple bounding sphere object with center and radius accessor methods.
  */
@@ -64,6 +67,9 @@ public:
 
 	// SYNTHETIC: BETA10 0x1001fb90
 	// BoundingSphere::operator=
+
+	// SYNTHETIC: BETA10 0x1003c990
+	// BoundingSphere::BoundingSphere
 
 	// SYNTHETIC: BETA10 0x1001fc50
 	// ??0BoundingSphere@@QAE@XZ
@@ -147,12 +153,16 @@ public:
 	virtual const BoundingBox& GetWorldBoundingBox() const = 0;       // vtable+0x0c
 	virtual const BoundingSphere& GetWorldBoundingSphere() const = 0; // vtable+0x10
 
+	// FUNCTION: BETA10 0x10174cd0
 	const LODListBase* GetLODs() const { return lods; }
+
 	const LODObject* GetLOD(int i) const
 	{
 		assert(lods && (i < lods->Size()));
 		return (*lods)[i];
 	}
+
+	// FUNCTION: BETA10 0x1005c430
 	int GetLODCount() const { return lods ? lods->Size() : 0; }
 
 	// FUNCTION: BETA10 0x10027110

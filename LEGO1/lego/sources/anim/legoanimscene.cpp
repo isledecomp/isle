@@ -29,12 +29,14 @@ DECOMP_SIZE_ASSERT(LegoAnimScene, 0x24)
 DECOMP_SIZE_ASSERT(LegoAnim, 0x18)
 
 // FUNCTION: LEGO1 0x1009f000
+// FUNCTION: BETA10 0x101812b0
 LegoRotationZKey::LegoRotationZKey()
 {
 	m_z = 0.0f;
 }
 
 // FUNCTION: LEGO1 0x1009f020
+// FUNCTION: BETA10 0x101812db
 LegoResult LegoRotationZKey::Read(LegoStorage* p_storage)
 {
 	LegoResult result;

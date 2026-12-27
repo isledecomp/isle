@@ -19,6 +19,9 @@ struct ModelDbPart {
 	undefined4 m_partDataOffset; // 0x14
 };
 
+// SYNTHETIC: BETA10 0x100e7830
+// ModelDbPart::`scalar deleting destructor'
+
 // VTABLE: LEGO1 0x100d6888
 // class MxCollection<ModelDbPart *>
 
@@ -58,6 +61,7 @@ private:
 // SIZE 0x10
 class ModelDbPartListCursor : public MxListCursor<ModelDbPart*> {
 public:
+	// FUNCTION: BETA10 0x100e4330
 	ModelDbPartListCursor(ModelDbPartList* p_list) : MxListCursor<ModelDbPart*>(p_list) {}
 };
 
@@ -89,6 +93,7 @@ public:
 // MxListCursor<ModelDbPart *>::`scalar deleting destructor'
 
 // TEMPLATE: LEGO1 0x10028030
+// TEMPLATE: BETA10 0x100e45a0
 // ModelDbPartListCursor::~ModelDbPartListCursor
 
 // SIZE 0x38

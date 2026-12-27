@@ -8,6 +8,7 @@ class LegoStorage;
 // SIZE 0x03
 class LegoColor {
 public:
+	// FUNCTION: BETA10 0x10190570
 	LegoColor() { m_red = m_green = m_blue = 0; }
 
 	// FUNCTION: BETA10 0x1018e690

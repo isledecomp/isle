@@ -113,6 +113,7 @@ MxResult LegoPointOfViewController::Create(Lego3DView* p_lego3DView)
 }
 
 // FUNCTION: LEGO1 0x100658a0
+// FUNCTION: BETA10 0x100c713e
 void LegoPointOfViewController::OnViewSize(int p_width, int p_height)
 {
 	m_nav->SetControlMax(p_width, p_height);

@@ -43,12 +43,14 @@ LegoTree::~LegoTree()
 }
 
 // FUNCTION: LEGO1 0x10099e20
+// FUNCTION: BETA10 0x10188082
 LegoResult LegoTree::Read(LegoStorage* p_storage)
 {
 	return Read(p_storage, m_root);
 }
 
 // FUNCTION: LEGO1 0x10099e40
+// FUNCTION: BETA10 0x101880ad
 LegoResult LegoTree::Write(LegoStorage* p_storage)
 {
 	return Write(p_storage, m_root);

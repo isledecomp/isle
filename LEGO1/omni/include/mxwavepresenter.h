@@ -10,6 +10,7 @@
 // SIZE 0x6c
 class MxWavePresenter : public MxSoundPresenter {
 public:
+	// FUNCTION: BETA10 0x1008c830
 	MxWavePresenter() { Init(); }
 
 	// FUNCTION: LEGO1 0x1000d640

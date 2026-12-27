@@ -65,7 +65,11 @@ private:
 // ??1?$list@IV?$allocator@I@@@@QAE@XZ
 
 // FUNCTION: LEGO1 0x100ac3b0
+// FUNCTION: BETA10 0x101295b0
 // MxIdList::~MxIdList
+
+// SYNTHETIC: BETA10 0x10129000
+// MxIdList::MxIdList
 
 // TEMPLATE: LEGO1 0x100ac400
 // List<unsigned int>::~List<unsigned int>

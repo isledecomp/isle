@@ -1420,6 +1420,7 @@ done:
 }
 
 // FUNCTION: LEGO1 0x100833f0
+// FUNCTION: BETA10 0x100740da
 MxResult LegoCharacterManager::Read(LegoStorage* p_storage)
 {
 	MxResult result = FAILURE;

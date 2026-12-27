@@ -42,13 +42,19 @@ public:
 	// FUNCTION: BETA10 0x10164220
 	static MxU8* End(MxU8* p_buffer) { return p_buffer + Size(p_buffer); }
 
+	// FUNCTION: BETA10 0x101343c0
 	void SetChunkFlags(MxU16 p_flags) { m_flags = p_flags; }
+
+	// FUNCTION: BETA10 0x10151180
 	void SetObjectId(undefined4 p_objectid) { m_objectId = p_objectid; }
 
 	// FUNCTION: BETA10 0x101343f0
 	void SetTime(MxLong p_time) { m_time = p_time; }
 
+	// FUNCTION: BETA10 0x100e4300
 	void SetLength(MxU32 p_length) { m_length = p_length; }
+
+	// FUNCTION: BETA10 0x100e42d0
 	void SetData(MxU8* p_data) { m_data = p_data; }
 
 	// FUNCTION: BETA10 0x1005ab90

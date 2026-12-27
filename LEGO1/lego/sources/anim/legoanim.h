@@ -19,6 +19,8 @@ public:
 	LegoAnimKey();
 	LegoResult Read(LegoStorage* p_storage);
 	LegoResult Write(LegoStorage* p_storage);
+
+	// FUNCTION: BETA10 0x1003f190
 	LegoFloat GetTime() { return m_time; }
 
 	// The different types (LegoFloat vs. MxS32) are correct according to BETA10
@@ -143,6 +145,7 @@ public:
 	LegoResult Read(LegoStorage* p_storage);
 	LegoResult Write(LegoStorage* p_storage);
 
+	// FUNCTION: BETA10 0x10182140
 	LegoFloat GetZ() { return m_z; }
 
 protected:
@@ -181,9 +184,15 @@ public:
 		m_rotationIndex = 0;
 	}
 
+	// FUNCTION: BETA10 0x101810d0
 	LegoU32 GetTranslationIndex() { return m_translationIndex; }
+
+	// FUNCTION: BETA10 0x10181120
 	LegoU32 GetRotationIndex() { return m_rotationIndex; }
+
+	// FUNCTION: BETA10 0x10181170
 	LegoU32 GetScaleIndex() { return m_scaleIndex; }
+
 	LegoU32 GetMorphIndex() { return m_morphIndex; }
 
 	// FUNCTION: BETA10 0x1005abc0
@@ -195,9 +204,15 @@ public:
 	// FUNCTION: BETA10 0x10073b80
 	LegoRotationKey* GetRotationKey(MxS32 index) { return &m_rotationKeys[index]; }
 
+	// FUNCTION: BETA10 0x101810f0
 	void SetTranslationIndex(LegoU32 p_translationIndex) { m_translationIndex = p_translationIndex; }
+
+	// FUNCTION: BETA10 0x10181140
 	void SetRotationIndex(LegoU32 p_rotationIndex) { m_rotationIndex = p_rotationIndex; }
+
+	// FUNCTION: BETA10 0x10181190
 	void SetScaleIndex(LegoU32 p_scaleIndex) { m_scaleIndex = p_scaleIndex; }
+
 	void SetMorphIndex(LegoU32 p_morphIndex) { m_morphIndex = p_morphIndex; }
 
 	// FUNCTION: BETA10 0x10073930
@@ -219,6 +234,7 @@ public:
 	// FUNCTION: BETA10 0x1005f2e0
 	void SetBoundaryIndex(LegoU16 p_boundaryIndex) { m_boundaryIndex = p_boundaryIndex; }
 
+	// FUNCTION: BETA10 0x1018cd00
 	LegoResult CreateLocalTransform(LegoTime p_time, Matrix4& p_matrix)
 	{
 		return CreateLocalTransform((LegoFloat) p_time, p_matrix);
@@ -311,12 +327,22 @@ public:
 	LegoResult Write(LegoStorage* p_storage);
 	LegoResult CalculateCameraTransform(LegoFloat p_time, Matrix4& p_matrix);
 
+	// FUNCTION: BETA10 0x10182160
 	LegoU32 GetTargetIndex() { return m_targetIndex; }
+
+	// FUNCTION: BETA10 0x101821b0
 	LegoU32 GetTranslationIndex() { return m_translationIndex; }
+
+	// FUNCTION: BETA10 0x10182200
 	LegoU32 GetRotationIndex() { return m_rotationIndex; }
 
+	// FUNCTION: BETA10 0x10182180
 	void SetTargetIndex(LegoU32 p_targetIndex) { m_targetIndex = p_targetIndex; }
+
+	// FUNCTION: BETA10 0x101821d0
 	void SetTranslationIndex(LegoU32 p_translationIndex) { m_translationIndex = p_translationIndex; }
+
+	// FUNCTION: BETA10 0x10182220
 	void SetRotationIndex(LegoU32 p_rotationIndex) { m_rotationIndex = p_rotationIndex; }
 
 private:
@@ -341,7 +367,9 @@ public:
 	// FUNCTION: BETA10 0x100284c0
 	LegoTime GetDuration() { return m_duration; }
 
+	// FUNCTION: BETA10 0x10057680
 	LegoU32 GetNumActors() { return m_numActors; }
+
 	LegoResult Write(LegoStorage* p_storage) override;                     // vtable+0x08
 	virtual LegoResult Read(LegoStorage* p_storage, LegoS32 p_parseScene); // vtable+0x10
 

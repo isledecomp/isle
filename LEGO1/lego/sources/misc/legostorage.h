@@ -29,9 +29,11 @@ public:
 	virtual LegoResult SetPosition(LegoU32 p_position) = 0;             // vtable+0x10
 
 	// FUNCTION: LEGO1 0x10045ae0
+	// FUNCTION: BETA10 0x10056e40
 	virtual LegoBool IsWriteMode() { return m_mode == c_write; } // vtable+0x14
 
 	// FUNCTION: LEGO1 0x10045af0
+	// FUNCTION: BETA10 0x10056e80
 	virtual LegoBool IsReadMode() { return m_mode == c_read; } // vtable+0x18
 
 	// FUNCTION: BETA10 0x10017c80
@@ -212,6 +214,7 @@ public:
 	}
 
 	// SYNTHETIC: LEGO1 0x10045a80
+	// SYNTHETIC: BETA10 0x10056d90
 	// LegoMemory::~LegoMemory
 
 	// SYNTHETIC: LEGO1 0x100990f0

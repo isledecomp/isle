@@ -49,6 +49,7 @@ public:
 	virtual void UpdateWorld(MxMatrix p_transform, LegoPathBoundary* p_boundary, MxBool p_reset); // vtable+0xec
 
 	// FUNCTION: LEGO1 0x10002e10
+	// FUNCTION: BETA10 0x10023eb0
 	~IslePathActor() override { IslePathActor::Destroy(TRUE); }
 
 	MxLong Notify(MxParam& p_param) override; // vtable+0x04
@@ -62,6 +63,7 @@ public:
 	}
 
 	// FUNCTION: LEGO1 0x10002eb0
+	// FUNCTION: BETA10 0x10023fd0
 	MxBool IsA(const char* p_name) const override // vtable+0x10
 	{
 		return !strcmp(p_name, IslePathActor::ClassName()) || LegoPathActor::IsA(p_name);

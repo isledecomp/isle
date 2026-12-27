@@ -15,6 +15,7 @@
 DECOMP_SIZE_ASSERT(LegoCameraController, 0xc8)
 
 // FUNCTION: LEGO1 0x10011d50
+// FUNCTION: BETA10 0x100676b0
 LegoCameraController::LegoCameraController()
 {
 	SetWorldTransform(Mx3DPointFloat(0, 0, 0), Mx3DPointFloat(0, 0, 1), Mx3DPointFloat(0, 1, 0));
@@ -118,6 +119,7 @@ void LegoCameraController::OnMouseMove(MxU8 p_modifier, MxPoint32 p_point)
 }
 
 // FUNCTION: LEGO1 0x10012260
+// FUNCTION: BETA10 0x10068be5
 void LegoCameraController::SetWorldTransform(const Vector3& p_at, const Vector3& p_dir, const Vector3& p_up)
 {
 	CalcLocalTransform(p_at, p_dir, p_up, m_currentTransform);

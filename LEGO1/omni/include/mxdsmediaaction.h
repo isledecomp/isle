@@ -43,6 +43,7 @@ public:
 	void CopyMediaSrcPath(const char* p_mediaSrcPath);
 
 	// FUNCTION: LEGO1 0x100186e0
+	// FUNCTION: BETA10 0x1008d030
 	const char* GetMediaSrcPath() { return m_mediaSrcPath; }
 
 	// FUNCTION: BETA10 0x1013c2e0

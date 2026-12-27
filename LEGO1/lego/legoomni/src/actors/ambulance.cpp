@@ -654,6 +654,7 @@ void Ambulance::PlayAction(IsleScript::Script p_objectId)
 }
 
 // FUNCTION: LEGO1 0x100373a0
+// FUNCTION: BETA10 0x10023935
 AmbulanceMissionState::AmbulanceMissionState()
 {
 	m_state = AmbulanceMissionState::e_ready;

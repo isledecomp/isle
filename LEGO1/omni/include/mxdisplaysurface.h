@@ -95,8 +95,12 @@ public:
 	static LPDIRECTDRAWSURFACE CreateCursorSurface();
 	static LPDIRECTDRAWSURFACE CopySurface(LPDIRECTDRAWSURFACE p_src);
 
+	// FUNCTION: BETA10 0x100d8930
 	LPDIRECTDRAWSURFACE GetDirectDrawSurface1() { return m_ddSurface1; }
+
+	// FUNCTION: BETA10 0x100d8960
 	LPDIRECTDRAWSURFACE GetDirectDrawSurface2() { return m_ddSurface2; }
+
 	MxVideoParam& GetVideoParam() { return m_videoParam; }
 
 	void DrawTransparentRLE(

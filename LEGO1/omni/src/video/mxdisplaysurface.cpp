@@ -31,6 +31,7 @@ MxDisplaySurface::~MxDisplaySurface()
 }
 
 // FUNCTION: LEGO1 0x100ba610
+// FUNCTION: BETA10 0x1013f4ab
 void MxDisplaySurface::Init()
 {
 	m_ddSurface1 = NULL;

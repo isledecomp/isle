@@ -7,6 +7,7 @@
 DECOMP_SIZE_ASSERT(LegoTexture, 0x04);
 
 // FUNCTION: LEGO1 0x10098fb0
+// FUNCTION: BETA10 0x10189110
 LegoTexture::LegoTexture()
 {
 	m_image = new LegoImage();

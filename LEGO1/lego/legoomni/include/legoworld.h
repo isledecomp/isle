@@ -111,7 +111,9 @@ public:
 	// FUNCTION: BETA10 0x1002b4f0
 	LegoCameraController* GetCameraController() { return m_cameraController; }
 
+	// FUNCTION: BETA10 0x1004a2a0
 	LegoEntityList* GetEntityList() { return m_entityList; }
+
 	LegoOmni::World GetWorldId() { return m_worldId; }
 	MxBool NoDisabledObjects() { return m_disabledObjects.empty(); }
 	list<LegoROI*>* GetROIList() { return &m_roiList; }

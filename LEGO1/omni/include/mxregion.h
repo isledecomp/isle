@@ -29,7 +29,10 @@ public:
 	MxSegment* Clone() { return new MxSegment(m_min, m_max); }
 	MxBool Combine(MxSegment& p_seg);
 	MxBool Adjacent(MxSegment& p_seg) { return m_max == p_seg.m_min || m_min == p_seg.m_max; }
+
+	// FUNCTION: BETA10 0x1014b970
 	MxBool IntersectsH(MxRect32& p_rect) { return p_rect.GetRight() > m_min && p_rect.GetTop() < m_max; }
+
 	MxBool operator==(MxSegment& p_seg) { return m_min == p_seg.m_min && m_max == p_seg.m_max; }
 	MxBool operator!=(MxSegment& p_seg) { return !operator==(p_seg); }
 };
@@ -103,7 +106,10 @@ public:
 	MxBool Combine(MxSpan& p_span);
 	MxBool Adjacent(MxSpan& p_span) { return m_max == p_span.m_min || m_min == p_span.m_max; }
 	MxBool HasSameSegments(MxSpan& p_span);
+
+	// FUNCTION: BETA10 0x1014b9c0
 	MxBool IntersectsV(MxRect32& p_rect) { return p_rect.GetBottom() > m_min && p_rect.GetTop() < m_max; }
+
 	MxBool IntersectsH(MxRect32& p_rect);
 	void AddSegment(MxS32 p_min, MxS32 p_max);
 	MxBool operator==(MxSpan& p_span)
@@ -173,7 +179,10 @@ protected:
 public:
 	MxRegion();
 	~MxRegion() override;
+
+	// FUNCTION: BETA10 0x1012df50
 	MxRect32& GetBoundingRect() { return m_boundingRect; }
+
 	virtual void Reset();                        // vtable+0x14
 	virtual void AddRect(MxRect32& p_rect);      // vtable+0x18
 	virtual MxBool Intersects(MxRect32& p_rect); // vtable+0x1c

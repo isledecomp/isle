@@ -40,6 +40,7 @@ public:
 	// SIZE 0x08
 	struct CtrlBoundary {
 		// FUNCTION: LEGO1 0x10046dc0
+		// FUNCTION: BETA10 0x100bc3c0
 		CtrlBoundary()
 		{
 			m_controller = NULL;
@@ -53,6 +54,7 @@ public:
 	// SIZE 0x08
 	struct CtrlEdge {
 		// FUNCTION: LEGO1 0x10046dd0
+		// FUNCTION: BETA10 0x100bc400
 		CtrlEdge()
 		{
 			m_controller = NULL;
@@ -258,9 +260,11 @@ private:
 // LegoPathCtrlEdge::`vector deleting destructor'
 
 // SYNTHETIC: LEGO1 0x100479d0
+// SYNTHETIC: BETA10 0x100bd1f0
 // LegoPathCtrlEdge::LegoPathCtrlEdge
 
 // SYNTHETIC: LEGO1 0x10047a30
+// SYNTHETIC: BETA10 0x100bd280
 // LegoPathCtrlEdge::~LegoPathCtrlEdge
 
 // SYNTHETIC: LEGO1 0x10047ae0

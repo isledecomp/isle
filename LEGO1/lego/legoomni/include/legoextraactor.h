@@ -60,6 +60,7 @@ public:
 	void Restart();
 	inline void InitializeReassemblyAnim();
 
+	// FUNCTION: BETA10 0x1004a310
 	void SetPathWalkingMode(MxU8 p_pathWalkingMode) { m_pathWalkingMode = p_pathWalkingMode; }
 
 	// SYNTHETIC: LEGO1 0x1002b760

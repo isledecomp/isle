@@ -10,6 +10,7 @@
 DECOMP_SIZE_ASSERT(MxMIDIPresenter, 0x58);
 
 // FUNCTION: LEGO1 0x100c25e0
+// FUNCTION: BETA10 0x101531ee
 MxMIDIPresenter::MxMIDIPresenter()
 {
 	Init();

@@ -12,6 +12,7 @@
 // SIZE 0x64
 class MxVideoPresenter : public MxMediaPresenter {
 public:
+	// FUNCTION: BETA10 0x10054b00
 	MxVideoPresenter() { Init(); }
 
 	// FUNCTION: LEGO1 0x1000c700
@@ -36,6 +37,7 @@ public:
 	virtual undefined VTable0x74(); // vtable+0x74
 
 	// FUNCTION: LEGO1 0x1000c740
+	// FUNCTION: BETA10 0x10055030
 	~MxVideoPresenter() override { Destroy(TRUE); } // vtable+0x00
 
 	// FUNCTION: LEGO1 0x1000c7a0

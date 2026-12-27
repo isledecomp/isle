@@ -41,6 +41,7 @@ public:
 // SIZE 0x10
 class LegoWorldListCursor : public MxPtrListCursor<LegoWorld> {
 public:
+	// FUNCTION: BETA10 0x10096400
 	LegoWorldListCursor(LegoWorldList* p_list) : MxPtrListCursor<LegoWorld>(p_list) {}
 };
 
@@ -60,7 +61,11 @@ public:
 // MxListCursor<LegoWorld *>::~MxListCursor<LegoWorld *>
 
 // FUNCTION: LEGO1 0x1003ea60
+// FUNCTION: BETA10 0x100967e0
 // LegoWorldListCursor::~LegoWorldListCursor
+
+// SYNTHETIC: BETA10 0x10096890
+// LegoWorldListCursor::operator=
 
 // TEMPLATE: LEGO1 0x100598f0
 // MxCollection<LegoWorld *>::Compare

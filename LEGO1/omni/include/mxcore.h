@@ -36,6 +36,7 @@ public:
 		return !strcmp(p_name, MxCore::ClassName());
 	}
 
+	// FUNCTION: BETA10 0x10129d20
 	MxU32 GetId() { return m_id; }
 
 	// SYNTHETIC: LEGO1 0x100ae1c0
