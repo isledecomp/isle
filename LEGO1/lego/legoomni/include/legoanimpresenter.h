@@ -191,6 +191,7 @@ public:
 	void PutFrame() override;        // vtable+0x6c
 
 	// SYNTHETIC: LEGO1 0x1006d000
+	// SYNTHETIC: BETA10 0x1005c710
 	// LegoLoopingAnimPresenter::~LegoLoopingAnimPresenter
 
 	// SYNTHETIC: LEGO1 0x1000f440

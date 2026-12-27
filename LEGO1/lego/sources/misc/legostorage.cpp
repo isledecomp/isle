@@ -10,6 +10,7 @@ DECOMP_SIZE_ASSERT(LegoMemory, 0x10);
 DECOMP_SIZE_ASSERT(LegoFile, 0x0c);
 
 // FUNCTION: LEGO1 0x10099080
+// FUNCTION: BETA10 0x101841e0
 LegoMemory::LegoMemory(void* p_buffer) : LegoStorage()
 {
 	m_buffer = (LegoU8*) p_buffer;
@@ -17,6 +18,7 @@ LegoMemory::LegoMemory(void* p_buffer) : LegoStorage()
 }
 
 // FUNCTION: LEGO1 0x10099160
+// FUNCTION: BETA10 0x10184264
 LegoResult LegoMemory::Read(void* p_buffer, LegoU32 p_size)
 {
 	memcpy(p_buffer, m_buffer + m_position, p_size);
@@ -33,12 +35,14 @@ LegoResult LegoMemory::Write(const void* p_buffer, LegoU32 p_size)
 }
 
 // FUNCTION: LEGO1 0x100991c0
+// FUNCTION: BETA10 0x101842e4
 LegoFile::LegoFile()
 {
 	m_file = NULL;
 }
 
 // FUNCTION: LEGO1 0x10099250
+// FUNCTION: BETA10 0x1018435d
 LegoFile::~LegoFile()
 {
 	if (m_file) {
@@ -47,6 +51,7 @@ LegoFile::~LegoFile()
 }
 
 // FUNCTION: LEGO1 0x100992c0
+// FUNCTION: BETA10 0x101843e1
 LegoResult LegoFile::Read(void* p_buffer, LegoU32 p_size)
 {
 	if (!m_file) {
@@ -97,6 +102,7 @@ LegoResult LegoFile::SetPosition(LegoU32 p_position)
 }
 
 // FUNCTION: LEGO1 0x100993a0
+// FUNCTION: BETA10 0x10184552
 LegoResult LegoFile::Open(const char* p_name, LegoU32 p_mode)
 {
 	if (m_file) {

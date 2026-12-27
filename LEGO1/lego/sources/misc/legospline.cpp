@@ -15,6 +15,7 @@ LegoSpline::LegoSpline()
 }
 
 // FUNCTION: LEGO1 0x1009a130
+// FUNCTION: BETA10 0x10182c19
 LegoSpline::~LegoSpline()
 {
 }

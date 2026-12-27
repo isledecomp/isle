@@ -20,14 +20,19 @@ struct LegoCharacterComparator {
 
 // SIZE 0x08
 struct LegoCharacter {
+	// FUNCTION: BETA10 0x10079c40
 	LegoCharacter(LegoROI* p_roi)
 	{
 		m_roi = p_roi;
 		m_refCount = 1;
 	}
+
 	~LegoCharacter() { delete m_roi; }
 
+	// FUNCTION: BETA10 0x10079c80
 	void AddRef() { m_refCount++; }
+
+	// FUNCTION: BETA10 0x1007acf0
 	MxU32 RemoveRef()
 	{
 		if (m_refCount != 0) {
@@ -40,6 +45,9 @@ struct LegoCharacter {
 	LegoROI* m_roi;   // 0x00
 	MxU32 m_refCount; // 0x04
 };
+
+// SYNTHETIC: BETA10 0x10079a20
+// LegoCharacter::`scalar deleting destructor'
 
 struct LegoActorInfo;
 
@@ -93,6 +101,7 @@ public:
 	MxResult UpdateBoundingSphereAndBox(LegoROI* p_roi);
 	LegoROI* FUN_10085a80(const char* p_name, const char* p_lodName, MxBool p_createEntity);
 
+	// FUNCTION: BETA10 0x1007ff80
 	static const char* GetCustomizeAnimFile() { return g_customizeAnimFile; }
 
 private:
@@ -107,6 +116,9 @@ private:
 	LegoCharacterMap* m_characters;                 // 0x00
 	CustomizeAnimFileVariable* m_customizeAnimFile; // 0x04
 };
+
+// SYNTHETIC: BETA10 0x1008f970
+// LegoCharacterManager::`scalar deleting destructor'
 
 // clang-format off
 // TEMPLATE: LEGO1 0x1001a690 SYMBOL

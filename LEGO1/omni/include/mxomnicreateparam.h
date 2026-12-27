@@ -22,6 +22,7 @@ public:
 	// FUNCTION: BETA10 0x10092cb0
 	MxOmniCreateFlags& CreateFlags() { return this->m_createFlags; }
 
+	// FUNCTION: BETA10 0x10130e30
 	const MxString& GetMediaPath() const { return m_mediaPath; }
 
 	// FUNCTION: BETA10 0x10092c50

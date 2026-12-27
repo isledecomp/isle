@@ -16,6 +16,7 @@ DECOMP_SIZE_ASSERT(LegoAnimActorStruct, 0x20)
 // SIZE 0x0c
 class LegoDistanceKey : public LegoAnimKey {
 public:
+	// FUNCTION: BETA10 0x1003f1c0
 	float GetDistance() { return m_distance; }
 
 protected:

@@ -13,6 +13,7 @@ DECOMP_SIZE_ASSERT(LegoActor, 0x78)
 const char* g_actorNames[] = {"none", "pepper", "mama", "papa", "nick", "laura", "The_Brickster!"};
 
 // FUNCTION: LEGO1 0x1002d110
+// FUNCTION: BETA10 0x1003cff0
 LegoActor::LegoActor()
 {
 	m_frequencyFactor = 0.0f;

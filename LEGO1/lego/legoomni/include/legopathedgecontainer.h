@@ -29,6 +29,7 @@ struct LegoBoundaryEdge {
 
 // SIZE 0x10
 struct LegoBEWithMidpoint {
+	// FUNCTION: BETA10 0x100bd950
 	LegoBEWithMidpoint()
 	{
 		m_edge = NULL;

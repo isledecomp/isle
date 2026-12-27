@@ -10,6 +10,7 @@
 DECOMP_SIZE_ASSERT(OrientableROI, 0xdc)
 
 // FUNCTION: LEGO1 0x100a4420
+// FUNCTION: BETA10 0x10164ce0
 OrientableROI::OrientableROI()
 {
 	FILLVEC3(m_world_bounding_box.Min(), 888888.8);
@@ -66,6 +67,7 @@ void OrientableROI::UpdateTransformationRelativeToParent(const Matrix4& p_transf
 
 // Maybe an overload based on MxMatrix type
 // FUNCTION: LEGO1 0x100a5090
+// FUNCTION: BETA10 0x10165fd1
 void OrientableROI::WrappedUpdateWorldDataWithTransform(const Matrix4& p_transform)
 {
 	UpdateWorldDataWithTransform(p_transform);

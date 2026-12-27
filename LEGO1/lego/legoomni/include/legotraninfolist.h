@@ -18,6 +18,7 @@
 // SIZE 0x18
 class LegoTranInfoList : public MxPtrList<LegoTranInfo> {
 public:
+	// FUNCTION: BETA10 0x10048e30
 	LegoTranInfoList() : MxPtrList<LegoTranInfo>(FALSE) {}
 
 	void Append(LegoTranInfo* p_obj);

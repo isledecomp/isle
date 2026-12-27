@@ -13,6 +13,7 @@ class LegoWorld;
 // SIZE 0x10
 class LegoPathStructNotificationParam : public MxNotificationParam {
 public:
+	// FUNCTION: BETA10 0x100c3210
 	LegoPathStructNotificationParam(NotificationId p_type, MxCore* p_sender, MxU8 p_trigger, MxS16 p_data)
 		: MxNotificationParam()
 	{
@@ -86,11 +87,15 @@ public:
 	LegoPathStruct() : m_world(NULL) {}
 
 	// FUNCTION: LEGO1 0x10047470
+	// FUNCTION: BETA10 0x100c2644
 	~LegoPathStruct() override {}
 
 	virtual void HandleTrigger(LegoPathActor* p_actor, MxBool p_direction, MxU32 p_data); // vtable+0x04
 
+	// FUNCTION: BETA10 0x100bc390
 	void SetWorld(LegoWorld* p_world) { m_world = p_world; }
+
+	// FUNCTION: BETA10 0x100bc2a0
 	void SetAtomId(const MxAtomId& p_atomId) { m_atomId = p_atomId; }
 
 private:
@@ -106,6 +111,7 @@ private:
 // LegoPathStructNotificationParam::`scalar deleting destructor'
 
 // SYNTHETIC: LEGO1 0x1001bbf0
+// SYNTHETIC: BETA10 0x100c3400
 // LegoPathStructNotificationParam::~LegoPathStructNotificationParam
 
 // SYNTHETIC: LEGO1 0x10047440

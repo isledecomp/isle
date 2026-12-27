@@ -83,6 +83,7 @@ inline void StartIsleAction(IsleScript::Script p_objectId)
 }
 
 // SYNTHETIC: LEGO1 0x10034b40
+// SYNTHETIC: BETA10 0x10099e20
 // LegoTexture::`scalar deleting destructor'
 
 #endif // LEGOUTILS_H

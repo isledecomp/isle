@@ -155,6 +155,7 @@ double Lego3DView::Render(double p_und)
 }
 
 // FUNCTION: LEGO1 0x100ab2b0
+// FUNCTION: BETA10 0x1017d3cd
 ViewROI* Lego3DView::Pick(unsigned long x, unsigned long y)
 {
 	return m_pViewManager->Pick(GetView(), x, y);

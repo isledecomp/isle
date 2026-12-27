@@ -32,6 +32,7 @@ public:
 	virtual void Destroy();                 // vtable+0x08
 	virtual void DestroyButNotDirectDraw(); // vtable+0x0c
 
+	// FUNCTION: BETA10 0x100d8a80
 	IDirectDraw* DirectDraw() { return m_pDirectDraw; }
 
 	// FUNCTION: BETA10 0x100d8ab0

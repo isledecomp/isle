@@ -76,6 +76,7 @@ public:
 	// Act3Actor::`scalar deleting destructor'
 
 	// SYNTHETIC: LEGO1 0x10040fa0
+	// SYNTHETIC: BETA10 0x1001c8d0
 	// Act3Actor::~Act3Actor
 
 private:
@@ -176,6 +177,7 @@ private:
 };
 
 // FUNCTION: LEGO1 0x1003ff10
+// FUNCTION: BETA10 0x1001c890
 // Act3Actor::`vbase destructor'
 
 // TEMPLATE: LEGO1 0x10042c20 SYMBOL

@@ -49,6 +49,7 @@ protected:
 	} // vtable+0x14
 
 public:
+	// FUNCTION: BETA10 0x1008a6f0
 	LegoNotifyList(MxBool p_ownership = FALSE) : MxPtrList<MxCore>(p_ownership) {}
 };
 
@@ -62,6 +63,7 @@ public:
 // SIZE 0x10
 class LegoNotifyListCursor : public MxPtrListCursor<MxCore> {
 public:
+	// FUNCTION: BETA10 0x1007cca0
 	LegoNotifyListCursor(LegoNotifyList* p_list) : MxPtrListCursor<MxCore>(p_list) {}
 };
 
@@ -196,6 +198,7 @@ private:
 // MxPtrList<MxCore>::`scalar deleting destructor'
 
 // FUNCTION: LEGO1 0x10028ba0
+// FUNCTION: BETA10 0x1008add0
 // LegoNotifyList::~LegoNotifyList
 
 // SYNTHETIC: LEGO1 0x10028fd0
@@ -214,6 +217,7 @@ private:
 // MxListCursor<MxCore *>::~MxListCursor<MxCore *>
 
 // TEMPLATE: LEGO1 0x100291c0
+// TEMPLATE: BETA10 0x1007d080
 // LegoNotifyListCursor::~LegoNotifyListCursor
 
 // TEMPLATE: LEGO1 0x1005bb80
@@ -236,6 +240,9 @@ private:
 
 // SYNTHETIC: LEGO1 0x1005beb0
 // LegoEventQueue::`scalar deleting destructor'
+
+// SYNTHETIC: BETA10 0x1008b110
+// LegoEventQueue::LegoEventQueue
 
 // TEMPLATE: LEGO1 0x1005bf20
 // MxQueue<LegoEventNotificationParam>::~MxQueue<LegoEventNotificationParam>

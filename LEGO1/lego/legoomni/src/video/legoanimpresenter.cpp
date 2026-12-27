@@ -1504,6 +1504,7 @@ void LegoLocomotionAnimPresenter::CreateROIAndBuildMap(LegoAnimActor* p_actor, M
 // that the same holds here.
 
 // FUNCTION: LEGO1 0x1006d7e0
+// FUNCTION: BETA10 0x10052f10
 LegoHideAnimPresenter::LegoHideAnimPresenter()
 {
 	Init();

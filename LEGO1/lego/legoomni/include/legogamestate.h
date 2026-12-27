@@ -266,6 +266,10 @@ public:
 MxBool ROIColorOverride(const char* p_input, char* p_output, MxU32 p_copyLen);
 
 // SYNTHETIC: LEGO1 0x1003c860
+// SYNTHETIC: BETA10 0x10088740
 // LegoGameState::ScoreItem::ScoreItem
+
+// SYNTHETIC: BETA10 0x1008f920
+// LegoGameState::`scalar deleting destructor'
 
 #endif // LEGOGAMESTATE_H

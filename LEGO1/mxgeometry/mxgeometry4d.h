@@ -22,6 +22,7 @@ public:
 		m_elements[3] = p_a;
 	}
 
+	// FUNCTION: BETA10 0x100bc330
 	Mx4DPointFloat(const Mx4DPointFloat& p_other) : Vector4(m_elements) { EqualsImpl(p_other.m_data); }
 
 	// FUNCTION: LEGO1 0x10003200

@@ -852,12 +852,14 @@ LegoBool LegoROI::GetPaletteEntries(const LegoChar* p_name, unsigned char* palet
 }
 
 // FUNCTION: LEGO1 0x100a9d30
+// FUNCTION: BETA10 0x1018bf02
 void LegoROI::SetColorOverride(ColorOverride p_colorOverride)
 {
 	g_colorOverride = p_colorOverride;
 }
 
 // FUNCTION: LEGO1 0x100a9d40
+// FUNCTION: BETA10 0x1018bf32
 void LegoROI::SetName(const LegoChar* p_name)
 {
 	if (m_name != NULL) {

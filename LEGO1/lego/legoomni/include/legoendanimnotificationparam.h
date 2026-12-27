@@ -8,6 +8,7 @@
 // SIZE 0x10
 class LegoEndAnimNotificationParam : public MxNotificationParam {
 public:
+	// FUNCTION: BETA10 0x10049b30
 	LegoEndAnimNotificationParam(NotificationId p_type, MxCore* p_sender, MxU32 p_index)
 		: MxNotificationParam(p_type, p_sender), m_index(p_index)
 	{
@@ -19,6 +20,7 @@ public:
 		return new LegoEndAnimNotificationParam(m_type, m_sender, m_index);
 	} // vtable+0x04
 
+	// FUNCTION: BETA10 0x10049be0
 	MxU32 GetIndex() { return m_index; }
 
 protected:
@@ -29,6 +31,7 @@ protected:
 // LegoEndAnimNotificationParam::`scalar deleting destructor'
 
 // SYNTHETIC: LEGO1 0x1004b0f0
+// SYNTHETIC: BETA10 0x10049d30
 // LegoEndAnimNotificationParam::~LegoEndAnimNotificationParam
 
 #endif // LEGOENDANIMNOTIFICATIONPARAM_H

@@ -99,9 +99,16 @@ public:
 	MxBool GetCameraFlag() { return m_cameraFlag; }
 
 	void SetFlags(MxU8 p_flags) { m_flags = p_flags; }
+
+	// FUNCTION: BETA10 0x10079b90
 	void SetFlag(MxU8 p_flag) { m_flags |= p_flag; }
+
+	// FUNCTION: BETA10 0x1007ac60
 	void ClearFlag(MxU8 p_flag) { m_flags &= ~p_flag; }
+
+	// FUNCTION: BETA10 0x1005c3b0
 	void SetInteractionFlag(MxU8 p_flag) { m_interaction |= p_flag; }
+
 	void ClearInteractionFlag(MxU8 p_flag) { m_interaction &= ~p_flag; }
 
 protected:

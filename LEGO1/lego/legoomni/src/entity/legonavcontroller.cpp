@@ -1321,6 +1321,7 @@ void LegoNavController::SetTargets(int p_hPos, int p_vPos, MxBool p_accel)
 }
 
 // FUNCTION: LEGO1 0x10054f10
+// FUNCTION: BETA10 0x1009b033
 float LegoNavController::CalculateNewTargetVel(int p_pos, int p_center, float p_max)
 {
 	float newVel;
@@ -1355,6 +1356,7 @@ float LegoNavController::CalculateNewAccel(int p_pos, int p_center, float p_max,
 }
 
 // FUNCTION: LEGO1 0x10054fe0
+// FUNCTION: BETA10 0x1009b13e
 float LegoNavController::CalculateNewVel(float p_targetVel, float p_currentVel, float p_accel, float p_time)
 {
 	float newVel = p_currentVel;

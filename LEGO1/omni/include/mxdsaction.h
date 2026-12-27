@@ -105,9 +105,16 @@ public:
 	// FUNCTION: BETA10 0x10015430
 	void SetUp(const Vector3& p_up) { m_up = p_up; }
 
+	// FUNCTION: BETA10 0x10132360
 	MxCore* GetNotificationObject() { return m_notificationObject; }
+
+	// FUNCTION: BETA10 0x100e9be0
 	void SetNotificationObject(MxCore* p_notificationObject) { m_notificationObject = p_notificationObject; }
+
+	// FUNCTION: BETA10 0x10132380
 	MxCore* GetOrigin() { return m_origin; }
+
+	// FUNCTION: BETA10 0x1004dad0
 	void SetOrigin(MxCore* p_origin) { m_origin = p_origin; }
 
 	MxBool IsLooping() const { return m_flags & c_looping; }

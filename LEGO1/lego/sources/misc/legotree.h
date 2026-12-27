@@ -12,9 +12,11 @@ class LegoStorage;
 // SIZE 0x04
 class LegoTreeNodeData {
 public:
+	// FUNCTION: BETA10 0x101803b0
 	LegoTreeNodeData() {}
 
 	// FUNCTION: LEGO1 0x1009a0e0
+	// FUNCTION: BETA10 0x101803e0
 	virtual ~LegoTreeNodeData() {}
 
 	// FUNCTION: LEGO1 0x10099fe0

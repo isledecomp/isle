@@ -37,6 +37,7 @@ public:
 // SIZE 0x10
 class LegoROIListCursor : public MxPtrListCursor<LegoROI> {
 public:
+	// FUNCTION: BETA10 0x1004a340
 	LegoROIListCursor(LegoROIList* p_list) : MxPtrListCursor<LegoROI>(p_list) {}
 };
 

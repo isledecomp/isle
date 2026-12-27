@@ -108,6 +108,9 @@ inline double MxStopWatch::ElapsedSeconds() const
 // SYNTHETIC: BETA10 0x100d8e70
 // MxStopWatch::~MxStopWatch
 
+// SYNTHETIC: BETA10 0x100d8e20
+// MxStopWatch::`scalar deleting destructor'
+
 //////////////////////////////////////////////////////////////////////////////
 //
 // MxFrequencyMeter

@@ -29,8 +29,13 @@ public:
 	}
 
 	MxU32 GetObjectId() const { return m_objectId; }
+
+	// FUNCTION: BETA10 0x101511d0
 	MxS16 GetInstance() const { return m_instance; }
+
 	MxU32 GetData() const { return m_data; }
+
+	// FUNCTION: BETA10 0x10156830
 	void SetData(MxU32 p_data) { m_data = p_data; }
 
 	// SYNTHETIC: LEGO1 0x100c1990

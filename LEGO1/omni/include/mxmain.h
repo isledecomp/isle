@@ -59,6 +59,7 @@ public:
 	static void SetInstance(MxOmni* p_instance);
 	static MxBool ActionSourceEquals(MxDSAction* p_action, const char* p_name);
 
+	// FUNCTION: BETA10 0x10031cc0
 	HWND GetWindowHandle() const { return this->m_windowHandle; }
 
 	// FUNCTION: BETA10 0x10125100

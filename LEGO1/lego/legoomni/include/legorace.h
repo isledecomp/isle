@@ -26,6 +26,7 @@ public:
 	struct Entry {
 	public:
 		// FUNCTION: LEGO1 0x10016000
+		// FUNCTION: BETA10 0x100c95b0
 		Entry()
 		{
 			m_id = 0;
@@ -33,6 +34,7 @@ public:
 			m_score = 0;
 		}
 
+		// FUNCTION: BETA10 0x10035fe0
 		MxS16 GetLastScore() { return m_lastScore; }
 
 		// FUNCTION: BETA10 0x10088970

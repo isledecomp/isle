@@ -43,6 +43,8 @@ public:
 	virtual double Render(); // render time in seconds // vtable+0x0c
 
 	Tgl::Renderer* GetRenderer() const { return m_pRenderer; }
+
+	// FUNCTION: BETA10 0x100d8ce0
 	Tgl::Device* GetDevice() const { return m_pDevice; }
 
 	// FUNCTION: BETA10 0x100d5570

@@ -88,7 +88,10 @@ public:
 	// FUNCTION: BETA10 0x10017940
 	const MxAtomId& GetAtomId() { return m_atomId; }
 
+	// FUNCTION: BETA10 0x10056f10
 	MxS16 GetInstance() { return m_instance; }
+
+	// FUNCTION: BETA10 0x10132340
 	MxPresenter* GetOriginPresenter() { return m_originPresenter; }
 
 	void SetType(Type p_type) { m_type = p_type; }
@@ -99,6 +102,7 @@ public:
 	// FUNCTION: BETA10 0x10039570
 	void SetInstance(MxS16 p_instance) { m_instance = p_instance; }
 
+	// FUNCTION: BETA10 0x10156860
 	void SetOriginPresenter(MxPresenter* p_originPresenter) { m_originPresenter = p_originPresenter; }
 
 	void ClearAtom() { m_atomId.Clear(); }

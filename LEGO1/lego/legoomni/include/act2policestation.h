@@ -26,6 +26,9 @@ public:
 
 	// SYNTHETIC: LEGO1 0x1000f610
 	// Act2PoliceStation::`scalar deleting destructor'
+
+	// SYNTHETIC: BETA10 0x100a8d70
+	// Act2PoliceStation::Act2PoliceStation
 };
 
 #endif // ACT2POLICESTATION_H

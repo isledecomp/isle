@@ -109,12 +109,15 @@ protected:
 // MxStreamController::`scalar deleting destructor'
 
 // FUNCTION: LEGO1 0x100c0fc0
+// FUNCTION: BETA10 0x1014f830
 // MxDSSubscriberList::~MxDSSubscriberList
 
 // FUNCTION: LEGO1 0x100c1010
+// FUNCTION: BETA10 0x1014f900
 // MxDSObjectList::~MxDSObjectList
 
 // FUNCTION: LEGO1 0x100c1060
+// FUNCTION: BETA10 0x1014f9d0
 // MxNextActionDataStartList::~MxNextActionDataStartList
 
 // TEMPLATE: LEGO1 0x100c10b0

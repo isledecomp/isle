@@ -38,6 +38,7 @@ public:
 // SIZE 0x10
 class LegoPhonemeListCursor : public MxListCursor<LegoPhoneme*> {
 public:
+	// FUNCTION: BETA10 0x100c4530
 	LegoPhonemeListCursor(LegoPhonemeList* p_list) : MxListCursor<LegoPhoneme*>(p_list) {}
 };
 

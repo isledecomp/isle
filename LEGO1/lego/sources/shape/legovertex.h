@@ -20,7 +20,9 @@ public:
 	LegoBool IsOrigin() { return m_coordinates[0] == 0.0 && m_coordinates[1] == 0.0 && m_coordinates[2] == 0.0; }
 	LegoResult Read(LegoStorage* p_storage);
 
+	// FUNCTION: BETA10 0x1018cc00
 	LegoFloat& operator[](int i) { return m_coordinates[i]; }
+
 	LegoFloat operator[](int i) const { return m_coordinates[i]; }
 
 protected:

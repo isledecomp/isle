@@ -44,6 +44,7 @@ inline Tgl::Group* LegoView::GetScene() const
 	return m_pScene;
 }
 
+// FUNCTION: BETA10 0x1017d470
 inline Tgl::Camera* LegoView::GetCamera() const
 {
 	return m_pCamera;

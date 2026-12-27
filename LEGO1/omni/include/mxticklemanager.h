@@ -10,16 +10,22 @@ class MxTickleClient {
 public:
 	MxTickleClient(MxCore* p_client, MxTime p_interval);
 
+	// FUNCTION: BETA10 0x1013f0f0
 	MxCore* GetClient() const { return m_client; }
 
+	// FUNCTION: BETA10 0x1013f110
 	MxTime GetTickleInterval() const { return m_interval; }
 
+	// FUNCTION: BETA10 0x1013f130
 	MxTime GetLastUpdateTime() const { return m_lastUpdateTime; }
 
+	// FUNCTION: BETA10 0x1013f180
 	MxU16 GetFlags() const { return m_flags; }
 
+	// FUNCTION: BETA10 0x1013f320
 	void SetTickleInterval(MxTime p_interval) { m_interval = p_interval; }
 
+	// FUNCTION: BETA10 0x1013f150
 	void SetLastUpdateTime(MxTime p_lastUpdateTime) { m_lastUpdateTime = p_lastUpdateTime; }
 
 	void SetFlags(MxU16 p_flags) { m_flags = p_flags; }

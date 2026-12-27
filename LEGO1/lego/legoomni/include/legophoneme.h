@@ -11,6 +11,7 @@ class LegoTextureInfo;
 // SIZE 0x20
 class LegoPhoneme {
 public:
+	// FUNCTION: BETA10 0x100c4290
 	LegoPhoneme(const char* p_name, MxU32 p_count)
 	{
 		m_name = p_name;
@@ -18,6 +19,7 @@ public:
 		Init();
 		m_count = p_count;
 	}
+
 	~LegoPhoneme();
 
 	virtual MxU32 GetCount();                                                // vtable+0x00
@@ -30,6 +32,7 @@ public:
 	virtual void Init();                                                     // vtable+0x1c
 	virtual void VTable0x20(undefined4);                                     // vtable+0x20
 
+	// FUNCTION: BETA10 0x100d8450
 	MxString& GetName() { return m_name; }
 
 private:
@@ -38,5 +41,8 @@ private:
 	LegoTextureInfo* m_textureInfo;       // 0x18
 	LegoTextureInfo* m_cachedTextureInfo; // 0x1c
 };
+
+// SYNTHETIC: BETA10 0x100c44e0
+// LegoPhoneme::`scalar deleting destructor'
 
 #endif // LEGOPHONEME_H

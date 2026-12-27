@@ -13,6 +13,7 @@ MxStreamChunk::~MxStreamChunk()
 }
 
 // FUNCTION: LEGO1 0x100c3050
+// FUNCTION: BETA10 0x101513f4
 MxResult MxStreamChunk::ReadChunk(MxDSBuffer* p_buffer, MxU8* p_chunkData)
 {
 	MxResult result = FAILURE;

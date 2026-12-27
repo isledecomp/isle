@@ -37,6 +37,7 @@ public:
 // SIZE 0x10
 class LegoEntityListCursor : public MxPtrListCursor<LegoEntity> {
 public:
+	// FUNCTION: BETA10 0x10049e40
 	LegoEntityListCursor(LegoEntityList* p_list) : MxPtrListCursor<LegoEntity>(p_list) {}
 };
 
@@ -86,6 +87,7 @@ public:
 // MxListCursor<LegoEntity *>::~MxListCursor<LegoEntity *>
 
 // FUNCTION: LEGO1 0x1001f300
+// FUNCTION: BETA10 0x1004a220
 // LegoEntityListCursor::~LegoEntityListCursor
 
 // TEMPLATE: LEGO1 0x100207d0

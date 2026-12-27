@@ -89,7 +89,10 @@ public:
 	MxResult Create(Lego3DView* p_lego3DView);
 	void OnViewSize(int p_width, int p_height);
 
+	// FUNCTION: BETA10 0x1007fed0
 	LegoEntity* GetEntity() { return m_entity; }
+
+	// FUNCTION: BETA10 0x100e12a0
 	LegoNavController* GetNavController() { return m_nav; }
 
 protected:

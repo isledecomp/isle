@@ -9,9 +9,11 @@
 // SIZE 0x14
 class MxDSSource : public MxCore {
 public:
+	// FUNCTION: BETA10 0x1015e080
 	MxDSSource() : m_lengthInDWords(0), m_pBuffer(NULL), m_position(-1) {}
 
 	// FUNCTION: LEGO1 0x100bff60
+	// FUNCTION: BETA10 0x10148b70
 	~MxDSSource() override { delete[] m_pBuffer; }
 
 	// FUNCTION: LEGO1 0x100c0010
@@ -23,6 +25,7 @@ public:
 	}
 
 	// FUNCTION: LEGO1 0x100c0020
+	// FUNCTION: BETA10 0x10148ce0
 	MxBool IsA(const char* p_name) const override // vtable+0x10
 	{
 		return !strcmp(p_name, MxDSSource::ClassName()) || MxCore::IsA(p_name);

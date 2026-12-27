@@ -40,6 +40,8 @@ public:
 	virtual void FUN_10006cd0(undefined4, undefined4); // vtable+0x1c
 
 	const MxString& GetName() const { return m_name; }
+
+	// FUNCTION: BETA10 0x10065890
 	const MxBool GetIsPlaying() const { return m_isPlaying; }
 
 	LegoCacheSound* Clone();

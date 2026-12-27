@@ -88,6 +88,7 @@ public:
 	// LegoCarRaceActor::`scalar deleting destructor'
 
 	// SYNTHETIC: LEGO1 0x10012d80
+	// SYNTHETIC: BETA10 0x100aa1f0
 	// LegoCarRaceActor::~LegoCarRaceActor
 
 protected:
@@ -154,6 +155,7 @@ public:
 	// LegoJetskiRaceActor::`scalar deleting destructor'
 
 	// SYNTHETIC: LEGO1 0x10013ba0
+	// SYNTHETIC: BETA10 0x100aa8f0
 	// LegoJetskiRaceActor::~LegoJetskiRaceActor
 };
 

@@ -588,6 +588,7 @@ MxResult LegoVideoManager::ResetPalette(MxBool p_ignoreSkyColor)
 }
 
 // FUNCTION: LEGO1 0x1007c300
+// FUNCTION: BETA10 0x100d7433
 void LegoVideoManager::EnableFullScreenMovie(MxBool p_enable)
 {
 	EnableFullScreenMovie(p_enable, TRUE);

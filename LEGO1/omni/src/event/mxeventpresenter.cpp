@@ -13,6 +13,7 @@
 DECOMP_SIZE_ASSERT(MxEventPresenter, 0x54);
 
 // FUNCTION: LEGO1 0x100c2b70
+// FUNCTION: BETA10 0x10152a20
 MxEventPresenter::MxEventPresenter()
 {
 	Init();

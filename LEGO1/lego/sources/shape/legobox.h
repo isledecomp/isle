@@ -29,4 +29,7 @@ protected:
 	LegoVertex m_max; // 0x0c
 };
 
+// SYNTHETIC: BETA10 0x1018c510
+// LegoBox::LegoBox
+
 #endif // __LEGOBOX_H

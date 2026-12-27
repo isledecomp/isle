@@ -693,6 +693,7 @@ PizzaMissionState::Mission* PizzaMissionState::GetMission(MxU8 p_actorId)
 }
 
 // FUNCTION: LEGO1 0x10039540
+// FUNCTION: BETA10 0x100eedde
 MxS16 PizzaMissionState::GetActorState()
 {
 	return m_pizzeriaState->GetActorState();

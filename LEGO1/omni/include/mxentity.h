@@ -16,6 +16,7 @@ public:
 	MxEntity() { m_entityId = -1; }
 
 	// FUNCTION: LEGO1 0x1000c110
+	// FUNCTION: BETA10 0x10025d70
 	~MxEntity() override {}
 
 	// FUNCTION: LEGO1 0x1000c180
@@ -52,6 +53,7 @@ public:
 	// FUNCTION: BETA10 0x10031c60
 	MxS32 GetEntityId() { return m_entityId; }
 
+	// FUNCTION: BETA10 0x10096860
 	MxAtomId& GetAtomId() { return m_atomId; }
 
 	void SetEntityId(MxS32 p_entityId) { m_entityId = p_entityId; }

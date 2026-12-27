@@ -34,6 +34,7 @@ BOOL InitializeCreateStruct(
 //////////////////////////////////////////////////////////////////////////////
 
 // FUNCTION: LEGO1 0x100ab320
+// FUNCTION: BETA10 0x1017b72b
 Lego3DManager::Lego3DManager()
 {
 	// Tgl things

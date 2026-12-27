@@ -1078,6 +1078,147 @@
 // LIBRARY: BETA10 0x10100fe0
 // CrtMessageWindow
 
+// LIBRARY: BETA10 0x100f9ac0
+// sscanf
+
+// LIBRARY: BETA10 0x1001c800
+// sin
+
+// LIBRARY: BETA10 0x1001c7a0
+// cos
+
+// LIBRARY: BETA10 0x100fa170
+// _access
+
+// LIBRARY: BETA10 0x100f9df0
+// atoi
+
+// LIBRARY: BETA10 0x100fa630
+// isdigit
+
+// LIBRARY: BETA10 0x100fb3f0
+// ftell
+
+// LIBRARY: BETA10 0x1018f060
+// _fileno
+
+// LIBRARY: BETA10 0x1018ef70
+// _filelength
+
+// LIBRARY: BETA10 0x100fc590
+// printf
+
+// LIBRARY: BETA10 0x100fbfa0
+// _getch
+
+// LIBRARY: BETA10 0x100fbd90
+// exit
+
+// LIBRARY: BETA10 0x100f95f0
+// srand
+
+// LIBRARY: BETA10 0x10103c70
+// _isctype
+
+// LIBRARY: BETA10 0x10107450
+// __crtLCMapStringA
+
+// LIBRARY: BETA10 0x100faf40
+// _fsopen
+
+// LIBRARY: BETA10 0x10108200
+// _tolower_lk
+
+// LIBRARY: BETA10 0x100fbf20
+// _lockexit
+
+// LIBRARY: BETA10 0x100fbf60
+// _initterm
+
+// LIBRARY: BETA10 0x10105750
+// _CrtSetDbgFlag
+
+// LIBRARY: BETA10 0x101060f0
+// _CrtDumpMemoryLeaks
+
+// LIBRARY: BETA10 0x100fbf40
+// _unlockexit
+
+// LIBRARY: BETA10 0x1010aaf0
+// __set_app_type
+
+// LIBRARY: BETA10 0x10109950
+// _heap_init
+
+// LIBRARY: BETA10 0x100fd9f0
+// _mtinit
+
+// LIBRARY: BETA10 0x101099b0
+// _heap_term
+
+// LIBRARY: BETA10 0x1010a810
+// __crtGetEnvironmentStringsA
+
+// LIBRARY: BETA10 0x100fda90
+// _mtterm
+
+// LIBRARY: BETA10 0x101087a0
+// _ioinit
+
+// LIBRARY: BETA10 0x1010a530
+// __initmbctable
+
+// LIBRARY: BETA10 0x10109b50
+// _setargv
+
+// LIBRARY: BETA10 0x10109a10
+// _setenvp
+
+// LIBRARY: BETA10 0x100fbd40
+// _cinit
+
+// LIBRARY: BETA10 0x100fbdd0
+// _cexit
+
+// LIBRARY: BETA10 0x10108af0
+// _ioterm
+
+// LIBRARY: BETA10 0x100fdba0
+// _freeptd
+
+// LIBRARY: BETA10 0x101044c0
+// _calloc_dbg
+
+// LIBRARY: BETA10 0x100fdad0
+// _initptd
+
+// LIBRARY: BETA10 0x100ff250
+// _flush
+
+// LIBRARY: BETA10 0x1010c500
+// _commit
+
+// LIBRARY: BETA10 0x10106fd0
+// _lock_file2
+
+// LIBRARY: BETA10 0x10107070
+// _unlock_file2
+
+// LIBRARY: BETA10 0x101040a0
+// _nh_malloc_dbg
+
+// LIBRARY: BETA10 0x10104c30
+// _free_dbg_lk
+
+// LIBRARY: BETA10 0x1018f080
+// vsprintf
+
+// LIBRARY: BETA10 0x10117200
+// strchr
+
+// LIBRARY: BETA10 0x1018f1f0
+// _beginthreadex
+
 // The rgodf member points at each image's own copy of the keyboard object
 // data, so datacmp cannot compare the variable and skips it through
 // report/ignore-variables in reccmp-project.yml.

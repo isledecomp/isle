@@ -1070,6 +1070,7 @@ void LegoGameState::SwitchArea(Area p_area)
 }
 
 // FUNCTION: LEGO1 0x1003ba90
+// FUNCTION: BETA10 0x1008611c
 void LegoGameState::SetColors()
 {
 	MxVariableTable* variableTable = VariableTable();
@@ -1390,6 +1391,7 @@ void LegoFullScreenMovie::SetValue(const char* p_option)
 }
 
 // FUNCTION: LEGO1 0x1003c670
+// FUNCTION: BETA10 0x10086c2e
 LegoGameState::Username::Username()
 {
 	memset(m_letters, -1, sizeof(m_letters));
