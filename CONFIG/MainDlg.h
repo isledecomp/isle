@@ -43,7 +43,6 @@ protected:
 	void OnRadiobuttonPalette256();
 	void OnCheckboxFlipVideoMemPages();
 	void OnCheckboxFullScreen();
-	void OnRadiobuttonModelLowestQuality();
 	void OnRadiobuttonModelLowQuality();
 	void OnRadiobuttonModelHighQuality();
 	void OnRadiobuttonTextureLowQuality();

@@ -1,34 +1,16 @@
+// DECOMP: Nothing here uses conio.h, crtdbg.h and signal.h. The number of declarations, and how many of them come
+// before the header, decides details of the compiled code. With these it is the code of CONFIG.EXE.
+#include <conio.h>
+
 #include "mxdirectxinfo.h"
 
 #include <assert.h>
+#include <crtdbg.h>
+#include <signal.h>
 #include <stdio.h> // for vsprintf
 
-DECOMP_SIZE_ASSERT(MxAssignedDevice, 0xe4)
 DECOMP_SIZE_ASSERT(Direct3DDeviceInfo, 0x1a4)
 DECOMP_SIZE_ASSERT(MxDisplayMode, 0x0c)
-DECOMP_SIZE_ASSERT(MxDriver, 0x190)
-DECOMP_SIZE_ASSERT(MxDeviceEnumerate, 0x14)
-DECOMP_SIZE_ASSERT(DeviceModesInfo, 0x17c)
-DECOMP_SIZE_ASSERT(DeviceModesInfo::Mode, 0x0c)
-
-#if !defined(MXDIRECTX_FOR_CONFIG)
-// FUNCTION: LEGO1 0x1009b8b0
-// FUNCTION: BETA10 0x1011c05e
-MxAssignedDevice::MxAssignedDevice()
-{
-	memset(this, 0, sizeof(*this));
-}
-
-// FUNCTION: LEGO1 0x1009b8d0
-// FUNCTION: BETA10 0x1011c08a
-MxAssignedDevice::~MxAssignedDevice()
-{
-	if (m_deviceInfo) {
-		delete m_deviceInfo;
-		m_deviceInfo = NULL;
-	}
-}
-#endif
 
 // FUNCTION: BETA10 0x1011d7f0
 MxDriver::MxDriver()
@@ -183,6 +165,31 @@ void Direct3DDeviceInfo::Initialize(
 	}
 }
 
+// CONFIG has no mxdirectdraw.cpp and mxdirect3d.cpp, so what they define for LEGO1 is here. The linker dropped it, but
+// the code around it shows how much was compiled in this place and in front of EnumDirectDrawCallback.
+#ifdef MXDIRECTX_FOR_CONFIG
+DeviceModesInfo::DeviceModesInfo()
+{
+	memset(this, 0, sizeof(*this));
+}
+
+DeviceModesInfo::~DeviceModesInfo()
+{
+	if (m_guid != NULL) {
+		delete m_guid;
+	}
+
+	if (m_modeArray != NULL) {
+		delete[] m_modeArray;
+	}
+}
+
+// DECOMP: Stands in for one more small function that the linker dropped. Which one it was is not known.
+void UnknownDroppedFunction()
+{
+}
+#endif
+
 // FUNCTION: CONFIG 0x004015c0
 // FUNCTION: LEGO1 0x1009bec0
 // FUNCTION: BETA10 0x1011ddf8
@@ -197,6 +204,21 @@ MxDeviceEnumerate::MxDeviceEnumerate()
 MxDeviceEnumerate::~MxDeviceEnumerate()
 {
 }
+
+#ifdef MXDIRECTX_FOR_CONFIG
+MxAssignedDevice::MxAssignedDevice()
+{
+	memset(this, 0, sizeof(*this));
+}
+
+MxAssignedDevice::~MxAssignedDevice()
+{
+	if (m_deviceInfo) {
+		delete m_deviceInfo;
+		m_deviceInfo = NULL;
+	}
+}
+#endif
 
 // FUNCTION: CONFIG 0x00401770
 // FUNCTION: LEGO1 0x1009c070
@@ -213,13 +235,8 @@ BOOL MxDeviceEnumerate::EnumDirectDrawCallback(LPGUID p_guid, LPSTR p_driverDesc
 	driver.m_driverName = NULL;
 	memset(&driver.m_ddCaps, 0, sizeof(driver.m_ddCaps));
 
-#ifdef MXDIRECTX_FOR_CONFIG
 	LPDIRECTDRAW lpDD = NULL;
 	LPDIRECT3D2 lpDirect3d2 = NULL;
-#else
-	LPDIRECT3D2 lpDirect3d2 = NULL;
-	LPDIRECTDRAW lpDD = NULL;
-#endif
 	MxDriver& newDevice = m_ddInfo.back();
 	HRESULT result = DirectDrawCreate(newDevice.m_guid, &lpDD, NULL);
 
@@ -588,21 +605,5 @@ const char* MxDeviceEnumerate::EnumerateErrorToString(HRESULT p_error)
 	}
 }
 
-#ifdef MXDIRECTX_FOR_CONFIG
-DeviceModesInfo::DeviceModesInfo()
-{
-	memset(this, 0, sizeof(*this));
-}
-
-DeviceModesInfo::~DeviceModesInfo()
-{
-	if (m_guid != NULL) {
-		delete m_guid;
-	}
-
-	if (m_modeArray != NULL) {
-		delete[] m_modeArray;
-	}
-}
-#else
-#endif
+DECOMP_SIZE_ASSERT(MxDriver, 0x190)
+DECOMP_SIZE_ASSERT(MxDeviceEnumerate, 0x14)

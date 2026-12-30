@@ -86,6 +86,9 @@ public:
 // FUNCTION: CONFIGD 0x4068e5
 // CConfigApp::GetMessageMap
 
+// FUNCTION: CONFIG 0x00403100
+// CConfigApp::IsLegoNotRunning
+
 // GLOBAL: CONFIG 0x406008
 // GLOBAL: CONFIGD 0x40c058
 // CConfigApp::messageMap

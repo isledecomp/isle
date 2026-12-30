@@ -31,6 +31,27 @@ CConfigApp g_theApp;
 
 #define MiB (1024 * 1024)
 
+inline BOOL CConfigApp::IsLegoNotRunning()
+{
+	// DECOMP: Retail has this function and the string "config" where an inline function would have them, but calls it.
+	// The compiler never expands a function with a try block. What was in there is not known: it left no code.
+	if (0) {
+		try {
+		}
+		catch (...) {
+		}
+	}
+
+	HWND hWnd = FindWindow("Lego Island MainNoM App", "LEGO\xae");
+	if (stricmp(afxCurrentAppName, "config") == 0 || !hWnd) {
+		return TRUE;
+	}
+	if (SetForegroundWindow(hWnd)) {
+		ShowWindow(hWnd, SW_RESTORE);
+	}
+	return FALSE;
+}
+
 // FUNCTION: CONFIG 0x00402dc0
 // FUNCTION: CONFIGD 0x004069dc
 BOOL CConfigApp::InitInstance()
@@ -119,19 +140,6 @@ BOOL CConfigApp::InitInstance()
 		_spawnl(_P_NOWAIT, exe, exe, "/diskstream", "/script", "\\lego\\scripts\\isle\\isle.si", NULL);
 	}
 
-	return FALSE;
-}
-
-// FUNCTION: CONFIG 0x00403100
-BOOL CConfigApp::IsLegoNotRunning()
-{
-	HWND hWnd = FindWindow("Lego Island MainNoM App", "LEGO\xae");
-	if (stricmp(afxCurrentAppName, "config") == 0 || !hWnd) {
-		return TRUE;
-	}
-	if (SetForegroundWindow(hWnd)) {
-		ShowWindow(hWnd, SW_RESTORE);
-	}
 	return FALSE;
 }
 

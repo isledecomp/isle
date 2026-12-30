@@ -1,6 +1,8 @@
 #include "legodxinfo.h"
 
+// DECOMP: new.h is not used, see mxdirectxinfo.cpp.
 #include <assert.h>
+#include <new.h>
 #include <stdio.h> // for vsprintf
 
 // File name validated by BETA10 0x1011cba3; directory unknown
