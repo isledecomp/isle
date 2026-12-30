@@ -592,7 +592,8 @@ if (MSVC_FOR_DECOMP)
 
   if (ISLE_BUILD_CONFIG)
     target_link_options(config PRIVATE "/OPT:REF")
-    target_link_libraries(config PRIVATE mfc42 msvcrt kernel32)
+    # The order MFC's afx.h asks for; it decides the order of the imports
+    target_link_libraries(config PRIVATE mfc42 mfcs42 msvcrt kernel32)
   endif()
 
   # Setting the MSVC_RUNTIME_LIBRARY for all libraries as well as `lego1` produces the results

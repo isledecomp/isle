@@ -384,13 +384,7 @@ void CMainDialog::OnCheckboxFullScreen()
 	UpdateInterface();
 }
 
-// FUNCTION: CONFIGD 0x0040932a
-void CMainDialog::OnRadiobuttonModelLowestQuality()
-{
-	currentConfigApp->m_model_quality = 0;
-	m_modified = TRUE;
-	UpdateInterface();
-}
+// DECOMP: OnRadiobuttonModelLowestQuality (CONFIGD 0x0040932a) removed for retail, like case 0 above.
 
 // FUNCTION: CONFIG 0x004046d0
 // FUNCTION: CONFIGD 0x00409367
