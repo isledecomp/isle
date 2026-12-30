@@ -3,6 +3,7 @@
 Most shared comparison tooling lives in [reccmp](https://github.com/isledecomp/reccmp). This directory contains the few helpers that are specific to LEGO Island.
 
 - [`check_exact.py`](/tools/check_exact.py) checks that a plain build of a program is byte for byte the retail one, apart from its time stamps. CI runs it for `ISLE.EXE` and `CONFIG.EXE`.
+- [`gen_msdev_project.py`](/tools/gen_msdev_project.py) generates `isle.mak`, the project for Microsoft Developer Studio 4.2, from the source lists in `CMakeLists.txt`. CI checks that it is up to date.
 - [`gen_smacker_lib.py`](/tools/gen_smacker_lib.py) recreates the exact Win32 Smacker library used by the original game.
 - [`ncc/`](/tools/ncc/) checks source naming and style in CI.
 

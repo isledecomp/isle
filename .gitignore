@@ -3,6 +3,7 @@ reccmp-build.yml
 Debug/
 Release/
 *.ncb
+*.mdp
 /.vs
 /.vscode
 /.idea

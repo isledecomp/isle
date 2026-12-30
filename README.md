@@ -123,6 +123,18 @@ docker run -d \
 
 You can pass as many CMake flags as you'd like in the `CMAKE_FLAGS` environment variable, but the default configuration provided in the command is already ideal for building highly-accurate binaries.
 
+### Microsoft Developer Studio (Windows 9x and NT 4)
+
+CMake doesn't run on Windows 9x or Windows NT 4. On those systems, use `isle.mak`, a project for Microsoft Developer Studio, the IDE of Visual C++ 4.2:
+
+1. Install Visual C++ 4.2. The portable version linked above is not enough here: it lacks `MFC40.DLL`, which the IDE needs.
+1. Copy the source code to a short path without spaces, such as `C:\isle`.
+1. In Developer Studio, choose `File > Open Workspace`, set `Files of type` to `Makefiles (*.mak)` and open `isle.mak`.
+1. Choose `Build > Set Default Configuration` and select `ISLE - Win32 Release`. This also builds `LEGO1.DLL`. For the configuration tool, select `CONFIG - Win32 Release`.
+1. Choose `Build > Build isle.exe`. The binaries are written to the `Release` folder.
+
+`isle.mak` is ready to use as it is. It is generated from the source lists in `CMakeLists.txt`, so after you add, remove or rename a source file, run `python3 tools/gen_msdev_project.py` on a current system and commit the updated `isle.mak`.
+
 ## Usage
 
 The simplest way to use the recompiled binaries is to swap the original executables (`ISLE.EXE`, `LEGO1.DLL`, and `CONFIG.EXE`) in LEGO Island's installation directory for the ones that you've built from this source code. By default, LEGO Island is installed to `C:\Program Files\LEGO Island` on 32-bit operating systems and `C:\Program Files (x86)\LEGO Island` on 64-bit operating systems.
