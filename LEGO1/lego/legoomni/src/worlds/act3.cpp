@@ -903,8 +903,9 @@ void Act3::DisableHelicopterDot()
 void Act3::Enable(MxBool p_enable)
 {
 	MxS32 i;
+	MxBool enabled = m_disabledObjects.empty();
 
-	if ((MxBool) m_disabledObjects.empty() == p_enable) {
+	if (enabled == p_enable) {
 		return;
 	}
 
@@ -913,7 +914,8 @@ void Act3::Enable(MxBool p_enable)
 	if (p_enable) {
 		MxS32 j;
 
-		if (GameState()->m_previousArea == LegoGameState::e_infomain) {
+		LegoGameState::Area previousArea = GameState()->m_previousArea;
+		if (previousArea == LegoGameState::e_infomain) {
 			GameState()->StopArea(LegoGameState::e_infomain);
 		}
 
@@ -966,7 +968,8 @@ void Act3::Enable(MxBool p_enable)
 			}
 
 			PlaceActor(m_copter);
-			m_copter->GetBoundary()->AddActor(m_copter);
+			LegoPathBoundary* boundary = m_copter->GetBoundary();
+			boundary->AddActor(m_copter);
 
 			InputManager()->SetWorld(this);
 			InputManager()->Register(this);
@@ -977,7 +980,8 @@ void Act3::Enable(MxBool p_enable)
 	}
 	else {
 		SetUserActor(NULL);
-		BackgroundAudioManager()->Stop();
+		MxBackgroundAudioManager* audioManager = BackgroundAudioManager();
+		audioManager->Stop();
 		m_time = Timer()->GetTime();
 		TickleManager()->UnregisterClient(this);
 	}
