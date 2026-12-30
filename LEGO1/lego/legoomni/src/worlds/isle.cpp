@@ -726,9 +726,12 @@ void Isle::Enable(MxBool p_enable)
 
 			if (GameState()->m_currentArea == LegoGameState::e_pizzeriaExterior) {
 				AnimationManager()->SpawnMamaPapa(NULL);
+				break;
 			}
-			else if (GameState()->m_currentArea == LegoGameState::e_vehicleExited) {
-				Mx3DPointFloat position(UserActor()->GetROI()->GetWorldPosition());
+
+			if (GameState()->m_currentArea == LegoGameState::e_vehicleExited) {
+				LegoROI* roi = UserActor()->GetROI();
+				Mx3DPointFloat position(roi->GetWorldPosition());
 
 				Mx3DPointFloat sub(-21.375f, 0.0f, -41.75f);
 				sub -= position;
@@ -738,7 +741,8 @@ void Isle::Enable(MxBool p_enable)
 
 				Mx3DPointFloat sub2(98.874992f, 0.0f, -46.156292f);
 				sub2 -= position;
-				if (sub2.LenSquared() < 1024.0f) {
+				float len = sub2.LenSquared();
+				if (len < 1024.0f) {
 					AnimationManager()->SpawnBrickster(NULL);
 				}
 			}

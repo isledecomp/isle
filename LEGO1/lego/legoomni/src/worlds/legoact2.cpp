@@ -275,7 +275,9 @@ MxLong LegoAct2::Notify(MxParam& p_param)
 	LegoWorld::Notify(p_param);
 
 	if (m_worldStarted) {
-		switch (param.GetNotification()) {
+		NotificationId type = param.GetNotification();
+
+		switch (type) {
 		case c_notificationEndAction:
 			result = HandleEndAction((MxEndActionNotificationParam&) p_param);
 			break;
@@ -288,7 +290,7 @@ MxLong LegoAct2::Notify(MxParam& p_param)
 
 				LegoEntity* entity = (LegoEntity*) param.GetSender();
 
-				Mx3DPointFloat pepperToBrick((float*) entity->GetROI()->GetWorldPosition());
+				Mx3DPointFloat pepperToBrick(entity->GetROI()->GetWorldPosition());
 				Mx3DPointFloat pepperPosition(m_pepper->GetWorldPosition());
 				Mx3DPointFloat position(pepperPosition);
 
@@ -315,13 +317,15 @@ MxLong LegoAct2::Notify(MxParam& p_param)
 
 				m_state = LegoAct2::e_allPiecesCollected;
 				m_timeSinceLastStage = 0;
-				((LegoPathActor*) m_pepper->GetEntity())->SetActorState(LegoPathActor::c_disabled);
+
+				LegoPathActor* actor = (LegoPathActor*) m_pepper->GetEntity();
+				actor->SetActorState(LegoPathActor::c_disabled);
 			}
 			break;
 		case c_notificationPathStruct: {
-			MxTrace("trigger %d\n", ((LegoPathStructNotificationParam&) p_param).GetData());
-
 			LegoPathStructNotificationParam& param = (LegoPathStructNotificationParam&) p_param;
+			MxTrace("trigger %d\n", param.GetData());
+
 			LegoEntity* entity = (LegoEntity*) param.GetSender();
 
 			if (m_ambulance == NULL) {
@@ -814,19 +818,21 @@ void LegoAct2::SpawnBricks()
 	brick->Create(m_nextBrick);
 	LegoROI* roi = brick->GetROI();
 	MxMatrix local2world = roi->GetLocal2World();
-	MxFloat* location;
+	MxFloat* location = NULL;
+	MxS16 random;
 
 	// Unused but present in BETA
 	LegoEntity* entity;
 
-	if ((MxS16) (rand() % 2) == 1) {
-		m_firstBrick = 0;
+	random = rand() % 2;
+	if (random == 1) {
 		location = infobridge;
+		m_firstBrick = 0;
 		MxTrace("infobridge\n");
 	}
 	else {
-		m_firstBrick = 1;
 		location = palmTreeInPark;
+		m_firstBrick = 1;
 		MxTrace("palm tree in park\n");
 	}
 
@@ -843,14 +849,15 @@ void LegoAct2::SpawnBricks()
 	roi = brick->GetROI();
 	local2world = roi->GetLocal2World();
 
-	if ((MxS16) (rand() % 2) == 1) {
-		m_secondBrick = 2;
+	random = rand() % 2;
+	if (random == 1) {
 		location = store;
+		m_secondBrick = 2;
 		MxTrace("store\n");
 	}
 	else {
-		m_secondBrick = 3;
 		location = postOffice;
+		m_secondBrick = 3;
 		MxTrace("p.o.\n");
 	}
 
@@ -867,14 +874,15 @@ void LegoAct2::SpawnBricks()
 	roi = brick->GetROI();
 	local2world = roi->GetLocal2World();
 
-	if ((MxS16) (rand() % 2) == 1) {
-		m_thirdBrick = 4;
+	random = rand() % 2;
+	if (random == 1) {
 		location = h3;
+		m_thirdBrick = 4;
 		MxTrace("h3\n");
 	}
 	else {
-		m_thirdBrick = 5;
 		location = ht;
+		m_thirdBrick = 5;
 		MxTrace("ht\n");
 	}
 
@@ -891,27 +899,30 @@ void LegoAct2::SpawnBricks()
 	roi = brick->GetROI();
 	local2world = roi->GetLocal2World();
 
-	if ((MxS16) (rand() % 2) == 1) {
-		if ((MxS16) (rand() % 2) == 1) {
-			m_fourthBrick = 6;
+	random = rand() % 2;
+	if (random == 1) {
+		random = rand() % 2;
+		if (random == 1) {
 			location = posta;
+			m_fourthBrick = 6;
 			MxTrace("po.sta.\n");
 		}
 		else {
-			m_fourthBrick = 7;
 			location = ptree;
+			m_fourthBrick = 7;
 			MxTrace("p.tree\n");
 		}
 	}
 	else {
-		if ((MxS16) (rand() % 2) == 1) {
-			m_fourthBrick = 8;
+		random = rand() % 2;
+		if (random == 1) {
 			location = jail;
+			m_fourthBrick = 8;
 			MxTrace("jail\n");
 		}
 		else {
-			m_fourthBrick = 9;
 			location = hospital;
+			m_fourthBrick = 9;
 			MxTrace("hospi\n");
 		}
 	}
