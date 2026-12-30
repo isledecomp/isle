@@ -547,6 +547,7 @@ CLEAN :
 	-@erase "$(INTDIR)\legoanimmmpresenter.obj"
 	-@erase "$(INTDIR)\mxtransitionmanager.obj"
 	-@erase "$(INTDIR)\towtrack.obj"
+	-@erase "$(INTDIR)\legobitmap.obj"
 	-@erase "$(INTDIR)\act2policestation.obj"
 	-@erase "$(INTDIR)\legophonemepresenter.obj"
 	-@erase "$(INTDIR)\legotexturepresenter.obj"
@@ -716,6 +717,7 @@ LINK32_OBJS= \
 	"$(INTDIR)\legoanimmmpresenter.obj" \
 	"$(INTDIR)\mxtransitionmanager.obj" \
 	"$(INTDIR)\towtrack.obj" \
+	"$(INTDIR)\legobitmap.obj" \
 	"$(INTDIR)\act2policestation.obj" \
 	"$(INTDIR)\legophonemepresenter.obj" \
 	"$(INTDIR)\legotexturepresenter.obj" \
@@ -856,6 +858,7 @@ CLEAN :
 	-@erase "$(INTDIR)\legoanimmmpresenter.obj"
 	-@erase "$(INTDIR)\mxtransitionmanager.obj"
 	-@erase "$(INTDIR)\towtrack.obj"
+	-@erase "$(INTDIR)\legobitmap.obj"
 	-@erase "$(INTDIR)\act2policestation.obj"
 	-@erase "$(INTDIR)\legophonemepresenter.obj"
 	-@erase "$(INTDIR)\legotexturepresenter.obj"
@@ -1024,6 +1027,7 @@ LINK32_OBJS= \
 	"$(INTDIR)\legoanimmmpresenter.obj" \
 	"$(INTDIR)\mxtransitionmanager.obj" \
 	"$(INTDIR)\towtrack.obj" \
+	"$(INTDIR)\legobitmap.obj" \
 	"$(INTDIR)\act2policestation.obj" \
 	"$(INTDIR)\legophonemepresenter.obj" \
 	"$(INTDIR)\legotexturepresenter.obj" \
@@ -2757,12 +2761,7 @@ CLEAN :
 	-@erase "$(INTDIR)\mxactionnotificationparam.obj"
 	-@erase "$(INTDIR)\mxobjectfactory.obj"
 	-@erase "$(INTDIR)\mxsoundpresenter.obj"
-	-@erase "$(INTDIR)\mxwavepresenter.obj"
 	-@erase "$(INTDIR)\mxvideopresenter.obj"
-	-@erase "$(INTDIR)\mxflcpresenter.obj"
-	-@erase "$(INTDIR)\mxsmkpresenter.obj"
-	-@erase "$(INTDIR)\mxloopingflcpresenter.obj"
-	-@erase "$(INTDIR)\mxloopingsmkpresenter.obj"
 	-@erase "$(INTDIR)\mxpresenter.obj"
 	-@erase "$(INTDIR)\mxmediapresenter.obj"
 	-@erase "$(INTDIR)\mxcompositepresenter.obj"
@@ -2772,7 +2771,6 @@ CLEAN :
 	-@erase "$(INTDIR)\mxvariabletable.obj"
 	-@erase "$(INTDIR)\mxdssubscriber.obj"
 	-@erase "$(INTDIR)\mxpresentationmanager.obj"
-	-@erase "$(INTDIR)\mxticklethread.obj"
 	-@erase "$(INTDIR)\mxaudiomanager.obj"
 	-@erase "$(INTDIR)\mxautolock.obj"
 	-@erase "$(INTDIR)\mxstreamer.obj"
@@ -2783,8 +2781,6 @@ CLEAN :
 	-@erase "$(INTDIR)\mxticklemanager.obj"
 	-@erase "$(INTDIR)\mxdschunk.obj"
 	-@erase "$(INTDIR)\mxvideomanager.obj"
-	-@erase "$(INTDIR)\mxvideoparamflags.obj"
-	-@erase "$(INTDIR)\mxvideoparam.obj"
 	-@erase "$(INTDIR)\mxpalette.obj"
 	-@erase "$(INTDIR)\mxthread.obj"
 	-@erase "$(INTDIR)\mxdsobject.obj"
@@ -2792,8 +2788,6 @@ CLEAN :
 	-@erase "$(INTDIR)\mxmusicmanager.obj"
 	-@erase "$(INTDIR)\mxstreamcontroller.obj"
 	-@erase "$(INTDIR)\mxmusicpresenter.obj"
-	-@erase "$(INTDIR)\mxmidipresenter.obj"
-	-@erase "$(INTDIR)\mxloopingmidipresenter.obj"
 	-@erase "$(INTDIR)\mxeventpresenter.obj"
 	-@erase "$(INTDIR)\mxstreamchunk.obj"
 	-@erase "$(INTDIR)\mxregion.obj"
@@ -2804,14 +2798,7 @@ CLEAN :
 	-@erase "$(INTDIR)\mxsemaphore.obj"
 	-@erase "$(INTDIR)\mxdsobjectaction.obj"
 	-@erase "$(INTDIR)\mxdsmediaaction.obj"
-	-@erase "$(INTDIR)\mxdsanim.obj"
-	-@erase "$(INTDIR)\mxdssound.obj"
-	-@erase "$(INTDIR)\mxdsevent.obj"
-	-@erase "$(INTDIR)\mxdsstill.obj"
 	-@erase "$(INTDIR)\mxdsmultiaction.obj"
-	-@erase "$(INTDIR)\mxdsserialaction.obj"
-	-@erase "$(INTDIR)\mxdsparallelaction.obj"
-	-@erase "$(INTDIR)\mxdsselectaction.obj"
 	-@erase "$(INTDIR)\mxdsfile.obj"
 	-@erase "$(INTDIR)\mxio.obj"
 	-@erase "$(INTDIR)\mxdsstreamingaction.obj"
@@ -2880,12 +2867,7 @@ LIB32_OBJS= \
 	"$(INTDIR)\mxactionnotificationparam.obj" \
 	"$(INTDIR)\mxobjectfactory.obj" \
 	"$(INTDIR)\mxsoundpresenter.obj" \
-	"$(INTDIR)\mxwavepresenter.obj" \
 	"$(INTDIR)\mxvideopresenter.obj" \
-	"$(INTDIR)\mxflcpresenter.obj" \
-	"$(INTDIR)\mxsmkpresenter.obj" \
-	"$(INTDIR)\mxloopingflcpresenter.obj" \
-	"$(INTDIR)\mxloopingsmkpresenter.obj" \
 	"$(INTDIR)\mxpresenter.obj" \
 	"$(INTDIR)\mxmediapresenter.obj" \
 	"$(INTDIR)\mxcompositepresenter.obj" \
@@ -2895,7 +2877,6 @@ LIB32_OBJS= \
 	"$(INTDIR)\mxvariabletable.obj" \
 	"$(INTDIR)\mxdssubscriber.obj" \
 	"$(INTDIR)\mxpresentationmanager.obj" \
-	"$(INTDIR)\mxticklethread.obj" \
 	"$(INTDIR)\mxaudiomanager.obj" \
 	"$(INTDIR)\mxautolock.obj" \
 	"$(INTDIR)\mxstreamer.obj" \
@@ -2906,8 +2887,6 @@ LIB32_OBJS= \
 	"$(INTDIR)\mxticklemanager.obj" \
 	"$(INTDIR)\mxdschunk.obj" \
 	"$(INTDIR)\mxvideomanager.obj" \
-	"$(INTDIR)\mxvideoparamflags.obj" \
-	"$(INTDIR)\mxvideoparam.obj" \
 	"$(INTDIR)\mxpalette.obj" \
 	"$(INTDIR)\mxthread.obj" \
 	"$(INTDIR)\mxdsobject.obj" \
@@ -2915,8 +2894,6 @@ LIB32_OBJS= \
 	"$(INTDIR)\mxmusicmanager.obj" \
 	"$(INTDIR)\mxstreamcontroller.obj" \
 	"$(INTDIR)\mxmusicpresenter.obj" \
-	"$(INTDIR)\mxmidipresenter.obj" \
-	"$(INTDIR)\mxloopingmidipresenter.obj" \
 	"$(INTDIR)\mxeventpresenter.obj" \
 	"$(INTDIR)\mxstreamchunk.obj" \
 	"$(INTDIR)\mxregion.obj" \
@@ -2927,14 +2904,7 @@ LIB32_OBJS= \
 	"$(INTDIR)\mxsemaphore.obj" \
 	"$(INTDIR)\mxdsobjectaction.obj" \
 	"$(INTDIR)\mxdsmediaaction.obj" \
-	"$(INTDIR)\mxdsanim.obj" \
-	"$(INTDIR)\mxdssound.obj" \
-	"$(INTDIR)\mxdsevent.obj" \
-	"$(INTDIR)\mxdsstill.obj" \
 	"$(INTDIR)\mxdsmultiaction.obj" \
-	"$(INTDIR)\mxdsserialaction.obj" \
-	"$(INTDIR)\mxdsparallelaction.obj" \
-	"$(INTDIR)\mxdsselectaction.obj" \
 	"$(INTDIR)\mxdsfile.obj" \
 	"$(INTDIR)\mxio.obj" \
 	"$(INTDIR)\mxdsstreamingaction.obj"
@@ -2975,12 +2945,7 @@ CLEAN :
 	-@erase "$(INTDIR)\mxactionnotificationparam.obj"
 	-@erase "$(INTDIR)\mxobjectfactory.obj"
 	-@erase "$(INTDIR)\mxsoundpresenter.obj"
-	-@erase "$(INTDIR)\mxwavepresenter.obj"
 	-@erase "$(INTDIR)\mxvideopresenter.obj"
-	-@erase "$(INTDIR)\mxflcpresenter.obj"
-	-@erase "$(INTDIR)\mxsmkpresenter.obj"
-	-@erase "$(INTDIR)\mxloopingflcpresenter.obj"
-	-@erase "$(INTDIR)\mxloopingsmkpresenter.obj"
 	-@erase "$(INTDIR)\mxpresenter.obj"
 	-@erase "$(INTDIR)\mxmediapresenter.obj"
 	-@erase "$(INTDIR)\mxcompositepresenter.obj"
@@ -2990,7 +2955,6 @@ CLEAN :
 	-@erase "$(INTDIR)\mxvariabletable.obj"
 	-@erase "$(INTDIR)\mxdssubscriber.obj"
 	-@erase "$(INTDIR)\mxpresentationmanager.obj"
-	-@erase "$(INTDIR)\mxticklethread.obj"
 	-@erase "$(INTDIR)\mxaudiomanager.obj"
 	-@erase "$(INTDIR)\mxautolock.obj"
 	-@erase "$(INTDIR)\mxstreamer.obj"
@@ -3001,8 +2965,6 @@ CLEAN :
 	-@erase "$(INTDIR)\mxticklemanager.obj"
 	-@erase "$(INTDIR)\mxdschunk.obj"
 	-@erase "$(INTDIR)\mxvideomanager.obj"
-	-@erase "$(INTDIR)\mxvideoparamflags.obj"
-	-@erase "$(INTDIR)\mxvideoparam.obj"
 	-@erase "$(INTDIR)\mxpalette.obj"
 	-@erase "$(INTDIR)\mxthread.obj"
 	-@erase "$(INTDIR)\mxdsobject.obj"
@@ -3010,8 +2972,6 @@ CLEAN :
 	-@erase "$(INTDIR)\mxmusicmanager.obj"
 	-@erase "$(INTDIR)\mxstreamcontroller.obj"
 	-@erase "$(INTDIR)\mxmusicpresenter.obj"
-	-@erase "$(INTDIR)\mxmidipresenter.obj"
-	-@erase "$(INTDIR)\mxloopingmidipresenter.obj"
 	-@erase "$(INTDIR)\mxeventpresenter.obj"
 	-@erase "$(INTDIR)\mxstreamchunk.obj"
 	-@erase "$(INTDIR)\mxregion.obj"
@@ -3022,14 +2982,7 @@ CLEAN :
 	-@erase "$(INTDIR)\mxsemaphore.obj"
 	-@erase "$(INTDIR)\mxdsobjectaction.obj"
 	-@erase "$(INTDIR)\mxdsmediaaction.obj"
-	-@erase "$(INTDIR)\mxdsanim.obj"
-	-@erase "$(INTDIR)\mxdssound.obj"
-	-@erase "$(INTDIR)\mxdsevent.obj"
-	-@erase "$(INTDIR)\mxdsstill.obj"
 	-@erase "$(INTDIR)\mxdsmultiaction.obj"
-	-@erase "$(INTDIR)\mxdsserialaction.obj"
-	-@erase "$(INTDIR)\mxdsparallelaction.obj"
-	-@erase "$(INTDIR)\mxdsselectaction.obj"
 	-@erase "$(INTDIR)\mxdsfile.obj"
 	-@erase "$(INTDIR)\mxio.obj"
 	-@erase "$(INTDIR)\mxdsstreamingaction.obj"
@@ -3098,12 +3051,7 @@ LIB32_OBJS= \
 	"$(INTDIR)\mxactionnotificationparam.obj" \
 	"$(INTDIR)\mxobjectfactory.obj" \
 	"$(INTDIR)\mxsoundpresenter.obj" \
-	"$(INTDIR)\mxwavepresenter.obj" \
 	"$(INTDIR)\mxvideopresenter.obj" \
-	"$(INTDIR)\mxflcpresenter.obj" \
-	"$(INTDIR)\mxsmkpresenter.obj" \
-	"$(INTDIR)\mxloopingflcpresenter.obj" \
-	"$(INTDIR)\mxloopingsmkpresenter.obj" \
 	"$(INTDIR)\mxpresenter.obj" \
 	"$(INTDIR)\mxmediapresenter.obj" \
 	"$(INTDIR)\mxcompositepresenter.obj" \
@@ -3113,7 +3061,6 @@ LIB32_OBJS= \
 	"$(INTDIR)\mxvariabletable.obj" \
 	"$(INTDIR)\mxdssubscriber.obj" \
 	"$(INTDIR)\mxpresentationmanager.obj" \
-	"$(INTDIR)\mxticklethread.obj" \
 	"$(INTDIR)\mxaudiomanager.obj" \
 	"$(INTDIR)\mxautolock.obj" \
 	"$(INTDIR)\mxstreamer.obj" \
@@ -3124,8 +3071,6 @@ LIB32_OBJS= \
 	"$(INTDIR)\mxticklemanager.obj" \
 	"$(INTDIR)\mxdschunk.obj" \
 	"$(INTDIR)\mxvideomanager.obj" \
-	"$(INTDIR)\mxvideoparamflags.obj" \
-	"$(INTDIR)\mxvideoparam.obj" \
 	"$(INTDIR)\mxpalette.obj" \
 	"$(INTDIR)\mxthread.obj" \
 	"$(INTDIR)\mxdsobject.obj" \
@@ -3133,8 +3078,6 @@ LIB32_OBJS= \
 	"$(INTDIR)\mxmusicmanager.obj" \
 	"$(INTDIR)\mxstreamcontroller.obj" \
 	"$(INTDIR)\mxmusicpresenter.obj" \
-	"$(INTDIR)\mxmidipresenter.obj" \
-	"$(INTDIR)\mxloopingmidipresenter.obj" \
 	"$(INTDIR)\mxeventpresenter.obj" \
 	"$(INTDIR)\mxstreamchunk.obj" \
 	"$(INTDIR)\mxregion.obj" \
@@ -3145,14 +3088,7 @@ LIB32_OBJS= \
 	"$(INTDIR)\mxsemaphore.obj" \
 	"$(INTDIR)\mxdsobjectaction.obj" \
 	"$(INTDIR)\mxdsmediaaction.obj" \
-	"$(INTDIR)\mxdsanim.obj" \
-	"$(INTDIR)\mxdssound.obj" \
-	"$(INTDIR)\mxdsevent.obj" \
-	"$(INTDIR)\mxdsstill.obj" \
 	"$(INTDIR)\mxdsmultiaction.obj" \
-	"$(INTDIR)\mxdsserialaction.obj" \
-	"$(INTDIR)\mxdsparallelaction.obj" \
-	"$(INTDIR)\mxdsselectaction.obj" \
 	"$(INTDIR)\mxdsfile.obj" \
 	"$(INTDIR)\mxio.obj" \
 	"$(INTDIR)\mxdsstreamingaction.obj"
@@ -4082,6 +4018,16 @@ SOURCE=.\LEGO1\lego\legoomni\src\common\mxtransitionmanager.cpp
 SOURCE=.\LEGO1\lego\legoomni\src\actors\towtrack.cpp
 
 "$(INTDIR)\towtrack.obj" : $(SOURCE) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\LEGO1\lego\legoomni\src\video\legobitmap.cpp
+
+"$(INTDIR)\legobitmap.obj" : $(SOURCE) "$(INTDIR)"
    $(CPP) $(CPP_PROJ) $(SOURCE)
 
 
@@ -5320,59 +5266,9 @@ SOURCE=.\LEGO1\omni\src\audio\mxsoundpresenter.cpp
 ################################################################################
 # Begin Source File
 
-SOURCE=.\LEGO1\omni\src\audio\mxwavepresenter.cpp
-
-"$(INTDIR)\mxwavepresenter.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
 SOURCE=.\LEGO1\omni\src\video\mxvideopresenter.cpp
 
 "$(INTDIR)\mxvideopresenter.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\video\mxflcpresenter.cpp
-
-"$(INTDIR)\mxflcpresenter.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\video\mxsmkpresenter.cpp
-
-"$(INTDIR)\mxsmkpresenter.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\video\mxloopingflcpresenter.cpp
-
-"$(INTDIR)\mxloopingflcpresenter.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\video\mxloopingsmkpresenter.cpp
-
-"$(INTDIR)\mxloopingsmkpresenter.obj" : $(SOURCE) "$(INTDIR)"
    $(CPP) $(CPP_PROJ) $(SOURCE)
 
 
@@ -5463,16 +5359,6 @@ SOURCE=.\LEGO1\omni\src\stream\mxdssubscriber.cpp
 SOURCE=.\LEGO1\omni\src\common\mxpresentationmanager.cpp
 
 "$(INTDIR)\mxpresentationmanager.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\system\mxticklethread.cpp
-
-"$(INTDIR)\mxticklethread.obj" : $(SOURCE) "$(INTDIR)"
    $(CPP) $(CPP_PROJ) $(SOURCE)
 
 
@@ -5580,26 +5466,6 @@ SOURCE=.\LEGO1\omni\src\video\mxvideomanager.cpp
 ################################################################################
 # Begin Source File
 
-SOURCE=.\LEGO1\omni\src\video\mxvideoparamflags.cpp
-
-"$(INTDIR)\mxvideoparamflags.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\video\mxvideoparam.cpp
-
-"$(INTDIR)\mxvideoparam.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
 SOURCE=.\LEGO1\omni\src\video\mxpalette.cpp
 
 "$(INTDIR)\mxpalette.obj" : $(SOURCE) "$(INTDIR)"
@@ -5663,26 +5529,6 @@ SOURCE=.\LEGO1\omni\src\stream\mxstreamcontroller.cpp
 SOURCE=.\LEGO1\omni\src\audio\mxmusicpresenter.cpp
 
 "$(INTDIR)\mxmusicpresenter.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\audio\mxmidipresenter.cpp
-
-"$(INTDIR)\mxmidipresenter.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\audio\mxloopingmidipresenter.cpp
-
-"$(INTDIR)\mxloopingmidipresenter.obj" : $(SOURCE) "$(INTDIR)"
    $(CPP) $(CPP_PROJ) $(SOURCE)
 
 
@@ -5790,79 +5636,9 @@ SOURCE=.\LEGO1\omni\src\action\mxdsmediaaction.cpp
 ################################################################################
 # Begin Source File
 
-SOURCE=.\LEGO1\omni\src\action\mxdsanim.cpp
-
-"$(INTDIR)\mxdsanim.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\action\mxdssound.cpp
-
-"$(INTDIR)\mxdssound.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\action\mxdsevent.cpp
-
-"$(INTDIR)\mxdsevent.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\action\mxdsstill.cpp
-
-"$(INTDIR)\mxdsstill.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
 SOURCE=.\LEGO1\omni\src\action\mxdsmultiaction.cpp
 
 "$(INTDIR)\mxdsmultiaction.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\action\mxdsserialaction.cpp
-
-"$(INTDIR)\mxdsserialaction.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\action\mxdsparallelaction.cpp
-
-"$(INTDIR)\mxdsparallelaction.obj" : $(SOURCE) "$(INTDIR)"
-   $(CPP) $(CPP_PROJ) $(SOURCE)
-
-
-# End Source File
-################################################################################
-# Begin Source File
-
-SOURCE=.\LEGO1\omni\src\action\mxdsselectaction.cpp
-
-"$(INTDIR)\mxdsselectaction.obj" : $(SOURCE) "$(INTDIR)"
    $(CPP) $(CPP_PROJ) $(SOURCE)
 
 

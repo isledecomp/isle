@@ -1,17 +1,29 @@
 #include "mxvideopresenter.h"
 
+#include "decomp.h"
 #include "mxautolock.h"
+#include "mxbitmap.h"
 #include "mxdisplaysurface.h"
+#include "mxdsaction.h"
 #include "mxdsmediaaction.h"
 #include "mxdssubscriber.h"
+#include "mxflcpresenter.h"
+#include "mxloopingflcpresenter.h"
+#include "mxloopingsmkpresenter.h"
 #include "mxmisc.h"
+#include "mxpalette.h"
 #include "mxregion.h"
+#include "mxsmkpresenter.h"
 #include "mxvideomanager.h"
 
 #include <assert.h>
 
 DECOMP_SIZE_ASSERT(MxVideoPresenter, 0x64);
 DECOMP_SIZE_ASSERT(MxVideoPresenter::AlphaMask, 0x0c);
+DECOMP_SIZE_ASSERT(MxFlcPresenter, 0x68);
+DECOMP_SIZE_ASSERT(MxSmkPresenter, 0x720);
+DECOMP_SIZE_ASSERT(MxLoopingFlcPresenter, 0x6c);
+DECOMP_SIZE_ASSERT(MxLoopingSmkPresenter, 0x724);
 
 // FUNCTION: LEGO1 0x100b24f0
 MxVideoPresenter::AlphaMask::AlphaMask(const MxBitmap& p_bitmap)
@@ -530,3 +542,457 @@ undefined MxVideoPresenter::VTable0x74()
 {
 	return 0;
 }
+
+// FUNCTION: LEGO1 0x100b3310
+MxFlcPresenter::MxFlcPresenter()
+{
+	m_flcHeader = NULL;
+	SetUseSurface(FALSE);
+	SetUseVideoMemory(FALSE);
+}
+
+// FUNCTION: LEGO1 0x100b3420
+MxFlcPresenter::~MxFlcPresenter()
+{
+	if (this->m_flcHeader) {
+		delete[] ((MxU8*) this->m_flcHeader);
+	}
+}
+
+// FUNCTION: LEGO1 0x100b3490
+void MxFlcPresenter::LoadHeader(MxStreamChunk* p_chunk)
+{
+	m_flcHeader = (FLIC_HEADER*) new MxU8[p_chunk->GetLength()];
+	memcpy(m_flcHeader, p_chunk->GetData(), p_chunk->GetLength());
+}
+
+// FUNCTION: LEGO1 0x100b34d0
+void MxFlcPresenter::CreateBitmap()
+{
+	if (m_frameBitmap) {
+		delete m_frameBitmap;
+	}
+
+	m_frameBitmap = new MxBitmap;
+	m_frameBitmap->SetSize(m_flcHeader->width, m_flcHeader->height, NULL, FALSE);
+}
+
+// FUNCTION: LEGO1 0x100b3570
+// FUNCTION: BETA10 0x1013a10f
+void MxFlcPresenter::LoadFrame(MxStreamChunk* p_chunk)
+{
+	MxU8* data = p_chunk->GetData();
+
+	MxS32 rectCount = *(MxS32*) data;
+	data += sizeof(MxS32);
+
+	MxRect32* rects = (MxRect32*) data;
+	data += rectCount * sizeof(MxRect32);
+
+	MxBool decodedColorMap;
+	DecodeFLCFrame(
+		&m_frameBitmap->GetBitmapInfo()->m_bmiHeader,
+		m_frameBitmap->GetImage(),
+		m_flcHeader,
+		(FLIC_FRAME*) data,
+		&decodedColorMap
+	);
+
+	if (((MxDSMediaAction*) m_action)->GetPaletteManagement() && decodedColorMap) {
+		RealizePalette();
+	}
+
+	for (MxS32 i = 0; i < rectCount; i++) {
+		MxRect32 rect(rects[i]);
+		rect += m_location;
+		MVideoManager()->InvalidateRect(rect);
+	}
+}
+
+// FUNCTION: LEGO1 0x100b3620
+void MxFlcPresenter::RealizePalette()
+{
+	MxPalette* palette = m_frameBitmap->CreatePalette();
+	MVideoManager()->RealizePalette(palette);
+	delete palette;
+}
+
+DECOMP_SIZE_ASSERT(MxFlcPresenter, 0x68);
+
+// FUNCTION: LEGO1 0x100b3650
+MxSmkPresenter::MxSmkPresenter()
+{
+	Init();
+}
+
+// FUNCTION: LEGO1 0x100b3870
+MxSmkPresenter::~MxSmkPresenter()
+{
+	Destroy(TRUE);
+}
+
+// FUNCTION: LEGO1 0x100b38d0
+void MxSmkPresenter::Init()
+{
+	m_currentFrame = 0;
+	memset(&m_mxSmk, 0, sizeof(m_mxSmk));
+	SetUseSurface(FALSE);
+	SetUseVideoMemory(FALSE);
+}
+
+// FUNCTION: LEGO1 0x100b3900
+void MxSmkPresenter::Destroy(MxBool p_fromDestructor)
+{
+	ENTER(m_criticalSection);
+
+	MxSmk::Destroy(&m_mxSmk);
+	Init();
+
+	m_criticalSection.Leave();
+
+	if (!p_fromDestructor) {
+		MxVideoPresenter::Destroy(FALSE);
+	}
+}
+
+// FUNCTION: LEGO1 0x100b3940
+void MxSmkPresenter::LoadHeader(MxStreamChunk* p_chunk)
+{
+	MxSmk::LoadHeader(p_chunk->GetData(), &m_mxSmk);
+}
+
+// FUNCTION: LEGO1 0x100b3960
+void MxSmkPresenter::CreateBitmap()
+{
+	if (m_frameBitmap) {
+		delete m_frameBitmap;
+	}
+
+	m_frameBitmap = new MxBitmap;
+	m_frameBitmap->SetSize(m_mxSmk.m_smackTag.Width, m_mxSmk.m_smackTag.Height, NULL, FALSE);
+}
+
+// FUNCTION: LEGO1 0x100b3a00
+void MxSmkPresenter::LoadFrame(MxStreamChunk* p_chunk)
+{
+	MxBITMAPINFO* bitmapInfo = m_frameBitmap->GetBitmapInfo();
+	MxU8* bitmapData = m_frameBitmap->GetImage();
+	MxU8* chunkData = p_chunk->GetData();
+
+	MxBool paletteChanged = m_mxSmk.m_frameTypes[m_currentFrame] & 1;
+	m_currentFrame++;
+	ResetCurrentFrameAtEnd();
+
+	MxRect32List rects(TRUE);
+	MxSmk::LoadFrame(bitmapInfo, bitmapData, &m_mxSmk, chunkData, paletteChanged, &rects);
+
+	if (((MxDSMediaAction*) m_action)->GetPaletteManagement() && paletteChanged) {
+		RealizePalette();
+	}
+
+	MxRect32 invalidateRect;
+	MxRect32ListCursor cursor(&rects);
+	MxRect32* rect;
+
+	while (cursor.Next(rect)) {
+		invalidateRect = *rect;
+		invalidateRect += GetLocation();
+		MVideoManager()->InvalidateRect(invalidateRect);
+	}
+}
+
+// FUNCTION: LEGO1 0x100b4260
+void MxSmkPresenter::ResetCurrentFrameAtEnd()
+{
+	if ((m_mxSmk.m_smackTag.SmackerType & 1) != 0) {
+		MxU32 validCurrentFrame = (m_currentFrame % m_mxSmk.m_smackTag.Frames);
+		if (1 < m_currentFrame && validCurrentFrame == 1) {
+			m_currentFrame = 1;
+		}
+	}
+	else {
+		if (m_mxSmk.m_smackTag.Frames == m_currentFrame) {
+			m_currentFrame = 0;
+			// TODO: struct incorrect, Palette at wrong offset?
+			memset(&m_mxSmk.m_smackTag.Palette[4], 0, sizeof(m_mxSmk.m_smackTag.Palette));
+		}
+	}
+}
+
+// FUNCTION: LEGO1 0x100b42c0
+void MxSmkPresenter::RealizePalette()
+{
+	MxPalette* palette = m_frameBitmap->CreatePalette();
+	MVideoManager()->RealizePalette(palette);
+	delete palette;
+}
+
+// FUNCTION: LEGO1 0x100b42f0
+MxResult MxSmkPresenter::AddToManager()
+{
+	return MxVideoPresenter::AddToManager();
+}
+
+// FUNCTION: LEGO1 0x100b4300
+void MxSmkPresenter::Destroy()
+{
+	Destroy(FALSE);
+}
+
+// FUNCTION: LEGO1 0x100b4310
+MxLoopingFlcPresenter::MxLoopingFlcPresenter()
+{
+	Init();
+}
+
+// FUNCTION: LEGO1 0x100b43b0
+MxLoopingFlcPresenter::~MxLoopingFlcPresenter()
+{
+	Destroy(TRUE);
+}
+
+// FUNCTION: LEGO1 0x100b4410
+void MxLoopingFlcPresenter::Init()
+{
+	this->m_elapsedDuration = 0;
+	SetUseSurface(FALSE);
+	SetUseVideoMemory(FALSE);
+}
+
+// FUNCTION: LEGO1 0x100b4430
+void MxLoopingFlcPresenter::Destroy(MxBool p_fromDestructor)
+{
+	ENTER(m_criticalSection);
+	Init();
+	m_criticalSection.Leave();
+
+	if (!p_fromDestructor) {
+		MxFlcPresenter::Destroy(FALSE);
+	}
+}
+
+// FUNCTION: LEGO1 0x100b4470
+void MxLoopingFlcPresenter::NextFrame()
+{
+	MxStreamChunk* chunk = NextChunk();
+
+	if (chunk->GetChunkFlags() & DS_CHUNK_END_OF_STREAM) {
+		ProgressTickleState(e_repeating);
+	}
+	else {
+		LoadFrame(chunk);
+		LoopChunk(chunk);
+		m_elapsedDuration += m_flcHeader->speed;
+	}
+
+	m_subscriber->FreeDataChunk(chunk);
+}
+
+// FUNCTION: LEGO1 0x100b44c0
+void MxLoopingFlcPresenter::LoadFrameIfRequired()
+{
+	if (m_action->GetDuration() < m_elapsedDuration) {
+		ProgressTickleState(e_freezing);
+	}
+	else {
+		MxStreamChunk* chunk;
+		m_loopingChunkCursor->Current(chunk);
+		LoadFrame(chunk);
+		m_elapsedDuration += m_flcHeader->speed;
+	}
+}
+
+// FUNCTION: LEGO1 0x100b4520
+void MxLoopingFlcPresenter::RepeatingTickle()
+{
+	for (MxS16 i = 0; i < m_frameLoadTickleCount; i++) {
+		if (!m_loopingChunkCursor->HasMatch()) {
+			MxStreamChunk* chunk;
+			MxStreamChunkListCursor cursor(m_loopingChunks);
+
+			cursor.Last(chunk);
+			MxLong time = chunk->GetTime();
+
+			cursor.First(chunk);
+
+			time -= chunk->GetTime();
+			time += m_flcHeader->speed;
+
+			cursor.Reset();
+			while (cursor.Next(chunk)) {
+				chunk->SetTime(chunk->GetTime() + time);
+			}
+
+			m_loopingChunkCursor->Next();
+		}
+
+		MxStreamChunk* chunk;
+		m_loopingChunkCursor->Current(chunk);
+
+		if (m_action->GetElapsedTime() < chunk->GetTime()) {
+			break;
+		}
+
+		LoadFrameIfRequired();
+
+		m_loopingChunkCursor->Next(chunk);
+
+		if (m_currentTickleState != e_repeating) {
+			break;
+		}
+	}
+}
+
+// FUNCTION: LEGO1 0x100b4860
+MxResult MxLoopingFlcPresenter::AddToManager()
+{
+	MxResult result = FAILURE;
+	MxBool locked = FALSE;
+
+	if (MxFlcPresenter::AddToManager() == SUCCESS) {
+		ENTER(m_criticalSection);
+		locked = TRUE;
+		result = SUCCESS;
+	}
+
+	if (locked) {
+		m_criticalSection.Leave();
+	}
+
+	return result;
+}
+
+// FUNCTION: LEGO1 0x100b48a0
+void MxLoopingFlcPresenter::Destroy()
+{
+	Destroy(FALSE);
+}
+
+// FUNCTION: LEGO1 0x100b48b0
+MxLoopingSmkPresenter::MxLoopingSmkPresenter()
+{
+	Init();
+}
+
+// FUNCTION: LEGO1 0x100b4950
+MxLoopingSmkPresenter::~MxLoopingSmkPresenter()
+{
+	Destroy(TRUE);
+}
+
+// FUNCTION: LEGO1 0x100b49b0
+void MxLoopingSmkPresenter::Init()
+{
+	m_elapsedDuration = 0;
+	SetUseSurface(FALSE);
+	SetUseVideoMemory(FALSE);
+}
+
+// FUNCTION: LEGO1 0x100b49d0
+void MxLoopingSmkPresenter::Destroy(MxBool p_fromDestructor)
+{
+	ENTER(m_criticalSection);
+	Init();
+	m_criticalSection.Leave();
+
+	if (!p_fromDestructor) {
+		MxSmkPresenter::Destroy();
+	}
+}
+
+// FUNCTION: LEGO1 0x100b4a00
+void MxLoopingSmkPresenter::ResetCurrentFrameAtEnd()
+{
+	if (m_mxSmk.m_smackTag.Frames == m_currentFrame) {
+		m_currentFrame = 0;
+		// TODO: struct incorrect, Palette at wrong offset?
+		memset(&m_mxSmk.m_smackTag.Palette[4], 0, sizeof(m_mxSmk.m_smackTag.Palette));
+	}
+}
+
+// FUNCTION: LEGO1 0x100b4a30
+void MxLoopingSmkPresenter::NextFrame()
+{
+	MxStreamChunk* chunk = NextChunk();
+
+	if (chunk->GetChunkFlags() & DS_CHUNK_END_OF_STREAM) {
+		ProgressTickleState(e_repeating);
+	}
+	else {
+		LoadFrame(chunk);
+		LoopChunk(chunk);
+		m_elapsedDuration += 1000 / ((MxDSMediaAction*) m_action)->GetFramesPerSecond();
+	}
+
+	m_subscriber->FreeDataChunk(chunk);
+}
+
+// FUNCTION: LEGO1 0x100b4a90
+void MxLoopingSmkPresenter::LoadFrameIfRequired()
+{
+	if (m_action->GetDuration() < m_elapsedDuration) {
+		ProgressTickleState(e_freezing);
+	}
+	else {
+		MxStreamChunk* chunk;
+		m_loopingChunkCursor->Current(chunk);
+		LoadFrame(chunk);
+		m_elapsedDuration += 1000 / ((MxDSMediaAction*) m_action)->GetFramesPerSecond();
+	}
+}
+
+// FUNCTION: LEGO1 0x100b4b00
+void MxLoopingSmkPresenter::RepeatingTickle()
+{
+	for (MxS16 i = 0; i < m_frameLoadTickleCount; i++) {
+		if (!m_loopingChunkCursor->HasMatch()) {
+			MxStreamChunk* chunk;
+			MxStreamChunkListCursor cursor(m_loopingChunks);
+
+			cursor.Last(chunk);
+			MxLong time = chunk->GetTime();
+
+			cursor.First(chunk);
+
+			time -= chunk->GetTime();
+			time += 1000 / ((MxDSMediaAction*) m_action)->GetFramesPerSecond();
+
+			cursor.Reset();
+			while (cursor.Next(chunk)) {
+				chunk->SetTime(chunk->GetTime() + time);
+			}
+
+			m_loopingChunkCursor->Next();
+		}
+
+		MxStreamChunk* chunk;
+		m_loopingChunkCursor->Current(chunk);
+
+		if (m_action->GetElapsedTime() < chunk->GetTime()) {
+			break;
+		}
+
+		LoadFrameIfRequired();
+
+		m_loopingChunkCursor->Next(chunk);
+
+		if (m_currentTickleState != e_repeating) {
+			break;
+		}
+	}
+}
+
+// FUNCTION: LEGO1 0x100b4cd0
+MxResult MxLoopingSmkPresenter::AddToManager()
+{
+	AUTOLOCK(m_criticalSection);
+	return MxSmkPresenter::AddToManager();
+}
+
+// FUNCTION: LEGO1 0x100b4d40
+void MxLoopingSmkPresenter::Destroy()
+{
+	Destroy(FALSE);
+}
+
+DECOMP_SIZE_ASSERT(MxLoopingSmkPresenter, 0x724);

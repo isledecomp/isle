@@ -165,6 +165,7 @@ private:
 
 	MxResult ImportColorsToPalette(RGBQUAD*, MxPalette*);
 
+protected:
 	MxBITMAPINFO* m_info;          // 0x08
 	BITMAPINFOHEADER* m_bmiHeader; // 0x0c
 	RGBQUAD* m_paletteData;        // 0x10
