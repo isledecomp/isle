@@ -7,7 +7,7 @@ on:
 
 jobs:
   ncc:
-    name: C++
+    name: ncc
     runs-on: ubuntu-latest
 
     steps:

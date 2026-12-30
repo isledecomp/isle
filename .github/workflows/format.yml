@@ -7,7 +7,7 @@ on:
 
 jobs:
   clang-format:
-    name: C++
+    name: clang-format
     runs-on: ubuntu-latest
 
     steps:
