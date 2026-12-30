@@ -154,7 +154,7 @@ jobs:
         retention-days: 14
 
   exact:
-    name: Exact ISLE.EXE
+    name: Exact ISLE.EXE and CONFIG.EXE
     runs-on: windows-2022
     timeout-minutes: 45
 
@@ -178,14 +178,20 @@ jobs:
     - name: Build
       shell: cmd
       run: |
-        cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DREPROBIT_TERMINAL=ON -DISLE_BUILD_CONFIG=OFF -G "NMake Makefiles"
-        cmake --build build --target isle
+        cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DREPROBIT_TERMINAL=ON -G "NMake Makefiles"
+        cmake --build build --target isle config
 
     - name: Download the retail binaries
       uses: ./.github/actions/retail-binaries
 
     - name: Compare with retail
-      run: python tools/check_exact.py legobin/ISLE.EXE build/ISLE.EXE
+      shell: bash
+      run: |
+        result=0
+        for name in ISLE.EXE CONFIG.EXE; do
+          python tools/check_exact.py "legobin/$name" "build/$name" || result=1
+        done
+        exit $result
 
   build-beta:
     name: 'MSVC 4.20 (BETA10)'
