@@ -193,6 +193,31 @@ jobs:
         done
         exit $result
 
+  build-msdev:
+    name: 'MSVC 4.20 (Developer Studio project)'
+    runs-on: windows-2022
+    timeout-minutes: 45
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.11'
+        cache: pip
+
+    - name: Check that isle.mak is up to date
+      run: python tools/gen_msdev_project.py --check
+
+    - name: Provision MSVC 4.2
+      uses: ./.github/actions/msvc42
+
+    - name: Build
+      shell: cmd
+      run: |
+        nmake /nologo /f isle.mak CFG="ISLE - Win32 Release" || exit /b 1
+        nmake /nologo /f isle.mak CFG="CONFIG - Win32 Release" || exit /b 1
+
   build-beta:
     name: 'MSVC 4.20 (BETA10)'
     runs-on: windows-2022
