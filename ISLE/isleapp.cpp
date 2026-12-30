@@ -23,6 +23,7 @@
 #include "mxmisc.h"
 #include "mxomnicreateflags.h"
 #include "mxomnicreateparam.h"
+#include "mxstillpresenter.h"
 #include "mxstreamer.h"
 #include "mxticklemanager.h"
 #include "mxtimer.h"
@@ -946,4 +947,11 @@ void IsleApp::SetupCursor(WPARAM wParam)
 	}
 
 	SetCursor(m_cursorCurrent);
+}
+
+// The linker dropped this function because nothing calls it, so its name is a guess. That there was one like it shows
+// in retail: the runtime's code to delete an array of objects was linked in, though nothing left uses it.
+void DeleteApps(IsleApp* p_apps)
+{
+	delete[] p_apps;
 }
