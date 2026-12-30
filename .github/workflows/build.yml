@@ -153,6 +153,40 @@ jobs:
         if-no-files-found: warn
         retention-days: 14
 
+  exact:
+    name: Exact ISLE.EXE
+    runs-on: windows-2022
+    timeout-minutes: 45
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.11'
+        cache: pip
+
+    - name: Setup cmake
+      uses: jwlawson/actions-setup-cmake@v2
+      with:
+        # Use minimum supported version
+        cmake-version: '3.15.x'
+
+    - name: Provision MSVC 4.2
+      uses: ./.github/actions/msvc42
+
+    - name: Build
+      shell: cmd
+      run: |
+        cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DREPROBIT_TERMINAL=ON -DISLE_BUILD_CONFIG=OFF -G "NMake Makefiles"
+        cmake --build build --target isle
+
+    - name: Download the retail binaries
+      uses: ./.github/actions/retail-binaries
+
+    - name: Compare with retail
+      run: python tools/check_exact.py legobin/ISLE.EXE build/ISLE.EXE
+
   build-beta:
     name: 'MSVC 4.20 (BETA10)'
     runs-on: windows-2022
