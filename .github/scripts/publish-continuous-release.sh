@@ -14,6 +14,21 @@ for path in "${files[@]}"; do
 done
 
 staging_tag="continuous-staging-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+staging_created=false
+exit_if_superseded() {
+  local head
+  head="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq .object.sha)"
+  if [[ "$head" == "$GITHUB_SHA" ]]; then
+    return
+  fi
+  echo "::notice::Not publishing $GITHUB_SHA: master is now at $head, and its own run publishes the release"
+  if [[ "$staging_created" == true ]]; then
+    gh release delete "$staging_tag" --yes
+  fi
+  exit 0
+}
+exit_if_superseded
+
 cleanup_staging() {
   status=$?
   trap - EXIT
@@ -33,6 +48,7 @@ gh release create "$staging_tag" "${files[@]}" \
   --title "Continuous build" \
   --notes "Automatically reproduced and verified from $GITHUB_SHA." \
   --draft
+staging_created=true
 
 test "$(gh release view "$staging_tag" --json assets --jq '.assets | length')" -eq "${#files[@]}"
 for path in "${files[@]}"; do
@@ -133,6 +149,7 @@ restore_continuous() {
 }
 trap restore_continuous EXIT
 
+exit_if_superseded
 swap_started=true
 if [[ "$had_continuous" == true ]]; then
   restore_needed=true
