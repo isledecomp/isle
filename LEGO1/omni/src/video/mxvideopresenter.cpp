@@ -153,8 +153,13 @@ void MxVideoPresenter::Destroy(MxBool p_fromDestructor)
 		MVideoManager()->UpdateView(rect.GetLeft(), rect.GetTop(), rect.GetWidth(), rect.GetHeight());
 	}
 
-	delete m_frameBitmap;
-	delete m_alpha;
+	if (m_frameBitmap) {
+		delete m_frameBitmap;
+	}
+
+	if (m_alpha) {
+		delete m_alpha;
+	}
 
 	Init();
 
