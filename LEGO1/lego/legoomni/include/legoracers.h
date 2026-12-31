@@ -26,80 +26,7 @@ struct SkeletonKickPhase {
 	MxU8 m_kickState;         // 0x0c
 };
 
-// VTABLE: LEGO1 0x100d5a08 LegoCarRaceActor
-// VTABLE: LEGO1 0x100d5a28 LegoRaceActor
-// VTABLE: LEGO1 0x100d5a30 LegoAnimActor
-// VTABLE: LEGO1 0x100d5a40 LegoPathActor
-// VTABLE: LEGO1 0x100d5b10 LegoRaceMap
-// VTABLE: BETA10 0x101be8a0 LegoCarRaceActor
-// VTABLE: BETA10 0x101be8c8 LegoRaceActor
-// VTABLE: BETA10 0x101be8d0 LegoAnimActor
-// VTABLE: BETA10 0x101be8e8 LegoPathActor
-// VTABLE: BETA10 0x101be9d8 LegoRaceMap
-// SIZE 0x1dc
-class LegoJetski : public LegoJetskiRaceActor, public LegoRaceMap {
-public:
-	LegoJetski();
-	~LegoJetski() override;
-
-	MxLong Notify(MxParam& p_param) override; // vtable+0x04
-
-	// FUNCTION: LEGO1 0x10013e90
-	// FUNCTION: BETA10 0x100cd1f0
-	const char* ClassName() const override // vtable+0x0c
-	{
-		// STRING: LEGO1 0x100f053c
-		return "LegoJetski";
-	}
-
-	// FUNCTION: LEGO1 0x10013eb0
-	MxBool IsA(const char* p_name) const override // vtable+0x10
-	{
-		return !strcmp(p_name, LegoJetski::ClassName()) || LegoJetskiRaceActor::IsA(p_name);
-	}
-
-	void ParseAction(char* p_extra) override;          // vtable+0x20
-	void SetWorldSpeed(MxFloat p_worldSpeed) override; // vtable+0x30
-
-	// FUNCTION: LEGO1 0x10014150
-	MxU32 CheckPresenterAndActorIntersections(
-		LegoPathBoundary* p_boundary,
-		Vector3& p_rayOrigin,
-		Vector3& p_rayDirection,
-		float p_rayLength,
-		float p_radius,
-		Vector3& p_intersectionPoint
-	) override
-	{
-		return LegoJetskiRaceActor::CheckPresenterAndActorIntersections(
-			p_boundary,
-			p_rayOrigin,
-			p_rayDirection,
-			p_rayLength,
-			p_radius,
-			p_intersectionPoint
-		);
-	} // vtable+0x6c
-
-	void Animate(float p_time) override;                               // vtable+0x70
-	MxResult HitActor(LegoPathActor* p_actor, MxBool p_bool) override; // vtable+0x94
-
-	// FUNCTION: LEGO1 0x100141d0
-	void SwitchBoundary(LegoPathBoundary*& p_boundary, LegoOrientedEdge*& p_edge, float& p_scale) override
-	{
-		LegoJetskiRaceActor::SwitchBoundary(p_boundary, p_edge, p_scale);
-	} // vtable+0x98
-
-	// FUNCTION: LEGO1 0x10014210
-	MxResult CalculateSpline() override { return LegoJetskiRaceActor::CalculateSpline(); } // vtable+0x9c
-
-	virtual void SetMaxLinearVelocity(float p_worldSpeed);
-
-	static void InitSoundIndices();
-
-	// SYNTHETIC: LEGO1 0x10013e30
-	// LegoJetski::`scalar deleting destructor'
-};
+class LegoJetski;
 
 // VTABLE: LEGO1 0x100d58a0 LegoRaceActor
 // VTABLE: LEGO1 0x100d58a8 LegoAnimActor
@@ -193,6 +120,81 @@ private:
 
 	// Name verified by BETA10 0x100cb537
 	LegoPathBoundary* m_kick2B; // 0x7c
+};
+
+// VTABLE: LEGO1 0x100d5a08 LegoCarRaceActor
+// VTABLE: LEGO1 0x100d5a28 LegoRaceActor
+// VTABLE: LEGO1 0x100d5a30 LegoAnimActor
+// VTABLE: LEGO1 0x100d5a40 LegoPathActor
+// VTABLE: LEGO1 0x100d5b10 LegoRaceMap
+// VTABLE: BETA10 0x101be8a0 LegoCarRaceActor
+// VTABLE: BETA10 0x101be8c8 LegoRaceActor
+// VTABLE: BETA10 0x101be8d0 LegoAnimActor
+// VTABLE: BETA10 0x101be8e8 LegoPathActor
+// VTABLE: BETA10 0x101be9d8 LegoRaceMap
+// SIZE 0x1dc
+class LegoJetski : public LegoJetskiRaceActor, public LegoRaceMap {
+public:
+	LegoJetski();
+	~LegoJetski() override;
+
+	MxLong Notify(MxParam& p_param) override; // vtable+0x04
+
+	// FUNCTION: LEGO1 0x10013e90
+	// FUNCTION: BETA10 0x100cd1f0
+	const char* ClassName() const override // vtable+0x0c
+	{
+		// STRING: LEGO1 0x100f053c
+		return "LegoJetski";
+	}
+
+	// FUNCTION: LEGO1 0x10013eb0
+	MxBool IsA(const char* p_name) const override // vtable+0x10
+	{
+		return !strcmp(p_name, LegoJetski::ClassName()) || LegoJetskiRaceActor::IsA(p_name);
+	}
+
+	void ParseAction(char* p_extra) override;          // vtable+0x20
+	void SetWorldSpeed(MxFloat p_worldSpeed) override; // vtable+0x30
+
+	// FUNCTION: LEGO1 0x10014150
+	MxU32 CheckPresenterAndActorIntersections(
+		LegoPathBoundary* p_boundary,
+		Vector3& p_rayOrigin,
+		Vector3& p_rayDirection,
+		float p_rayLength,
+		float p_radius,
+		Vector3& p_intersectionPoint
+	) override
+	{
+		return LegoJetskiRaceActor::CheckPresenterAndActorIntersections(
+			p_boundary,
+			p_rayOrigin,
+			p_rayDirection,
+			p_rayLength,
+			p_radius,
+			p_intersectionPoint
+		);
+	} // vtable+0x6c
+
+	void Animate(float p_time) override;                               // vtable+0x70
+	MxResult HitActor(LegoPathActor* p_actor, MxBool p_bool) override; // vtable+0x94
+
+	// FUNCTION: LEGO1 0x100141d0
+	void SwitchBoundary(LegoPathBoundary*& p_boundary, LegoOrientedEdge*& p_edge, float& p_scale) override
+	{
+		LegoJetskiRaceActor::SwitchBoundary(p_boundary, p_edge, p_scale);
+	} // vtable+0x98
+
+	// FUNCTION: LEGO1 0x10014210
+	MxResult CalculateSpline() override { return LegoJetskiRaceActor::CalculateSpline(); } // vtable+0x9c
+
+	virtual void SetMaxLinearVelocity(float p_worldSpeed);
+
+	static void InitSoundIndices();
+
+	// SYNTHETIC: LEGO1 0x10013e30
+	// LegoJetski::`scalar deleting destructor'
 };
 
 // GLOBAL: LEGO1 0x100d5890

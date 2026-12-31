@@ -38,15 +38,7 @@ public:
 		e_expandMultiply,
 	};
 
-	MxHashTable()
-	{
-		m_numSlots = HASH_TABLE_INIT_SIZE;
-		MxU32 unused = 0;
-		m_slots = new MxHashTableNode<T>*[m_numSlots];
-		memset(m_slots, 0, sizeof(MxHashTableNode<T>*) * m_numSlots);
-		m_resizeOption = e_noExpand;
-	}
-
+	MxHashTable();
 	~MxHashTable() override;
 
 	void Resize();
@@ -137,6 +129,16 @@ void MxHashTableCursor<T>::DeleteMatch()
 		delete m_match;
 		m_table->m_count--;
 	}
+}
+
+template <class T>
+inline MxHashTable<T>::MxHashTable()
+{
+	m_numSlots = HASH_TABLE_INIT_SIZE;
+	MxU32 unused = 0;
+	m_slots = new MxHashTableNode<T>*[m_numSlots];
+	memset(m_slots, 0, sizeof(MxHashTableNode<T>*) * m_numSlots);
+	m_resizeOption = e_noExpand;
 }
 
 template <class T>

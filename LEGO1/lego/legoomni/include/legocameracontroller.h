@@ -4,8 +4,7 @@
 #include "legopointofviewcontroller.h"
 #include "mxgeometry.h"
 #include "mxgeometry/mxgeometry3d.h"
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vectorlength.inl.h"
+#include "mxgeometry/mxgeometry4d.h"
 #include "mxgeometry/mxmatrix.h"
 
 // VTABLE: LEGO1 0x100d57b0

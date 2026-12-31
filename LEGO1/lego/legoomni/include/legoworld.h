@@ -1,6 +1,7 @@
 #ifndef LEGOWORLD_H
 #define LEGOWORLD_H
 
+#include "mxstl/stlcompat.h"
 #include "mxpresenterlist.h"
 #include "legoentitylist.h"
 #include "legocachesoundlist.h"

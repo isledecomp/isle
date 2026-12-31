@@ -28,7 +28,12 @@ public:
 		m_controller = p_ctrlr;
 	}
 
-	MxNotificationParam* Clone() const override;
+	// FUNCTION: LEGO1 0x100b9700
+	// FUNCTION: BETA10 0x10146ed0
+	MxNotificationParam* Clone() const override
+	{
+		return new MxStreamerNotification(m_type, m_sender, m_controller);
+	}
 
 	// FUNCTION: BETA10 0x10147190
 	MxStreamController* GetController() { return m_controller; }

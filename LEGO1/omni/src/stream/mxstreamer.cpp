@@ -120,13 +120,6 @@ MxLong MxStreamer::Close(const char* p_name)
 	return FAILURE;
 }
 
-// FUNCTION: LEGO1 0x100b9700
-// FUNCTION: BETA10 0x10146ed0
-MxNotificationParam* MxStreamerNotification::Clone() const
-{
-	return new MxStreamerNotification(m_type, m_sender, m_controller);
-}
-
 // FUNCTION: LEGO1 0x100b9870
 // FUNCTION: BETA10 0x1014584b
 MxStreamController* MxStreamer::GetOpenStream(const char* p_name)

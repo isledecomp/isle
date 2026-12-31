@@ -249,6 +249,33 @@ MxResult ReadModelDbWorlds(FILE* dbf, ModelDbWorld*& newworld, MxS32& p_numWorld
 	return SUCCESS;
 }
 
+// FUNCTION: BETA10 0x100e62aa
+void DumpModelDbWorlds(FILE* p_file, ModelDbWorld* p_worlds, MxS32 p_numWorlds)
+{
+	fprintf(p_file, "%d\n", p_numWorlds);
+
+	for (MxS32 i = 0; i < p_numWorlds; i++) {
+		fprintf(p_file, "%s\n", p_worlds[i].m_worldName);
+
+		MxS32 numParts = p_worlds[i].m_partlist->GetNumElements();
+		fprintf(p_file, "%d\n", numParts);
+
+		ModelDbPartListCursor cursor(p_worlds[i].m_partlist);
+		ModelDbPart* part;
+
+		while (cursor.Next(part)) {
+			part->Dump(p_file);
+		}
+
+		fprintf(p_file, "%d\n", p_worlds[i].m_numModels);
+
+		ModelDbModel* models = p_worlds[i].m_modarr;
+		for (MxS32 j = 0; j < p_worlds[i].m_numModels; j++) {
+			models[j].Dump(p_file);
+		}
+	}
+}
+
 // FUNCTION: LEGO1 0x10028080
 // FUNCTION: BETA10 0x100e6431
 void FreeModelDbWorlds(ModelDbWorld*& p_worlds, MxS32 p_numWorlds)

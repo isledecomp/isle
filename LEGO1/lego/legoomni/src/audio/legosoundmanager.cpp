@@ -1,6 +1,4 @@
 #include "legosoundmanager.h"
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vectorlength.inl.h"
 
 #include "legocachesoundmanager.h"
 #include "mxautolock.h"

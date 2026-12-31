@@ -19,30 +19,6 @@ MxRAMStreamProvider::MxRAMStreamProvider()
 	m_bufferForDWords = NULL;
 }
 
-// FUNCTION: LEGO1 0x100d0930
-MxU32 MxRAMStreamProvider::GetFileSize()
-{
-	return m_fileSize;
-}
-
-// FUNCTION: LEGO1 0x100d0940
-MxS32 MxRAMStreamProvider::GetStreamBuffersNum()
-{
-	return 1;
-}
-
-// FUNCTION: LEGO1 0x100d0950
-MxU32 MxRAMStreamProvider::GetLengthInDWords()
-{
-	return m_lengthInDWords;
-}
-
-// FUNCTION: LEGO1 0x100d0960
-MxU32* MxRAMStreamProvider::GetBufferForDWords()
-{
-	return m_bufferForDWords;
-}
-
 // FUNCTION: LEGO1 0x100d0a50
 MxRAMStreamProvider::~MxRAMStreamProvider()
 {

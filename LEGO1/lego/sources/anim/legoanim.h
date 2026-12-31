@@ -4,8 +4,7 @@
 #include "decomp.h"
 #include "misc/legostorage.h"
 #include "misc/legotree.h"
-
-class Matrix4;
+#include "mxgeometry/mxmatrix.h"
 
 // SIZE 0x08
 class LegoAnimKey {

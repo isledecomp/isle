@@ -8,45 +8,7 @@
 
 class LegoControlManagerNotificationParam;
 
-// VTABLE: LEGO1 0x100d4a90
-// VTABLE: BETA10 0x101ba6e8
-// SIZE 0x10
-class JukeBoxState : public LegoState {
-public:
-	enum Music {
-		e_pasquell = 0,
-		e_right,
-		e_decal,
-		e_wallis,
-		e_nelson,
-		e_torpedos
-	};
-
-	JukeBoxState() : m_music(e_pasquell), m_active(FALSE) {}
-
-	// FUNCTION: LEGO1 0x1000f300
-	MxBool IsSerializable() override { return FALSE; } // vtable+0x14
-
-	// FUNCTION: LEGO1 0x1000f310
-	// FUNCTION: BETA10 0x100389c0
-	const char* ClassName() const override // vtable+0x0c
-	{
-		// STRING: LEGO1 0x100f02bc
-		return "JukeBoxState";
-	}
-
-	// FUNCTION: LEGO1 0x1000f320
-	MxBool IsA(const char* p_name) const override // vtable+0x10
-	{
-		return !strcmp(p_name, JukeBoxState::ClassName()) || LegoState::IsA(p_name);
-	}
-
-	// SYNTHETIC: LEGO1 0x1000f3d0
-	// JukeBoxState::`scalar deleting destructor'
-
-	Music m_music;  // 0x08
-	MxU32 m_active; // 0x0c
-};
+class JukeBoxState;
 
 // VTABLE: LEGO1 0x100d8958
 // VTABLE: BETA10 0x101ba670
@@ -90,6 +52,46 @@ private:
 	LegoGameState::Area m_destLocation; // 0xf8
 	JukeBoxState* m_state;              // 0xfc
 	undefined2 m_disablePending;        // 0x100
+};
+
+// VTABLE: LEGO1 0x100d4a90
+// VTABLE: BETA10 0x101ba6e8
+// SIZE 0x10
+class JukeBoxState : public LegoState {
+public:
+	enum Music {
+		e_pasquell = 0,
+		e_right,
+		e_decal,
+		e_wallis,
+		e_nelson,
+		e_torpedos
+	};
+
+	JukeBoxState() : m_music(e_pasquell), m_active(FALSE) {}
+
+	// FUNCTION: LEGO1 0x1000f300
+	MxBool IsSerializable() override { return FALSE; } // vtable+0x14
+
+	// FUNCTION: LEGO1 0x1000f310
+	// FUNCTION: BETA10 0x100389c0
+	const char* ClassName() const override // vtable+0x0c
+	{
+		// STRING: LEGO1 0x100f02bc
+		return "JukeBoxState";
+	}
+
+	// FUNCTION: LEGO1 0x1000f320
+	MxBool IsA(const char* p_name) const override // vtable+0x10
+	{
+		return !strcmp(p_name, JukeBoxState::ClassName()) || LegoState::IsA(p_name);
+	}
+
+	// SYNTHETIC: LEGO1 0x1000f3d0
+	// JukeBoxState::`scalar deleting destructor'
+
+	Music m_music;  // 0x08
+	MxU32 m_active; // 0x0c
 };
 
 #endif // JUKEBOX_H

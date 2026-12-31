@@ -9,8 +9,6 @@ inline double UnkGet0x100db830()
 }
 
 #include "tgl/tglvector.h"
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vectorlength.inl.h"
 #include "mxgeometry/mxmatrix.h"
 #include "mxgeometry/mxquaternion.h"
 

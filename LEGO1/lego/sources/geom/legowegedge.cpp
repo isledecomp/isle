@@ -289,5 +289,3 @@ LegoS32 LegoWEGEdge::ValidateFacePlanarity()
 
 	return 0;
 }
-
-#include "realtime/vectorlength.inl.h"

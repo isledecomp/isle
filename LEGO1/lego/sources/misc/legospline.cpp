@@ -1,7 +1,5 @@
 #include "legospline.h"
 
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vectorlength.inl.h"
 #include "mxgeometry/mxmatrix.h"
 
 DECOMP_SIZE_ASSERT(LegoSpline, 0x50)

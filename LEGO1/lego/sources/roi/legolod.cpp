@@ -1,8 +1,6 @@
 
 #include "legolod.h"
 
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vectorlength.inl.h"
 #include "legoroi.h"
 #include "misc/legocontainer.h"
 #include "misc/legostorage.h"
@@ -139,12 +137,7 @@ LegoResult LegoLOD::Read(Tgl::Renderer* p_renderer, LegoTextureContainer* p_text
 	LegoU16 numVertices;
 	LegoU32 numTextureIndices, meshIndex;
 	LegoU32 i, indexBackwards, indexForwards, tempNumVertsAndNormals;
-	LegoFloat red, green, blue, alpha;
-	IDirect3DRMMesh* d3dmesh;
-	D3DRMGROUPINDEX index;
 	Tgl::Result tglResult;
-
-	unsigned char paletteEntries[256];
 
 	if (p_storage->Read(&m_flags, sizeof(LegoU32)) != SUCCESS) {
 		goto done;
@@ -228,8 +221,8 @@ LegoResult LegoLOD::Read(Tgl::Renderer* p_renderer, LegoTextureContainer* p_text
 	for (i = 0; i < m_numMeshes; i++) {
 		local4c = 0;
 		LegoU16 numPolys;
-		const LegoChar *textureName, *materialName;
 		Tgl::ShadingModel shadingModel;
+		const LegoChar *textureName, *materialName;
 
 		if (p_storage->Read(&numPolys, sizeof(LegoU16)) != SUCCESS) {
 			assert(0);
@@ -326,6 +319,8 @@ LegoResult LegoLOD::Read(Tgl::Renderer* p_renderer, LegoTextureContainer* p_text
 		// clang-format on
 
 		if (textureName != NULL) {
+			unsigned char paletteEntries[256];
+
 			if (legoMesh->GetUseAlias() &&
 				LegoROI::GetPaletteEntries(textureName, paletteEntries, sizeOfArray(paletteEntries))) {
 #ifdef BETA10
@@ -358,11 +353,11 @@ LegoResult LegoLOD::Read(Tgl::Renderer* p_renderer, LegoTextureContainer* p_text
 			m_melems[meshIndex].m_textured = TRUE;
 		}
 		else {
-			red = 1.0F;
+			LegoFloat red = 1.0F;
 			// LINE: BETA10 0x1018db2d
-			green = 0.0F;
-			blue = 1.0F;
-			alpha = 0.0F;
+			LegoFloat green = 0.0F;
+			LegoFloat blue = 1.0F;
+			LegoFloat alpha = 0.0F;
 
 			if (legoMesh->GetUseAlias()) {
 				LegoROI::GetRGBAColor(materialName, red, green, blue, alpha);
@@ -382,6 +377,9 @@ LegoResult LegoLOD::Read(Tgl::Renderer* p_renderer, LegoTextureContainer* p_text
 		}
 
 		if (legoMesh->GetMaterialFlag() > 0) {
+			IDirect3DRMMesh* d3dmesh;
+			D3DRMGROUPINDEX index;
+
 			GetMeshData(&d3dmesh, index, m_melems[meshIndex].m_tglMesh);
 			d3dmesh->SetGroupMaterial(index, g_lodMaterial);
 		}
@@ -586,7 +584,3 @@ inline IDirect3DRM2* GetD3DRM_legolod(Tgl::Renderer* pRenderer)
 	return ((TglImpl::RendererImpl*) pRenderer)->ImplementationData();
 }
 #endif
-
-#include "viewmanager/viewlod.inl.h"
-
-#include "legolod.inl.h"

@@ -48,10 +48,17 @@ public:
 	virtual void DeleteObject(MxDSAction& p_dsAction);                                        // vtable+0x24
 	virtual MxBool DoesEntityExist(MxDSAction& p_dsAction);                                   // vtable+0x28
 	virtual MxResult CreatePresenter(MxStreamController* p_controller, MxDSAction& p_action); // vtable+0x2c
-	virtual MxEntity* AddToWorld(const char*, MxS32, MxPresenter*);                           // vtable+0x30
-	virtual void NotifyCurrentEntity(const MxNotificationParam& p_param);                     // vtable+0x34
-	virtual void Pause();                                                                     // vtable+0x38
-	virtual void Resume();                                                                    // vtable+0x3c
+
+	// FUNCTION: LEGO1 0x100aefb0
+	// FUNCTION: BETA10 0x10130c50
+	virtual MxEntity* AddToWorld(const char*, MxS32, MxPresenter*) { return NULL; } // vtable+0x30
+
+	// FUNCTION: LEGO1 0x100aefc0
+	// FUNCTION: BETA10 0x10130c70
+	virtual void NotifyCurrentEntity(const MxNotificationParam& p_param) {} // vtable+0x34
+
+	virtual void Pause();  // vtable+0x38
+	virtual void Resume(); // vtable+0x3c
 
 	// FUNCTION: LEGO1 0x10058a90
 	virtual MxBool IsPaused() { return m_paused; } // vtable+0x40

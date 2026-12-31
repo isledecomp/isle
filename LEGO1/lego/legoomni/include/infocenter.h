@@ -13,87 +13,7 @@ class MxNotificationParam;
 class MxStillPresenter;
 class LegoControlManagerNotificationParam;
 
-// VTABLE: LEGO1 0x100d93a8
-// VTABLE: BETA10 0x101b9b88
-// SIZE 0x94
-class InfocenterState : public LegoState {
-public:
-	enum {
-		e_playCutscene = 0,
-		e_introCancelled = 1,
-		e_notRegistered = 2,
-		e_newState = 3,
-		e_selectedSave = 4,
-		e_selectedCharacterAndDestination = 5,
-		// e_6 = 6,
-		// e_7 = 7,
-		e_exitQueried = 8,
-		// e_9 = 9,
-		// e_10 = 10,
-		e_welcomeAnimation = 11,
-		e_quiting = 12,
-		e_playCredits = 13,
-		e_exitingToIsland = 14,
-		e_backToInfoAct1 = 15,
-	};
-
-	InfocenterState();
-	~InfocenterState() override;
-
-	// FUNCTION: LEGO1 0x10071830
-	MxBool IsSerializable() override { return FALSE; } // vtable+0x14
-
-	// FUNCTION: LEGO1 0x10071840
-	// FUNCTION: BETA10 0x10031ee0
-	const char* ClassName() const override // vtable+0x0c
-	{
-		// STRING: LEGO1 0x100f04dc
-		return "InfocenterState";
-	}
-
-	// FUNCTION: LEGO1 0x10071850
-	MxBool IsA(const char* p_name) const override // vtable+0x10
-	{
-		return !strcmp(p_name, InfocenterState::ClassName()) || LegoState::IsA(p_name);
-	}
-
-	MxS16 GetMaxNameLength() { return sizeOfArray(m_letters); }
-	MxStillPresenter* GetNameLetter(MxS32 p_index) { return m_letters[p_index]; }
-	void SetNameLetter(MxS32 p_index, MxStillPresenter* p_letter) { m_letters[p_index] = p_letter; }
-
-	// FUNCTION: BETA10 0x10031bd0
-	MxBool HasRegistered() { return m_letters[0] != NULL; }
-
-	// FUNCTION: BETA10 0x10031c10
-	InfomainScript::Script GetNextLeaveDialogue()
-	{
-		return (InfomainScript::Script) m_leaveDialogue[GameState()->GetCurrentAct()].Next();
-	}
-
-	// FUNCTION: BETA10 0x10031ac0
-	InfomainScript::Script GetNextReturnDialogue()
-	{
-		return (InfomainScript::Script) m_returnDialogue[GameState()->GetCurrentAct()].Next();
-	}
-
-	// TODO: These probably don't exist according to BETA
-	Playlist& GetExitDialogueAct1() { return m_exitDialogueAct1; }
-	Playlist& GetExitDialogueAct23() { return m_exitDialogueAct23; }
-	Playlist& GetBricksterDialogue() { return m_bricksterDialogue; }
-
-	// SYNTHETIC: LEGO1 0x10071900
-	// InfocenterState::`scalar deleting destructor'
-
-	// TODO: Most likely getters/setters are not used according to BETA.
-
-	Playlist m_exitDialogueAct1;    // 0x08
-	Playlist m_exitDialogueAct23;   // 0x14
-	Playlist m_returnDialogue[3];   // 0x20
-	Playlist m_leaveDialogue[3];    // 0x44
-	Playlist m_bricksterDialogue;   // 0x68
-	MxU32 m_step;                   // 0x74
-	MxStillPresenter* m_letters[7]; // 0x78
-};
+class InfocenterState;
 
 // SIZE 0x18
 struct InfocenterMapEntry {
@@ -189,6 +109,88 @@ private:
 	MxS16 m_bookAnimationTimer;                     // 0x1d2
 	MxU16 m_playingMovieCounter;                    // 0x1d4
 	MxS16 m_bigInfoBlinkTimer;                      // 0x1d6
+};
+
+// VTABLE: LEGO1 0x100d93a8
+// VTABLE: BETA10 0x101b9b88
+// SIZE 0x94
+class InfocenterState : public LegoState {
+public:
+	enum {
+		e_playCutscene = 0,
+		e_introCancelled = 1,
+		e_notRegistered = 2,
+		e_newState = 3,
+		e_selectedSave = 4,
+		e_selectedCharacterAndDestination = 5,
+		// e_6 = 6,
+		// e_7 = 7,
+		e_exitQueried = 8,
+		// e_9 = 9,
+		// e_10 = 10,
+		e_welcomeAnimation = 11,
+		e_quiting = 12,
+		e_playCredits = 13,
+		e_exitingToIsland = 14,
+		e_backToInfoAct1 = 15,
+	};
+
+	InfocenterState();
+	~InfocenterState() override;
+
+	// FUNCTION: LEGO1 0x10071830
+	MxBool IsSerializable() override { return FALSE; } // vtable+0x14
+
+	// FUNCTION: LEGO1 0x10071840
+	// FUNCTION: BETA10 0x10031ee0
+	const char* ClassName() const override // vtable+0x0c
+	{
+		// STRING: LEGO1 0x100f04dc
+		return "InfocenterState";
+	}
+
+	// FUNCTION: LEGO1 0x10071850
+	MxBool IsA(const char* p_name) const override // vtable+0x10
+	{
+		return !strcmp(p_name, InfocenterState::ClassName()) || LegoState::IsA(p_name);
+	}
+
+	MxS16 GetMaxNameLength() { return sizeOfArray(m_letters); }
+	MxStillPresenter* GetNameLetter(MxS32 p_index) { return m_letters[p_index]; }
+	void SetNameLetter(MxS32 p_index, MxStillPresenter* p_letter) { m_letters[p_index] = p_letter; }
+
+	// FUNCTION: BETA10 0x10031bd0
+	MxBool HasRegistered() { return m_letters[0] != NULL; }
+
+	// FUNCTION: BETA10 0x10031c10
+	InfomainScript::Script GetNextLeaveDialogue()
+	{
+		return (InfomainScript::Script) m_leaveDialogue[GameState()->GetCurrentAct()].Next();
+	}
+
+	// FUNCTION: BETA10 0x10031ac0
+	InfomainScript::Script GetNextReturnDialogue()
+	{
+		return (InfomainScript::Script) m_returnDialogue[GameState()->GetCurrentAct()].Next();
+	}
+
+	// TODO: These probably don't exist according to BETA
+	Playlist& GetExitDialogueAct1() { return m_exitDialogueAct1; }
+	Playlist& GetExitDialogueAct23() { return m_exitDialogueAct23; }
+	Playlist& GetBricksterDialogue() { return m_bricksterDialogue; }
+
+	// SYNTHETIC: LEGO1 0x10071900
+	// InfocenterState::`scalar deleting destructor'
+
+	// TODO: Most likely getters/setters are not used according to BETA.
+
+	Playlist m_exitDialogueAct1;    // 0x08
+	Playlist m_exitDialogueAct23;   // 0x14
+	Playlist m_returnDialogue[3];   // 0x20
+	Playlist m_leaveDialogue[3];    // 0x44
+	Playlist m_bricksterDialogue;   // 0x68
+	MxU32 m_step;                   // 0x74
+	MxStillPresenter* m_letters[7]; // 0x78
 };
 
 #endif // INFOCENTER_H

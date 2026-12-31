@@ -1,7 +1,13 @@
+#include "legostorage.h"
+
+// legotree.h is not part of the precompiled header: its inline functions come behind the first function using them
+#pragma hdrstop
 #include "legotree.h"
 
 #include "decomp.h"
-#include "legostorage.h"
+
+#include <crtdbg.h>
+#include <string.h>
 
 DECOMP_SIZE_ASSERT(LegoTreeNodeData, 0x04)
 DECOMP_SIZE_ASSERT(LegoTreeNode, 0x010)
@@ -83,6 +89,12 @@ LegoResult LegoTree::Read(LegoStorage* p_storage, LegoTreeNode*& p_node)
 	return SUCCESS;
 }
 
+// FUNCTION: LEGO1 0x10099f70
+LegoTreeNodeData* LegoTree::CreateData()
+{
+	return new LegoTreeNodeData();
+}
+
 // FUNCTION: LEGO1 0x1009a020
 LegoResult LegoTree::Write(LegoStorage* p_storage, LegoTreeNode* p_node)
 {
@@ -111,4 +123,135 @@ void LegoTree::Delete(LegoTreeNode* p_node)
 		Delete(p_node->GetChild(i));
 	}
 	delete p_node;
+}
+
+// FUNCTION: BETA10 0x10188564
+LegoForest::LegoForest()
+{
+	m_trees = NULL;
+	m_numTrees = 0;
+}
+
+// FUNCTION: BETA10 0x1018859a
+LegoForest::~LegoForest()
+{
+	if (m_trees) {
+		for (LegoU32 i = 0; i < m_numTrees; i++) {
+			delete m_trees[i];
+		}
+
+		delete[] m_trees;
+	}
+}
+
+// FUNCTION: BETA10 0x10188634
+void LegoForest::Add(LegoTreeRecord* p_records, LegoU32 p_numRecords)
+{
+	LegoU32 numRoots, i;
+
+	for (i = 0; i < p_numRecords; i++) {
+		Place(p_records, p_numRecords, i);
+	}
+
+	// The names were only needed to put the nodes in their place
+	for (i = 0; i < p_numRecords; i++) {
+		if (p_records[i].GetNode()) {
+			delete p_records[i].GetNode()->GetData();
+			p_records[i].GetNode()->SetData(NULL);
+		}
+	}
+
+	numRoots = 0;
+	for (i = 0; i < p_numRecords; i++) {
+		if (p_records[i].GetNode() && !*p_records[i].GetParentName()) {
+			numRoots++;
+		}
+	}
+
+	LegoTree** trees = new LegoTree*[m_numTrees + numRoots];
+
+	if (m_numTrees) {
+		memcpy(trees, m_trees, m_numTrees * sizeof(LegoTree*));
+		delete[] m_trees;
+	}
+
+	LegoU32 index = m_numTrees;
+	for (i = 0; i < p_numRecords; i++) {
+		if (p_records[i].GetNode() && !*p_records[i].GetParentName()) {
+			trees[index] = CreateTree();
+			trees[index]->SetRoot(p_records[i].GetNode());
+			index++;
+		}
+	}
+
+	m_trees = trees;
+	m_numTrees += numRoots;
+}
+
+// FUNCTION: BETA10 0x10188870
+void LegoForest::Place(LegoTreeRecord* p_records, LegoU32 p_numRecords, LegoU32 p_index)
+{
+	if (p_records[p_index].GetNode()) {
+		return;
+	}
+
+	if (!*p_records[p_index].GetParentName()) {
+		p_records[p_index].SetNode(new LegoTreeNode());
+		return;
+	}
+
+	const LegoChar* parentName = p_records[p_index].GetParentName();
+	const LegoChar* name = p_records[p_index].GetName();
+
+	for (LegoS32 i = p_index - 1; i >= 0; i--) {
+		if (!strcmp(p_records[i].GetName(), parentName)) {
+			LegoBool duplicate = FALSE;
+
+			if (!p_records[i].GetNode()) {
+				Place(p_records, p_numRecords, i);
+			}
+
+			if (p_records[i].GetNode()) {
+				LegoU32 numChildren = p_records[i].GetNode()->GetNumChildren();
+
+				if (numChildren) {
+					LegoTreeNode** children = p_records[i].GetNode()->GetChildren();
+
+					for (LegoU32 j = 0; j < numChildren; j++) {
+						LegoTreeNodeName* data = (LegoTreeNodeName*) children[j]->GetData();
+
+						if (data && !strcmp(data->GetName(), name)) {
+							duplicate = TRUE;
+							break;
+						}
+					}
+				}
+			}
+
+			if (!duplicate) {
+				if (p_records[i].GetNode()) {
+					p_records[p_index].SetNode(new LegoTreeNode());
+					LegoTreeNodeName* data = new LegoTreeNodeName();
+					data->SetName(name);
+					p_records[p_index].GetNode()->SetData(data);
+
+					LegoU32 numChildren = p_records[i].GetNode()->GetNumChildren();
+					LegoTreeNode** children = new LegoTreeNode*[numChildren + 1];
+
+					if (numChildren) {
+						memcpy(children, p_records[i].GetNode()->GetChildren(), numChildren * sizeof(LegoTreeNode*));
+						delete[] p_records[i].GetNode()->GetChildren();
+					}
+
+					children[numChildren] = p_records[p_index].GetNode();
+					p_records[i].GetNode()->SetNumChildren(numChildren + 1);
+					p_records[i].GetNode()->SetChildren(children);
+				}
+
+				return;
+			}
+		}
+	}
+
+	_RPT1(_CRT_ASSERT, "Cannot place child %s(could be duplicate)\n", name);
 }

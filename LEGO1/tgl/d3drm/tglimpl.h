@@ -41,14 +41,31 @@ class MeshBuilderImpl;
 
 Result RendererCreateDevice(IDirect3DRM2*, const DeviceDirect3DCreateData&, IDirect3DRMDevice2*&);
 Result RendererCreateDevice(IDirect3DRM2*, const DeviceDirectDrawCreateData&, IDirect3DRMDevice2*&);
-Result
-RendererCreateView(IDirect3DRM2*, const IDirect3DRMDevice2*, const IDirect3DRMFrame2*, unsigned long x, unsigned long y, unsigned long width, unsigned long height, IDirect3DRMViewport*&);
+Result RendererCreateView(
+	IDirect3DRM2*,
+	const IDirect3DRMDevice2*,
+	const IDirect3DRMFrame2*,
+	unsigned long x,
+	unsigned long y,
+	unsigned long width,
+	unsigned long height,
+	IDirect3DRMViewport*&
+);
 Result RendererCreateGroup(IDirect3DRM2*, const IDirect3DRMFrame2*, IDirect3DRMFrame2*&);
 Result RendererCreateCamera(IDirect3DRM2*, IDirect3DRMFrame2*&);
 Result RendererCreateLight(IDirect3DRM2*, LightType, float r, float g, float b, IDirect3DRMFrame2*&);
 Result RendererCreateMeshBuilder(IDirect3DRM2*, IDirect3DRMMesh*&);
-Result
-RendererCreateTexture(IDirect3DRM2*, int width, int height, int bytesPerPixel, void* pBuffer, int useBuffer, int paletteSize, PaletteEntry* pEntries, IDirect3DRMTexture*&);
+Result RendererCreateTexture(
+	IDirect3DRM2*,
+	int width,
+	int height,
+	int bytesPerPixel,
+	void* pBuffer,
+	int useBuffer,
+	int paletteSize,
+	PaletteEntry* pEntries,
+	IDirect3DRMTexture*&
+);
 Result RendererCreateTexture(IDirect3DRM2*, IDirect3DRMTexture*&);
 Result RendererSetTextureDefaultShadeCount(IDirect3DRM2*, unsigned long);
 Result RendererSetTextureDefaultColorCount(IDirect3DRM2*, unsigned long);
@@ -143,11 +160,9 @@ namespace TglImpl
 // VTABLE: BETA10 0x101c30d8
 class RendererImpl : public Renderer {
 public:
-	// FUNCTION: BETA10 0x10169a20
-	RendererImpl() : m_data(0) {}
+	RendererImpl();
 
-	// FUNCTION: BETA10 0x10169d20
-	~RendererImpl() override { Destroy(); }
+	~RendererImpl() override;
 
 	void* ImplementationDataPtr() override;
 
@@ -232,14 +247,40 @@ private:
 	RendererDataType m_data;
 };
 
+// FUNCTION: LEGO1 0x100a2270
+// FUNCTION: BETA10 0x1016af30
+inline Result RendererImpl::SetTextureDefaultShadeCount(unsigned long shadeCount)
+{
+	assert(m_data);
+
+	return RendererSetTextureDefaultShadeCount(m_data, shadeCount);
+}
+
+// FUNCTION: LEGO1 0x100a2290
+// FUNCTION: BETA10 0x1016afc0
+inline Result RendererImpl::SetTextureDefaultColorCount(unsigned long colorCount)
+{
+	assert(m_data);
+
+	return RendererSetTextureDefaultColorCount(m_data, colorCount);
+}
+
+// FUNCTION: LEGO1 0x100a22b0
+// FUNCTION: BETA10 0x1016b050
+inline void* RendererImpl::ImplementationDataPtr()
+{
+	assert(m_data);
+
+	return reinterpret_cast<void*>(&m_data);
+}
+
 extern IDirect3DRM2* g_pTheRenderer;
 
 // VTABLE: LEGO1 0x100db988
 // VTABLE: BETA10 0x101c31f0
 class DeviceImpl : public Device {
 public:
-	// FUNCTION: BETA10 0x1016b2e0
-	DeviceImpl() : m_data(0) {}
+	DeviceImpl();
 
 	// FUNCTION: BETA10 0x1016dd80
 	~DeviceImpl() override { Destroy(); }
@@ -287,8 +328,7 @@ private:
 // VTABLE: BETA10 0x101c3220
 class ViewImpl : public View {
 public:
-	// FUNCTION: BETA10 0x1016b360
-	ViewImpl() : m_data(0) {}
+	ViewImpl();
 
 	// FUNCTION: BETA10 0x1016e5d0
 	~ViewImpl() override { Destroy(); }
@@ -354,75 +394,11 @@ private:
 	ViewDataType m_data;
 };
 
-// VTABLE: LEGO1 0x100dbad8
-// VTABLE: BETA10 0x101c3260
-class CameraImpl : public Camera {
-public:
-	// FUNCTION: BETA10 0x1016b3e0
-	CameraImpl() : m_data(0) {}
-
-	// FUNCTION: BETA10 0x1016f200
-	~CameraImpl() override { Destroy(); }
-
-	void* ImplementationDataPtr() override;
-
-	// vtable+0x08
-	Result SetTransformation(FloatMatrix4&) override;
-
-	typedef IDirect3DRMFrame2* CameraDataType;
-
-	// FUNCTION: BETA10 0x10170960
-	const CameraDataType& ImplementationData() const { return m_data; }
-
-	// FUNCTION: BETA10 0x10170980
-	CameraDataType& ImplementationData() { return m_data; }
-
-	inline void Destroy();
-
-	friend class RendererImpl;
-
-private:
-	CameraDataType m_data;
-};
-
-// VTABLE: LEGO1 0x100dbaf8
-// VTABLE: BETA10 0x101c3270
-class LightImpl : public Light {
-public:
-	// FUNCTION: BETA10 0x1016b460
-	LightImpl() : m_data(0) {}
-
-	// FUNCTION: BETA10 0x1016f5c0
-	~LightImpl() override { Destroy(); }
-
-	void* ImplementationDataPtr() override;
-
-	// vtable+0x08
-	Result SetTransformation(FloatMatrix4&) override;
-	Result SetColor(float r, float g, float b) override;
-
-	typedef IDirect3DRMFrame2* LightDataType;
-
-	// FUNCTION: BETA10 0x10171b90
-	const LightDataType& ImplementationData() const { return m_data; }
-
-	// FUNCTION: BETA10 0x10171240
-	LightDataType& ImplementationData() { return m_data; }
-
-	inline void Destroy();
-
-	friend class RendererImpl;
-
-private:
-	LightDataType m_data;
-};
-
 // VTABLE: LEGO1 0x100dba68
 // VTABLE: BETA10 0x101c3150
 class GroupImpl : public Group {
 public:
-	// FUNCTION: BETA10 0x1016a240
-	GroupImpl() : m_data(0) {}
+	GroupImpl();
 
 	// FUNCTION: BETA10 0x1016a410
 	~GroupImpl() override { Destroy(); }
@@ -470,12 +446,72 @@ private:
 	GroupDataType m_data;
 };
 
+// VTABLE: LEGO1 0x100dbad8
+// VTABLE: BETA10 0x101c3260
+class CameraImpl : public Camera {
+public:
+	CameraImpl();
+
+	// FUNCTION: BETA10 0x1016f200
+	~CameraImpl() override { Destroy(); }
+
+	void* ImplementationDataPtr() override;
+
+	// vtable+0x08
+	Result SetTransformation(FloatMatrix4&) override;
+
+	typedef IDirect3DRMFrame2* CameraDataType;
+
+	// FUNCTION: BETA10 0x10170960
+	const CameraDataType& ImplementationData() const { return m_data; }
+
+	// FUNCTION: BETA10 0x10170980
+	CameraDataType& ImplementationData() { return m_data; }
+
+	inline void Destroy();
+
+	friend class RendererImpl;
+
+private:
+	CameraDataType m_data;
+};
+
+// VTABLE: LEGO1 0x100dbaf8
+// VTABLE: BETA10 0x101c3270
+class LightImpl : public Light {
+public:
+	LightImpl();
+
+	// FUNCTION: BETA10 0x1016f5c0
+	~LightImpl() override { Destroy(); }
+
+	void* ImplementationDataPtr() override;
+
+	// vtable+0x08
+	Result SetTransformation(FloatMatrix4&) override;
+	Result SetColor(float r, float g, float b) override;
+
+	typedef IDirect3DRMFrame2* LightDataType;
+
+	// FUNCTION: BETA10 0x10171b90
+	const LightDataType& ImplementationData() const { return m_data; }
+
+	// FUNCTION: BETA10 0x10171240
+	LightDataType& ImplementationData() { return m_data; }
+
+	inline void Destroy();
+
+	friend class RendererImpl;
+
+private:
+	LightDataType m_data;
+};
+
 // VTABLE: LEGO1 0x100dbb18
 // VTABLE: BETA10 0x101c31e0
 class MeshBuilderImpl : public MeshBuilder {
 public:
-	// FUNCTION: BETA10 0x1016b260
-	MeshBuilderImpl() : m_data(0) {}
+	MeshBuilderImpl();
 
 	// FUNCTION: BETA10 0x1016c7e0
 	~MeshBuilderImpl() override { Destroy(); }
@@ -530,11 +566,9 @@ private:
 // VTABLE: BETA10 0x101c3340
 class MeshImpl : public Mesh {
 public:
-	// FUNCTION: BETA10 0x1016f970
-	MeshImpl() : m_data(0) {}
+	MeshImpl();
 
-	// FUNCTION: BETA10 0x10170460
-	~MeshImpl() override { Destroy(); }
+	~MeshImpl() override;
 
 	void* ImplementationDataPtr() override;
 
@@ -619,8 +653,7 @@ public:
 // VTABLE: BETA10 0x101c31c0
 class TextureImpl : public Texture {
 public:
-	// FUNCTION: BETA10 0x1016b1e0
-	TextureImpl() : m_data(0) {}
+	TextureImpl();
 
 	// FUNCTION: BETA10 0x1016c2d0
 	~TextureImpl() override { Destroy(); }
@@ -778,113 +811,6 @@ inline Result RendererImpl::CreateTexture(
 	);
 }
 
-// FUNCTION: LEGO1 0x100a1830
-// FUNCTION: BETA10 0x10169d90
-inline Device* RendererImpl::CreateDevice(const DeviceDirect3DCreateData& data)
-{
-	assert(m_data);
-	DeviceImpl* device = new DeviceImpl();
-
-	if (!CreateDevice(data, *device)) {
-		delete device;
-		device = NULL;
-	}
-
-	return device;
-}
-
-// FUNCTION: LEGO1 0x100a1900
-// FUNCTION: BETA10 0x10169ea0
-inline Device* RendererImpl::CreateDevice(const DeviceDirectDrawCreateData& data)
-{
-	assert(m_data);
-	DeviceImpl* device = new DeviceImpl();
-
-	if (!CreateDevice(data, *device)) {
-		delete device;
-		device = NULL;
-	}
-
-	return device;
-}
-
-// FUNCTION: LEGO1 0x100a1a00
-// FUNCTION: BETA10 0x10169fb0
-inline View* RendererImpl::CreateView(
-	const Device* pDevice,
-	const Camera* pCamera,
-	unsigned long x,
-	unsigned long y,
-	unsigned long width,
-	unsigned long height
-)
-{
-	assert(m_data);
-	assert(pDevice);
-	assert(pCamera);
-
-	ViewImpl* view = new ViewImpl();
-	if (!CreateView(
-			*static_cast<const DeviceImpl*>(pDevice),
-			*static_cast<const CameraImpl*>(pCamera),
-			x,
-			y,
-			width,
-			height,
-			*view
-		)) {
-		delete view;
-		view = NULL;
-	}
-
-	return view;
-}
-
-// FUNCTION: LEGO1 0x100a1b20
-// FUNCTION: BETA10 0x1016a130
-inline Group* RendererImpl::CreateGroup(const Group* pParent)
-{
-	assert(m_data);
-
-	GroupImpl* group = new GroupImpl();
-	if (!CreateGroup(static_cast<const GroupImpl*>(pParent), *group)) {
-		delete group;
-		group = NULL;
-	}
-	return group;
-}
-
-// FUNCTION: LEGO1 0x100a1c30
-// FUNCTION: BETA10 0x1016a980
-inline Camera* RendererImpl::CreateCamera()
-{
-	assert(m_data);
-	CameraImpl* camera = new CameraImpl();
-
-	if (!CreateCamera(*camera)) {
-		delete camera;
-		camera = NULL;
-	}
-
-	return camera;
-}
-
-// FUNCTION: LEGO1 0x100a1cf0
-// FUNCTION: BETA10 0x1016aa90
-inline Light* RendererImpl::CreateLight(LightType type, float r, float g, float b)
-{
-	assert(m_data);
-
-	LightImpl* pLightImpl = new LightImpl;
-
-	if (!CreateLight(type, r, g, b, *pLightImpl)) {
-		delete pLightImpl;
-		pLightImpl = 0;
-	}
-
-	return pLightImpl;
-}
-
 // FUNCTION: BETA10 0x1016d850
 inline Result RendererImpl::CreateMeshBuilder(MeshBuilderImpl& rMesh)
 {
@@ -894,92 +820,40 @@ inline Result RendererImpl::CreateMeshBuilder(MeshBuilderImpl& rMesh)
 	return RendererCreateMeshBuilder(m_data, rMesh.ImplementationData());
 }
 
-// FUNCTION: LEGO1 0x100a1e90
-// FUNCTION: BETA10 0x1016abf0
-inline MeshBuilder* RendererImpl::CreateMeshBuilder()
+// Constructors of what the renderer creates
+// FUNCTION: BETA10 0x1016b2e0
+inline DeviceImpl::DeviceImpl() : m_data(0)
 {
-	assert(m_data);
-	MeshBuilderImpl* meshBuilder = new MeshBuilderImpl();
-
-	if (!CreateMeshBuilder(*static_cast<MeshBuilderImpl*>(meshBuilder))) {
-		delete meshBuilder;
-		meshBuilder = NULL;
-	}
-
-	return meshBuilder;
 }
 
-// FUNCTION: LEGO1 0x100a1f50
-// FUNCTION: BETA10 0x1016ad00
-inline Texture* RendererImpl::CreateTexture(
-	int width,
-	int height,
-	int bitsPerTexel,
-	const void* pTexels,
-	int texelsArePersistent,
-	int paletteEntryCount,
-	const PaletteEntry* pEntries
-)
+// FUNCTION: BETA10 0x1016b360
+inline ViewImpl::ViewImpl() : m_data(0)
 {
-	assert(m_data);
-
-	TextureImpl* texture = new TextureImpl();
-	if (!CreateTexture(
-			*texture,
-			width,
-			height,
-			bitsPerTexel,
-			const_cast<void*>(pTexels),
-			texelsArePersistent,
-			paletteEntryCount,
-			const_cast<PaletteEntry*>(pEntries)
-		)) {
-		delete texture;
-		texture = NULL;
-	}
-	return texture;
 }
 
-// FUNCTION: LEGO1 0x100a20d0
-// FUNCTION: BETA10 0x1016ae20
-inline Texture* RendererImpl::CreateTexture()
+// FUNCTION: BETA10 0x1016a240
+inline GroupImpl::GroupImpl() : m_data(0)
 {
-	assert(m_data);
-
-	TextureImpl* texture = new TextureImpl();
-	if (!CreateTexture(*texture)) {
-		delete texture;
-		texture = NULL;
-	}
-
-	return texture;
 }
 
-// FUNCTION: LEGO1 0x100a2270
-// FUNCTION: BETA10 0x1016af30
-inline Result RendererImpl::SetTextureDefaultShadeCount(unsigned long shadeCount)
+// FUNCTION: BETA10 0x1016b3e0
+inline CameraImpl::CameraImpl() : m_data(0)
 {
-	assert(m_data);
-
-	return RendererSetTextureDefaultShadeCount(m_data, shadeCount);
 }
 
-// FUNCTION: LEGO1 0x100a2290
-// FUNCTION: BETA10 0x1016afc0
-inline Result RendererImpl::SetTextureDefaultColorCount(unsigned long colorCount)
+// FUNCTION: BETA10 0x1016b460
+inline LightImpl::LightImpl() : m_data(0)
 {
-	assert(m_data);
-
-	return RendererSetTextureDefaultColorCount(m_data, colorCount);
 }
 
-// FUNCTION: LEGO1 0x100a22b0
-// FUNCTION: BETA10 0x1016b050
-inline void* RendererImpl::ImplementationDataPtr()
+// FUNCTION: BETA10 0x1016b260
+inline MeshBuilderImpl::MeshBuilderImpl() : m_data(0)
 {
-	assert(m_data);
+}
 
-	return reinterpret_cast<void*>(&m_data);
+// FUNCTION: BETA10 0x1016b1e0
+inline TextureImpl::TextureImpl() : m_data(0)
+{
 }
 
 // FUNCTION: LEGO1 0x100a2bf0
@@ -1664,6 +1538,17 @@ inline void* TextureImpl::ImplementationDataPtr()
 	assert(m_data);
 
 	return reinterpret_cast<void*>(&m_data);
+}
+
+// FUNCTION: BETA10 0x1016f970
+inline MeshImpl::MeshImpl() : m_data(0)
+{
+}
+
+// FUNCTION: BETA10 0x10170460
+inline MeshImpl::~MeshImpl()
+{
+	Destroy();
 }
 
 // FUNCTION: BETA10 0x10171360

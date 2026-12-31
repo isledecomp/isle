@@ -63,8 +63,16 @@ public:
 	);
 	void SetName(const LegoChar* p_name);
 
-	float IntrinsicImportance() const override; // vtable+0x04
-	void UpdateWorldBoundingVolumes() override; // vtable+0x18
+	// FUNCTION: LEGO1 0x100aa340
+	// FUNCTION: BETA10 0x1018cca0
+	float IntrinsicImportance() const override { return .5; } // vtable+0x04
+
+	// FUNCTION: LEGO1 0x100aa350
+	// FUNCTION: BETA10 0x1018ccc0
+	void UpdateWorldBoundingVolumes() override // vtable+0x18
+	{
+		CalcWorldBoundingVolumes(m_sphere, m_local2world, m_world_bounding_box, m_world_bounding_sphere);
+	}
 
 	void ClearMeshOffset();
 	void SetDisplayBB(int p_displayBB);

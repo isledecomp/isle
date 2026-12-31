@@ -11,6 +11,20 @@ public:
 	MxRAMStreamProvider();
 	~MxRAMStreamProvider() override;
 
+	MxResult SetResourceToGet(MxStreamController* p_resource) override; // vtable+0x14
+
+	// FUNCTION: LEGO1 0x100d0930
+	MxU32 GetFileSize() override { return m_fileSize; } // vtable+0x18
+
+	// FUNCTION: LEGO1 0x100d0940
+	MxS32 GetStreamBuffersNum() override { return 1; } // vtable+0x1c
+
+	// FUNCTION: LEGO1 0x100d0950
+	MxU32 GetLengthInDWords() override { return m_lengthInDWords; } // vtable+0x24
+
+	// FUNCTION: LEGO1 0x100d0960
+	MxU32* GetBufferForDWords() override { return m_bufferForDWords; } // vtable+0x28
+
 	// FUNCTION: LEGO1 0x100d0970
 	// FUNCTION: BETA10 0x10164bf0
 	const char* ClassName() const override // vtable+0x0c
@@ -24,12 +38,6 @@ public:
 	{
 		return !strcmp(p_name, MxRAMStreamProvider::ClassName()) || MxStreamProvider::IsA(p_name);
 	}
-
-	MxResult SetResourceToGet(MxStreamController* p_resource) override; // vtable+0x14
-	MxU32 GetFileSize() override;                                       // vtable+0x18
-	MxS32 GetStreamBuffersNum() override;                               // vtable+0x1c
-	MxU32 GetLengthInDWords() override;                                 // vtable+0x24
-	MxU32* GetBufferForDWords() override;                               // vtable+0x28
 
 	MxU8* GetBufferOfFileSize() { return m_pBufferOfFileSize; }
 

@@ -1312,9 +1312,8 @@ void LegoAnimationManager::StopAnimations(MxBool p_und)
 
 		while (cursor.Next(tranInfo)) {
 			if (tranInfo->m_presenter) {
-				MxU32* flagsPtr = &tranInfo->m_flags;
-				MxU32 flags = *flagsPtr;
-				MxBool flags2 = (MxBool) (*flagsPtr & LegoTranInfo::c_bit2);
+				MxU32 flags = tranInfo->m_flags;
+				MxBool lowered = tranInfo->m_flags & LegoTranInfo::c_bit2;
 
 				// LINE: LEGO1 0x100610e6
 				if (tranInfo->m_hasUserActor && tranInfo->m_location != -1 && p_und) {
@@ -1322,8 +1321,8 @@ void LegoAnimationManager::StopAnimations(MxBool p_und)
 						tranInfo->m_presenter->GetPresenter()->GetAnimation() &&
 						tranInfo->m_presenter->GetPresenter()->GetAnimation()->GetCamAnim()) {
 						if (flags & LegoTranInfo::c_bit2) {
-							RestoreBackgroundVolume(flags2);
-							*flagsPtr &= ~LegoTranInfo::c_bit2;
+							RestoreBackgroundVolume(lowered);
+							tranInfo->m_flags &= ~LegoTranInfo::c_bit2;
 						}
 
 						tranInfo->m_presenter->FinishAction();
@@ -1340,8 +1339,8 @@ void LegoAnimationManager::StopAnimations(MxBool p_und)
 				else {
 					if (flags & LegoTranInfo::c_bit2) {
 						// LINE: LEGO1 0x10061150
-						RestoreBackgroundVolume(flags2);
-						*flagsPtr &= ~LegoTranInfo::c_bit2;
+						RestoreBackgroundVolume(lowered);
+						tranInfo->m_flags &= ~LegoTranInfo::c_bit2;
 					}
 
 					MxTrace("Stopping %d\n", tranInfo->m_objectId);

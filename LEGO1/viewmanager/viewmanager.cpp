@@ -1,12 +1,7 @@
 #include "viewmanager.h"
 
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vectorlength.inl.h"
-
 #include "mxdirectx/mxstopwatch.h"
 #include "tgl/d3drm/tglimpl.h"
-#include "viewlod.h"
-#include "viewlod.inl.h"
 
 #include <vec.h>
 
@@ -38,6 +33,16 @@ float g_viewDistance = 0.000125F;
 
 // GLOBAL: LEGO1 0x10101060
 float g_elapsedSeconds = 0;
+
+// FUNCTION: LEGO1 0x100a5e40
+// FUNCTION: BETA10 0x10171bdf
+ViewLOD::~ViewLOD()
+{
+	if (m_meshBuilder) {
+		delete m_meshBuilder;
+	}
+	// something else happens on BETA10 here
+}
 
 // FUNCTION: BETA10 0x10171f30
 inline undefined4 GetD3DRM_viewmanager(IDirect3DRM2*& d3drm, Tgl::Renderer* p_tglRenderer)
@@ -761,12 +766,4 @@ ViewROI* ViewManager::Pick(Tgl::View* p_view, unsigned long x, unsigned long y)
 	}
 
 	return result;
-}
-
-ViewLOD::~ViewLOD()
-{
-	if (m_meshBuilder) {
-		delete m_meshBuilder;
-	}
-	// something else happens on BETA10 here
 }

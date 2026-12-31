@@ -6,13 +6,13 @@
 template <class T>
 class MxCollection : public MxCore {
 public:
+	virtual MxS8 Compare(T, T) { return 0; } // vtable+0x14
+
 	MxCollection()
 	{
 		m_count = 0;
 		SetDestroy(Destroy);
 	}
-
-	virtual MxS8 Compare(T, T) { return 0; } // vtable+0x14
 
 	~MxCollection() override {}
 

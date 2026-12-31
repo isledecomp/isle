@@ -10,8 +10,7 @@
 // SIZE 0x28
 class MxVariableTable : public MxHashTable<MxVariable*> {
 public:
-	// FUNCTION: BETA10 0x10130e50
-	MxVariableTable() { SetDestroy(Destroy); }
+	MxVariableTable();
 	void SetVariable(const char* p_key, const char* p_value);
 	void SetVariable(MxVariable* p_var);
 	const char* GetVariable(const char* p_key);
@@ -27,6 +26,12 @@ public:
 	// SYNTHETIC: BETA10 0x10130f20
 	// MxVariableTable::`scalar deleting destructor'
 };
+
+// FUNCTION: BETA10 0x10130e50
+inline MxVariableTable::MxVariableTable()
+{
+	SetDestroy(Destroy);
+}
 
 // VTABLE: LEGO1 0x100dc1b0
 // VTABLE: BETA10 0x101c1cd0

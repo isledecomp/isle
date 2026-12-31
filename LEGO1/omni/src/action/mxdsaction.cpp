@@ -30,41 +30,6 @@ MxDSAction::MxDSAction()
 	m_timeStarted = INT_MIN;
 }
 
-// FUNCTION: LEGO1 0x100ad940
-// FUNCTION: BETA10 0x1012bc50
-MxLong MxDSAction::GetDuration()
-{
-	return m_duration;
-}
-
-// FUNCTION: LEGO1 0x100ad950
-// FUNCTION: BETA10 0x1012bc90
-void MxDSAction::SetDuration(MxLong p_duration)
-{
-	m_duration = p_duration;
-}
-
-// FUNCTION: LEGO1 0x100ad960
-// FUNCTION: BETA10 0x1012bcc0
-MxBool MxDSAction::HasId(MxU32 p_objectId)
-{
-	return m_objectId == p_objectId;
-}
-
-// FUNCTION: LEGO1 0x100ada40
-// FUNCTION: BETA10 0x1012bdf0
-void MxDSAction::SetTimeStarted(MxLong p_timeStarted)
-{
-	m_timeStarted = p_timeStarted;
-}
-
-// FUNCTION: LEGO1 0x100ada50
-// FUNCTION: BETA10 0x1012be20
-MxLong MxDSAction::GetTimeStarted()
-{
-	return m_timeStarted;
-}
-
 // FUNCTION: LEGO1 0x100ada80
 // FUNCTION: BETA10 0x1012b144
 MxDSAction::~MxDSAction()

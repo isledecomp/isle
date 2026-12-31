@@ -1,8 +1,7 @@
-#include "realtime/vectorlength.inl.h"
+#include "legopathedgecontainer.h"
 
 #include "legopathcontroller.h"
 
-#include "legopathedgecontainer.h"
 #include "misc/legostorage.h"
 #include "mxmisc.h"
 #include "mxticklemanager.h"

@@ -11,61 +11,7 @@ class LegoControlManagerNotificationParam;
 class MxEndActionNotificationParam;
 class MxStillPresenter;
 
-// VTABLE: LEGO1 0x100d97a0
-// VTABLE: BETA10 0x101b9ad8
-// SIZE 0x18
-class HospitalState : public LegoState {
-public:
-	enum {
-		e_exitToClose = 0,
-		e_newState = 1,
-		e_idle = 3,
-		e_unknown4 = 4,
-		e_introduction = 5,
-		e_explainQuestShort = 6,
-		e_explainQuest = 7,
-		e_waitAcceptingQuest = 8,
-		e_beforeEnteringAmbulance = 9,
-		e_unknown10 = 10, // Can never be reached
-		e_unknown11 = 11, // Can only be reached via e_unknown10
-		e_afterAcceptingQuest = 12,
-		e_exitImmediately = 13,
-		e_exitToInfocenter = 14,
-		e_exitToFront = 15,
-	};
-
-	HospitalState();
-	~HospitalState() override {}
-
-	// FUNCTION: LEGO1 0x10076400
-	// FUNCTION: BETA10 0x1002e3c0
-	const char* ClassName() const override // vtable+0x0c
-	{
-		// STRING: LEGO1 0x100f0480
-		return "HospitalState";
-	}
-
-	// FUNCTION: LEGO1 0x10076410
-	MxBool IsA(const char* p_name) const override // vtable+0x10
-	{
-		return !strcmp(p_name, HospitalState::ClassName()) || LegoState::IsA(p_name);
-	}
-
-	MxResult Serialize(LegoStorage* p_storage) override; // vtable+0x1c
-
-	// SYNTHETIC: LEGO1 0x100764c0
-	// HospitalState::`scalar deleting destructor'
-
-	// TODO: Most likely getters/setters are not used according to BETA.
-
-	MxS32 m_state;       // 0x08
-	MxS16 m_stateActor;  // 0x0c
-	MxS16 m_statePepper; // 0x0e
-	MxS16 m_stateMama;   // 0x10
-	MxS16 m_statePapa;   // 0x12
-	MxS16 m_stateNick;   // 0x14
-	MxS16 m_stateLaura;  // 0x16
-};
+class HospitalState;
 
 // VTABLE: LEGO1 0x100d9730
 // VTABLE: BETA10 0x101b9a60
@@ -124,6 +70,62 @@ private:
 	MxLong m_pizzaLedAnimTimer;             // 0x120
 	MxLong m_time;                          // 0x124
 	MxBool m_exited;                        // 0x128
+};
+
+// VTABLE: LEGO1 0x100d97a0
+// VTABLE: BETA10 0x101b9ad8
+// SIZE 0x18
+class HospitalState : public LegoState {
+public:
+	enum {
+		e_exitToClose = 0,
+		e_newState = 1,
+		e_idle = 3,
+		e_unknown4 = 4,
+		e_introduction = 5,
+		e_explainQuestShort = 6,
+		e_explainQuest = 7,
+		e_waitAcceptingQuest = 8,
+		e_beforeEnteringAmbulance = 9,
+		e_unknown10 = 10, // Can never be reached
+		e_unknown11 = 11, // Can only be reached via e_unknown10
+		e_afterAcceptingQuest = 12,
+		e_exitImmediately = 13,
+		e_exitToInfocenter = 14,
+		e_exitToFront = 15,
+	};
+
+	HospitalState();
+	~HospitalState() override {}
+
+	// FUNCTION: LEGO1 0x10076400
+	// FUNCTION: BETA10 0x1002e3c0
+	const char* ClassName() const override // vtable+0x0c
+	{
+		// STRING: LEGO1 0x100f0480
+		return "HospitalState";
+	}
+
+	// FUNCTION: LEGO1 0x10076410
+	MxBool IsA(const char* p_name) const override // vtable+0x10
+	{
+		return !strcmp(p_name, HospitalState::ClassName()) || LegoState::IsA(p_name);
+	}
+
+	MxResult Serialize(LegoStorage* p_storage) override; // vtable+0x1c
+
+	// SYNTHETIC: LEGO1 0x100764c0
+	// HospitalState::`scalar deleting destructor'
+
+	// TODO: Most likely getters/setters are not used according to BETA.
+
+	MxS32 m_state;       // 0x08
+	MxS16 m_stateActor;  // 0x0c
+	MxS16 m_statePepper; // 0x0e
+	MxS16 m_stateMama;   // 0x10
+	MxS16 m_statePapa;   // 0x12
+	MxS16 m_stateNick;   // 0x14
+	MxS16 m_stateLaura;  // 0x16
 };
 
 #endif // HOSPITAL_H

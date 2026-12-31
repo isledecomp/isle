@@ -231,14 +231,12 @@ inline Result RendererCreateDevice(
 		&rpDevice
 	));
 
-	if (Succeeded(result)) {
-		if (rCreateData.m_pBackBuffer) {
-			// annotated below
-			static int g_setBufferCount = 1;
-			if (g_setBufferCount) {
-				Result result2 = ResultVal(rpDevice->SetBufferCount(2));
-				assert(Succeeded(result));
-			}
+	if (Succeeded(result) && rCreateData.m_pBackBuffer) {
+		// annotated below
+		static int g_setBufferCount = 1;
+		if (g_setBufferCount) {
+			Result result2 = ResultVal(rpDevice->SetBufferCount(2));
+			assert(Succeeded(result));
 		}
 	}
 
@@ -247,7 +245,7 @@ inline Result RendererCreateDevice(
 
 // GLOBAL: LEGO1 0x10101040
 // GLOBAL: BETA10 0x102055f4
-// ?g_setBufferCount@?3??RendererCreateDevice@@YA?AW4Result@Tgl@@PAUIDirect3DRM2@@ABUDeviceDirectDrawCreateData@3@AAPAUIDirect3DRMDevice2@@@Z@4HA
+// ?g_setBufferCount@?2??RendererCreateDevice@TglImpl@@YA?AW4Result@Tgl@@PAUIDirect3DRM2@@ABUDeviceDirectDrawCreateData@4@AAPAUIDirect3DRMDevice2@@@Z@4HA
 
 // FUNCTION: BETA10 0x1016cf00
 inline Result RendererCreateDevice(
@@ -1101,6 +1099,14 @@ inline Result MeshBuilderGetBoundingBox(IDirect3DRMMesh* pMesh, float min[3], fl
 	return result;
 }
 
+// A corner of a face as MeshBuilder::CreateMesh gets it: with isNew the indices of the position and the normal
+// for a new vertex, else the vertex to use again.
+struct FaceVertex {
+	unsigned short vertex;
+	unsigned short normal : 15;
+	unsigned short isNew : 1;
+};
+
 // FUNCTION: BETA10 0x1016fef0
 inline Result CreateMesh(
 	IDirect3DRMMesh* pD3DRM,
@@ -1115,9 +1121,11 @@ inline Result CreateMesh(
 	MeshImpl::MeshDataType& rpMesh
 )
 {
+	FaceVertex* faceVertices = (FaceVertex*) p_faceIndices;
 	D3DRMGROUPINDEX groupIndex = 0;
 	int faceCount = p_numFaces * 3;
 	int count = 0;
+	Result result;
 
 	unsigned int* fData = new unsigned int[faceCount];
 
@@ -1128,13 +1136,13 @@ inline Result CreateMesh(
 	rpMesh->groupMesh = pD3DRM;
 
 	for (int i = 0; i < faceCount; i++) {
-		if (((((unsigned short*) p_faceIndices)[2 * i + 1]) >> 0x0f) & 0x01) {
-			unsigned long j = 3 * ((unsigned short*) p_faceIndices)[2 * i];
+		if (faceVertices[i].isNew) {
+			unsigned long j = 3 * faceVertices[i].vertex;
 			vertices[count].position.x = p_positions[j];
 			vertices[count].position.y = p_positions[j + 1];
 			vertices[count].position.z = p_positions[j + 2];
 
-			int k = 3 * (((unsigned short*) p_faceIndices)[2 * i + 1] & MAXSHORT);
+			int k = 3 * faceVertices[i].normal;
 			vertices[count].normal.x = p_normals[k];
 			vertices[count].normal.y = p_normals[k + 1];
 			vertices[count].normal.z = p_normals[k + 2];
@@ -1149,14 +1157,13 @@ inline Result CreateMesh(
 			count++;
 		}
 		else {
-			fData[i] = ((unsigned short*) p_faceIndices)[2 * i];
+			fData[i] = faceVertices[i].vertex;
 		}
 	}
 
 	assert(count == (int) p_numVertices);
 
 	int numVertices = p_numVertices;
-	Result result;
 	result = ResultVal(pD3DRM->AddGroup(numVertices, p_numFaces, 3, fData, &groupIndex));
 
 	if (Succeeded(result)) {
