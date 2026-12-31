@@ -604,6 +604,8 @@ inline float LegoROI::IntrinsicImportance() const
 	return .5;
 }
 
+// FUNCTION: LEGO1 0x100aae80
+// FUNCTION: BETA10 0x1018e670
 inline float LegoLOD::VTable0x10()
 {
 	return 0.0;

@@ -944,11 +944,14 @@ inline void ViewROI::SetGeometryTransformation()
 #include "realtime/matrix4d.inl.h"
 #include "realtime/vector4d.inl.h"
 
+// FUNCTION: LEGO1 0x100a9eb0
 inline float ViewROI::IntrinsicImportance() const
 {
 	return .5;
 }
 
+// FUNCTION: LEGO1 0x100aa340
+// FUNCTION: BETA10 0x1018cca0
 inline float LegoROI::IntrinsicImportance() const
 {
 	return .5;

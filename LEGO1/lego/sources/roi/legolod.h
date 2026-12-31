@@ -27,8 +27,6 @@ public:
 	int NumPolys() const override { return m_numPolys; } // vtable+0x0c
 
 	// DECOMP: ROI_INLINE_LAST is for ReproBit only, see legoroi.cpp.
-	// FUNCTION: LEGO1 0x100aae80
-	// FUNCTION: BETA10 0x1018e670
 #ifndef ROI_INLINE_LAST
 	float VTable0x10() override { return 0.0; } // vtable+0x10
 #else
