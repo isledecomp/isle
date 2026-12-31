@@ -224,8 +224,9 @@ MxResult LegoAnimActor::CreateAnimActorStruct(
 	assert(p_AnimTreePtr && p_roiMap);
 
 	LegoAnimActorStruct* laas = new LegoAnimActorStruct(p_worldSpeed, p_AnimTreePtr, p_roiMap, p_numROIs);
+	MxS32 i = 0; // counts along in BETA10, but nothing reads it
 
-	for (vector<LegoAnimActorStruct*>::iterator it = m_animMaps.begin(); it != m_animMaps.end(); it++) {
+	for (vector<LegoAnimActorStruct*>::iterator it = m_animMaps.begin(); it != m_animMaps.end(); it++, i++) {
 		if (p_worldSpeed < (*it)->m_worldSpeed) {
 			m_animMaps.insert(it, laas);
 			SetWorldSpeed(m_worldSpeed);

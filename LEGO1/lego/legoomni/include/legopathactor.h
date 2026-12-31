@@ -233,6 +233,9 @@ protected:
 // TEMPLATE: LEGO1 0x10018bc0 SYMBOL
 // ??1?$list@ULegoBoundaryEdge@@V?$allocator@ULegoBoundaryEdge@@@@@@QAE@XZ
 
+// FUNCTION: LEGO1 0x1002edd0
+// LegoPathActor::CheckIntersectionBothFaces
+
 // TEMPLATE: LEGO1 0x1002ef10 SYMBOL
 // ??1?$list@PAVLegoPathBoundary@@V?$allocator@PAVLegoPathBoundary@@@@@@QAE@XZ
 

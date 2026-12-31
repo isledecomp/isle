@@ -114,7 +114,7 @@ public:
 	AlphaMask* GetAlphaMask() { return m_alpha; }
 
 	// FUNCTION: BETA10 0x1002c2e0
-	MxU8* GetBitmapStart(MxS32 p_left, MxS32 p_top) { return m_frameBitmap->GetStart(p_left, p_top); }
+	MxU8* GetBitmapStart(MxS32 p_left, MxS32 p_top) { return m_alpha ? NULL : m_frameBitmap->GetStart(p_left, p_top); }
 
 	void SetLoadedFirstFrame(BOOL p_loadedFirstFrame) { m_flags.m_bit0 = p_loadedFirstFrame; }
 	void SetUseSurface(BOOL p_useSurface) { m_flags.m_bit1 = p_useSurface; }

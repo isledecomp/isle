@@ -805,7 +805,6 @@ MxResult LegoPathController::FindPath(
 	LegoPathCtrlEdgeSet pathCtrlEdgeSet(m_pfsE);
 
 	MxFloat minDistance = 999999.0f;
-	float dist;
 
 	p_grec->SetPath(FALSE);
 
@@ -817,8 +816,9 @@ MxResult LegoPathController::FindPath(
 
 			if (otherFace != NULL && edge->BETA_1004a830(*otherFace, p_mask)) {
 				if (p_newBoundary == otherFace) {
-					if ((dist = edge->DistanceToMidpoint(p_newPosition) + edge->DistanceToMidpoint(p_oldPosition)) <
-						minDistance) {
+					float dist = edge->DistanceToMidpoint(p_newPosition) + edge->DistanceToMidpoint(p_oldPosition);
+
+					if (dist < minDistance) {
 						minDistance = dist;
 						p_grec->erase(p_grec->begin(), p_grec->end());
 						p_grec->SetPath(TRUE);

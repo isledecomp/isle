@@ -2938,16 +2938,16 @@ void LegoAnimationManager::UpdateCameraTransition(MxLong p_time)
 			float und =
 				(float) (p_time - m_transitionStartTime) / (float) (m_transitionEndTime - m_transitionStartTime);
 
-			float sub[3];
-			sub[0] = (m_transitionEndMatrix[3][0] - m_transitionStartMatrix[3][0]) * und;
-			sub[1] = (m_transitionEndMatrix[3][1] - m_transitionStartMatrix[3][1]) * und;
-			sub[2] = (m_transitionEndMatrix[3][2] - m_transitionStartMatrix[3][2]) * und;
+			float dx, dy, dz;
+			dx = (m_transitionEndMatrix[3][0] - m_transitionStartMatrix[3][0]) * und;
+			dy = (m_transitionEndMatrix[3][1] - m_transitionStartMatrix[3][1]) * und;
+			dz = (m_transitionEndMatrix[3][2] - m_transitionStartMatrix[3][2]) * und;
 
 			m_transitionQuaternion.InterpolateToMatrix(mat, (float) (p_time - m_transitionStartTime) / 1000.0f);
 
-			mat[3][0] = m_transitionStartMatrix[3][0] + sub[0];
-			mat[3][1] = m_transitionStartMatrix[3][1] + sub[1];
-			mat[3][2] = m_transitionStartMatrix[3][2] + sub[2];
+			mat[3][0] = m_transitionStartMatrix[3][0] + dx;
+			mat[3][1] = m_transitionStartMatrix[3][1] + dy;
+			mat[3][2] = m_transitionStartMatrix[3][2] + dz;
 			mat[3][3] = 1.0f;
 		}
 

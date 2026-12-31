@@ -4,6 +4,7 @@
 #include "legolod.h"
 #include "misc/legocontainer.h"
 #include "misc/legostorage.h"
+#include "mxgeometry/mxgeometry3d.inl.h"
 #include "mxgeometry/mxgeometry4d.h"
 #include "realtime/realtime.h"
 #include "shape/legobox.h"
@@ -125,16 +126,16 @@ LegoResult LegoROI::Read(
 	LegoStorage* p_storage
 )
 {
-	LegoU32 offset;
 	LegoResult result = FAILURE;
-	LegoU32 numLODs, surplusLODs;
-	LegoROI* roi;
-	LegoLOD* lod;
 	LegoU32 length, roiLength;
+	LegoU32 numLODs, surplusLODs;
+	LegoU32 offset;
 	LegoChar *roiName, *textureName;
-	LegoTextureInfo* textureInfo;
+	LegoLOD* lod;
 	ViewLODList* lodList;
+	LegoTextureInfo* textureInfo;
 	LegoU32 numROIs;
+	LegoROI* roi;
 	LegoU32 i, j;
 	LegoSphere sphere;
 	LegoBox box;
@@ -163,8 +164,12 @@ LegoResult LegoROI::Read(
 		goto done;
 	}
 
-	SET3(m_bounding_box.Min(), box.GetMin());
-	SET3(m_bounding_box.Max(), box.GetMax());
+	m_bounding_box.Min()[0] = box.GetMin().GetX();
+	m_bounding_box.Min()[1] = box.GetMin().GetY();
+	m_bounding_box.Min()[2] = box.GetMin().GetZ();
+	m_bounding_box.Max()[0] = box.GetMax().GetX();
+	m_bounding_box.Max()[1] = box.GetMax().GetY();
+	m_bounding_box.Max()[2] = box.GetMax().GetZ();
 
 	if (p_storage->Read(&length, sizeof(LegoU32)) != SUCCESS) {
 		goto done;
@@ -187,10 +192,9 @@ LegoResult LegoROI::Read(
 	}
 
 	if (m_sharedLodList) {
-		for (roiLength = strlen(m_name); roiLength; roiLength--) {
-			if (m_name[roiLength - 1] < '0' || m_name[roiLength - 1] > '9') {
-				break;
-			}
+		roiLength = strlen(m_name);
+		while (roiLength && m_name[roiLength - 1] >= '0' && m_name[roiLength - 1] <= '9') {
+			roiLength--;
 		}
 
 		roiName = new LegoChar[roiLength + 1];
@@ -201,7 +205,7 @@ LegoResult LegoROI::Read(
 		delete[] roiName;
 
 		if (lodList == NULL) {
-			assert(0);
+			_RPT1(_CRT_ASSERT, "Shared part %s is not loaded", m_name);
 			goto done;
 		}
 	}
@@ -254,7 +258,8 @@ LegoResult LegoROI::Read(
 
 				if (g_alwaysLoadNames[j] != NULL) {
 					while (lodList->Size()) {
-						delete const_cast<ViewLOD*>(lodList->PopBack());
+						lod = (LegoLOD*) lodList->PopBack();
+						delete lod;
 					}
 
 					for (j = 0; j < numLODs; j++) {
@@ -310,6 +315,7 @@ LegoResult LegoROI::Read(
 			textureInfo = p_textureContainer->Get(textureName + 2);
 
 			if (textureInfo == NULL) {
+				assert(0);
 				goto done;
 			}
 
@@ -317,12 +323,12 @@ LegoResult LegoROI::Read(
 			SetLodColor(1.0F, 1.0F, 1.0F, 0.0F);
 		}
 		else {
-			LegoFloat red = 1.0F;
-			LegoFloat green = 0.0F;
-			LegoFloat blue = 1.0F;
-			LegoFloat alpha = 0.0F;
-			GetRGBAColor(textureName, red, green, blue, alpha);
-			SetLodColor(red, green, blue, alpha);
+			LegoFloat r = 1.0F;
+			LegoFloat g = 0.0F;
+			LegoFloat b = 1.0F;
+			LegoFloat a = 0.0F;
+			GetRGBAColor(textureName, r, g, b, a);
+			SetLodColor(r, g, b, a);
 		}
 	}
 
@@ -620,6 +626,8 @@ LegoResult LegoROI::SetColorByName(const LegoChar* p_name)
 	return 0;
 }
 
+// Retail has a frame pointer here and in Vector4::operator=, which this function pulls in, but nowhere else.
+#pragma optimize("y", off)
 // FUNCTION: LEGO1 0x100a9410
 // FUNCTION: BETA10 0x1018b324
 LegoU32 LegoROI::Intersect(
@@ -688,29 +696,34 @@ LegoU32 LegoROI::Intersect(
 		for (i = 0; i < 6; i++) {
 			intersectionDistance = p_rayDirection.Dot(p_rayDirection, boxFacePlanes[i]);
 
-			if (intersectionDistance >= 0.01 || intersectionDistance < -0.01) {
-				intersectionDistance =
-					-((boxFacePlanes[i][3] + rayOrigin.Dot(rayOrigin, boxFacePlanes[i])) / intersectionDistance);
+			if (intersectionDistance < 0.01 && intersectionDistance >= -0.01) {
+				continue;
+			}
 
-				if (intersectionDistance >= 0.0f && intersectionDistance <= p_rayLength) {
-					Mx3DPointFloat intersectionPoint(p_rayDirection);
-					intersectionPoint *= intersectionDistance;
-					intersectionPoint += rayOrigin;
+			intersectionDistance =
+				-((boxFacePlanes[i][3] + rayOrigin.Dot(rayOrigin, boxFacePlanes[i])) / intersectionDistance);
 
-					LegoS32 j;
-					for (j = 0; j < 6; j++) {
-						if (i != j && i - j != 3 && j - i != 3) {
-							if (boxFacePlanes[j][3] + intersectionPoint.Dot(intersectionPoint, boxFacePlanes[j]) <
-								0.0f) {
-								break;
-							}
-						}
-					}
+			if (intersectionDistance < 0.0f || intersectionDistance > p_rayLength) {
+				continue;
+			}
 
-					if (j == 6) {
-						return 1;
-					}
+			Mx3DPointFloat intersectionPoint(p_rayDirection);
+			intersectionPoint *= intersectionDistance;
+			intersectionPoint += rayOrigin;
+
+			LegoS32 j;
+			for (j = 0; j < 6; j++) {
+				if (i == j || i - j == 3 || j - i == 3) {
+					continue;
 				}
+
+				if (boxFacePlanes[j][3] + intersectionPoint.Dot(intersectionPoint, boxFacePlanes[j]) < 0.0f) {
+					break;
+				}
+			}
+
+			if (j == 6) {
+				return 1;
 			}
 		}
 
@@ -731,7 +744,6 @@ LegoU32 LegoROI::Intersect(
 		return 0;
 	}
 
-	distance = -1.0f;
 	float discriminant = (b * b) + (c * a * -4.0f);
 
 	if (discriminant < -0.001) {
@@ -769,6 +781,7 @@ LegoU32 LegoROI::Intersect(
 
 	return 0;
 }
+#pragma optimize("y", on)
 
 // FUNCTION: LEGO1 0x100a9a50
 // FUNCTION: BETA10 0x1018bb6b

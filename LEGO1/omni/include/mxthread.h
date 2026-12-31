@@ -41,13 +41,12 @@ public:
 private:
 	static unsigned ThreadProc(void* p_thread);
 
+protected:
 	MxULong m_hThread;       // 0x04
 	MxU32 m_threadId;        // 0x08
 	MxBool m_running;        // 0x0c
 	MxSemaphore m_semaphore; // 0x10
-
-protected:
-	MxCore* m_target; // 0x18
+	MxCore* m_target;        // 0x18
 };
 
 #endif // MXTHREAD_H

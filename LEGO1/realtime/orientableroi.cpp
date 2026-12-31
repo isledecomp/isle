@@ -35,10 +35,10 @@ void OrientableROI::WrappedSetLocal2WorldWithWorldDataUpdate(const Matrix4& p_lo
 void OrientableROI::UpdateTransformationRelativeToParent(const Matrix4& p_transform)
 {
 	MxMatrix mat;
-	int i, j;
 	double local2world[4][4];
 	double local_inverse[4][4];
 	double local2parent[4][4];
+	int i, j;
 
 	for (i = 0; i < 4; i++) {
 		for (j = 0; j < 4; j++) {

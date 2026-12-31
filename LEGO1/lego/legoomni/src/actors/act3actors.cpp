@@ -340,12 +340,15 @@ MxResult Act3Cop::SelectNextDestination()
 
 	Mx3DPointFloat local7c;
 	float local18;
-	local7c = a3->m_brickster->GetROI()->GetLocal2World()[3];
+	LegoROI* bricksterROI = a3->m_brickster->GetROI();
+	local7c = bricksterROI->GetWorldPosition();
 	local7c -= local2c;
 
-	if (local7c.LenSquared() < 144.0f) {
-		local7c = a3->m_brickster->GetROI()->GetLocal2World()[3];
-		Mx3DPointFloat local5c(a3->m_brickster->GetROI()->GetLocal2World()[2]);
+	float len = local7c.LenSquared();
+
+	if (len < 144.0f) {
+		local7c = a3->m_brickster->GetROI()->GetWorldPosition();
+		Mx3DPointFloat local5c(a3->m_brickster->GetROI()->GetWorldDirection());
 		LegoPathBoundary* boundary = a3->m_brickster->GetBoundary();
 
 		grec = new LegoPathEdgeContainer();
@@ -373,44 +376,43 @@ MxResult Act3Cop::SelectNextDestination()
 			Act3Ammo* donut = &a3->m_donuts[i];
 			assert(donut);
 
-			if (donut->IsValid() && donut->GetActorState() == c_initial) {
-				LegoROI* proi = donut->GetROI();
-				assert(proi);
-				MxMatrix locald0 = proi->GetLocal2World();
-				Vector3 local88(locald0[3]);
-				Mx3DPointFloat localec(local88);
-				localec -= local2c;
+			if (donut->IsValid()) {
+				if (donut->GetActorState() == c_initial) {
+					LegoROI* proi = donut->GetROI();
+					assert(proi);
+					MxMatrix locald0 = proi->GetLocal2World();
+					Vector3 local88(locald0[3]);
+					Mx3DPointFloat localec(local88);
+					localec -= local2c;
 
-				LegoPathEdgeContainer* r2 = new LegoPathEdgeContainer();
-				assert(r2);
+					MxFloat locald8;
+					LegoPathEdgeContainer* r2 = new LegoPathEdgeContainer();
+					assert(r2);
 
-				MxFloat locald8;
-				LegoPathEdgeContainer *local138, *local134, *local140, *local13c; // unused
+					if (m_pathController->FindPath(
+							r2,
+							local2c,
+							local20,
+							m_boundary,
+							local88,
+							localec,
+							donut->GetBoundary(),
+							LegoOrientedEdge::c_bit1,
+							&locald8
+						) == SUCCESS) {
+						if (grec == NULL || locald8 < local18) {
+							if (grec != NULL) {
+								delete grec;
+							}
 
-				if (m_pathController->FindPath(
-						r2,
-						local2c,
-						local20,
-						m_boundary,
-						local88,
-						localec,
-						donut->GetBoundary(),
-						LegoOrientedEdge::c_bit1,
-						&locald8
-					) == SUCCESS &&
-					(grec == NULL || locald8 < local18)) {
-					if (grec != NULL) {
-						local134 = local138 = grec;
-						delete grec;
+							grec = r2;
+							local18 = locald8;
+						}
 					}
 
-					grec = r2;
-					local18 = locald8;
-				}
-
-				if (grec != r2) {
-					local13c = local140 = r2;
-					delete r2;
+					if (grec != r2) {
+						delete r2;
+					}
 				}
 			}
 		}
@@ -426,8 +428,6 @@ MxResult Act3Cop::SelectNextDestination()
 		LegoPathBoundary* boundary = g_copDest[random].m_boundary;
 
 		if (boundary != NULL) {
-			LegoPathEdgeContainer *local150, *local14c; // unused
-
 			if (m_pathController->FindPath(
 					grec,
 					local2c,
@@ -439,7 +439,6 @@ MxResult Act3Cop::SelectNextDestination()
 					LegoOrientedEdge::c_bit1,
 					&local100
 				) != SUCCESS) {
-				local14c = local150 = grec;
 				delete grec;
 				grec = NULL;
 			}
@@ -447,9 +446,7 @@ MxResult Act3Cop::SelectNextDestination()
 	}
 
 	if (grec != NULL) {
-		LegoPathEdgeContainer *local158, *local154; // unused
 		if (m_grec != NULL) {
-			local154 = local158 = m_grec;
 			delete m_grec;
 		}
 
@@ -465,7 +462,8 @@ MxResult Act3Cop::SelectNextDestination()
 		}
 		else {
 			Mx3DPointFloat local128;
-			LegoEdge* edge = m_grec->back().m_edge;
+			LegoBoundaryEdge& back = m_grec->back();
+			LegoEdge* edge = back.m_edge;
 
 			Vector3* v1 = edge->CWVertex(*m_grec->m_boundary);
 			Vector3* v2 = edge->CCWVertex(*m_grec->m_boundary);
@@ -480,16 +478,16 @@ MxResult Act3Cop::SelectNextDestination()
 			local128.Unitize();
 			m_grec->m_direction = local128;
 
-			edge = m_grec->front().m_edge;
+			LegoEdge* frontEdge = m_grec->front().m_edge;
 			LegoPathBoundary* boundary = m_grec->front().m_boundary;
 
-			v1 = edge->CWVertex(*boundary);
-			v2 = edge->CCWVertex(*boundary);
+			Vector3* v3 = frontEdge->CWVertex(*boundary);
+			Vector3* v4 = frontEdge->CCWVertex(*boundary);
 
-			vecUnk = *v2;
-			vecUnk -= *v1;
+			vecUnk = *v4;
+			vecUnk -= *v3;
 			vecUnk *= m_destScale;
-			vecUnk += *v1;
+			vecUnk += *v3;
 		}
 
 		Vector3 v1(m_local2World[0]);
@@ -794,7 +792,7 @@ MxResult Act3Brickster::SelectNextTarget()
 	m_pInfo = NULL;
 	m_bInfo = NULL;
 	m_state = 0;
-	MxS32 i;
+	float local18;
 	LegoPathEdgeContainer* grec = NULL;
 	Act3* a3 = (Act3*) m_world;
 
@@ -803,9 +801,7 @@ MxResult Act3Brickster::SelectNextTarget()
 	Vector3 local20(local70[2]);
 
 	if (m_pizzasEaten < 8 && m_stateEndTime + 5000.0f < m_transformTime) {
-		float local18;
-
-		for (i = 0; i < MAX_PIZZAS; i++) {
+		for (MxS32 i = 0; i < MAX_PIZZAS; i++) {
 			Act3Ammo* pizza = &a3->m_pizzas[i];
 			assert(pizza);
 
@@ -820,39 +816,35 @@ MxResult Act3Brickster::SelectNextTarget()
 
 				if (localec.LenSquared() > 1600.0f) {
 					((Act3*) m_world)->m_shark->EatPizza(pizza);
+					continue;
 				}
-				else {
-					LegoPathEdgeContainer* r2 = new LegoPathEdgeContainer();
-					assert(r2);
 
-					MxFloat locald8;
-					LegoPathEdgeContainer *local16c, *local168, *local174, *local170; // unused
+				MxFloat locald8;
+				LegoPathEdgeContainer* r2 = new LegoPathEdgeContainer();
+				assert(r2);
 
-					if (m_pathController->FindPath(
-							r2,
-							local28,
-							local20,
-							m_boundary,
-							local88,
-							localec,
-							pizza->GetBoundary(),
-							LegoOrientedEdge::c_bit1,
-							&locald8
-						) == SUCCESS &&
-						(grec == NULL || locald8 < local18)) {
-						if (grec != NULL) {
-							local168 = local16c = grec;
-							delete grec;
-						}
-
-						grec = r2;
-						local18 = locald8;
+				if (m_pathController->FindPath(
+						r2,
+						local28,
+						local20,
+						m_boundary,
+						local88,
+						localec,
+						pizza->GetBoundary(),
+						LegoOrientedEdge::c_bit1,
+						&locald8
+					) == SUCCESS &&
+					(grec == NULL || locald8 < local18)) {
+					if (grec != NULL) {
+						delete grec;
 					}
 
-					if (grec != r2) {
-						local170 = local174 = r2;
-						delete r2;
-					}
+					grec = r2;
+					local18 = locald8;
+				}
+
+				if (grec != r2) {
+					delete r2;
 				}
 			}
 		}
@@ -868,20 +860,22 @@ MxResult Act3Brickster::SelectNextTarget()
 		LegoPathBoundary* localf4 = NULL;
 		LegoBuildingInfo* bInfo = BuildingManager()->GetInfoArray(length);
 		float local124;
+		float local11c;
 
 		for (MxS32 i = 0; i < length; i++) {
-			if (bInfo[i].m_counter < 0 && bInfo[i].m_boundary != NULL && bInfo[i].entity != NULL && i != 0 &&
-				(local120 == -1 || i != 15)) {
-				Mx3DPointFloat local188(bInfo[i].m_x, bInfo[i].m_y, bInfo[i].m_z);
+			if (bInfo[i].m_counter < 0 && bInfo[i].m_boundary != NULL && bInfo[i].entity != NULL) {
+				if (i == 0 || (local120 != -1 && i == 15)) {
+					continue;
+				}
 
-				local138 = local188;
+				local138 = Mx3DPointFloat(bInfo[i].m_x, bInfo[i].m_y, bInfo[i].m_z);
 				local138 -= local28;
-				float length = local138.LenSquared();
+				local11c = local138.LenSquared();
 
-				if (local120 < 0 || length < local124) {
+				if (local120 < 0 || local11c < local124) {
+					local124 = local11c;
 					local110 = TRUE;
 					local120 = i;
-					local124 = length;
 				}
 			}
 		}
@@ -890,14 +884,12 @@ MxResult Act3Brickster::SelectNextTarget()
 			if (local110) {
 				m_bInfo = &bInfo[local120];
 				localf4 = m_bInfo->m_boundary;
-				Mx3DPointFloat local19c(m_bInfo->m_x, m_bInfo->m_y, m_bInfo->m_z);
-				local108 = local19c;
+				local108 = Mx3DPointFloat(m_bInfo->m_x, m_bInfo->m_y, m_bInfo->m_z);
 			}
 			else {
 				m_pInfo = &pInfo[local120];
 				localf4 = m_pInfo->m_boundary;
-				Mx3DPointFloat local1b0(m_pInfo->m_x, m_pInfo->m_y, m_pInfo->m_z);
-				local108 = local1b0;
+				local108 = Mx3DPointFloat(m_pInfo->m_x, m_pInfo->m_y, m_pInfo->m_z);
 			}
 		}
 
@@ -910,7 +902,6 @@ MxResult Act3Brickster::SelectNextTarget()
 			local138.Unitize();
 
 			MxFloat local13c;
-			LegoPathEdgeContainer *local1c0, *local1bc; // unused
 
 			if (m_pathController->FindPath(
 					grec,
@@ -923,12 +914,7 @@ MxResult Act3Brickster::SelectNextTarget()
 					LegoOrientedEdge::c_bit1,
 					&local13c
 				) != SUCCESS) {
-				local1bc = local1c0 = grec;
-
-				if (grec != NULL) {
-					delete grec;
-				}
-
+				delete grec;
 				grec = NULL;
 #ifdef BETA10
 				assert(0);
@@ -944,9 +930,7 @@ MxResult Act3Brickster::SelectNextTarget()
 	if (grec != NULL) {
 		Mx3DPointFloat local150;
 
-		LegoPathEdgeContainer* local1c8; // unused
 		if (m_grec != NULL) {
-			local1c8 = m_grec;
 			delete m_grec;
 		}
 
@@ -963,7 +947,8 @@ MxResult Act3Brickster::SelectNextTarget()
 			local150 = m_grec->m_direction;
 		}
 		else {
-			LegoEdge* edge = m_grec->back().m_edge;
+			LegoBoundaryEdge& back = m_grec->back();
+			LegoEdge* edge = back.m_edge;
 
 			Vector3* v1 = edge->CWVertex(*m_grec->m_boundary);
 			Vector3* v2 = edge->CCWVertex(*m_grec->m_boundary);
@@ -978,16 +963,16 @@ MxResult Act3Brickster::SelectNextTarget()
 			local150.Unitize();
 			m_grec->m_direction = local150;
 
-			edge = m_grec->front().m_edge;
+			LegoEdge* frontEdge = m_grec->front().m_edge;
 			LegoPathBoundary* boundary = m_grec->front().m_boundary;
 
-			v1 = edge->CWVertex(*boundary);
-			v2 = edge->CCWVertex(*boundary);
+			Vector3* v3 = frontEdge->CWVertex(*boundary);
+			Vector3* v4 = frontEdge->CCWVertex(*boundary);
 
-			vecUnk = *v2;
-			vecUnk -= *v1;
+			vecUnk = *v4;
+			vecUnk -= *v3;
 			vecUnk *= m_destScale;
-			vecUnk += *v1;
+			vecUnk += *v3;
 		}
 
 		Vector3 v1(m_local2World[0]);
@@ -1031,9 +1016,12 @@ MxS32 Act3Brickster::CheckCopProximity()
 	MxS32 local1c = 0;
 	float local24[2];
 
-	local64[0] = a3->m_cop1->GetROI()->GetLocal2World()[3];
-	local64[1] = a3->m_cop2->GetROI()->GetLocal2World()[3];
-	local38 = GetROI()->GetLocal2World()[3];
+	LegoROI* roi1 = a3->m_cop1->GetROI();
+	local64[0] = roi1->GetLocal2World()[3];
+	LegoROI* roi2 = a3->m_cop2->GetROI();
+	local64[1] = roi2->GetLocal2World()[3];
+	LegoROI* roi = GetROI();
+	local38 = roi->GetLocal2World()[3];
 
 	local18 = local64[0];
 	local18 -= local38;
@@ -1047,7 +1035,9 @@ MxS32 Act3Brickster::CheckCopProximity()
 		local1c = 1;
 	}
 
-	if (local24[local1c] < 225.0f) {
+	float distance = local24[local1c];
+
+	if (distance < 225.0f) {
 		m_state = 8;
 
 		if (m_grec != NULL) {

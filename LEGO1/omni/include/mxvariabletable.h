@@ -2,15 +2,25 @@
 #define MXVARIABLETABLE_H
 
 #include "mxhashtable.h"
+#include "mxlist.h"
 #include "mxtypes.h"
 #include "mxvariable.h"
+
+// DECOMP: Nothing uses this class and its name is a guess, but retail has MxCollection<MxVariable*> ahead of
+// MxVariableTable::Destroy, so something here needed it first.
+class MxVariableList : public MxPtrList<MxVariable> {
+public:
+	MxVariableList() : MxPtrList<MxVariable>(FALSE) {}
+};
 
 // VTABLE: LEGO1 0x100dc1c8
 // VTABLE: BETA10 0x101c1c78
 // SIZE 0x28
 class MxVariableTable : public MxHashTable<MxVariable*> {
 public:
-	MxVariableTable();
+	// FUNCTION: BETA10 0x10130e50
+	MxVariableTable() { SetDestroy(Destroy); }
+
 	void SetVariable(const char* p_key, const char* p_value);
 	void SetVariable(MxVariable* p_var);
 	const char* GetVariable(const char* p_key);
@@ -26,12 +36,6 @@ public:
 	// SYNTHETIC: BETA10 0x10130f20
 	// MxVariableTable::`scalar deleting destructor'
 };
-
-// FUNCTION: BETA10 0x10130e50
-inline MxVariableTable::MxVariableTable()
-{
-	SetDestroy(Destroy);
-}
 
 // VTABLE: LEGO1 0x100dc1b0
 // VTABLE: BETA10 0x101c1cd0

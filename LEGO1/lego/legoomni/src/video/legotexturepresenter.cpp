@@ -32,12 +32,12 @@ MxResult LegoTexturePresenter::Read(MxDSChunk& p_chunk)
 {
 	MxResult result = FAILURE;
 	LegoMemory storage(p_chunk.GetData());
+	LegoU32 i, numTextures;
 	LegoChar* textureName = NULL;
 	LegoS32 hardwareMode = VideoManager()->GetDirect3D()->AssignedDevice()->GetHardwareMode();
 
 	m_textures = new LegoNamedTextureList();
 
-	LegoU32 numTextures, i;
 	if (storage.Read(&numTextures, sizeof(LegoU32)) != SUCCESS) {
 		goto done;
 	}

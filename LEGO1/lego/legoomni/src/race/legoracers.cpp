@@ -468,7 +468,8 @@ MxResult LegoRaceCar::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 			assert(roi);
 			matr = roi->GetLocal2World();
 
-			Vector3(matr[3]) += g_hitOffset;
+			Vector3 positionRef(matr[3]);
+			positionRef += g_hitOffset;
 			roi->SetLocal2World(matr);
 
 			p_actor->SetActorState(c_hit);
@@ -682,7 +683,8 @@ MxResult LegoJetski::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 			LegoROI* roi = p_actor->GetROI();
 			matr = roi->GetLocal2World();
 
-			Vector3(matr[3]) += g_hitOffset;
+			Vector3 positionRef(matr[3]);
+			positionRef += g_hitOffset;
 			roi->SetLocal2World(matr);
 
 			p_actor->SetActorState(c_hit);

@@ -62,12 +62,14 @@ MxU32 LegoExtraActor::StepState(float p_time, Matrix4& p_transform)
 	case c_ready:
 		return TRUE;
 	case c_hit:
+		assert(!m_userNavFlag);
 		m_scheduledTime = g_hitAnimationDelay + p_time;
 		m_actorState = c_hitAnimation;
 		m_actorTime += (p_time - m_transformTime) * m_worldSpeed;
 		m_transformTime = p_time;
 		return FALSE;
 	case c_hitAnimation: {
+		assert(!m_userNavFlag);
 		Vector3 positionRef(p_transform[3]);
 		p_transform = m_roi->GetLocal2World();
 
@@ -109,10 +111,9 @@ MxU32 LegoExtraActor::StepState(float p_time, Matrix4& p_transform)
 			return TRUE;
 		}
 	}
-
-	default:
-		return FALSE;
 	}
+
+	return FALSE;
 }
 
 // FUNCTION: LEGO1 0x1002aa90

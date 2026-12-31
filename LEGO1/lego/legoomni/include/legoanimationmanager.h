@@ -8,6 +8,7 @@
 #include "legotraninfolist.h"
 #include "mxcore.h"
 #include "mxgeometry/mxquaternion.h"
+#include "mxgeometry/mxgeometry4d.inl.h"
 
 class LegoAnimPresenter;
 class LegoEntity;

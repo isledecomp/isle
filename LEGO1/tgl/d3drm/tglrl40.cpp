@@ -486,7 +486,6 @@ inline Texture* RendererImpl::CreateTexture()
 	return texture;
 }
 
-// FUNCTION: LEGO1 0x100a15e0
 Renderer* Tgl::CreateRenderer()
 {
 	RendererImpl* pRenderer = new RendererImpl();

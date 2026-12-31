@@ -301,7 +301,6 @@ void Act3Ammo::Animate(float p_time)
 		m_traveledDistance = 0.0f;
 	}
 
-	float radius;
 	MxMatrix transform;
 	MxMatrix additionalTransform;
 
@@ -421,6 +420,7 @@ void Act3Ammo::Animate(float p_time)
 			assert(r);
 
 			if (!strncmp(r->GetName(), "pammo", 5)) {
+				float radius;
 				Mx3DPointFloat otherPosition;
 				Mx3DPointFloat distance;
 
@@ -457,6 +457,7 @@ void Act3Ammo::Animate(float p_time)
 				}
 			}
 			else if (!strncmp(r->GetName(), "dammo", 5)) {
+				float radius;
 				Mx3DPointFloat otherPosition;
 				Mx3DPointFloat distance;
 
@@ -465,7 +466,7 @@ void Act3Ammo::Animate(float p_time)
 
 				distance -= otherPosition;
 
-				float radius = r->GetWorldBoundingSphere().Radius();
+				radius = r->GetWorldBoundingSphere().Radius();
 				if (distance.LenSquared() <= radius * radius) {
 					MxS32 index = -1;
 					if (sscanf(r->GetName(), "dammo%d", &index) != 1) {

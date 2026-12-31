@@ -1244,6 +1244,7 @@ void LegoNavController::SetToDefaultParams()
 }
 
 // FUNCTION: LEGO1 0x10054d40
+// FUNCTION: BETA10 0x1009ae1a
 void LegoNavController::GetDefaults(
 	int* p_dz,
 	float* p_lv,
@@ -1272,6 +1273,7 @@ void LegoNavController::GetDefaults(
 }
 
 // FUNCTION: LEGO1 0x10054dd0
+// FUNCTION: BETA10 0x1009aea1
 void LegoNavController::SetDefaults(
 	int p_dz,
 	float p_lv,
@@ -1300,6 +1302,7 @@ void LegoNavController::SetDefaults(
 }
 
 // FUNCTION: LEGO1 0x10054e40
+// FUNCTION: BETA10 0x1009af09
 void LegoNavController::SetTargets(int p_hPos, int p_vPos, MxBool p_accel)
 {
 	if (m_trackDefault != FALSE) {
@@ -1341,6 +1344,7 @@ float LegoNavController::CalculateNewTargetVel(int p_pos, int p_center, float p_
 }
 
 // FUNCTION: LEGO1 0x10054f90
+// FUNCTION: BETA10 0x1009b0d0
 float LegoNavController::CalculateNewAccel(int p_pos, int p_center, float p_max, int p_min)
 {
 	float newAccel;
@@ -1377,6 +1381,16 @@ float LegoNavController::CalculateNewVel(float p_targetVel, float p_currentVel, 
 	}
 
 	return newVel;
+}
+
+// FUNCTION: BETA10 0x1009b1f9
+float LegoNavController::UpdateLinearVel(float p_currentVel)
+{
+	MxTime time = Timer()->GetTime();
+	float deltaTime = (time - m_lastTime) / 1000.0;
+	m_lastTime = time;
+	m_linearVel = CalculateNewVel(m_targetLinearVel, p_currentVel, m_linearAccel, deltaTime);
+	return m_linearVel;
 }
 
 // FUNCTION: LEGO1 0x10055080
@@ -1879,13 +1893,13 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 					else if (g_animationCalcStep) {
 						if (g_animationCalcStep == 1) {
 							// Calculate base offset into possible animation object IDs (up to 999)
-							g_nextAnimation = (key - '0') * 100;
 							g_animationCalcStep = 2;
+							g_nextAnimation = (key - '0') * 100;
 						}
 						else if (g_animationCalcStep == 2) {
 							// Add to animation object ID offset
-							g_nextAnimation += (key - '0') * 10;
 							g_animationCalcStep = 3;
+							g_nextAnimation += (key - '0') * 10;
 						}
 						else {
 							// Add to animation object ID offset
@@ -2089,7 +2103,8 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 					RealtimeView::SetUserMaxLOD(3.6);
 					break;
 				case VK_MULTIPLY: {
-					MxU8 newActor = GameState()->GetActorId() + 1;
+					MxU8 newActor = GameState()->GetActorId();
+					newActor++;
 
 					if (newActor > LegoActor::e_laura) {
 						newActor = LegoActor::e_pepper;

@@ -348,17 +348,17 @@ MxU32 LegoPathBoundary::AddPresenterIfInRange(LegoAnimPresenter* p_presenter)
 	centerDistance -= p_presenter->m_centerPoint;
 
 	float len = centerDistance.LenSquared();
-	float radiusSquared = p_presenter->m_boundingRadius + m_boundingRadius;
+	float radius = p_presenter->m_boundingRadius + m_boundingRadius;
 
-	if (len > 0.001 && len > radiusSquared * radiusSquared) {
-		return 0;
+	if (len <= 0.001 || radius * radius >= len) {
+		// TODO: This only seems to match if the type is not the same as the type of the
+		// key value of the set. Figure out which type the set (or parameter) actually uses.
+		// Also see call to .find in LegoPathController::PlaceActor
+		m_presenters.insert(static_cast<LegoLocomotionAnimPresenter*>(p_presenter));
+		return 1;
 	}
 
-	// TODO: This only seems to match if the type is not the same as the type of the
-	// key value of the set. Figure out which type the set (or parameter) actually uses.
-	// Also see call to .find in LegoPathController::PlaceActor
-	m_presenters.insert(static_cast<LegoLocomotionAnimPresenter*>(p_presenter));
-	return 1;
+	return 0;
 }
 
 // FUNCTION: LEGO1 0x100586e0

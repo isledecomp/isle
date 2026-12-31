@@ -25,9 +25,7 @@ public:
 	// FUNCTION: BETA10 0x100151e0
 	Mx3DPointFloat(const Mx3DPointFloat& p_other) : Vector3(m_elements) { EqualsImpl(p_other.m_data); }
 
-	// FUNCTION: LEGO1 0x10048ed0
-	// FUNCTION: BETA10 0x10011600
-	Mx3DPointFloat(const Vector3& p_other) : Vector3(m_elements) { EqualsImpl(p_other.m_data); }
+	Mx3DPointFloat(const Vector3& p_other);
 
 	// FUNCTION: LEGO1 0x10003c10
 	// FUNCTION: BETA10 0x100116e0
@@ -46,5 +44,9 @@ public:
 private:
 	float m_elements[3]; // 0x08
 };
+
+#ifdef COMPAT_MODE
+#include "mxgeometry3d.inl.h"
+#endif
 
 #endif // MXGEOMETRY3D_H

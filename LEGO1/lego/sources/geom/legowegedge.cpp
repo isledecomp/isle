@@ -123,7 +123,7 @@ LegoS32 LegoWEGEdge::LinkEdgesAndFaces()
 		}
 	}
 
-	m_boundingRadius = sqrt((double) m_boundingRadius);
+	m_boundingRadius = sqrt(m_boundingRadius);
 
 	for (i = 0; i < m_numEdges; i++) {
 		edge = m_edges[i];
@@ -141,7 +141,7 @@ LegoS32 LegoWEGEdge::LinkEdgesAndFaces()
 				}
 			}
 
-			edge->m_length = sqrt((double) edge->m_length);
+			edge->m_length = sqrt(edge->m_length);
 			local5c /= edge->m_length;
 		}
 

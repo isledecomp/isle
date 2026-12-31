@@ -15,13 +15,6 @@ MxDSStreamingAction::MxDSStreamingAction(MxDSAction& p_dsAction, MxU32 p_offset)
 	m_bufferOffset = p_offset;
 }
 
-// FUNCTION: LEGO1 0x100cd090
-// FUNCTION: BETA10 0x101565a0
-MxBool MxDSStreamingAction::HasId(MxU32 p_objectId)
-{
-	return m_internalAction ? m_internalAction->HasId(p_objectId) : FALSE;
-}
-
 // FUNCTION: LEGO1 0x100cd0d0
 // FUNCTION: BETA10 0x101564a0
 MxDSStreamingAction::MxDSStreamingAction(MxDSStreamingAction& p_dsStreamingAction)

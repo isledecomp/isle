@@ -274,4 +274,6 @@ inline LegoU32 LegoOrientedEdge::IsPointOnEdge(const Vector3& p_position)
 	return TRUE;
 }
 
+#include "mxgeometry/mxgeometry3d.inl.h"
+
 #endif // __LEGOWEGEDGE_H

@@ -5,6 +5,7 @@
 #include "mxpresenterlist.h"
 #include "legoentitylist.h"
 #include "legocachesoundlist.h"
+#include "legopathactor.h"
 
 #include "legoentity.h"
 #include "legomain.h"

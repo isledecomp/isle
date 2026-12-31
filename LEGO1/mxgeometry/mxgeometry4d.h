@@ -25,9 +25,7 @@ public:
 	// FUNCTION: BETA10 0x100bc330
 	Mx4DPointFloat(const Mx4DPointFloat& p_other) : Vector4(m_elements) { EqualsImpl(p_other.m_data); }
 
-	// FUNCTION: LEGO1 0x10003200
-	// FUNCTION: BETA10 0x10048da0
-	virtual void operator=(const Vector4& p_impl) { EqualsImpl(p_impl.m_data); } // vtable+0x98
+	virtual void operator=(const Vector4& p_impl); // vtable+0x98
 
 	// FUNCTION: BETA10 0x1004af10
 	float& operator[](int idx) { return m_data[idx]; }
@@ -46,5 +44,9 @@ public:
 private:
 	float m_elements[4]; // 0x08
 };
+
+#ifdef COMPAT_MODE
+#include "mxgeometry4d.inl.h"
+#endif
 
 #endif // MXGEOMETRY4D_H

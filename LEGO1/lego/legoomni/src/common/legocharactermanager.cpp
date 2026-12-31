@@ -12,6 +12,7 @@
 #include "misc.h"
 #include "misc/legocontainer.h"
 #include "misc/legostorage.h"
+#include "mxgeometry/mxgeometry3d.inl.h"
 #include "mxmisc.h"
 #include "mxvariabletable.h"
 #include "realtime/realtime.h"
@@ -1706,6 +1707,8 @@ LegoROI* LegoCharacterManager::CreateActorROI(const char* p_key)
 	MxMatrix mat;
 	CompoundObject* comp;
 	MxS32 i;
+	MxS32 numParts;
+	ViewLODList* lodList;
 
 	Tgl::Renderer* renderer = VideoManager()->GetRenderer();
 	ViewLODListManager* lodManager = GetViewLODListManager();
@@ -1723,7 +1726,7 @@ LegoROI* LegoCharacterManager::CreateActorROI(const char* p_key)
 		info->m_move = pepper->m_move;
 		info->m_mood = pepper->m_mood;
 
-		for (i = 0; i < sizeOfArray(info->m_parts); i++) {
+		for (MxS32 i = 0; i < (MxS32) sizeOfArray(info->m_parts); i++) {
 			info->m_parts[i] = pepper->m_parts[i];
 		}
 	}
@@ -1731,24 +1734,19 @@ LegoROI* LegoCharacterManager::CreateActorROI(const char* p_key)
 	roi = new LegoROI(renderer);
 	roi->SetName(p_key);
 
-	boundingSphere.Center()[0] = g_actorLODs[c_topLOD].m_boundingSphere[0];
-	boundingSphere.Center()[1] = g_actorLODs[c_topLOD].m_boundingSphere[1];
-	boundingSphere.Center()[2] = g_actorLODs[c_topLOD].m_boundingSphere[2];
+	SET3(boundingSphere.Center(), g_actorLODs[c_topLOD].m_boundingSphere);
 	boundingSphere.Radius() = g_actorLODs[c_topLOD].m_boundingSphere[3];
 	roi->SetBoundingSphere(boundingSphere);
 
-	boundingBox.Min()[0] = g_actorLODs[c_topLOD].m_boundingBox[0];
-	boundingBox.Min()[1] = g_actorLODs[c_topLOD].m_boundingBox[1];
-	boundingBox.Min()[2] = g_actorLODs[c_topLOD].m_boundingBox[2];
-	boundingBox.Max()[0] = g_actorLODs[c_topLOD].m_boundingBox[3];
-	boundingBox.Max()[1] = g_actorLODs[c_topLOD].m_boundingBox[4];
-	boundingBox.Max()[2] = g_actorLODs[c_topLOD].m_boundingBox[5];
+	SET3(boundingBox.Min(), g_actorLODs[c_topLOD].m_boundingBox);
+	SET3(boundingBox.Max(), (&g_actorLODs[c_topLOD].m_boundingBox[3]));
 	roi->SetBoundingBox(boundingBox);
 
 	comp = new CompoundObject();
 	roi->SetComp(comp);
 
-	for (i = 0; i < sizeOfArray(g_actorLODs) - 1; i++) {
+	numParts = sizeOfArray(g_actorLODs) - 1;
+	for (i = 0; i < numParts; i++) {
 		char lodName[256];
 		LegoActorInfo::Part& part = info->m_parts[i];
 
@@ -1760,7 +1758,7 @@ LegoROI* LegoCharacterManager::CreateActorROI(const char* p_key)
 			parentName = g_actorLODs[i + 1].m_parentName;
 		}
 
-		ViewLODList* lodList = lodManager->Lookup(parentName);
+		lodList = lodManager->Lookup(parentName);
 		assert(lodList);
 		MxS32 lodSize = lodList->Size();
 		sprintf(lodName, "%s%d", p_key, i);
@@ -1777,26 +1775,20 @@ LegoROI* LegoCharacterManager::CreateActorROI(const char* p_key)
 		lodList = dupLodList;
 
 		LegoROI* childRoi = new LegoROI(renderer, lodList);
-		assert(childRoi);
 		lodList->Release();
+		assert(childRoi);
 
 		childRoi->SetName(g_actorLODs[i + 1].m_name);
 		childRoi->SetParentROI(roi);
 
 		BoundingSphere childBoundingSphere;
-		childBoundingSphere.Center()[0] = g_actorLODs[i + 1].m_boundingSphere[0];
-		childBoundingSphere.Center()[1] = g_actorLODs[i + 1].m_boundingSphere[1];
-		childBoundingSphere.Center()[2] = g_actorLODs[i + 1].m_boundingSphere[2];
+		SET3(childBoundingSphere.Center(), g_actorLODs[i + 1].m_boundingSphere);
 		childBoundingSphere.Radius() = g_actorLODs[i + 1].m_boundingSphere[3];
 		childRoi->SetBoundingSphere(childBoundingSphere);
 
 		BoundingBox childBoundingBox;
-		childBoundingBox.Min()[0] = g_actorLODs[i + 1].m_boundingBox[0];
-		childBoundingBox.Min()[1] = g_actorLODs[i + 1].m_boundingBox[1];
-		childBoundingBox.Min()[2] = g_actorLODs[i + 1].m_boundingBox[2];
-		childBoundingBox.Max()[0] = g_actorLODs[i + 1].m_boundingBox[3];
-		childBoundingBox.Max()[1] = g_actorLODs[i + 1].m_boundingBox[4];
-		childBoundingBox.Max()[2] = g_actorLODs[i + 1].m_boundingBox[5];
+		SET3(childBoundingBox.Min(), g_actorLODs[i + 1].m_boundingBox);
+		SET3(childBoundingBox.Max(), (&g_actorLODs[i + 1].m_boundingBox[3]));
 		childRoi->SetBoundingBox(childBoundingBox);
 
 		CalcLocalTransform(

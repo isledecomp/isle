@@ -1455,4 +1455,7 @@ inline void TextureImpl::Destroy()
 
 } /* namespace TglImpl */
 
+// FUNCTION: LEGO1 0x100a15e0
+// Tgl::CreateRenderer
+
 #endif

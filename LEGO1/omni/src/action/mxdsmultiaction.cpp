@@ -477,6 +477,7 @@ void MxDSSelectAction::Deserialize(MxU8*& p_source, MxS16 p_flags)
 {
 	MxDSAction* action = NULL;
 	MxString string;
+	MxS32 index;
 	MxDSAction::Deserialize(p_source, p_flags);
 
 	MxU32 extraFlag = *(MxU32*) (p_source + 4) & 1;
@@ -492,8 +493,8 @@ void MxDSSelectAction::Deserialize(MxU8*& p_source, MxS16 p_flags)
 		MxS16 value = atoi(&m_variableName.GetData()[strlen("RANDOM_")]);
 
 		srand(Timer()->GetTime());
-		MxS32 random = rand() % value;
-		string = itoa((MxS16) random, buffer, 10);
+		MxS16 random = rand() % value;
+		string = itoa(random, buffer, 10);
 	}
 
 	p_source += strlen((char*) p_source) + 1;
@@ -502,7 +503,7 @@ void MxDSSelectAction::Deserialize(MxU8*& p_source, MxS16 p_flags)
 	p_source += sizeof(MxU32);
 
 	if (count) {
-		MxS32 index = -1;
+		index = -1;
 		m_choiceList->DeleteAll();
 
 		MxS32 i;
