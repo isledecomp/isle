@@ -59,12 +59,6 @@ public:
 	// SYNTHETIC: LEGO1 0x100a9a30
 	// SYNTHETIC: BETA10 0x1004af40
 	// Vector4::operator=
-
-	// FUNCTION: BETA10 0x1001d140
-	float& operator[](int idx) { return m_data[idx]; }
-
-	// FUNCTION: BETA10 0x1001d170
-	const float& operator[](int idx) const { return m_data[idx]; }
 };
 
 // VTABLE: LEGO1 0x100d4518
@@ -101,6 +95,12 @@ public:
 	inline virtual void EqualsCross(const Vector3& p_a, const float* p_b);   // vtable+0x7c
 	inline virtual void EqualsCross(const float* p_a, const Vector3& p_b);   // vtable+0x78
 	inline virtual void Fill(const float& p_value);                          // vtable+0x84
+
+	// FUNCTION: BETA10 0x1001d140
+	float& operator[](int idx) { return m_data[idx]; }
+
+	// FUNCTION: BETA10 0x1001d170
+	const float& operator[](int idx) const { return m_data[idx]; }
 
 	friend class Mx3DPointFloat;
 };

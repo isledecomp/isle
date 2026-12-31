@@ -74,7 +74,7 @@ MxDSMultiAction& MxDSMultiAction::operator=(MxDSMultiAction& p_dsMultiAction)
 // FUNCTION: BETA10 0x10159728
 void MxDSMultiAction::SetTimeStarted(MxLong p_timeStarted)
 {
-	m_timeStarted = p_timeStarted;
+	MxDSAction::SetTimeStarted(p_timeStarted);
 
 	MxDSActionListCursor cursor(m_actionList);
 	MxDSAction* action;
@@ -100,7 +100,7 @@ void MxDSMultiAction::MergeFrom(MxDSAction& p_dsMultiAction)
 // FUNCTION: BETA10 0x10159874
 MxBool MxDSMultiAction::HasId(MxU32 p_objectId)
 {
-	if (GetObjectId() == p_objectId) {
+	if (MxDSAction::HasId(p_objectId)) {
 		return TRUE;
 	}
 
@@ -166,6 +166,7 @@ MxU32 MxDSMultiAction::GetSizeOnDisk()
 // FUNCTION: BETA10 0x10159b79
 void MxDSMultiAction::Deserialize(MxU8*& p_source, MxS16 p_flags)
 {
+	MxDSAction* action = NULL;
 	MxDSAction::Deserialize(p_source, p_flags);
 
 	MxU32 extraFlag = *(MxU32*) (p_source + 4) & 1;
@@ -179,7 +180,7 @@ void MxDSMultiAction::Deserialize(MxU8*& p_source, MxS16 p_flags)
 			MxU32 extraFlag = *(MxU32*) (p_source + 4) & 1;
 			p_source += 8;
 
-			MxDSAction* action = (MxDSAction*) DeserializeDSObjectDispatch(p_source, p_flags);
+			action = (MxDSAction*) DeserializeDSObjectDispatch(p_source, p_flags);
 			p_source += extraFlag;
 
 			m_actionList->Append(action);
@@ -351,39 +352,35 @@ MxLong MxDSParallelAction::GetDuration()
 	MxDSAction* action;
 
 	while (cursor.Next(action)) {
-		if (!action) {
-			continue;
-		}
+		if (action) {
+			MxLong duration = action->GetDuration();
 
-		MxLong duration = action->GetDuration();
-		if (duration == -1) {
-			m_duration = -1;
-			break;
-		}
+			if (duration != -1) {
+				duration += action->GetStartTime();
 
-		duration += action->GetStartTime();
-		if (action->IsA("MxDSMediaAction")) {
-			MxLong sustainTime = ((MxDSMediaAction*) action)->GetSustainTime();
+				if (action->IsA("MxDSMediaAction")) {
+					MxLong sustainTime = ((MxDSMediaAction*) action)->GetSustainTime();
 
-			if (sustainTime == -1) {
-				duration = -1;
+					if (sustainTime == -1) {
+						duration = -1;
+					}
+					else if (sustainTime) {
+						duration += sustainTime;
+					}
+				}
 			}
-			else if (sustainTime) {
-				duration += sustainTime;
+
+			if (duration == -1) {
+				m_duration = -1;
+				break;
 			}
-		}
-
-		if (duration == -1) {
-			m_duration = -1;
-			break;
-		}
-
-		if (m_duration < duration) {
-			m_duration = duration;
+			else if (m_duration < duration) {
+				m_duration = duration;
+			}
 		}
 	}
 
-	if (IsBit3()) {
+	if (m_flags & c_bit3) {
 		m_duration *= m_loopCount;
 	}
 

@@ -110,14 +110,13 @@ MxS32 LegoCarRaceActor::HandleJump(LegoPathBoundary* p_boundary, LegoEdge* p_edg
 	// variable names verified by BETA10
 	Vector3* v1 = NULL;
 	Vector3* v2 = NULL;
-	MxS32 i;
 
 	if (m_actorState == c_ready) {
 		m_boundary = NULL;
 
 		// The first 12 elements are used for the car race, the other 4 for jetski
 		// As it increments by 2, counting to 10 or 11 is the same.
-		for (i = 0; i < 11; i += 2) {
+		for (MxS32 i = 0; i < 11; i += 2) {
 			if (LegoPathController::GetControlEdgeA(i + 1) == m_destEdge) {
 				m_boundary = LegoPathController::GetControlBoundaryA(i + 1);
 				break;
@@ -138,7 +137,7 @@ MxS32 LegoCarRaceActor::HandleJump(LegoPathBoundary* p_boundary, LegoEdge* p_edg
 		}
 	}
 	else {
-		for (i = 0; i < 11; i += 2) {
+		for (MxS32 i = 0; i < 11; i += 2) {
 			if (LegoPathController::GetControlEdgeA(i) == p_edge) {
 				m_actorState = c_ready;
 
@@ -177,10 +176,7 @@ MxS32 LegoCarRaceActor::HandleJump(LegoPathBoundary* p_boundary, LegoEdge* p_edg
 			worldDirection *= 5.0f;
 			targetDirection *= 5.0f;
 
-			MxResult callResult =
-				SetSpline(Vector3(m_roi->GetWorldPosition()), worldDirection, targetPosition, targetDirection);
-
-			if (callResult) {
+			if (SetSpline(Vector3(m_roi->GetWorldPosition()), worldDirection, targetPosition, targetDirection)) {
 				m_traveledDistance = 0;
 				return 0;
 			}

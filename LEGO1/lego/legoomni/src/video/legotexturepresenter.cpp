@@ -90,7 +90,7 @@ MxResult LegoTexturePresenter::Store()
 {
 	LegoNamedTextureListCursor cursor(m_textures);
 	LegoNamedTexture* namedTexture;
-	VideoManager();
+	LegoS32 hardwareMode = VideoManager()->GetDirect3D()->AssignedDevice()->GetHardwareMode();
 
 	while (cursor.Next(namedTexture)) {
 		LegoTexture* texture = namedTexture->GetTexture();

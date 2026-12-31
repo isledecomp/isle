@@ -30,14 +30,10 @@ struct LegoActorInfo {
 
 // SIZE 0x58
 struct LegoActorLOD {
-	enum {
-		c_useTexture = 0x01,
-		c_useColor = 0x02
-	};
-
 	const char* m_name;        // 0x00
 	const char* m_parentName;  // 0x04
-	MxU32 m_flags;             // 0x08
+	MxU32 m_useTexture : 1;    // 0x08
+	MxU32 m_useColor : 1;      // 0x08
 	float m_boundingSphere[4]; // 0x0c
 	float m_boundingBox[6];    // 0x1c
 	float m_position[3];       // 0x34
@@ -46,7 +42,6 @@ struct LegoActorLOD {
 };
 
 enum LegoActorLODs {
-	c_topLOD,
 	c_bodyLOD,
 	c_infohatLOD,
 	c_infogronLOD,
@@ -73,6 +68,7 @@ enum LegoActorParts {
 };
 
 extern LegoActorInfo g_actorInfoInit[66];
-extern const LegoActorLOD g_actorLODs[11];
+extern const LegoActorLOD g_topLOD;
+extern const LegoActorLOD g_actorLODs[10];
 
 #endif // LEGOACTORS_H

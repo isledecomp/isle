@@ -519,7 +519,7 @@ void Infocenter::ReadyWorld()
 #endif
 		GameState()->FindLoadedAct();
 
-		if (act2State && act2State->GetState() == LegoAct2State::c_badEnding) {
+		if (act2State && act2State->m_state == LegoAct2State::c_badEnding) {
 			bg->Enable(TRUE);
 			PlayCutscene(IntroScript::c_BadEnd_Movie, TRUE);
 			m_state->m_step = InfocenterState::e_playCutscene;
@@ -567,14 +567,14 @@ void Infocenter::ReadyWorld()
 #endif
 		GameState()->FindLoadedAct();
 
-		if (act3State && act3State->GetState() == Act3State::e_badEnding) {
+		if (act3State && act3State->m_state == Act3State::e_badEnding) {
 			bg->Enable(TRUE);
 			PlayCutscene(IntroScript::c_BadEnd_Movie, TRUE);
 			m_state->m_step = InfocenterState::e_playCutscene;
 			return;
 		}
 
-		if (act3State && act3State->GetState() == Act3State::e_goodEnding) {
+		if (act3State && act3State->m_state == Act3State::e_goodEnding) {
 			bg->Enable(TRUE);
 			PlayCutscene(IntroScript::c_GoodEnd_Movie, TRUE);
 			m_state->m_step = InfocenterState::e_playCutscene;

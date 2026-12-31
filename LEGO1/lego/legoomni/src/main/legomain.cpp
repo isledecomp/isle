@@ -45,6 +45,7 @@ DECOMP_SIZE_ASSERT(LegoWorldListCursor, 0x10)
 const char* g_current = "current";
 
 // FUNCTION: LEGO1 0x10058a00
+// FUNCTION: BETA10 0x1008d090
 LegoOmni::LegoOmni()
 {
 	Init();
@@ -375,6 +376,7 @@ LegoOmni* LegoOmni::GetInstance()
 }
 
 // FUNCTION: LEGO1 0x1005ad20
+// FUNCTION: BETA10 0x1008e575
 void LegoOmni::AddWorld(LegoWorld* p_world)
 {
 	assert(p_world);
@@ -382,6 +384,7 @@ void LegoOmni::AddWorld(LegoWorld* p_world)
 }
 
 // FUNCTION: LEGO1 0x1005adb0
+// FUNCTION: BETA10 0x1008e5ca
 void LegoOmni::DeleteWorld(LegoWorld* p_world)
 {
 	if (m_worldList) {
@@ -400,6 +403,7 @@ void LegoOmni::DeleteWorld(LegoWorld* p_world)
 }
 
 // FUNCTION: LEGO1 0x1005af10
+// FUNCTION: BETA10 0x1008e6ae
 void LegoOmni::RemoveWorld(const MxAtomId& p_atom, MxLong p_objectId)
 {
 	if (m_worldList) {
@@ -413,7 +417,7 @@ void LegoOmni::RemoveWorld(const MxAtomId& p_atom, MxLong p_objectId)
 			b.Next();
 
 			if ((p_objectId == -1 || world->GetEntityId() == p_objectId) &&
-				(!p_atom.GetInternal() || world->GetAtomId() == p_atom)) {
+				(p_atom == NULL || world->GetAtomId() == p_atom)) {
 				a.Detach();
 				delete world;
 			}
@@ -433,7 +437,7 @@ LegoWorld* LegoOmni::FindWorld(const MxAtomId& p_atom, MxS32 p_entityid)
 
 		while (cursor.Next(world)) {
 			if ((p_entityid == -1 || world->GetEntityId() == p_entityid) &&
-				(!p_atom.GetInternal() || world->GetAtomId() == p_atom)) {
+				(p_atom == NULL || world->GetAtomId() == p_atom)) {
 				return world;
 			}
 		}
@@ -443,10 +447,10 @@ LegoWorld* LegoOmni::FindWorld(const MxAtomId& p_atom, MxS32 p_entityid)
 }
 
 // FUNCTION: LEGO1 0x1005b1d0
-// STUB: BETA10 0x1008e93e
+// FUNCTION: BETA10 0x1008e93e
 void LegoOmni::DeleteObject(MxDSAction& p_dsAction)
 {
-	if (p_dsAction.GetAtomId().GetInternal() != NULL) {
+	if (p_dsAction.GetAtomId() != NULL) {
 		LegoWorld* world = FindWorld(p_dsAction.GetAtomId(), p_dsAction.GetObjectId());
 		if (world) {
 			DeleteWorld(world);
@@ -478,10 +482,9 @@ LegoROI* LegoOmni::FindROI(const char* p_name)
 {
 	const CompoundObject& rois =
 		((LegoVideoManager*) m_videoManager)->Get3DManager()->GetLego3DView()->GetViewManager()->GetROIs();
+	CompoundObject::const_iterator it;
 
 	if (p_name != NULL && *p_name != '\0' && rois.size() > 0) {
-		CompoundObject::const_iterator it;
-
 		for (it = rois.begin(); it != rois.end(); it++) {
 			LegoROI* roi = (LegoROI*) *it;
 			const char* name = roi->GetName();

@@ -39,13 +39,8 @@ public:
 		return !strcmp(p_name, ScoreState::ClassName()) || LegoState::IsA(p_name);
 	}
 
-	MxBool GetTutorialFlag() { return m_playCubeTutorial; }
-	void SetTutorialFlag(MxBool p_playCubeTutorial) { m_playCubeTutorial = p_playCubeTutorial; }
-
 	// SYNTHETIC: LEGO1 0x1000df00
 	// ScoreState::`scalar deleting destructor'
-
-	// TODO: Most likely getters/setters are not used according to BETA.
 
 	MxBool m_playCubeTutorial; // 0x08
 };

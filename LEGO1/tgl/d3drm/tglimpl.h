@@ -521,7 +521,7 @@ public:
 	// vtable+0x08
 	Mesh* CreateMesh(
 		unsigned long faceCount,
-		unsigned long vertexCount,
+		int vertexCount,
 		float (*pPositions)[3],
 		float (*pNormals)[3],
 		float (*pTextureCoordinates)[2],
@@ -550,7 +550,7 @@ private:
 	inline Result CreateMeshImpl(
 		MeshImpl& p_elem,
 		unsigned long faceCount,
-		unsigned long vertexCount,
+		int vertexCount,
 		float (*pPositions)[3],
 		float (*pNormals)[3],
 		float (*pTextureCoordinates)[2],
@@ -614,7 +614,7 @@ private:
 Result CreateMesh(
 	IDirect3DRMMesh*,
 	unsigned long p_numFaces,
-	unsigned long p_numVertices,
+	int p_numVertices,
 	float(*p_positions),
 	float(*p_normals),
 	float(*p_textureCoordinates),
@@ -1388,7 +1388,7 @@ inline void* MeshBuilderImpl::ImplementationDataPtr()
 // FUNCTION: BETA10 0x1016ca40
 inline Mesh* MeshBuilderImpl::CreateMesh(
 	unsigned long faceCount,
-	unsigned long vertexCount,
+	int vertexCount,
 	float (*pPositions)[3],
 	float (*pNormals)[3],
 	float (*pTextureCoordinates)[2],
@@ -1422,7 +1422,7 @@ inline Mesh* MeshBuilderImpl::CreateMesh(
 inline Result MeshBuilderImpl::CreateMeshImpl(
 	MeshImpl& p_elem,
 	unsigned long faceCount,
-	unsigned long vertexCount,
+	int vertexCount,
 	float (*pPositions)[3],
 	float (*pNormals)[3],
 	float (*pTextureCoordinates)[2],

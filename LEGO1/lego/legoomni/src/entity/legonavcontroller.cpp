@@ -1214,6 +1214,7 @@ LegoNavController::~LegoNavController()
 }
 
 // FUNCTION: LEGO1 0x10054ca0
+// FUNCTION: BETA10 0x1009ad12
 void LegoNavController::SetControlMax(int p_hMax, int p_vMax)
 {
 	m_hMax = p_hMax;
@@ -1349,8 +1350,9 @@ float LegoNavController::CalculateNewAccel(int p_pos, int p_center, float p_max,
 {
 	float newAccel;
 	int diff = p_pos - p_center;
+	diff = Abs(diff);
 
-	newAccel = Abs(diff) * p_max / p_center;
+	newAccel = diff * p_max / p_center;
 
 	if (newAccel < p_min) {
 		newAccel = (float) p_min;
@@ -1473,9 +1475,7 @@ MxBool LegoNavController::CalculateNewPosDir(
 		}
 
 		if (m_additionalScale != 0.0f) {
-			delta_pos[0] = new_dir[0] * m_additionalScale;
-			delta_pos[1] = new_dir[1] * m_additionalScale;
-			delta_pos[2] = new_dir[2] * m_additionalScale;
+			VXS3(delta_pos, new_dir, m_additionalScale);
 		}
 		else {
 			FILLVEC3(delta_pos, 0.0f);
@@ -1582,8 +1582,9 @@ LegoLocation* LegoNavController::GetLocation(MxU32 p_location)
 	if (p_location < sizeOfArray(g_locations)) {
 		return &g_locations[p_location];
 	}
-
-	return NULL;
+	else {
+		return NULL;
+	}
 }
 
 // FUNCTION: LEGO1 0x10055740
@@ -1597,48 +1598,44 @@ MxS32 LegoNavController::GetNumCameras()
 // FUNCTION: BETA10 0x1009c2a1
 MxResult LegoNavController::ProcessJoystickInput(MxBool& p_rotatedY)
 {
-	LegoOmni* instance = LegoOmni::GetInstance();
+	LegoInputManager* inputManager = LegoOmni::GetInstance()->GetInputManager();
+	MxS32 joystickX;
+	MxS32 joystickY;
+	DWORD buttonState;
+	MxS32 povPosition;
 
-	if (instance->GetInputManager()) {
-		MxS32 joystickX;
-		MxS32 joystickY;
-		DWORD buttonState;
-		MxS32 povPosition;
-
-		if (instance->GetInputManager()
-				->GetJoystickState((MxU32*) &joystickX, (MxU32*) &joystickY, &buttonState, (MxU32*) &povPosition) !=
+	if (inputManager == NULL ||
+		inputManager->GetJoystickState((MxU32*) &joystickX, (MxU32*) &joystickY, &buttonState, (MxU32*) &povPosition) ==
 			FAILURE) {
-			MxU32 yVal = (joystickY * m_vMax) / 100;
-			MxU32 xVal = (joystickX * m_hMax) / 100;
+		return FAILURE;
+	}
 
-			if (joystickX <= 45 || joystickX >= 55 || joystickY <= 45 || joystickY >= 55) {
-				m_targetLinearVel = CalculateNewTargetVel(m_vMax - yVal, m_vMax / 2, m_maxLinearVel);
-				m_linearAccel = CalculateNewAccel(m_vMax - yVal, m_vMax / 2, m_maxLinearAccel, (int) m_minLinearAccel);
-				m_targetRotationalVel = CalculateNewTargetVel(xVal, m_hMax / 2, m_maxRotationalVel);
-				m_rotationalAccel =
-					CalculateNewAccel(xVal, m_hMax / 2, m_maxRotationalAccel, (int) m_minRotationalAccel);
-			}
-			else {
-				m_targetRotationalVel = 0.0;
-				m_targetLinearVel = 0.0;
-				m_linearAccel = m_maxLinearDeccel;
-				m_rotationalAccel = m_maxRotationalDeccel;
-			}
+	MxU32 yVal = (joystickY * m_vMax) / 100;
+	MxU32 xVal = (joystickX * m_hMax) / 100;
 
-			if (povPosition >= 0) {
-				LegoWorld* world = CurrentWorld();
+	if (joystickX > 45 && joystickX < 55 && joystickY > 45 && joystickY < 55) {
+		m_targetRotationalVel = 0.0;
+		m_targetLinearVel = 0.0;
+		m_linearAccel = m_maxLinearDeccel;
+		m_rotationalAccel = m_maxRotationalDeccel;
+	}
+	else {
+		m_targetLinearVel = CalculateNewTargetVel(m_vMax - yVal, m_vMax / 2, m_maxLinearVel);
+		m_linearAccel = CalculateNewAccel(m_vMax - yVal, m_vMax / 2, m_maxLinearAccel, (int) m_minLinearAccel);
+		m_targetRotationalVel = CalculateNewTargetVel(xVal, m_hMax / 2, m_maxRotationalVel);
+		m_rotationalAccel = CalculateNewAccel(xVal, m_hMax / 2, m_maxRotationalAccel, (int) m_minRotationalAccel);
+	}
 
-				if (world && world->GetCameraController()) {
-					world->GetCameraController()->RotateY(DTOR(povPosition));
-					p_rotatedY = TRUE;
-				}
-			}
+	if (povPosition >= 0) {
+		LegoWorld* world = CurrentWorld();
 
-			return SUCCESS;
+		if (world && world->GetCameraController()) {
+			world->GetCameraController()->RotateY(DTOR(povPosition));
+			p_rotatedY = TRUE;
 		}
 	}
 
-	return FAILURE;
+	return SUCCESS;
 }
 
 // FUNCTION: LEGO1 0x100558b0

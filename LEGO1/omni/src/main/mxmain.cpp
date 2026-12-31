@@ -222,7 +222,7 @@ void MxOmni::Destroy()
 MxResult MxOmni::Start(MxDSAction* p_dsAction)
 {
 	MxResult result = FAILURE;
-	if (p_dsAction->GetAtomId().GetInternal() != NULL && p_dsAction->GetObjectId() != -1 && m_streamer != NULL) {
+	if (p_dsAction->GetAtomId() != NULL && p_dsAction->GetObjectId() != -1 && m_streamer != NULL) {
 		result = m_streamer->StartAction(p_dsAction);
 	}
 

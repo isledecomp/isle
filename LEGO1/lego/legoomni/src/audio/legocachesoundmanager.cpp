@@ -124,9 +124,9 @@ LegoCacheSound* LegoCacheSoundManager::Play(LegoCacheSound* p_sound, const char*
 		LegoCacheSound* clone = p_sound->Clone();
 
 		if (clone) {
-			LegoCacheSound* sound = ManageSoundEntry(clone);
-			sound->Play(p_name, p_looping);
-			return sound;
+			clone = ManageSoundEntry(clone);
+			clone->Play(p_name, p_looping);
+			return clone;
 		}
 	}
 	else {

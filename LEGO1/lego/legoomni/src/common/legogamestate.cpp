@@ -971,7 +971,7 @@ void LegoGameState::SwitchArea(Area p_area)
 		assert(act1State);
 		LoadIsle();
 
-		if (act1State->GetState() == Act1State::e_transitionToTowtrack) {
+		if (act1State->m_state == Act1State::e_transitionToTowtrack) {
 			VideoManager()->Get3DManager()->SetFrustrum(90, 0.1f, 250.0f);
 		}
 		else {

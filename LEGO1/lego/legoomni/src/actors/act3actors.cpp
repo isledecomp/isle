@@ -161,10 +161,12 @@ MxResult Act3Actor::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 
 		MxMatrix local2world;
 		LegoROI* roi = p_actor->GetROI();
+		assert(roi);
 
 		local2world = roi->GetLocal2World();
 
-		Vector3(local2world[3]) += g_positionOffset;
+		Vector3 position(local2world[3]);
+		position += g_positionOffset;
 
 		roi->SetLocal2World(local2world);
 		roi->WrappedUpdateWorldData();
@@ -249,27 +251,25 @@ void Act3Cop::ParseAction(char* p_extra)
 
 			Mx4DPointFloat* boundary0x14 = boundary->GetUp();
 
-			if (point.Dot(point, *boundary0x14) + boundary0x14->index_operator(3) <= 0.001 &&
-				point.Dot(point, *boundary0x14) + boundary0x14->index_operator(3) >= -0.001) {
-				continue;
+			if (point.Dot(point, *boundary0x14) + boundary0x14->index_operator(3) > 0.001 ||
+				point.Dot(point, *boundary0x14) + boundary0x14->index_operator(3) < -0.001) {
+				g_copDest[i].m_position[1] =
+					-(boundary0x14->index_operator(3) + boundary0x14->index_operator(0) * point[0] +
+					  boundary0x14->index_operator(2) * point[2]) /
+					boundary0x14->index_operator(1);
+
+				MxTrace(
+					"Act3 cop destination %d (%g, %g, %g) is not on plane of boundary %s...adjusting to (%g, %g, %g)\n",
+					i,
+					point[0],
+					point[1],
+					point[2],
+					boundary->GetName(),
+					point[0],
+					g_copDest[i].m_position[1],
+					point[2]
+				);
 			}
-
-			g_copDest[i].m_position[1] =
-				-(boundary0x14->index_operator(3) + boundary0x14->index_operator(0) * point[0] +
-				  boundary0x14->index_operator(2) * point[2]) /
-				boundary0x14->index_operator(1);
-
-			MxTrace(
-				"Act3 cop destination %d (%g, %g, %g) is not on plane of boundary %s...adjusting to (%g, %g, %g)\n",
-				i,
-				point[0],
-				point[1],
-				point[2],
-				boundary->GetName(),
-				point[0],
-				g_copDest[i].m_position[1],
-				point[2]
-			);
 		}
 	}
 
@@ -400,7 +400,7 @@ MxResult Act3Cop::SelectNextDestination()
 							LegoOrientedEdge::c_bit1,
 							&locald8
 						) == SUCCESS) {
-						if (grec == NULL || locald8 < local18) {
+						if (grec == NULL || local18 > locald8) {
 							if (grec != NULL) {
 								delete grec;
 							}
@@ -519,8 +519,9 @@ MxResult Act3Cop::CalculateSpline()
 		SelectNextDestination();
 		return SUCCESS;
 	}
-
-	return Act3Actor::CalculateSpline();
+	else {
+		return Act3Actor::CalculateSpline();
+	}
 }
 
 // FUNCTION: LEGO1 0x10040e10
@@ -810,6 +811,7 @@ MxResult Act3Brickster::SelectNextTarget()
 				assert(proi);
 
 				MxMatrix locald0 = proi->GetLocal2World();
+				MxFloat locald8;
 				Vector3 local88(locald0[3]);
 				Mx3DPointFloat localec(local88);
 				localec -= local28;
@@ -819,7 +821,6 @@ MxResult Act3Brickster::SelectNextTarget()
 					continue;
 				}
 
-				MxFloat locald8;
 				LegoPathEdgeContainer* r2 = new LegoPathEdgeContainer();
 				assert(r2);
 
@@ -834,7 +835,7 @@ MxResult Act3Brickster::SelectNextTarget()
 						LegoOrientedEdge::c_bit1,
 						&locald8
 					) == SUCCESS &&
-					(grec == NULL || locald8 < local18)) {
+					(grec == NULL || local18 > locald8)) {
 					if (grec != NULL) {
 						delete grec;
 					}
@@ -1123,8 +1124,9 @@ MxResult Act3Brickster::CalculateSpline()
 		m_transformTime = Timer()->GetTime();
 		return SUCCESS;
 	}
-
-	return Act3Actor::CalculateSpline();
+	else {
+		return Act3Actor::CalculateSpline();
+	}
 }
 
 // FUNCTION: LEGO1 0x10042ab0

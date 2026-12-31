@@ -261,27 +261,28 @@ MxResult LegoPathController::PlaceActor(
 	}
 
 	for (MxS32 i = 0; i < m_numL; i++) {
-		LegoPathBoundary& b = m_boundaries[i];
-		LegoAnimPresenterSet& presenters = b.GetPresenters();
-		LegoAnimPresenter* presenter = p_presenter;
+		LegoPathBoundary* b = &m_boundaries[i];
+		assert(b);
 
-		if (presenters.end() != presenters.find(presenter)) {
+		LegoAnimPresenterSet& presenters = b->GetPresenters();
+
+		if (presenters.end() != presenters.find(static_cast<LegoLocomotionAnimPresenter*>(p_presenter))) {
 			MxS32 j;
 
-			for (j = 0; j < b.GetNumEdges(); j++) {
-				Mx4DPointFloat normal(*b.GetEdgeNormal(j));
+			for (j = 0; j < b->GetNumEdges(); j++) {
+				Mx4DPointFloat normal(*b->GetEdgeNormal(j));
 
 				if (p_position.Dot(p_position, normal) + normal[3] < 0.0f) {
 					break;
 				}
 			}
 
-			if (b.GetNumEdges() == j) {
+			if (b->GetNumEdges() == j) {
 				if (boundary != NULL) {
 					return FAILURE;
 				}
 
-				boundary = &b;
+				boundary = b;
 			}
 		}
 	}
@@ -292,12 +293,12 @@ MxResult LegoPathController::PlaceActor(
 
 			if (edge->GetMask0x03()) {
 				Mx3DPointFloat vec;
+				LegoOrientedEdge* cwEdge = (LegoOrientedEdge*) edge->GetClockwiseEdge(*boundary);
 
-				if (((LegoOrientedEdge*) edge->GetClockwiseEdge(*boundary))->GetFaceNormal(*boundary, vec) == SUCCESS &&
-					vec.Dot(vec, p_direction) < 0.0f) {
-					edge =
-						(LegoOrientedEdge*) edge->GetCounterclockwiseEdge(*boundary)->GetCounterclockwiseEdge(*boundary
-						);
+				if (cwEdge->GetFaceNormal(*boundary, vec) == SUCCESS && vec.Dot(vec, p_direction) < 0.0f) {
+					edge = (LegoOrientedEdge*) edge->GetCounterclockwiseEdge(*boundary)->GetCounterclockwiseEdge(
+						*boundary
+					);
 				}
 
 				if (!edge->GetMask0x03()) {
@@ -357,9 +358,11 @@ MxResult LegoPathController::RemoveActor(LegoPathActor* p_actor)
 void LegoPathController::AddPresenterIfInRange(LegoAnimPresenter* p_presenter)
 {
 	for (MxS32 i = 0; i < m_numL; i++) {
-		if (!(m_boundaries[i].m_flags & LegoWEGEdge::c_bit3)) {
-			m_boundaries[i].AddPresenterIfInRange(p_presenter);
+		if (m_boundaries[i].m_flags & LegoWEGEdge::c_bit3) {
+			continue;
 		}
+
+		m_boundaries[i].AddPresenterIfInRange(p_presenter);
 	}
 }
 
@@ -383,10 +386,12 @@ void LegoPathController::AnimateActors()
 	for (LegoPathActorSet::iterator itpa = lpas.begin(); itpa != lpas.end(); itpa++) {
 		LegoPathActor* actor = *itpa;
 
-		if (m_actors.end() != m_actors.find(actor)) {
-			if (!((MxU8) actor->GetActorState() & LegoPathActor::c_disabled)) {
-				actor->Animate(time);
-			}
+		if (m_actors.find(actor) == m_actors.end()) {
+			continue;
+		}
+
+		if (!((MxU8) actor->GetActorState() & LegoPathActor::c_disabled)) {
+			actor->Animate(time);
 		}
 	}
 }
@@ -472,8 +477,6 @@ MxResult LegoPathController::Reset()
 // FUNCTION: BETA10 0x100b781f
 MxResult LegoPathController::Read(LegoStorage* p_storage)
 {
-	assert(m_pfsE.size() == 0);
-
 	if (p_storage->Read(&m_numT, sizeof(MxU16)) != SUCCESS) {
 		return FAILURE;
 	}
@@ -521,6 +524,8 @@ MxResult LegoPathController::Read(LegoStorage* p_storage)
 	if (m_numL > 0 && ReadBoundaries(p_storage) != SUCCESS) {
 		return FAILURE;
 	}
+
+	assert(m_pfsE.size() == 0);
 
 	for (MxS32 j = 0; j < m_numE; j++) {
 		m_pfsE.insert(&m_edges[j]);
@@ -880,7 +885,7 @@ MxResult LegoPathController::FindPath(
 							minDist = dist;
 							edgeWithMidpoint.m_edge = NULL;
 
-							if (minDistance > dist) {
+							if (dist < minDistance) {
 								minDistance = dist;
 								p_grec->erase(p_grec->begin(), p_grec->end());
 								p_grec->SetPath(TRUE);
@@ -980,6 +985,9 @@ MxS32 LegoPathController::GetNextPathEdge(
 	LegoPathBoundary*& p_boundary
 )
 {
+	// BETA10: p_r.IsValid()
+	assert(p_grec.HasPath());
+
 	if (p_grec.size() == 0) {
 		p_position = p_grec.m_position;
 		p_direction = p_grec.m_direction;
@@ -1036,8 +1044,7 @@ MxResult LegoPathController::FindIntersectionBoundary(
 		if (quadraticDiscriminant < -0.001) {
 			continue;
 		}
-
-		if (quadraticDiscriminant < 0.0f) {
+		else if (quadraticDiscriminant < 0.0f) {
 			quadraticDiscriminant = 0.0f;
 		}
 		else {

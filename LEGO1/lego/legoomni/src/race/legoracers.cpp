@@ -192,7 +192,10 @@ LegoRaceCar::~LegoRaceCar()
 // FUNCTION: BETA10 0x100cb0bd
 MxLong LegoRaceCar::Notify(MxParam& p_param)
 {
-	return LegoRaceMap::Notify(p_param);
+	MxLong result = 0;
+
+	result = LegoRaceMap::Notify(p_param);
+	return result;
 }
 
 // Initialized at LEGO1 0x10012db0
@@ -367,12 +370,11 @@ MxU32 LegoRaceCar::HandleSkeletonKicks(float p_param1)
 
 	float skeletonCurAnimPhase = skeletonCurAnimPosition / skeletonCurAnimDuration;
 
-	for (MxS32 i = 0; i < sizeOfArray(g_skeletonKickPhases); i++) {
+	for (MxS32 i = 0; i < sizeOfArray(g_skeletonKickPhases); i++, current++) {
 		if (m_boundary == current->m_edgeRef->m_b && current->m_lower <= skeletonCurAnimPhase &&
 			skeletonCurAnimPhase <= current->m_upper) {
 			m_userState = current->m_kickState;
 		}
-		current = &current[1];
 	}
 
 	if (m_userState != LEGORACECAR_KICK1 && m_userState != LEGORACECAR_KICK2) {
@@ -386,11 +388,11 @@ MxU32 LegoRaceCar::HandleSkeletonKicks(float p_param1)
 		);
 		return FALSE;
 	}
-
-	m_kickStart = p_param1;
-	SoundManager()->GetCacheSoundManager()->Play(g_soundSkel3, NULL, FALSE);
-
-	return TRUE;
+	else {
+		m_kickStart = p_param1;
+		SoundManager()->GetCacheSoundManager()->Play(g_soundSkel3, NULL, FALSE);
+		return TRUE;
+	}
 }
 
 // FUNCTION: LEGO1 0x100131f0
@@ -415,39 +417,39 @@ void LegoRaceCar::Animate(float p_time)
 
 		if (!m_userNavFlag) {
 			UpdateWorldSpeed(p_time);
-			return;
 		}
+		else {
+			float absoluteSpeed = abs(m_worldSpeed);
+			float maximumSpeed = NavController()->GetMaxLinearVel();
+			char buffer[200];
 
-		float absoluteSpeed = abs(m_worldSpeed);
-		float maximumSpeed = NavController()->GetMaxLinearVel();
-		char buffer[200];
+			sprintf(buffer, "%g", absoluteSpeed / maximumSpeed);
 
-		sprintf(buffer, "%g", absoluteSpeed / maximumSpeed);
+			VariableTable()->SetVariable(g_strSpeed, buffer);
 
-		VariableTable()->SetVariable(g_strSpeed, buffer);
-
-		if (m_sound) {
-			// pitches up the engine sound based on the velocity
-			if (absoluteSpeed > 0.83 * maximumSpeed) {
-				m_frequencyFactor = 1.9f;
+			if (m_sound) {
+				// pitches up the engine sound based on the velocity
+				if (absoluteSpeed > 0.83 * maximumSpeed) {
+					m_frequencyFactor = 1.9f;
+				}
+				else {
+					// this value seems to simulate RPM based on the gear
+					MxS32 gearRpmFactor = (MxS32) (6.0 * absoluteSpeed) % 100;
+					m_frequencyFactor = gearRpmFactor / 80.0 + 0.7;
+				}
 			}
-			else {
-				// this value seems to simulate RPM based on the gear
-				MxS32 gearRpmFactor = (MxS32) (6.0 * absoluteSpeed) % 100;
-				m_frequencyFactor = gearRpmFactor / 80.0 + 0.7;
+
+			// If the player is moving forwards or backwards
+			if (absoluteSpeed != 0.0f) {
+				g_timePlayerLastMoved = p_time;
+				g_playedYouCantStopSound = FALSE;
 			}
-		}
 
-		// If the player is moving forwards or backwards
-		if (absoluteSpeed != 0.0f) {
-			g_timePlayerLastMoved = p_time;
-			g_playedYouCantStopSound = FALSE;
-		}
-
-		// If the player hasn't moved in 5 seconds, play the "you can't stop in the middle of the race!" sound once
-		if (p_time - g_timePlayerLastMoved > 5000.0f && !g_playedYouCantStopSound) {
-			SoundManager()->GetCacheSoundManager()->Play(g_youCantStopSound, NULL, 0);
-			g_playedYouCantStopSound = TRUE;
+			// If the player hasn't moved in 5 seconds, play the "you can't stop in the middle of the race!" sound once
+			if (p_time - g_timePlayerLastMoved > 5000.0f && !g_playedYouCantStopSound) {
+				SoundManager()->GetCacheSoundManager()->Play(g_youCantStopSound, NULL, 0);
+				g_playedYouCantStopSound = TRUE;
+			}
 		}
 	}
 }
@@ -559,12 +561,12 @@ MxResult LegoRaceCar::CalculateSpline()
 				m_userState = LEGORACECAR_NEAR_SKELETON;
 			}
 		}
+
+		return result;
 	}
 	else {
-		result = LegoCarRaceActor::CalculateSpline();
+		return LegoCarRaceActor::CalculateSpline();
 	}
-
-	return result;
 }
 
 // FUNCTION: LEGO1 0x10013670
@@ -615,19 +617,20 @@ void LegoJetski::Animate(float p_time)
 
 		if (!m_userNavFlag) {
 			UpdateWorldSpeed(p_time);
-			return;
 		}
+		else {
+			float absoluteSpeed = abs(m_worldSpeed);
+			float maximumSpeed = NavController()->GetMaxLinearVel();
+			float speedRatio = absoluteSpeed / maximumSpeed;
+			char buffer[200];
 
-		float absoluteSpeed = abs(m_worldSpeed);
-		float speedRatio = absoluteSpeed / NavController()->GetMaxLinearVel();
-		char buffer[200];
+			sprintf(buffer, "%g", speedRatio);
 
-		sprintf(buffer, "%g", speedRatio);
+			VariableTable()->SetVariable(g_strJetSpeed, buffer);
 
-		VariableTable()->SetVariable(g_strJetSpeed, buffer);
-
-		if (m_sound) {
-			m_frequencyFactor = speedRatio * 1.2 + 0.7;
+			if (m_sound) {
+				m_frequencyFactor = speedRatio * 1.2 + 0.7;
+			}
 		}
 	}
 }
@@ -665,7 +668,10 @@ void LegoJetski::ParseAction(char* p_extra)
 // FUNCTION: BETA10 0x100cc76a
 MxLong LegoJetski::Notify(MxParam& p_param)
 {
-	return LegoRaceMap::Notify(p_param);
+	MxLong result = 0;
+
+	result = LegoRaceMap::Notify(p_param);
+	return result;
 }
 
 // FUNCTION: LEGO1 0x10013c40

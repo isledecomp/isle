@@ -38,20 +38,19 @@ void MxRegion::AddRect(MxRect32& p_rect)
 	MxRect32 newRect;
 	MxSpanListCursor cursor(m_spanList);
 	MxSpan* span;
+	MxSpan* newSpan;
 
 	while (!rect.Empty() && cursor.Next(span)) {
 		if (span->GetMin() >= rect.GetBottom()) {
-			MxSpan* newSpan = new MxSpan(rect);
+			newSpan = new MxSpan(rect);
 			cursor.Prepend(newSpan);
 			rect.SetTop(rect.GetBottom());
 		}
 		else if (rect.GetTop() < span->GetMax()) {
-			MxSpan* newSpan;
 			if (rect.GetTop() < span->GetMin()) {
 				newRect = rect;
 				newRect.SetBottom(span->GetMin());
-				newSpan = new MxSpan(newRect);
-				cursor.Prepend(newSpan);
+				cursor.Prepend(new MxSpan(newRect));
 				rect.SetTop(span->GetMin());
 			}
 			else if (span->GetMin() < rect.GetTop()) {
@@ -77,8 +76,7 @@ void MxRegion::AddRect(MxRect32& p_rect)
 	}
 
 	if (!rect.Empty()) {
-		MxSpan* newSpan = new MxSpan(rect);
-		m_spanList->Append(newSpan);
+		m_spanList->Append(new MxSpan(rect));
 	}
 
 	m_boundingRect |= p_rect;
@@ -126,9 +124,7 @@ MxRegionCursor::~MxRegionCursor()
 		delete m_rect;
 	}
 
-	if (m_spanListCursor) {
-		delete m_spanListCursor;
-	}
+	delete m_spanListCursor;
 
 	if (m_segListCursor) {
 		delete m_segListCursor;
@@ -142,10 +138,10 @@ MxRect32* MxRegionCursor::Head()
 	m_spanListCursor->Head();
 
 	MxSpan* span;
+	MxSegment* segment;
 	if (m_spanListCursor->Current(span)) {
 		CreateSegmentListCursor(span->m_segList);
 
-		MxSegment* segment;
 		m_segListCursor->First(segment);
 
 		SetRect(segment->GetMin(), span->GetMin(), segment->GetMax(), span->GetMax());
@@ -164,10 +160,10 @@ MxRect32* MxRegionCursor::Tail()
 	m_spanListCursor->Tail();
 
 	MxSpan* span;
+	MxSegment* segment;
 	if (m_spanListCursor->Current(span)) {
 		CreateSegmentListCursor(span->m_segList);
 
-		MxSegment* segment;
 		m_segListCursor->Last(segment);
 
 		SetRect(segment->GetMin(), span->GetMin(), segment->GetMax(), span->GetMax());
@@ -190,18 +186,17 @@ MxRect32* MxRegionCursor::Next()
 		m_spanListCursor->Current(span);
 
 		SetRect(segment->GetMin(), span->GetMin(), segment->GetMax(), span->GetMax());
-		return m_rect;
 	}
-
-	if (m_spanListCursor->Next(span)) {
+	else if (m_spanListCursor->Next(span)) {
 		CreateSegmentListCursor(span->m_segList);
 		m_segListCursor->First(segment);
 
 		SetRect(segment->GetMin(), span->GetMin(), segment->GetMax(), span->GetMax());
-		return m_rect;
+	}
+	else {
+		Reset();
 	}
 
-	Reset();
 	return m_rect;
 }
 
@@ -216,18 +211,17 @@ MxRect32* MxRegionCursor::Prev()
 		m_spanListCursor->Current(span);
 
 		SetRect(segment->GetMin(), span->GetMin(), segment->GetMax(), span->GetMax());
-		return m_rect;
 	}
-
-	if (m_spanListCursor->Prev(span)) {
+	else if (m_spanListCursor->Prev(span)) {
 		CreateSegmentListCursor(span->m_segList);
 		m_segListCursor->Last(segment);
 
 		SetRect(segment->GetMin(), span->GetMin(), segment->GetMax(), span->GetMax());
-		return m_rect;
+	}
+	else {
+		Reset();
 	}
 
-	Reset();
 	return m_rect;
 }
 
@@ -380,6 +374,7 @@ void MxRegionCursor::NextSpan(MxRect32& p_rect)
 void MxRegionCursor::PrevSpan(MxRect32& p_rect)
 {
 	MxSpan* span;
+	MxSegment* segment;
 	while (m_spanListCursor->Prev(span)) {
 		if (span->GetMax() <= p_rect.GetTop()) {
 			Reset();
@@ -389,7 +384,6 @@ void MxRegionCursor::PrevSpan(MxRect32& p_rect)
 		if (span->GetMin() < p_rect.GetBottom()) {
 			CreateSegmentListCursor(span->m_segList);
 
-			MxSegment* segment;
 			while (m_segListCursor->Prev(segment)) {
 				if (segment->GetMax() <= p_rect.GetLeft()) {
 					break;
@@ -424,8 +418,7 @@ MxSpan::MxSpan(MxRect32& p_rect)
 	m_max = p_rect.GetBottom();
 	m_segList = new MxSegmentList;
 
-	MxSegment* segment = new MxSegment(p_rect.GetLeft(), p_rect.GetRight());
-	m_segList->Append(segment);
+	m_segList->Append(new MxSegment(p_rect.GetLeft(), p_rect.GetRight()));
 }
 
 // FUNCTION: LEGO1 0x100c5280
@@ -462,17 +455,14 @@ void MxSpan::AddSegment(MxS32 p_min, MxS32 p_max)
 		}
 
 		if (a.HasMatch()) {
-			MxSegment* copy = new MxSegment(p_min, p_max);
-			a.Prepend(copy);
+			a.Prepend(new MxSegment(p_min, p_max));
 		}
 		else {
-			MxSegment* copy = new MxSegment(p_min, p_max);
-			m_segList->Append(copy);
+			m_segList->Append(new MxSegment(p_min, p_max));
 		}
 	}
 	else {
-		MxSegment* copy = new MxSegment(p_min, p_max);
-		m_segList->Append(copy);
+		m_segList->Append(new MxSegment(p_min, p_max));
 	}
 }
 

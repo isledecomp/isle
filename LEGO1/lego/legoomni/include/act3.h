@@ -89,10 +89,6 @@ public:
 	// SYNTHETIC: LEGO1 0x1000e3c0
 	// Act3State::`scalar deleting destructor'
 
-	MxU32 GetState() { return m_state; }
-
-	// TODO: Most likely getters/setters are not used according to BETA.
-
 	MxU32 m_state; // 0x08
 };
 

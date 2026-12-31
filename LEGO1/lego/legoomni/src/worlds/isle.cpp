@@ -279,10 +279,10 @@ void Isle::ReadyWorld()
 {
 	LegoWorld::ReadyWorld();
 
-	if (m_act1state->IsSpawnInInfocenter()) {
+	if (m_act1state->m_spawnInInfocenter) {
 		GameState()->SwitchArea(LegoGameState::e_infomain);
-		m_act1state->SetState(Act1State::e_none);
-		m_act1state->SetSpawnInInfocenter(FALSE);
+		m_act1state->m_state = Act1State::e_none;
+		m_act1state->m_spawnInInfocenter = FALSE;
 	}
 	else if (GameState()->GetLoadedAct() != LegoGameState::e_act1) {
 		EnableAnimations(TRUE);

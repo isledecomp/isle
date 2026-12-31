@@ -67,13 +67,13 @@ MxResult Score::Create(MxDSAction& p_dsAction)
 // FUNCTION: LEGO1 0x10001340
 void Score::DeleteScript()
 {
-	if (m_state->GetTutorialFlag()) {
+	if (m_state->m_playCubeTutorial) {
 		MxDSAction action;
 		action.SetObjectId(InfoscorScript::c_iicc31in_PlayWav);
 		action.SetAtomId(*g_infoscorScript);
 		action.SetInstance(-2);
 		DeleteObject(action);
-		m_state->SetTutorialFlag(FALSE);
+		m_state->m_playCubeTutorial = FALSE;
 	}
 }
 
@@ -130,7 +130,7 @@ MxLong Score::HandleEndAction(MxEndActionNotificationParam& p_param)
 			break;
 		case InfoscorScript::c_iicc31in_PlayWav:
 			PlayMusic(JukeboxScript::c_InformationCenter_Music);
-			m_state->SetTutorialFlag(FALSE);
+			m_state->m_playCubeTutorial = FALSE;
 			break;
 		}
 	}
@@ -149,7 +149,7 @@ void Score::ReadyWorld()
 	action.SetNotificationObject(this);
 	Start(&action);
 
-	if (m_state->GetTutorialFlag()) {
+	if (m_state->m_playCubeTutorial) {
 		MxDSAction action;
 		action.SetObjectId(InfoscorScript::c_iicc31in_PlayWav);
 		action.SetAtomId(*g_infoscorScript);

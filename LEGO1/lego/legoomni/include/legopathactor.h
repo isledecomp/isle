@@ -169,7 +169,8 @@ public:
 	// FUNCTION: BETA10 0x100bc300
 	LegoPathController* GetController() { return m_pathController; }
 
-	MxBool GetCollideBox() { return m_collideBox; }
+	// FUNCTION: BETA10 0x100cff50
+	MxBool& GetCollideBox() { return m_collideBox; }
 	MxFloat GetTransformTime() { return m_transformTime; }
 	MxFloat GetActorTime() { return m_actorTime; }
 

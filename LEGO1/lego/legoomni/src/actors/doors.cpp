@@ -28,11 +28,15 @@ MxResult Doors::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 {
 	assert(m_ltDoor && m_rtDoor);
 
-	if (m_state == e_closed) {
+	switch (m_state) {
+	case e_closed:
 		m_state = e_cycling;
 		m_hitTime = Timer()->GetTime();
 		m_ltDoorOriginalLocal = m_ltDoor->GetLocal2World();
 		m_rtDoorOriginalLocal = m_rtDoor->GetLocal2World();
+		break;
+	default:
+		break;
 	}
 
 	return m_angle < 0.001 ? SUCCESS : FAILURE;
@@ -57,7 +61,7 @@ MxFloat Doors::CalculateAngle(float p_time)
 		return 1.570796012878418; // Pi / 2
 	}
 	else if (timeSinceHit <= g_totalTime) {
-		return (1.0 - ((timeSinceHit - g_timeOpened) - g_timeMoving) / g_timeMoving) * 1.570796;
+		return (1.0 - ((timeSinceHit - g_timeMoving) - g_timeOpened) / g_timeMoving) * 1.570796;
 	}
 
 	return 0.0f;
@@ -73,13 +77,7 @@ void Doors::Animate(float p_time)
 	m_roi->SetVisibility(m_boundary->GetVisibility());
 
 	switch (m_state) {
-	case e_none:
-		m_state = e_closed;
-		m_actorState = c_initial;
-		break;
-	case e_closed:
-		break;
-	case e_cycling:
+	case e_cycling: {
 		float angle = CalculateAngle(p_time);
 
 		if (angle > 0.0f) {
@@ -111,6 +109,14 @@ void Doors::Animate(float p_time)
 			m_actorState = c_initial;
 			m_angle = 0;
 		}
+		break;
+	}
+	case e_none:
+		m_state = e_closed;
+		m_actorState = c_initial;
+		break;
+	case e_closed:
+		break;
 	}
 }
 

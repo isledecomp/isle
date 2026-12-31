@@ -194,7 +194,7 @@ MxLong Helicopter::HandleControl(LegoControlManagerNotificationParam& p_param)
 
 		switch (p_param.m_clickedObjectId) {
 		case IsleScript::c_HelicopterArms_Ctl:
-			if (*g_act3Script == script) {
+			if (script == *g_act3Script) {
 				((Act3*) CurrentWorld())->SetDestLocation(LegoGameState::e_infomain);
 				TransitionManager()->StartTransition(MxTransitionManager::e_mosaic, 50, FALSE, FALSE);
 			}
@@ -207,7 +207,7 @@ MxLong Helicopter::HandleControl(LegoControlManagerNotificationParam& p_param)
 			result = 1;
 			break;
 		case IsleScript::c_Helicopter_TakeOff_Ctl: {
-			if (*g_act3Script == script) {
+			if (script == *g_act3Script) {
 				break;
 			}
 
@@ -225,7 +225,7 @@ MxLong Helicopter::HandleControl(LegoControlManagerNotificationParam& p_param)
 			break;
 		}
 		case IsleScript::c_Helicopter_Land_Ctl:
-			if (*g_act3Script == script) {
+			if (script == *g_act3Script) {
 				break;
 			}
 
@@ -239,13 +239,13 @@ MxLong Helicopter::HandleControl(LegoControlManagerNotificationParam& p_param)
 			result = 1;
 			break;
 		case Act3Script::c_Helicopter_Pizza_Ctl:
-			if (*g_act3Script != script) {
+			if (script != *g_act3Script) {
 				break;
 			}
 
 			isPizza = TRUE;
 		case Act3Script::c_Helicopter_Donut_Ctl:
-			if (*g_act3Script != script) {
+			if (script != *g_act3Script) {
 				break;
 			}
 
@@ -290,7 +290,7 @@ MxLong Helicopter::HandleControl(LegoControlManagerNotificationParam& p_param)
 				TransitionManager()->StartTransition(MxTransitionManager::e_mosaic, 50, FALSE, FALSE);
 				Exit();
 			}
-			else if (*g_act3Script == script) {
+			else if (script == *g_act3Script) {
 				((Act3*) CurrentWorld())->SetDestLocation(LegoGameState::e_infomain);
 				TransitionManager()->StartTransition(MxTransitionManager::e_mosaic, 50, FALSE, FALSE);
 			}

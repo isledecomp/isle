@@ -105,7 +105,7 @@ MxLong ElevatorBottom::HandleControl(LegoControlManagerNotificationParam& p_para
 				state = (Act1State*) gs->CreateState("Act1State");
 			}
 
-			state->SetElevatorFloor(Act1State::c_floor1);
+			state->m_elevFloor = Act1State::c_floor1;
 			m_destLocation = LegoGameState::e_elevride;
 			TransitionManager()->StartTransition(MxTransitionManager::e_mosaic, 50, FALSE, FALSE);
 			VariableTable()->SetVariable(g_varCAMERALOCATION, "LCAMZI1,90");

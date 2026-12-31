@@ -73,9 +73,8 @@ MxResult Act3Ammo::Remove()
 // FUNCTION: BETA10 0x1001d8b3
 MxResult Act3Ammo::Create(Act3* p_world, MxU32 p_isPizza, MxS32 p_index)
 {
-#ifdef BETA10
-	assert(m_ammoFlag);
-#endif
+	assert(m_ammoFlag == 0);
+
 	char name[12];
 
 	if (p_isPizza) {
@@ -139,7 +138,7 @@ MxResult Act3Ammo::CalculateArc(const Vector3& p_srcLoc, const Vector3& p_srcDir
 			return FAILURE;
 		}
 
-		m_eq[0][i] = (upRelative[i] * upRelative[i] + upRelative[i] * m_eq[1][i] * 2.0f) /
+		m_eq[0][i] = (upRelative[i] * upRelative[i] + m_eq[1][i] * upRelative[i] * 2.0f) /
 					 ((groundPoint[i] - p_srcLoc[i]) * 4.0f);
 	}
 
@@ -312,10 +311,8 @@ void Act3Ammo::Animate(float p_time)
 	MxU32 reachedTarget = FALSE;
 
 	if (f >= p_time) {
-		float delta = p_time - m_transformTime;
-
-		m_actorTime = delta * m_worldSpeed + m_actorTime;
-		m_traveledDistance = delta * m_worldSpeed + m_traveledDistance;
+		m_actorTime += (p_time - m_transformTime) * m_worldSpeed;
+		m_traveledDistance += (p_time - m_transformTime) * m_worldSpeed;
 		m_transformTime = p_time;
 	}
 	else {
@@ -374,7 +371,7 @@ void Act3Ammo::Animate(float p_time)
 	m_roi->SetLocal2World(transform);
 	m_roi->WrappedUpdateWorldData();
 
-	if (m_BADuration <= m_traveledDistance) {
+	if (m_traveledDistance >= m_BADuration) {
 		m_worldSpeed = 0.0f;
 	}
 
@@ -441,7 +438,8 @@ void Act3Ammo::Animate(float p_time)
 #ifdef BETA10
 					m_world->EatPizza(index);
 #else
-					if (m_world->m_pizzas[index].IsValid() && !m_world->m_pizzas[index].IsSharkFood()) {
+					Act3Ammo& pizza = m_world->m_pizzas[index];
+					if (pizza.IsValid() && !pizza.IsSharkFood()) {
 						m_world->EatPizza(index);
 						m_world->m_brickster->SelectNextTarget();
 					}

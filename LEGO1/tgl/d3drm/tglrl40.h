@@ -1111,7 +1111,7 @@ struct FaceVertex {
 inline Result CreateMesh(
 	IDirect3DRMMesh* pD3DRM,
 	unsigned long p_numFaces,
-	unsigned long p_numVertices,
+	int p_numVertices,
 	float(*p_positions),
 	float(*p_normals),
 	float(*p_textureCoordinates),
@@ -1161,14 +1161,13 @@ inline Result CreateMesh(
 		}
 	}
 
-	assert(count == (int) p_numVertices);
+	assert(count == p_numVertices);
 
-	int numVertices = p_numVertices;
-	result = ResultVal(pD3DRM->AddGroup(numVertices, p_numFaces, 3, fData, &groupIndex));
+	result = ResultVal(pD3DRM->AddGroup(p_numVertices, p_numFaces, 3, fData, &groupIndex));
 
 	if (Succeeded(result)) {
 		rpMesh->groupIndex = groupIndex;
-		result = ResultVal(pD3DRM->SetVertices(groupIndex, 0, numVertices, vertices));
+		result = ResultVal(pD3DRM->SetVertices(groupIndex, 0, p_numVertices, vertices));
 	}
 
 	if (!Succeeded(result)) {

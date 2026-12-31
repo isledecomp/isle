@@ -73,18 +73,8 @@ public:
 	void RemoveActors();
 	void PlaceActors();
 
-	MxU32 GetState() { return m_state; }
-	ElevatorFloor GetElevatorFloor() { return (ElevatorFloor) m_elevFloor; }
-	MxBool IsSpawnInInfocenter() { return m_spawnInInfocenter; }
-
-	void SetState(MxU32 p_state) { m_state = p_state; }
-	void SetElevatorFloor(ElevatorFloor p_elevFloor) { m_elevFloor = p_elevFloor; }
-	void SetSpawnInInfocenter(MxBool p_spawnInInfocenter) { m_spawnInInfocenter = p_spawnInInfocenter; }
-
 	// SYNTHETIC: LEGO1 0x10033960
 	// Act1State::`scalar deleting destructor'
-
-	// TODO: Most likely getters/setters are not used according to BETA.
 
 	Playlist m_cptClickDialogue;                  // 0x008
 	IsleScript::Script m_currentCptClickDialogue; // 0x014

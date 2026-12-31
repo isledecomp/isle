@@ -675,7 +675,7 @@ MxBool CanExit()
 		GameState()->m_currentArea != LegoGameState::e_polidoor) {
 		if (UserActor() == NULL || !UserActor()->IsA("TowTrack")) {
 			if (UserActor() == NULL || !UserActor()->IsA("Ambulance")) {
-				MxU32 mission = act1State->GetState();
+				MxU32 mission = act1State->m_state;
 
 				if (mission != Act1State::e_ambulance && mission != Act1State::e_towtrack &&
 					mission != Act1State::e_pizza) {

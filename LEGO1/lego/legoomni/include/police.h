@@ -90,12 +90,7 @@ public:
 	// SYNTHETIC: LEGO1 0x1005e920
 	// PoliceState::`scalar deleting destructor'
 
-	MxS32 GetState() { return m_state; }
-	void SetState(MxS32 p_state) { m_state = p_state; }
-
 	void StartAnimation();
-
-	// TODO: Most likely getters/setters are not used according to BETA.
 
 	PoliceScript::Script m_policeScript; // 0x08
 	MxS32 m_state;                       // 0x0c
