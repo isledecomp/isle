@@ -491,7 +491,7 @@ void MxDSSelectAction::Deserialize(MxU8*& p_source, MxS16 p_flags)
 
 		srand(Timer()->GetTime());
 		MxS16 random = rand() % value;
-		string = itoa(random, buffer, 10);
+		string = _itoa(random, buffer, 10);
 	}
 
 	p_source += strlen((char*) p_source) + 1;
