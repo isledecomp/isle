@@ -15,19 +15,6 @@ class MxStreamProvider : public MxCore {
 public:
 	MxStreamProvider() : m_pLookup(NULL), m_pFile(NULL) {}
 
-	// FUNCTION: LEGO1 0x100d07e0
-	// FUNCTION: BETA10 0x10163d30
-	const char* ClassName() const override // vtable+0x0c
-	{
-		return "MxStreamProvider";
-	}
-
-	// FUNCTION: LEGO1 0x100d07f0
-	MxBool IsA(const char* p_name) const override // vtable+0x10
-	{
-		return !strcmp(p_name, MxStreamProvider::ClassName()) || MxCore::IsA(p_name);
-	}
-
 	// FUNCTION: LEGO1 0x100d07c0
 	virtual MxResult SetResourceToGet(MxStreamController* p_pLookup)
 	{
@@ -43,6 +30,19 @@ public:
 
 	virtual MxU32 GetLengthInDWords() = 0;   // vtable+0x24
 	virtual MxU32* GetBufferForDWords() = 0; // vtable+0x28
+
+	// FUNCTION: LEGO1 0x100d07e0
+	// FUNCTION: BETA10 0x10163d30
+	const char* ClassName() const override // vtable+0x0c
+	{
+		return "MxStreamProvider";
+	}
+
+	// FUNCTION: LEGO1 0x100d07f0
+	MxBool IsA(const char* p_name) const override // vtable+0x10
+	{
+		return !strcmp(p_name, MxStreamProvider::ClassName()) || MxCore::IsA(p_name);
+	}
 
 protected:
 	MxStreamController* m_pLookup; // 0x08

@@ -70,10 +70,7 @@ LegoCacheSound* LegoCacheSoundManager::FindSoundByKey(const char* p_key)
 {
 	// This function has changed completely since BETA10, but its calls suggest the match is correct
 
-	char* key = new char[strlen(p_key) + 1];
-	strcpy(key, p_key);
-
-	Set100d6b4c::iterator it = m_set.find(LegoCacheSoundEntry(NULL, key));
+	Set100d6b4c::iterator it = m_set.find(LegoCacheSoundEntry(p_key));
 	if (it != m_set.end()) {
 		return (*it).GetSound();
 	}
@@ -127,9 +124,9 @@ LegoCacheSound* LegoCacheSoundManager::Play(LegoCacheSound* p_sound, const char*
 		LegoCacheSound* clone = p_sound->Clone();
 
 		if (clone) {
-			LegoCacheSound* sound = ManageSoundEntry(clone);
-			sound->Play(p_name, p_looping);
-			return sound;
+			clone = ManageSoundEntry(clone);
+			clone->Play(p_name, p_looping);
+			return clone;
 		}
 	}
 	else {

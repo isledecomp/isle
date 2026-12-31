@@ -12,6 +12,7 @@
 #include "misc.h"
 #include "misc/legocontainer.h"
 #include "misc/legostorage.h"
+#include "mxgeometry/mxgeometry3d.inl.h"
 #include "mxmisc.h"
 #include "mxvariabletable.h"
 #include "realtime/realtime.h"
@@ -38,13 +39,24 @@ enum {
 	c_indexEnd = 0xff
 };
 
-// Unclear whether g_actorLODs[0] (top) is its own global, see: LegoCharacterManager::CreateActorROI
-
+// clang-format off
 // GLOBAL: LEGO1 0x100da3b0
+// GLOBAL: BETA10 0x101bba60
+const LegoActorLOD g_topLOD = {
+	"top",       "top",      FALSE,     FALSE,
+	0.000267f,   0.780808f,  -0.01906f,
+	0.951612f,   -0.461166f, -0.002794f,
+	-0.299442f,  0.4617f,    1.56441f,
+	0.261321f,   0.0f,       0.0f,
+	0.0f,        0.0f,       0.0f,
+	1.0f,        0.0f,       1.0f,
+	0.0f
+};
+
+// GLOBAL: LEGO1 0x100da408
+// GLOBAL: BETA10 0x101bbab8
 const LegoActorLOD g_actorLODs[] = {
-	{"top",    "top",     0,    0.000267f, 0.780808f, -0.01906f, 0.951612f, -0.461166f, -0.002794f, -0.299442f, 0.4617f,
-	 1.56441f, 0.261321f, 0.0f, 0.0f,      0.0f,      0.0f,      0.0f,      1.0f,       0.0f,       1.0f,       0.0f},
-	{"body",      "body",     LegoActorLOD::c_useTexture,
+	{"body",      "body",     TRUE, FALSE,
 	 0.00158332f, 0.401828f,  -0.00048697f,
 	 0.408071f,   -0.287507f, 0.150419f,
 	 -0.147452f,  0.289219f,  0.649774f,
@@ -52,7 +64,7 @@ const LegoActorLOD g_actorLODs[] = {
 	 0.007277f,   0.0f,       0.0f,
 	 1.0f,        0.0f,       1.0f,
 	 0.0f},
-	{"infohat",  "infohat",  LegoActorLOD::c_useColor,
+	{"infohat",  "infohat",  FALSE, TRUE,
 	 0.0f,       -0.00938f,  -0.01955f,
 	 0.35f,      -0.231822f, -0.140237f,
 	 -0.320954f, 0.234149f,  0.076968f,
@@ -60,7 +72,7 @@ const LegoActorLOD g_actorLODs[] = {
 	 0.001767f,  0.0f,       0.0f,
 	 1.0f,       0.0f,       1.0f,
 	 0.0f},
-	{"infogron", "infogron", LegoActorLOD::c_useColor,
+	{"infogron", "infogron", FALSE, TRUE,
 	 0.0f,       0.11477f,   0.00042f,
 	 0.26f,      -0.285558f, -0.134391f,
 	 -0.142231f, 0.285507f,  0.152986f,
@@ -68,7 +80,7 @@ const LegoActorLOD g_actorLODs[] = {
 	 0.007277f,  0.0f,       0.0f,
 	 1.0f,       0.0f,       1.0f,
 	 0.0f},
-	{"head",     "head",     LegoActorLOD::c_useTexture,
+	{"head",     "head",     TRUE, FALSE,
 	 0.0f,       -0.03006f,  0.0f,
 	 0.3f,       -0.189506f, -0.209665f,
 	 -0.189824f, 0.189532f,  0.228822f,
@@ -76,7 +88,7 @@ const LegoActorLOD g_actorLODs[] = {
 	 0.001781f,  0.0f,       0.0f,
 	 1.0f,       0.0f,       1.0f,
 	 0.0f},
-	{"arm-lft",  "arm-lft",   LegoActorLOD::c_useColor,
+	{"arm-lft",  "arm-lft",   FALSE, TRUE,
 	 -0.06815f,  -0.0973747f, 0.0154655f,
 	 0.237f,     -0.137931f,  -0.282775f,
 	 -0.105316f, 0.000989f,   0.100221f,
@@ -84,7 +96,7 @@ const LegoActorLOD g_actorLODs[] = {
 	 0.023286f,  -0.003031f,  -0.017187f,
 	 0.999848f,  0.173622f,   0.984658f,
 	 0.017453f},
-	{"arm-rt",   "arm-rt",   LegoActorLOD::c_useColor,
+	{"arm-rt",   "arm-rt",   FALSE, TRUE,
 	 0.0680946f, -0.097152f, 0.0152722f,
 	 0.237f,     0.00141f,   -0.289604f,
 	 -0.100831f, 0.138786f,  0.09291f,
@@ -92,7 +104,7 @@ const LegoActorLOD g_actorLODs[] = {
 	 0.018302f,  0.0f,       0.0f,
 	 1.0f,       -0.173648f, 0.984808f,
 	 0.0f},
-	{"claw-lft",   "claw-lft", LegoActorLOD::c_useColor,
+	{"claw-lft",   "claw-lft", FALSE, TRUE,
 	 0.000773381f, -0.101422f, -0.0237761f,
 	 0.15f,        -0.089838f, -0.246208f,
 	 -0.117735f,   0.091275f,  0.000263f,
@@ -100,7 +112,7 @@ const LegoActorLOD g_actorLODs[] = {
 	 0.092779f,    0.000001f,  0.000003f,
 	 1.0f,         0.190812f,  0.981627f,
 	 -0.000003f},
-	{"claw-rt",    "claw-lft", LegoActorLOD::c_useColor,
+	{"claw-rt",    "claw-lft", FALSE, TRUE,
 	 0.000773381f, -0.101422f, -0.0237761f,
 	 0.15f,        -0.095016f, -0.245349f,
 	 -0.117979f,   0.086528f,  0.00067f,
@@ -108,7 +120,7 @@ const LegoActorLOD g_actorLODs[] = {
 	 0.096123f,    0.00606f,   -0.034369f,
 	 0.999391f,    -0.190704f, 0.981027f,
 	 0.034894f},
-	{"leg-lft",   "leg",      LegoActorLOD::c_useColor,
+	{"leg-lft",   "leg",      FALSE, TRUE,
 	 0.00433584f, -0.177404f, -0.0313928f,
 	 0.33f,       -0.129782f, -0.440428f,
 	 -0.184207f,  0.13817f,   0.118415f,
@@ -116,7 +128,7 @@ const LegoActorLOD g_actorLODs[] = {
 	 0.006822f,   0.0f,       0.0f,
 	 1.0f,        0.0f,       1.0f,
 	 0.0f},
-	{"leg-rt",    "leg",      LegoActorLOD::c_useColor,
+	{"leg-rt",    "leg",      FALSE, TRUE,
 	 0.00433584f, -0.177404f, -0.0313928f,
 	 0.33f,       -0.132864f, -0.437138f,
 	 -0.183944f,  0.134614f,  0.12043f,
@@ -125,6 +137,7 @@ const LegoActorLOD g_actorLODs[] = {
 	 1.0f,        0.0f,       1.0f,
 	 0.0f}
 };
+// clang-format on
 
 // GLOBAL: LEGO1 0x100da778
 const MxU8 g_hatPartIndices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 0xff};
@@ -1357,6 +1370,7 @@ void LegoCharacterManager::ReleaseAllActors()
 }
 
 // FUNCTION: LEGO1 0x10083310
+// FUNCTION: BETA10 0x10073ec9
 MxResult LegoCharacterManager::Write(LegoStorage* p_storage)
 {
 	MxResult result = FAILURE;
@@ -1364,51 +1378,34 @@ MxResult LegoCharacterManager::Write(LegoStorage* p_storage)
 	for (MxS32 i = 0; i < sizeOfArray(g_actorInfo); i++) {
 		LegoActorInfo* info = &g_actorInfo[i];
 
-		if (p_storage->Write(&info->m_sound, sizeof(info->m_sound)) != SUCCESS) {
+		if (p_storage->Write(&info->m_sound, sizeof(MxS32)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(&info->m_move, sizeof(info->m_move)) != SUCCESS) {
+		if (p_storage->Write(&info->m_move, sizeof(MxS32)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(&info->m_mood, sizeof(info->m_mood)) != SUCCESS) {
+		if (p_storage->Write(&info->m_mood, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(
-				&info->m_parts[c_infohatPart].m_partNameIndex,
-				sizeof(info->m_parts[c_infohatPart].m_partNameIndex)
-			) != SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_infohatPart].m_partNameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(
-				&info->m_parts[c_infohatPart].m_nameIndex,
-				sizeof(info->m_parts[c_infohatPart].m_nameIndex)
-			) != SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_infohatPart].m_nameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(
-				&info->m_parts[c_infogronPart].m_nameIndex,
-				sizeof(info->m_parts[c_infogronPart].m_nameIndex)
-			) != SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_infogronPart].m_nameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(
-				&info->m_parts[c_armlftPart].m_nameIndex,
-				sizeof(info->m_parts[c_armlftPart].m_nameIndex)
-			) != SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_armlftPart].m_nameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(&info->m_parts[c_armrtPart].m_nameIndex, sizeof(info->m_parts[c_armrtPart].m_nameIndex)) !=
-			SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_armrtPart].m_nameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(
-				&info->m_parts[c_leglftPart].m_nameIndex,
-				sizeof(info->m_parts[c_leglftPart].m_nameIndex)
-			) != SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_leglftPart].m_nameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(&info->m_parts[c_legrtPart].m_nameIndex, sizeof(info->m_parts[c_legrtPart].m_nameIndex)) !=
-			SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_legrtPart].m_nameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
 	}
@@ -1552,14 +1549,13 @@ MxBool LegoCharacterManager::Exists(const char* p_name)
 // FUNCTION: BETA10 0x1007466a
 MxU32 LegoCharacterManager::GetRefCount(LegoROI* p_roi)
 {
-	LegoCharacter* character = NULL;
+	LegoCharacter* character;
 	LegoCharacterMap::iterator it;
 
 	for (it = m_characters->begin(); it != m_characters->end(); it++) {
 		character = (*it).second;
-		LegoROI* roi = character->m_roi;
 
-		if (roi == p_roi) {
+		if (character->m_roi == p_roi) {
 			return character->m_refCount;
 		}
 	}
@@ -1706,6 +1702,8 @@ LegoROI* LegoCharacterManager::CreateActorROI(const char* p_key)
 	MxMatrix mat;
 	CompoundObject* comp;
 	MxS32 i;
+	MxS32 numParts;
+	ViewLODList* lodList;
 
 	Tgl::Renderer* renderer = VideoManager()->GetRenderer();
 	ViewLODListManager* lodManager = GetViewLODListManager();
@@ -1723,7 +1721,7 @@ LegoROI* LegoCharacterManager::CreateActorROI(const char* p_key)
 		info->m_move = pepper->m_move;
 		info->m_mood = pepper->m_mood;
 
-		for (i = 0; i < sizeOfArray(info->m_parts); i++) {
+		for (MxS32 i = 0; i < (MxS32) sizeOfArray(info->m_parts); i++) {
 			info->m_parts[i] = pepper->m_parts[i];
 		}
 	}
@@ -1731,24 +1729,19 @@ LegoROI* LegoCharacterManager::CreateActorROI(const char* p_key)
 	roi = new LegoROI(renderer);
 	roi->SetName(p_key);
 
-	boundingSphere.Center()[0] = g_actorLODs[c_topLOD].m_boundingSphere[0];
-	boundingSphere.Center()[1] = g_actorLODs[c_topLOD].m_boundingSphere[1];
-	boundingSphere.Center()[2] = g_actorLODs[c_topLOD].m_boundingSphere[2];
-	boundingSphere.Radius() = g_actorLODs[c_topLOD].m_boundingSphere[3];
+	SET3(boundingSphere.Center(), g_topLOD.m_boundingSphere);
+	boundingSphere.Radius() = g_topLOD.m_boundingSphere[3];
 	roi->SetBoundingSphere(boundingSphere);
 
-	boundingBox.Min()[0] = g_actorLODs[c_topLOD].m_boundingBox[0];
-	boundingBox.Min()[1] = g_actorLODs[c_topLOD].m_boundingBox[1];
-	boundingBox.Min()[2] = g_actorLODs[c_topLOD].m_boundingBox[2];
-	boundingBox.Max()[0] = g_actorLODs[c_topLOD].m_boundingBox[3];
-	boundingBox.Max()[1] = g_actorLODs[c_topLOD].m_boundingBox[4];
-	boundingBox.Max()[2] = g_actorLODs[c_topLOD].m_boundingBox[5];
+	SET3(boundingBox.Min(), g_topLOD.m_boundingBox);
+	SET3(boundingBox.Max(), (&g_topLOD.m_boundingBox[3]));
 	roi->SetBoundingBox(boundingBox);
 
 	comp = new CompoundObject();
 	roi->SetComp(comp);
 
-	for (i = 0; i < sizeOfArray(g_actorLODs) - 1; i++) {
+	numParts = sizeOfArray(g_actorLODs);
+	for (i = 0; i < numParts; i++) {
 		char lodName[256];
 		LegoActorInfo::Part& part = info->m_parts[i];
 
@@ -1757,10 +1750,10 @@ LegoROI* LegoCharacterManager::CreateActorROI(const char* p_key)
 			parentName = part.m_partName[part.m_partNameIndices[part.m_partNameIndex]];
 		}
 		else {
-			parentName = g_actorLODs[i + 1].m_parentName;
+			parentName = g_actorLODs[i].m_parentName;
 		}
 
-		ViewLODList* lodList = lodManager->Lookup(parentName);
+		lodList = lodManager->Lookup(parentName);
 		assert(lodList);
 		MxS32 lodSize = lodList->Size();
 		sprintf(lodName, "%s%d", p_key, i);
@@ -1777,39 +1770,31 @@ LegoROI* LegoCharacterManager::CreateActorROI(const char* p_key)
 		lodList = dupLodList;
 
 		LegoROI* childRoi = new LegoROI(renderer, lodList);
-		assert(childRoi);
 		lodList->Release();
+		assert(childRoi);
 
-		childRoi->SetName(g_actorLODs[i + 1].m_name);
+		childRoi->SetName(g_actorLODs[i].m_name);
 		childRoi->SetParentROI(roi);
 
 		BoundingSphere childBoundingSphere;
-		childBoundingSphere.Center()[0] = g_actorLODs[i + 1].m_boundingSphere[0];
-		childBoundingSphere.Center()[1] = g_actorLODs[i + 1].m_boundingSphere[1];
-		childBoundingSphere.Center()[2] = g_actorLODs[i + 1].m_boundingSphere[2];
-		childBoundingSphere.Radius() = g_actorLODs[i + 1].m_boundingSphere[3];
+		SET3(childBoundingSphere.Center(), g_actorLODs[i].m_boundingSphere);
+		childBoundingSphere.Radius() = g_actorLODs[i].m_boundingSphere[3];
 		childRoi->SetBoundingSphere(childBoundingSphere);
 
 		BoundingBox childBoundingBox;
-		childBoundingBox.Min()[0] = g_actorLODs[i + 1].m_boundingBox[0];
-		childBoundingBox.Min()[1] = g_actorLODs[i + 1].m_boundingBox[1];
-		childBoundingBox.Min()[2] = g_actorLODs[i + 1].m_boundingBox[2];
-		childBoundingBox.Max()[0] = g_actorLODs[i + 1].m_boundingBox[3];
-		childBoundingBox.Max()[1] = g_actorLODs[i + 1].m_boundingBox[4];
-		childBoundingBox.Max()[2] = g_actorLODs[i + 1].m_boundingBox[5];
+		SET3(childBoundingBox.Min(), g_actorLODs[i].m_boundingBox);
+		SET3(childBoundingBox.Max(), (&g_actorLODs[i].m_boundingBox[3]));
 		childRoi->SetBoundingBox(childBoundingBox);
 
 		CalcLocalTransform(
-			Mx3DPointFloat(g_actorLODs[i + 1].m_position),
-			Mx3DPointFloat(g_actorLODs[i + 1].m_direction),
-			Mx3DPointFloat(g_actorLODs[i + 1].m_up),
+			Mx3DPointFloat(g_actorLODs[i].m_position),
+			Mx3DPointFloat(g_actorLODs[i].m_direction),
+			Mx3DPointFloat(g_actorLODs[i].m_up),
 			mat
 		);
 		childRoi->WrappedSetLocal2WorldWithWorldDataUpdate(mat);
 
-		if (g_actorLODs[i + 1].m_flags & LegoActorLOD::c_useTexture &&
-			(i != 0 || part.m_partNameIndices[part.m_partNameIndex] != 0)) {
-
+		if (g_actorLODs[i].m_useTexture && (i != 0 || part.m_partNameIndices[part.m_partNameIndex] != 0)) {
 			LegoTextureInfo* texture = textureContainer->Get(part.m_names[part.m_nameIndices[part.m_nameIndex]]);
 			assert(texture);
 
@@ -1818,7 +1803,7 @@ LegoROI* LegoCharacterManager::CreateActorROI(const char* p_key)
 				childRoi->SetLodColor(1.0F, 1.0F, 1.0F, 0.0F);
 			}
 		}
-		else if (g_actorLODs[i + 1].m_flags & LegoActorLOD::c_useColor || (i == 0 && part.m_partNameIndices[part.m_partNameIndex] == 0)) {
+		else if (g_actorLODs[i].m_useColor || (i == 0 && part.m_partNameIndices[part.m_partNameIndex] == 0)) {
 			LegoFloat red, green, blue, alpha;
 			childRoi->GetRGBAColor(part.m_names[part.m_nameIndices[part.m_nameIndex]], red, green, blue, alpha);
 			childRoi->SetLodColor(red, green, blue, alpha);
@@ -1828,9 +1813,9 @@ LegoROI* LegoCharacterManager::CreateActorROI(const char* p_key)
 	}
 
 	CalcLocalTransform(
-		Mx3DPointFloat(g_actorLODs[c_topLOD].m_position),
-		Mx3DPointFloat(g_actorLODs[c_topLOD].m_direction),
-		Mx3DPointFloat(g_actorLODs[c_topLOD].m_up),
+		Mx3DPointFloat(g_topLOD.m_position),
+		Mx3DPointFloat(g_topLOD.m_direction),
+		Mx3DPointFloat(g_topLOD.m_up),
 		mat
 	);
 	roi->WrappedSetLocal2WorldWithWorldDataUpdate(mat);
@@ -1906,9 +1891,7 @@ MxBool LegoCharacterManager::SetHeadTexture(LegoROI* p_roi, LegoTextureInfo* p_t
 MxBool LegoCharacterManager::IsActor(const char* p_name)
 {
 	for (MxU32 i = 0; i < sizeOfArray(g_actorInfo); i++) {
-		const char* name = g_actorInfo[i].m_name;
-
-		if (!strcmpi(name, p_name)) {
+		if (!strcmpi(g_actorInfo[i].m_name, p_name)) {
 			return TRUE;
 		}
 	}
@@ -1936,9 +1919,7 @@ LegoActorInfo* LegoCharacterManager::GetActorInfo(const char* p_name)
 	MxU32 i;
 
 	for (i = 0; i < sizeOfArray(g_actorInfo); i++) {
-		const char* name = g_actorInfo[i].m_name;
-
-		if (!strcmpi(name, p_name)) {
+		if (!strcmpi(g_actorInfo[i].m_name, p_name)) {
 			break;
 		}
 	}
@@ -1958,9 +1939,7 @@ LegoActorInfo* LegoCharacterManager::GetActorInfo(LegoROI* p_roi)
 	MxU32 i;
 
 	for (i = 0; i < sizeOfArray(g_actorInfo); i++) {
-		LegoROI* roi = g_actorInfo[i].m_roi;
-
-		if (roi == p_roi) {
+		if (g_actorInfo[i].m_roi == p_roi) {
 			break;
 		}
 	}
@@ -1996,6 +1975,42 @@ LegoROI* LegoCharacterManager::FindChildROI(LegoROI* p_roi, const char* p_name)
 	return NULL;
 }
 
+// FUNCTION: BETA10 0x1007608b
+MxBool LegoCharacterManager::ResetColors(LegoROI* p_roi)
+{
+	const char* name = p_roi->GetName();
+	LegoFloat red, green, blue, alpha;
+	MxU32 index;
+
+	for (index = 0; index < sizeOfArray(g_actorInfo); index++) {
+		if (!strcmpi(g_actorInfo[index].m_name, name)) {
+			break;
+		}
+	}
+
+	if (index >= sizeOfArray(g_actorInfo)) {
+		return FALSE;
+	}
+
+	LegoActorInfo* info = &g_actorInfo[index];
+	LegoActorInfo* defaultInfo = &g_actorInfoInit[index];
+	MxS32 partIndices[] = {c_infohatPart, c_infogronPart, c_armlftPart, c_armrtPart, c_leglftPart, c_legrtPart};
+
+	for (MxU32 j = 0; j < sizeOfArray(partIndices); j++) {
+		MxS32 partIndex = partIndices[j];
+		LegoActorInfo::Part& part = info->m_parts[partIndex];
+		LegoActorInfo::Part& defaultPart = defaultInfo->m_parts[partIndex];
+
+		part.m_nameIndex = defaultPart.m_nameIndex;
+		LegoROI::GetRGBAColor(part.m_names[part.m_nameIndices[part.m_nameIndex]], red, green, blue, alpha);
+
+		LegoROI* childROI = FindChildROI(p_roi, g_actorLODs[partIndex].m_name);
+		childROI->SetLodColor(red, green, blue, alpha);
+	}
+
+	return TRUE;
+}
+
 // FUNCTION: LEGO1 0x10084d50
 // FUNCTION: BETA10 0x10076223
 MxBool LegoCharacterManager::SwitchColor(LegoROI* p_roi, LegoROI* p_targetROI)
@@ -2005,7 +2020,7 @@ MxBool LegoCharacterManager::SwitchColor(LegoROI* p_roi, LegoROI* p_targetROI)
 
 	MxS32 partIndex;
 	for (partIndex = 0; partIndex < numParts; partIndex++) {
-		if (!strcmp(targetName, g_actorLODs[partIndex + 1].m_name)) {
+		if (!strcmp(targetName, g_actorLODs[partIndex].m_name)) {
 			break;
 		}
 	}
@@ -2029,7 +2044,7 @@ MxBool LegoCharacterManager::SwitchColor(LegoROI* p_roi, LegoROI* p_targetROI)
 		findChild = FALSE;
 	}
 
-	if (!(g_actorLODs[partIndex + 1].m_flags & LegoActorLOD::c_useColor)) {
+	if (!g_actorLODs[partIndex].m_useColor) {
 		return FALSE;
 	}
 
@@ -2040,13 +2055,15 @@ MxBool LegoCharacterManager::SwitchColor(LegoROI* p_roi, LegoROI* p_targetROI)
 	}
 
 	if (findChild) {
-		p_targetROI = FindChildROI(p_roi, g_actorLODs[partIndex + 1].m_name);
+		p_targetROI = FindChildROI(p_roi, g_actorLODs[partIndex].m_name);
 	}
 
 	LegoActorInfo::Part& part = info->m_parts[partIndex];
 
 	part.m_nameIndex++;
-	if (part.m_nameIndices[part.m_nameIndex] == c_indexEnd) {
+	MxU8 nameIndex = part.m_nameIndex;
+
+	if (part.m_nameIndices[nameIndex] == c_indexEnd) {
 		part.m_nameIndex = 0;
 	}
 
@@ -2196,8 +2213,7 @@ MxU32 LegoCharacterManager::GetSoundId(LegoROI* p_roi, MxBool p_basedOnMood)
 	if (p_basedOnMood) {
 		return info->m_mood + g_characterSoundIdMoodOffset;
 	}
-
-	if (info != NULL) {
+	else if (info != NULL) {
 		return info->m_sound + g_characterSoundIdOffset;
 	}
 	else {
@@ -2312,7 +2328,10 @@ MxResult LegoCharacterManager::UpdateBoundingSphereAndBox(LegoROI* p_roi)
 	ViewLOD* lod = (ViewLOD*) p_roi->GetLOD(0);
 	const Tgl::MeshBuilder* meshBuilder = lod->GetMeshBuilder();
 
-	if (meshBuilder != NULL) {
+	if (meshBuilder == NULL) {
+		goto done;
+	}
+	else {
 		float radius[3];
 		float center[3];
 		float min[3], max[3];
@@ -2341,6 +2360,7 @@ MxResult LegoCharacterManager::UpdateBoundingSphereAndBox(LegoROI* p_roi)
 		result = SUCCESS;
 	}
 
+done:
 	return result;
 }
 

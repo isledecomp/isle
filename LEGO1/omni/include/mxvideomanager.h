@@ -32,7 +32,10 @@ public:
 	);                                                                                               // vtable+0x28
 	virtual MxResult Create(MxVideoParam& p_videoParam, MxU32 p_frequencyMS, MxBool p_createThread); // vtable+0x2c
 	virtual MxResult RealizePalette(MxPalette* p_palette);                                           // vtable+0x30
-	virtual void UpdateView(MxU32 p_x, MxU32 p_y, MxU32 p_width, MxU32 p_height);                    // vtable+0x34
+
+	// FUNCTION: LEGO1 0x100be270
+	// FUNCTION: BETA10 0x1012dde0
+	virtual void UpdateView(MxU32 p_x, MxU32 p_y, MxU32 p_width, MxU32 p_height) {} // vtable+0x34
 
 	MxResult Init();
 	void Destroy(MxBool p_fromDestructor);

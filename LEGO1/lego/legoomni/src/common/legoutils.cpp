@@ -139,6 +139,26 @@ MxBool TransformWorldToScreen(const MxFloat p_world[3], MxFloat p_screen[4])
 	return TRUE;
 }
 
+// FUNCTION: BETA10 0x100d3918
+MxU32 Factorial(MxU32 p_n)
+{
+	MxU32 result = 1;
+
+	if (p_n) {
+		for (MxU32 i = p_n; i > 1; i--) {
+			result *= i;
+		}
+	}
+
+	return result;
+}
+
+// FUNCTION: BETA10 0x100d3966
+MxBool IsSameDirection(const Vector3& p_a, const Vector3& p_b)
+{
+	return p_a.Dot(p_b, p_a) >= 0.0f;
+}
+
 // FUNCTION: LEGO1 0x1003df90
 // FUNCTION: BETA10 0x100d39a3
 MxS16 CountTotalTreeNodes(LegoTreeNode* p_node)
@@ -675,7 +695,7 @@ MxBool CanExit()
 		GameState()->m_currentArea != LegoGameState::e_polidoor) {
 		if (UserActor() == NULL || !UserActor()->IsA("TowTrack")) {
 			if (UserActor() == NULL || !UserActor()->IsA("Ambulance")) {
-				MxU32 mission = act1State->GetState();
+				MxU32 mission = act1State->m_state;
 
 				if (mission != Act1State::e_ambulance && mission != Act1State::e_towtrack &&
 					mission != Act1State::e_pizza) {

@@ -16,21 +16,6 @@ public:
 	// FUNCTION: BETA10 0x10148b70
 	~MxDSSource() override { delete[] m_pBuffer; }
 
-	// FUNCTION: LEGO1 0x100c0010
-	// FUNCTION: BETA10 0x10148cc0
-	const char* ClassName() const override // vtable+0x0c
-	{
-		// STRING: LEGO1 0x10102588
-		return "MxDSSource";
-	}
-
-	// FUNCTION: LEGO1 0x100c0020
-	// FUNCTION: BETA10 0x10148ce0
-	MxBool IsA(const char* p_name) const override // vtable+0x10
-	{
-		return !strcmp(p_name, MxDSSource::ClassName()) || MxCore::IsA(p_name);
-	}
-
 	virtual MxLong Open(MxULong) = 0; // vtable+0x14
 	virtual MxLong Close() = 0;       // vtable+0x18
 
@@ -50,6 +35,21 @@ public:
 
 	// FUNCTION: LEGO1 0x100c0000
 	virtual MxU32* GetBuffer() { return m_pBuffer; } // vtable+0x34
+
+	// FUNCTION: LEGO1 0x100c0010
+	// FUNCTION: BETA10 0x10148cc0
+	const char* ClassName() const override // vtable+0x0c
+	{
+		// STRING: LEGO1 0x10102588
+		return "MxDSSource";
+	}
+
+	// FUNCTION: LEGO1 0x100c0020
+	// FUNCTION: BETA10 0x10148ce0
+	MxBool IsA(const char* p_name) const override // vtable+0x10
+	{
+		return !strcmp(p_name, MxDSSource::ClassName()) || MxCore::IsA(p_name);
+	}
 
 	MxLong GetPosition() const { return m_position; }
 

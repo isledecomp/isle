@@ -27,12 +27,6 @@ MxVideoManager::MxVideoManager()
 	Init();
 }
 
-// FUNCTION: LEGO1 0x100be270
-// FUNCTION: BETA10 0x1012dde0
-void MxVideoManager::UpdateView(MxU32 p_x, MxU32 p_y, MxU32 p_width, MxU32 p_height)
-{
-}
-
 // FUNCTION: LEGO1 0x100be2a0
 // FUNCTION: BETA10 0x1012cad8
 MxVideoManager::~MxVideoManager()

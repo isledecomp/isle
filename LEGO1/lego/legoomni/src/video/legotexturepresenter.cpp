@@ -1,8 +1,6 @@
 #include "legotexturepresenter.h"
 
 #include "legovideomanager.h"
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vectorlength.inl.h"
 #include "misc.h"
 #include "misc/legocontainer.h"
 #include "misc/legoimage.h"
@@ -34,12 +32,12 @@ MxResult LegoTexturePresenter::Read(MxDSChunk& p_chunk)
 {
 	MxResult result = FAILURE;
 	LegoMemory storage(p_chunk.GetData());
+	LegoU32 i, numTextures;
 	LegoChar* textureName = NULL;
 	LegoS32 hardwareMode = VideoManager()->GetDirect3D()->AssignedDevice()->GetHardwareMode();
 
 	m_textures = new LegoNamedTextureList();
 
-	LegoU32 numTextures, i;
 	if (storage.Read(&numTextures, sizeof(LegoU32)) != SUCCESS) {
 		goto done;
 	}
@@ -92,7 +90,7 @@ MxResult LegoTexturePresenter::Store()
 {
 	LegoNamedTextureListCursor cursor(m_textures);
 	LegoNamedTexture* namedTexture;
-	VideoManager();
+	LegoS32 hardwareMode = VideoManager()->GetDirect3D()->AssignedDevice()->GetHardwareMode();
 
 	while (cursor.Next(namedTexture)) {
 		LegoTexture* texture = namedTexture->GetTexture();

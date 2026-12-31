@@ -10,6 +10,43 @@ struct LegoBuildingInfo;
 struct LegoPlantInfo;
 class LegoWorld;
 
+// VTABLE: LEGO1 0x100d7668 LegoPathActor
+// VTABLE: LEGO1 0x100d7738 LegoAnimActor
+// VTABLE: BETA10 0x101b8a98 LegoPathActor
+// VTABLE: BETA10 0x101b8b88 LegoAnimActor
+// SIZE 0x178
+class Act3Actor : public LegoAnimActor {
+public:
+	Act3Actor();
+
+	MxU32 StepState(float p_time, Matrix4& p_transform) override;      // vtable+0x90
+	MxResult HitActor(LegoPathActor* p_actor, MxBool p_bool) override; // vtable+0x94
+
+	// FUNCTION: LEGO1 0x100431b0
+	// FUNCTION: BETA10 0x1001d320
+	const char* ClassName() const override // vtable+0x0c
+	{
+		// STRING: LEGO1 0x100f03ac
+		return "Act3Actor";
+	}
+
+	MxFloat GetHitAnimationEndTime() { return m_hitAnimationEndTime; }
+
+	void SetHitAnimationEndTime(MxFloat p_hitAnimationEndTime) { m_hitAnimationEndTime = p_hitAnimationEndTime; }
+
+	// SYNTHETIC: LEGO1 0x10043330
+	// Act3Actor::`scalar deleting destructor'
+
+	// SYNTHETIC: LEGO1 0x10040fa0
+	// SYNTHETIC: BETA10 0x1001c8d0
+	// Act3Actor::~Act3Actor
+
+private:
+	static Mx3DPointFloat g_positionOffset;
+
+	MxFloat m_hitAnimationEndTime; // 0x1c
+};
+
 // VTABLE: LEGO1 0x100d7920 LegoPathActor
 // VTABLE: LEGO1 0x100d79f0 LegoAnimActor
 // SIZE 0x1a8
@@ -46,43 +83,6 @@ private:
 	LegoAnimActorStruct* m_eatAnim; // 0x34
 	LegoROI* m_unk0x38;             // 0x38
 	Mx3DPointFloat m_pizzaPosition; // 0x3c
-};
-
-// VTABLE: LEGO1 0x100d7668 LegoPathActor
-// VTABLE: LEGO1 0x100d7738 LegoAnimActor
-// VTABLE: BETA10 0x101b8a98 LegoPathActor
-// VTABLE: BETA10 0x101b8b88 LegoAnimActor
-// SIZE 0x178
-class Act3Actor : public LegoAnimActor {
-public:
-	Act3Actor();
-
-	MxU32 StepState(float p_time, Matrix4& p_transform) override;      // vtable+0x90
-	MxResult HitActor(LegoPathActor* p_actor, MxBool p_bool) override; // vtable+0x94
-
-	// FUNCTION: LEGO1 0x100431b0
-	// FUNCTION: BETA10 0x1001d320
-	const char* ClassName() const override // vtable+0x0c
-	{
-		// STRING: LEGO1 0x100f03ac
-		return "Act3Actor";
-	}
-
-	MxFloat GetHitAnimationEndTime() { return m_hitAnimationEndTime; }
-
-	void SetHitAnimationEndTime(MxFloat p_hitAnimationEndTime) { m_hitAnimationEndTime = p_hitAnimationEndTime; }
-
-	// SYNTHETIC: LEGO1 0x10043330
-	// Act3Actor::`scalar deleting destructor'
-
-	// SYNTHETIC: LEGO1 0x10040fa0
-	// SYNTHETIC: BETA10 0x1001c8d0
-	// Act3Actor::~Act3Actor
-
-private:
-	static Mx3DPointFloat g_positionOffset;
-
-	MxFloat m_hitAnimationEndTime; // 0x1c
 };
 
 // VTABLE: LEGO1 0x100d7750 LegoPathActor

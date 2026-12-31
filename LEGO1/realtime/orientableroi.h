@@ -18,9 +18,17 @@ public:
 
 	OrientableROI();
 
-	const float* GetWorldVelocity() const override;                // vtable+0x08
-	const BoundingBox& GetWorldBoundingBox() const override;       // vtable+0x0c
-	const BoundingSphere& GetWorldBoundingSphere() const override; // vtable+0x10
+	// FUNCTION: LEGO1 0x100a5d80
+	// FUNCTION: BETA10 0x10168760
+	const float* GetWorldVelocity() const override { return m_world_velocity.GetData(); } // vtable+0x08
+
+	// FUNCTION: LEGO1 0x100a5d90
+	// FUNCTION: BETA10 0x10168790
+	const BoundingBox& GetWorldBoundingBox() const override { return m_world_bounding_box; } // vtable+0x0c
+
+	// FUNCTION: LEGO1 0x100a5da0
+	// FUNCTION: BETA10 0x101687b0
+	const BoundingSphere& GetWorldBoundingSphere() const override { return m_world_bounding_sphere; } // vtable+0x10
 
 	// FUNCTION: LEGO1 0x100a5db0
 	// FUNCTION: BETA10 0x101687d0

@@ -5,13 +5,13 @@
 #include "compat.h"
 #include "mxstl/stlcompat.h"
 #include "realtime/lodlist.h"
+#include "viewlod.h"
 
 #include <string.h>
 
 #pragma warning(disable : 4237)
 #pragma warning(disable : 4786)
 
-class ViewLOD;
 class ViewLODListManager;
 
 //////////////////////////////////////////////////////////////////////////////
@@ -210,9 +210,9 @@ inline ViewLODList::ViewLODList(size_t capacity, ViewLODListManager* owner) : LO
 	m_owner = owner;
 }
 
+// FUNCTION: BETA10 0x1017b630
 inline ViewLODList::~ViewLODList()
 {
-	assert(m_refCount == 0);
 }
 
 // FUNCTION: BETA10 0x1007b5b0

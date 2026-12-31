@@ -12,6 +12,7 @@
 // VTABLE: BETA10 0x101c1ca8
 class MxOmniCreateParam : public MxParam {
 public:
+	MxOmniCreateParam();
 	MxOmniCreateParam(
 		const char* p_mediaPath,
 		struct HWND__* p_windowHandle,

@@ -6,13 +6,22 @@
 #include "mxmisc.h"
 #include "mxnotificationparam.h"
 #include "mxparam.h"
+#include "mxthread.h"
 #include "mxticklemanager.h"
+#include "mxtimer.h"
 #include "mxtypes.h"
 
 #include <assert.h>
 
 DECOMP_SIZE_ASSERT(MxNotification, 0x08);
 DECOMP_SIZE_ASSERT(MxNotificationManager, 0x40);
+
+// DECOMP: Not in retail and unused in BETA10. Retail still pulled MxThread into the DLL through this file,
+// ahead of MxDSObject.
+class MxNotificationThread : public MxThread {
+public:
+	MxResult Run() override;
+};
 
 // FUNCTION: LEGO1 0x100ac220
 MxNotification::MxNotification(MxCore* p_target, const MxNotificationParam& p_param)
@@ -209,4 +218,31 @@ void MxNotificationManager::Unregister(MxCore* p_listener)
 		m_listenerIds.erase(it);
 		FlushPending(p_listener);
 	}
+}
+
+// FUNCTION: BETA10 0x1012689f
+MxResult MxNotificationThread::Run()
+{
+	MxNotificationManager* manager = NotificationManager();
+	MxTimer* timer = Timer();
+	MxS32 lastTickled = -100;
+
+	while (m_running) {
+		MxLong currentTime = timer->GetTime();
+
+		if (lastTickled > currentTime) {
+			lastTickled = -100;
+		}
+
+		MxS32 timeRemainingMS = lastTickled + 100 - currentTime;
+		if (timeRemainingMS <= 0) {
+			manager->Tickle();
+			lastTickled = currentTime;
+			timeRemainingMS = 0;
+		}
+
+		Sleep(timeRemainingMS);
+	}
+
+	return MxThread::Run();
 }

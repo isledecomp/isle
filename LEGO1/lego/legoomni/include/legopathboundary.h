@@ -14,14 +14,14 @@
 #endif
 
 struct LegoPathActorSetCompare {
-	MxU32 operator()(const LegoPathActor* p_lhs, const LegoPathActor* p_rhs) const
+	MxU32 operator()(LegoPathActor* const& p_lhs, LegoPathActor* const& p_rhs) const
 	{
 		return (COMPARE_POINTER_TYPE) p_lhs < (COMPARE_POINTER_TYPE) p_rhs;
 	}
 };
 
 struct LegoAnimPresenterSetCompare {
-	MxU32 operator()(const LegoAnimPresenter* p_lhs, const LegoAnimPresenter* p_rhs) const
+	MxU32 operator()(LegoAnimPresenter* const& p_lhs, LegoAnimPresenter* const& p_rhs) const
 	{
 		return (COMPARE_POINTER_TYPE) p_lhs < (COMPARE_POINTER_TYPE) p_rhs;
 	}
@@ -54,15 +54,7 @@ public:
 		Vector3& p_intersectionPoint,
 		LegoOrientedEdge*& p_edge
 	);
-	MxU32 AddPresenterIfInRange(LegoAnimPresenter* p_presenter);
-	MxU32 RemovePresenter(LegoAnimPresenter* p_presenter);
 	MxU32 BETA_100b23bb(const Vector3& p_position, LegoOrientedEdge*& p_edge);
-
-	// FUNCTION: BETA10 0x1001ffb0
-	LegoPathActorSet& GetActors() { return m_actors; }
-
-	// FUNCTION: BETA10 0x10082b10
-	LegoAnimPresenterSet& GetPresenters() { return m_presenters; }
 
 	// SYNTHETIC: LEGO1 0x10047a80
 	// SYNTHETIC: BETA10 0x100bd300
@@ -71,6 +63,16 @@ public:
 private:
 	LegoPathActorSet m_actors;         // 0x54
 	LegoAnimPresenterSet m_presenters; // 0x64
+
+public:
+	MxU32 AddPresenterIfInRange(LegoAnimPresenter* p_presenter);
+	MxU32 RemovePresenter(LegoAnimPresenter* p_presenter);
+
+	// FUNCTION: BETA10 0x1001ffb0
+	LegoPathActorSet& GetActors() { return m_actors; }
+
+	// FUNCTION: BETA10 0x10082b10
+	LegoAnimPresenterSet& GetPresenters() { return m_presenters; }
 };
 
 // clang-format off

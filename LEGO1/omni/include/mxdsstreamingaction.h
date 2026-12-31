@@ -16,7 +16,12 @@ public:
 
 	MxDSStreamingAction* CopyFrom(MxDSStreamingAction& p_dsStreamingAction);
 
-	MxBool HasId(MxU32 p_objectId) override; // vtable+0x34
+	// FUNCTION: LEGO1 0x100cd090
+	// FUNCTION: BETA10 0x101565a0
+	MxBool HasId(MxU32 p_objectId) override // vtable+0x34
+	{
+		return m_internalAction ? m_internalAction->HasId(p_objectId) : FALSE;
+	}
 
 	void Init();
 	void SetAction(MxDSAction* p_dsAction);

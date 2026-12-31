@@ -6,6 +6,7 @@
 #include "legosoundmanager.h"
 #include "legoworld.h"
 #include "misc.h"
+#include "mxdebug.h"
 #include "mxmisc.h"
 #include "mxtimer.h"
 
@@ -28,6 +29,47 @@ MxS32 g_hitCounter = 0;
 // GLOBAL: LEGO1 0x10104c18
 Mx3DPointFloat g_positionOffset = Mx3DPointFloat(0.0f, 2.5f, 0.0f);
 
+// FUNCTION: BETA10 0x10082400
+inline void LegoExtraActor::InitializeReassemblyAnim()
+{
+	LegoWorld* w = CurrentWorld();
+	assert(w);
+
+	if (w != g_reassemblyAnimWorld) {
+		g_reassemblyAnimWorld = w;
+		m_assAnimP = (LegoLocomotionAnimPresenter*) w->Find("LegoAnimPresenter", "BNsAss01");
+		assert(m_assAnimP);
+		m_disAnimP = (LegoLocomotionAnimPresenter*) w->Find("LegoAnimPresenter", "BNsDis01");
+		assert(m_disAnimP);
+	}
+
+	if (!m_assAnim) {
+		m_assAnimP->CreateROIAndBuildMap(this, -20.0f);
+
+		for (MxS32 i = 0; i < m_animMaps.size(); i++) {
+			if (m_animMaps[i]->GetWorldSpeed() == -20.0f) {
+				m_assAnim = new LegoAnimActorStruct(*m_animMaps[i]);
+				break;
+			}
+		}
+
+		assert(m_assAnim);
+	}
+
+	if (!m_disAnim) {
+		m_disAnimP->CreateROIAndBuildMap(this, -21.0f);
+
+		for (MxS32 i = 0; i < m_animMaps.size(); i++) {
+			if (m_animMaps[i]->GetWorldSpeed() == -21.0f) {
+				m_disAnim = new LegoAnimActorStruct(*m_animMaps[i]);
+				break;
+			}
+		}
+
+		assert(m_disAnim);
+	}
+}
+
 // FUNCTION: LEGO1 0x1002a500
 // FUNCTION: BETA10 0x10080908
 LegoExtraActor::LegoExtraActor()
@@ -46,8 +88,13 @@ LegoExtraActor::LegoExtraActor()
 // FUNCTION: BETA10 0x10080a7e
 LegoExtraActor::~LegoExtraActor()
 {
-	delete m_assAnim;
-	delete m_disAnim;
+	if (m_assAnim) {
+		delete m_assAnim;
+	}
+
+	if (m_disAnim) {
+		delete m_disAnim;
+	}
 }
 
 // FUNCTION: LEGO1 0x1002a720
@@ -62,12 +109,14 @@ MxU32 LegoExtraActor::StepState(float p_time, Matrix4& p_transform)
 	case c_ready:
 		return TRUE;
 	case c_hit:
+		assert(!m_userNavFlag);
 		m_scheduledTime = g_hitAnimationDelay + p_time;
 		m_actorState = c_hitAnimation;
 		m_actorTime += (p_time - m_transformTime) * m_worldSpeed;
 		m_transformTime = p_time;
 		return FALSE;
 	case c_hitAnimation: {
+		assert(!m_userNavFlag);
 		Vector3 positionRef(p_transform[3]);
 		p_transform = m_roi->GetLocal2World();
 
@@ -109,10 +158,9 @@ MxU32 LegoExtraActor::StepState(float p_time, Matrix4& p_transform)
 			return TRUE;
 		}
 	}
-
-	default:
-		return FALSE;
 	}
+
+	return FALSE;
 }
 
 // FUNCTION: LEGO1 0x1002aa90
@@ -149,12 +197,7 @@ MxResult LegoExtraActor::SwitchDirection()
 	rightRef.EqualsCross(upRef, dirRef);
 	assert(m_destEdge && m_boundary);
 
-	if (m_boundary == m_destEdge->m_faceA) {
-		m_boundary = (LegoPathBoundary*) m_destEdge->m_faceB;
-	}
-	else {
-		m_boundary = (LegoPathBoundary*) m_destEdge->m_faceA;
-	}
+	m_boundary = (LegoPathBoundary*) m_destEdge->OtherFace(m_boundary);
 
 	if (!m_boundary) {
 		m_boundary = oldEdge;
@@ -164,41 +207,6 @@ MxResult LegoExtraActor::SwitchDirection()
 
 	LegoPathActor::CalculateSpline();
 	return SUCCESS;
-}
-
-inline void LegoExtraActor::InitializeReassemblyAnim()
-{
-	LegoWorld* w = CurrentWorld();
-
-	if (g_reassemblyAnimWorld != w) {
-		g_reassemblyAnimWorld = w;
-		m_assAnimP = (LegoLocomotionAnimPresenter*) w->Find("LegoAnimPresenter", "BNsAss01");
-		m_disAnimP = (LegoLocomotionAnimPresenter*) w->Find("LegoAnimPresenter", "BNsDis01");
-	}
-
-	if (!m_assAnim) {
-		MxS32 index = 0;
-		m_assAnimP->CreateROIAndBuildMap(this, -20.0f);
-
-		for (MxS32 i = 0; i < m_animMaps.size(); i++) {
-			if (m_animMaps[i]->GetWorldSpeed() == -20.0f) {
-				m_assAnim = new LegoAnimActorStruct(*m_animMaps[i]);
-				break;
-			}
-		}
-	}
-
-	if (!m_disAnim) {
-		MxS32 index = 0;
-		m_disAnimP->CreateROIAndBuildMap(this, -21.0f);
-
-		for (MxS32 i = 0; i < m_animMaps.size(); i++) {
-			if (m_animMaps[i]->GetWorldSpeed() == -21.0f) {
-				m_disAnim = new LegoAnimActorStruct(*m_animMaps[i]);
-				break;
-			}
-		}
-	}
 }
 
 // FUNCTION: LEGO1 0x1002aba0
@@ -284,6 +292,7 @@ MxResult LegoExtraActor::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 }
 
 // FUNCTION: LEGO1 0x1002b290
+// FUNCTION: BETA10 0x10081783
 MxResult LegoExtraActor::CalculateSpline()
 {
 	LegoPathBoundary* oldBoundary = m_boundary;
@@ -305,6 +314,7 @@ MxResult LegoExtraActor::CalculateSpline()
 			m_animationAtCurrentBoundary = TRUE;
 			m_prevWorldSpeed = GetWorldSpeed();
 			SetWorldSpeed(0);
+			MxTrace("%s waiting for animation\n", m_roi->GetName());
 		}
 	}
 
@@ -312,6 +322,7 @@ MxResult LegoExtraActor::CalculateSpline()
 }
 
 // FUNCTION: LEGO1 0x1002b370
+// FUNCTION: BETA10 0x100818f1
 void LegoExtraActor::Restart()
 {
 	if (m_animationAtCurrentBoundary != 0) {
@@ -329,11 +340,13 @@ void LegoExtraActor::Restart()
 		if (!foundAnimation) {
 			SetWorldSpeed(m_prevWorldSpeed);
 			m_animationAtCurrentBoundary = FALSE;
+			MxTrace("%s restarted\n", m_roi->GetName());
 		}
 	}
 }
 
 // FUNCTION: LEGO1 0x1002b440
+// FUNCTION: BETA10 0x10081a15
 void LegoExtraActor::Animate(float p_time)
 {
 	LegoAnimActorStruct* laas = NULL;
@@ -345,27 +358,25 @@ void LegoExtraActor::Animate(float p_time)
 	case e_disassemble:
 		if (m_scheduledTime < p_time) {
 			m_reassemblyAnimation = e_assemble;
-			m_actorState = c_ready | c_noCollide;
+			SetActorState(c_ready | c_noCollide);
 			m_scheduledTime = m_assAnim->GetDuration() + p_time;
-			break;
 		}
 		else {
 			laas = m_disAnim;
-			break;
 		}
+		break;
 	case e_assemble:
 		if (m_scheduledTime < p_time) {
 			m_reassemblyAnimation = e_none;
-			m_actorState = c_initial;
+			SetActorState(c_initial);
 			SetWorldSpeed(m_prevWorldSpeed);
 			m_roi->SetLocal2World(m_localBeforeHit);
 			m_transformTime = p_time;
-			break;
 		}
 		else {
 			laas = m_assAnim;
-			break;
 		}
+		break;
 	}
 
 	if (laas) {
@@ -376,30 +387,34 @@ void LegoExtraActor::Animate(float p_time)
 		if (duration2 < 0) {
 			duration2 = 0;
 		}
-		else if (duration2 > duration) {
+		else if (duration < duration2) {
 			duration2 = duration;
 		}
 
 		MxMatrix matrix(m_roi->GetLocal2World());
-		LegoTreeNode* n = laas->m_AnimTreePtr->GetRoot();
+		LegoTreeNode* n = laas->GetAnimTreePtr()->GetRoot();
 		assert(n);
 		MxS32 count = n->GetNumChildren();
 
 		for (MxS32 i = 0; i < count; i++) {
-			LegoROI::ApplyAnimationTransformation(n->GetChild(i), matrix, duration2, laas->m_roiMap);
+			LegoROI::ApplyAnimationTransformation(n->GetChild(i), matrix, duration2, laas->GetROIMap());
 		}
 	}
 }
 
 // FUNCTION: LEGO1 0x1002b5d0
+// FUNCTION: BETA10 0x10081c8a
 void LegoExtraActor::ApplyTransform(Matrix4& p_transform)
 {
-	if (m_reassemblyAnimation == e_none) {
-		LegoAnimActor::ApplyTransform(p_transform);
+	if (m_reassemblyAnimation != e_none) {
+		return;
 	}
+
+	LegoAnimActor::ApplyTransform(p_transform);
 }
 
 // FUNCTION: LEGO1 0x1002b5f0
+// FUNCTION: BETA10 0x10081cd0
 void LegoExtraActor::SetWorldSpeed(MxFloat p_worldSpeed)
 {
 	if (m_curAnim == 0 && p_worldSpeed > 0) {
@@ -410,13 +425,10 @@ void LegoExtraActor::SetWorldSpeed(MxFloat p_worldSpeed)
 }
 
 // FUNCTION: LEGO1 0x1002b630
+// FUNCTION: BETA10 0x10081d54
 void LegoExtraActor::VTable0xc4()
 {
-	if (m_curAnim != 0) {
-		return;
-	}
-
-	if (m_worldSpeed > -0.001 || m_worldSpeed < 0.001) {
+	if (m_curAnim == 0 && (m_worldSpeed > -0.001 || m_worldSpeed < 0.001)) {
 		MxU16 name = *((MxU16*) m_roi->GetName());
 		MxBool b = name == TWOCC('m', 'a') || name == TWOCC('p', 'a');
 
@@ -456,74 +468,61 @@ inline MxU32 LegoExtraActor::CheckPresenterAndActorIntersections(
 	LegoPathActorSet lpas(plpas);
 
 	for (LegoPathActorSet::iterator itpa = lpas.begin(); itpa != lpas.end(); itpa++) {
-		if (plpas.end() != plpas.find(*itpa)) {
-			LegoPathActor* actor = *itpa;
+		if (plpas.find(*itpa) == plpas.end()) {
+			continue;
+		}
 
-			if (this != actor && !(actor->GetActorState() & LegoPathActor::c_noCollide)) {
-				LegoROI* roi = actor->GetROI();
+		LegoPathActor* actor = *itpa;
 
-				if ((roi != NULL && roi->GetVisibility()) || actor->GetCameraFlag()) {
-					if (actor->GetUserNavFlag()) {
-						MxMatrix local2world = roi->GetLocal2World();
-						Vector3 local60(local2world[3]);
-						Mx3DPointFloat local54(p_rayOrigin);
+		if (this == actor || (actor->GetActorState() & LegoPathActor::c_noCollide)) {
+			continue;
+		}
 
-						local54 -= local60;
-						float local1c = p_rayDirection.Dot(p_rayDirection, p_rayDirection);
-						float local24 = p_rayDirection.Dot(p_rayDirection, local54) * 2.0f;
-						float local20 = local54.Dot(local54, local54);
+		LegoROI* roi = actor->GetROI();
 
-						if (m_hitBlockCounter != 0 && local20 < 10.0f) {
-							return 0;
+		if ((roi != NULL && roi->GetVisibility()) || actor->GetCameraFlag()) {
+			if (actor->GetUserNavFlag()) {
+				MxMatrix local2world = roi->GetLocal2World();
+				Vector3 local60(local2world[3]);
+				Mx3DPointFloat local54(p_rayOrigin);
+
+				local54 -= local60;
+				float local1c = p_rayDirection.Dot(p_rayDirection, p_rayDirection);
+				float local24 = p_rayDirection.Dot(p_rayDirection, local54) * 2.0f;
+				float local20 = local54.Dot(local54, local54);
+
+				if (m_hitBlockCounter && local20 < 10.0f) {
+					return 0;
+				}
+
+				local20 -= 1.0f;
+
+				if (local1c >= 0.001 || local1c <= -0.001) {
+					float local40 = (local24 * local24) + (local20 * local1c * -4.0f);
+
+					if (local40 >= -0.001) {
+						local1c *= 2.0f;
+						local24 = -local24;
+
+						if (local40 < 0.0f) {
+							local40 = 0.0f;
 						}
 
-						local20 -= 1.0f;
+						local40 = sqrt(local40);
+						float local20X = (local24 + local40) / local1c;
+						float local1cX = (local24 - local40) / local1c;
 
-						if (local1c >= 0.001 || local1c <= -0.001) {
-							float local40 = (local24 * local24) + (local20 * local1c * -4.0f);
-
-							if (local40 >= -0.001) {
-								local1c *= 2.0f;
-								local24 = -local24;
-
-								if (local40 < 0.0f) {
-									local40 = 0.0f;
-								}
-
-								local40 = sqrt(local40);
-								float local20X = (local24 + local40) / local1c;
-								float local1cX = (local24 - local40) / local1c;
-
-								if (local1cX < local20X) {
-									local40 = local20X;
-									local20X = local1cX;
-									local1cX = local40;
-								}
-
-								if ((local20X >= 0.0f && local20X <= p_rayLength) ||
-									(local1cX >= 0.0f && local1cX <= p_rayLength) ||
-									(local20X <= -0.01 && p_rayLength + 0.01 <= local1cX)) {
-									p_intersectionPoint = p_rayOrigin;
-
-									if (HitActor(actor, TRUE) < 0) {
-										return 0;
-									}
-
-									actor->HitActor(this, FALSE);
-									return 2;
-								}
-							}
+						if (local1cX < local20X) {
+							local40 = local20X;
+							local20X = local1cX;
+							local1cX = local40;
 						}
-					}
-					else {
-						if (roi->Intersect(
-								p_rayOrigin,
-								p_rayDirection,
-								p_rayLength,
-								p_radius,
-								p_intersectionPoint,
-								m_collideBox && actor->GetCollideBox()
-							)) {
+
+						if ((local20X >= 0.0f && local20X <= p_rayLength) ||
+							(local1cX >= 0.0f && local1cX <= p_rayLength) ||
+							(local20X <= -0.01 && p_rayLength + 0.01 <= local1cX)) {
+							p_intersectionPoint = p_rayOrigin;
+
 							if (HitActor(actor, TRUE) < 0) {
 								return 0;
 							}
@@ -532,6 +531,23 @@ inline MxU32 LegoExtraActor::CheckPresenterAndActorIntersections(
 							return 2;
 						}
 					}
+				}
+			}
+			else {
+				if (roi->Intersect(
+						p_rayOrigin,
+						p_rayDirection,
+						p_rayLength,
+						p_radius,
+						p_intersectionPoint,
+						m_collideBox && actor->GetCollideBox()
+					)) {
+					if (HitActor(actor, TRUE) < 0) {
+						return 0;
+					}
+
+					actor->HitActor(this, FALSE);
+					return 2;
 				}
 			}
 		}

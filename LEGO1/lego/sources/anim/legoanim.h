@@ -4,8 +4,7 @@
 #include "decomp.h"
 #include "misc/legostorage.h"
 #include "misc/legotree.h"
-
-class Matrix4;
+#include "mxgeometry/mxmatrix.h"
 
 // SIZE 0x08
 class LegoAnimKey {
@@ -53,10 +52,16 @@ public:
 	LegoTranslationKey();
 	LegoResult Read(LegoStorage* p_storage);
 	LegoResult Write(LegoStorage* p_storage);
+
+	// FUNCTION: BETA10 0x1005d3a0
 	LegoFloat GetX() { return m_x; }
 	void SetX(LegoFloat p_x) { m_x = p_x; }
+
+	// FUNCTION: BETA10 0x1005d3d0
 	LegoFloat GetY() { return m_y; }
 	void SetY(LegoFloat p_y) { m_y = p_y; }
+
+	// FUNCTION: BETA10 0x1005d400
 	LegoFloat GetZ() { return m_z; }
 	void SetZ(LegoFloat p_z) { m_z = p_z; }
 

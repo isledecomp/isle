@@ -1,9 +1,11 @@
 #ifndef LEGOWORLD_H
 #define LEGOWORLD_H
 
+#include "mxstl/stlcompat.h"
 #include "mxpresenterlist.h"
 #include "legoentitylist.h"
 #include "legocachesoundlist.h"
+#include "legopathactor.h"
 
 #include "legoentity.h"
 #include "legomain.h"
@@ -82,6 +84,7 @@ public:
 	}
 
 	MxBool PresentersPending();
+	LegoEntity* FindEntity(MxS32 p_entityId);
 	void Remove(MxCore* p_object);
 	MxResult PlaceActor(
 		LegoPathActor* p_actor,

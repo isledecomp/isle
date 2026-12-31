@@ -39,19 +39,6 @@ MxOmni::MxOmni()
 	Init();
 }
 
-// FUNCTION: LEGO1 0x100aefb0
-// FUNCTION: BETA10 0x10130c50
-MxEntity* MxOmni::AddToWorld(const char*, MxS32, MxPresenter*)
-{
-	return NULL;
-}
-
-// FUNCTION: LEGO1 0x100aefc0
-// FUNCTION: BETA10 0x10130c70
-void MxOmni::NotifyCurrentEntity(const MxNotificationParam& p_param)
-{
-}
-
 // FUNCTION: LEGO1 0x100aeff0
 // STUB: BETA10 0x1012f2b7
 MxOmni::~MxOmni()
@@ -235,7 +222,7 @@ void MxOmni::Destroy()
 MxResult MxOmni::Start(MxDSAction* p_dsAction)
 {
 	MxResult result = FAILURE;
-	if (p_dsAction->GetAtomId().GetInternal() != NULL && p_dsAction->GetObjectId() != -1 && m_streamer != NULL) {
+	if (p_dsAction->GetAtomId() != NULL && p_dsAction->GetObjectId() != -1 && m_streamer != NULL) {
 		result = m_streamer->StartAction(p_dsAction);
 	}
 
@@ -456,6 +443,12 @@ MxOmniCreateFlags::MxOmniCreateFlags()
 
 	m_flags2.m_bit1 = TRUE; // CreateTimer
 	m_flags2.m_bit2 = TRUE; // CreateStreamer
+}
+
+// FUNCTION: BETA10 0x10130aaf
+MxOmniCreateParam::MxOmniCreateParam()
+{
+	m_windowHandle = NULL;
 }
 
 // FUNCTION: LEGO1 0x100b0b00

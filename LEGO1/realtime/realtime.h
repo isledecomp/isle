@@ -23,18 +23,16 @@
 // SIZE 0x28
 class BoundingBox {
 public:
-	// The BETA10 matches may reference the wrong version
-
-	// FUNCTION: BETA10 0x1004a7a0
+	// FUNCTION: BETA10 0x10174c30
 	const Vector3& Min() const { return min; }
 
-	// FUNCTION: BETA10 0x10174c30
+	// FUNCTION: BETA10 0x1004a7a0
 	Vector3& Min() { return min; }
 
-	// FUNCTION: BETA10 0x1004a7c0
+	// FUNCTION: BETA10 0x10174c50
 	const Vector3& Max() const { return max; }
 
-	// FUNCTION: BETA10 0x10174c50
+	// FUNCTION: BETA10 0x1004a7c0
 	Vector3& Max() { return max; }
 
 private:
@@ -51,12 +49,10 @@ private:
 // SIZE 0x18
 class BoundingSphere {
 public:
-	// The BETA10 matches may reference the wrong version
-
-	// FUNCTION: BETA10 0x1001fac0
+	// FUNCTION: BETA10 0x100d55a0
 	const Vector3& Center() const { return center; }
 
-	// FUNCTION: BETA10 0x100d55a0
+	// FUNCTION: BETA10 0x1001fac0
 	Vector3& Center() { return center; }
 
 	// FUNCTION: BETA10 0x1001fd30

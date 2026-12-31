@@ -169,7 +169,8 @@ public:
 	// FUNCTION: BETA10 0x100bc300
 	LegoPathController* GetController() { return m_pathController; }
 
-	MxBool GetCollideBox() { return m_collideBox; }
+	// FUNCTION: BETA10 0x100cff50
+	MxBool& GetCollideBox() { return m_collideBox; }
 	MxFloat GetTransformTime() { return m_transformTime; }
 	MxFloat GetActorTime() { return m_actorTime; }
 
@@ -232,6 +233,9 @@ protected:
 
 // TEMPLATE: LEGO1 0x10018bc0 SYMBOL
 // ??1?$list@ULegoBoundaryEdge@@V?$allocator@ULegoBoundaryEdge@@@@@@QAE@XZ
+
+// FUNCTION: LEGO1 0x1002edd0
+// LegoPathActor::CheckIntersectionBothFaces
 
 // TEMPLATE: LEGO1 0x1002ef10 SYMBOL
 // ??1?$list@PAVLegoPathBoundary@@V?$allocator@PAVLegoPathBoundary@@@@@@QAE@XZ

@@ -1214,6 +1214,7 @@ LegoNavController::~LegoNavController()
 }
 
 // FUNCTION: LEGO1 0x10054ca0
+// FUNCTION: BETA10 0x1009ad12
 void LegoNavController::SetControlMax(int p_hMax, int p_vMax)
 {
 	m_hMax = p_hMax;
@@ -1244,6 +1245,7 @@ void LegoNavController::SetToDefaultParams()
 }
 
 // FUNCTION: LEGO1 0x10054d40
+// FUNCTION: BETA10 0x1009ae1a
 void LegoNavController::GetDefaults(
 	int* p_dz,
 	float* p_lv,
@@ -1272,6 +1274,7 @@ void LegoNavController::GetDefaults(
 }
 
 // FUNCTION: LEGO1 0x10054dd0
+// FUNCTION: BETA10 0x1009aea1
 void LegoNavController::SetDefaults(
 	int p_dz,
 	float p_lv,
@@ -1300,6 +1303,7 @@ void LegoNavController::SetDefaults(
 }
 
 // FUNCTION: LEGO1 0x10054e40
+// FUNCTION: BETA10 0x1009af09
 void LegoNavController::SetTargets(int p_hPos, int p_vPos, MxBool p_accel)
 {
 	if (m_trackDefault != FALSE) {
@@ -1341,12 +1345,14 @@ float LegoNavController::CalculateNewTargetVel(int p_pos, int p_center, float p_
 }
 
 // FUNCTION: LEGO1 0x10054f90
+// FUNCTION: BETA10 0x1009b0d0
 float LegoNavController::CalculateNewAccel(int p_pos, int p_center, float p_max, int p_min)
 {
 	float newAccel;
 	int diff = p_pos - p_center;
+	diff = Abs(diff);
 
-	newAccel = Abs(diff) * p_max / p_center;
+	newAccel = diff * p_max / p_center;
 
 	if (newAccel < p_min) {
 		newAccel = (float) p_min;
@@ -1377,6 +1383,16 @@ float LegoNavController::CalculateNewVel(float p_targetVel, float p_currentVel, 
 	}
 
 	return newVel;
+}
+
+// FUNCTION: BETA10 0x1009b1f9
+float LegoNavController::UpdateLinearVel(float p_currentVel)
+{
+	MxTime time = Timer()->GetTime();
+	float deltaTime = (time - m_lastTime) / 1000.0;
+	m_lastTime = time;
+	m_linearVel = CalculateNewVel(m_targetLinearVel, p_currentVel, m_linearAccel, deltaTime);
+	return m_linearVel;
 }
 
 // FUNCTION: LEGO1 0x10055080
@@ -1459,9 +1475,7 @@ MxBool LegoNavController::CalculateNewPosDir(
 		}
 
 		if (m_additionalScale != 0.0f) {
-			delta_pos[0] = new_dir[0] * m_additionalScale;
-			delta_pos[1] = new_dir[1] * m_additionalScale;
-			delta_pos[2] = new_dir[2] * m_additionalScale;
+			VXS3(delta_pos, new_dir, m_additionalScale);
 		}
 		else {
 			FILLVEC3(delta_pos, 0.0f);
@@ -1568,8 +1582,9 @@ LegoLocation* LegoNavController::GetLocation(MxU32 p_location)
 	if (p_location < sizeOfArray(g_locations)) {
 		return &g_locations[p_location];
 	}
-
-	return NULL;
+	else {
+		return NULL;
+	}
 }
 
 // FUNCTION: LEGO1 0x10055740
@@ -1583,48 +1598,44 @@ MxS32 LegoNavController::GetNumCameras()
 // FUNCTION: BETA10 0x1009c2a1
 MxResult LegoNavController::ProcessJoystickInput(MxBool& p_rotatedY)
 {
-	LegoOmni* instance = LegoOmni::GetInstance();
+	LegoInputManager* inputManager = LegoOmni::GetInstance()->GetInputManager();
+	MxS32 joystickX;
+	MxS32 joystickY;
+	DWORD buttonState;
+	MxS32 povPosition;
 
-	if (instance->GetInputManager()) {
-		MxS32 joystickX;
-		MxS32 joystickY;
-		DWORD buttonState;
-		MxS32 povPosition;
-
-		if (instance->GetInputManager()
-				->GetJoystickState((MxU32*) &joystickX, (MxU32*) &joystickY, &buttonState, (MxU32*) &povPosition) !=
+	if (inputManager == NULL ||
+		inputManager->GetJoystickState((MxU32*) &joystickX, (MxU32*) &joystickY, &buttonState, (MxU32*) &povPosition) ==
 			FAILURE) {
-			MxU32 yVal = (joystickY * m_vMax) / 100;
-			MxU32 xVal = (joystickX * m_hMax) / 100;
+		return FAILURE;
+	}
 
-			if (joystickX <= 45 || joystickX >= 55 || joystickY <= 45 || joystickY >= 55) {
-				m_targetLinearVel = CalculateNewTargetVel(m_vMax - yVal, m_vMax / 2, m_maxLinearVel);
-				m_linearAccel = CalculateNewAccel(m_vMax - yVal, m_vMax / 2, m_maxLinearAccel, (int) m_minLinearAccel);
-				m_targetRotationalVel = CalculateNewTargetVel(xVal, m_hMax / 2, m_maxRotationalVel);
-				m_rotationalAccel =
-					CalculateNewAccel(xVal, m_hMax / 2, m_maxRotationalAccel, (int) m_minRotationalAccel);
-			}
-			else {
-				m_targetRotationalVel = 0.0;
-				m_targetLinearVel = 0.0;
-				m_linearAccel = m_maxLinearDeccel;
-				m_rotationalAccel = m_maxRotationalDeccel;
-			}
+	MxU32 yVal = (joystickY * m_vMax) / 100;
+	MxU32 xVal = (joystickX * m_hMax) / 100;
 
-			if (povPosition >= 0) {
-				LegoWorld* world = CurrentWorld();
+	if (joystickX > 45 && joystickX < 55 && joystickY > 45 && joystickY < 55) {
+		m_targetRotationalVel = 0.0;
+		m_targetLinearVel = 0.0;
+		m_linearAccel = m_maxLinearDeccel;
+		m_rotationalAccel = m_maxRotationalDeccel;
+	}
+	else {
+		m_targetLinearVel = CalculateNewTargetVel(m_vMax - yVal, m_vMax / 2, m_maxLinearVel);
+		m_linearAccel = CalculateNewAccel(m_vMax - yVal, m_vMax / 2, m_maxLinearAccel, (int) m_minLinearAccel);
+		m_targetRotationalVel = CalculateNewTargetVel(xVal, m_hMax / 2, m_maxRotationalVel);
+		m_rotationalAccel = CalculateNewAccel(xVal, m_hMax / 2, m_maxRotationalAccel, (int) m_minRotationalAccel);
+	}
 
-				if (world && world->GetCameraController()) {
-					world->GetCameraController()->RotateY(DTOR(povPosition));
-					p_rotatedY = TRUE;
-				}
-			}
+	if (povPosition >= 0) {
+		LegoWorld* world = CurrentWorld();
 
-			return SUCCESS;
+		if (world && world->GetCameraController()) {
+			world->GetCameraController()->RotateY(DTOR(povPosition));
+			p_rotatedY = TRUE;
 		}
 	}
 
-	return FAILURE;
+	return SUCCESS;
 }
 
 // FUNCTION: LEGO1 0x100558b0
@@ -1719,64 +1730,6 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 		m_keyPressed = TRUE;
 
 		switch (key) {
-		case VK_PAUSE: // Pause game
-			if (Lego()->IsPaused()) {
-				Lego()->Resume();
-			}
-			else {
-				Lego()->Pause();
-			}
-			break;
-		case VK_ESCAPE: { // Return to infocenter
-			LegoWorld* currentWorld = CurrentWorld();
-			if (currentWorld != NULL) {
-				InfocenterState* state = (InfocenterState*) GameState()->GetState("InfocenterState");
-
-				if (state != NULL && state->m_step != InfocenterState::e_exitQueried && currentWorld->Escape()) {
-					BackgroundAudioManager()->Stop();
-					TransitionManager()->StartTransition(MxTransitionManager::e_mosaic, 50, FALSE, FALSE);
-					state->m_step = InfocenterState::e_exitQueried;
-				}
-			}
-			break;
-		}
-		case VK_SPACE: // Interrupt/end animations or free navigation
-			AnimationManager()->StopAnimations(TRUE);
-			break;
-		case 'Z': { // Make nearby plants "dance"
-			LegoOmni* omni = Lego();
-
-			if (omni->GetCurrentWorld() != NULL && omni->GetCurrentWorld()->GetWorldId() == LegoOmni::e_act1) {
-				LegoVideoManager* videoMgr = LegoOmni::GetInstance()->GetVideoManager();
-				ViewROI* roi = videoMgr->GetViewROI();
-				ViewManager* view = videoMgr->Get3DManager()->GetLego3DView()->GetViewManager();
-				LegoPlantManager* plantMgr = LegoOmni::GetInstance()->GetPlantManager();
-				Mx3DPointFloat viewPosition(roi->GetWorldPosition());
-				MxS32 numPlants = plantMgr->GetNumPlants();
-
-				for (MxS32 i = 0; i < numPlants; i++) {
-					LegoEntity* entity = plantMgr->CreatePlant(i, NULL, LegoOmni::e_act1);
-
-					if (entity != NULL && !entity->IsInteraction(LegoEntity::c_disabled)) {
-						LegoROI* roi = entity->GetROI();
-
-						if (roi != NULL && roi->GetVisibility()) {
-							const BoundingBox& box = roi->GetWorldBoundingBox();
-
-							if (view->IsBoundingBoxInFrustum(box)) {
-								Mx3DPointFloat roiPosition(roi->GetWorldPosition());
-								roiPosition -= viewPosition;
-
-								if (roiPosition.LenSquared() < 2000.0 || roi->GetToken() > 0) {
-									entity->ClickAnimation();
-								}
-							}
-						}
-					}
-				}
-			}
-			break;
-		}
 		case VK_ADD:
 		case VK_SUBTRACT: { // Cycles through characters and puts them in front of you
 			if (g_nextCharacter == -1) {
@@ -1812,12 +1765,70 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 			}
 			break;
 		}
+		case 'Z': { // Make nearby plants "dance"
+			LegoOmni* omni = Lego();
+
+			if (omni->GetCurrentWorld() != NULL && omni->GetCurrentWorld()->GetWorldId() == LegoOmni::e_act1) {
+				LegoVideoManager* videoMgr = LegoOmni::GetInstance()->GetVideoManager();
+				ViewROI* roi = videoMgr->GetViewROI();
+				ViewManager* view = videoMgr->Get3DManager()->GetLego3DView()->GetViewManager();
+				LegoPlantManager* plantMgr = LegoOmni::GetInstance()->GetPlantManager();
+				Mx3DPointFloat viewPosition(roi->GetWorldPosition());
+				MxS32 numPlants = plantMgr->GetNumPlants();
+
+				for (MxS32 i = 0; i < numPlants; i++) {
+					LegoEntity* entity = plantMgr->CreatePlant(i, NULL, LegoOmni::e_act1);
+
+					if (entity != NULL && !entity->IsInteraction(LegoEntity::c_disabled)) {
+						LegoROI* roi = entity->GetROI();
+
+						if (roi != NULL && roi->GetVisibility()) {
+							const BoundingBox& box = roi->GetWorldBoundingBox();
+
+							if (view->IsBoundingBoxInFrustum(box)) {
+								Mx3DPointFloat roiPosition(roi->GetWorldPosition());
+								roiPosition -= viewPosition;
+
+								if (roiPosition.LenSquared() < 2000.0 || roi->GetToken() > 0) {
+									entity->ClickAnimation();
+								}
+							}
+						}
+					}
+				}
+			}
+			break;
+		}
 		case VK_F12: { // Saves the game
 			InfocenterState* state = (InfocenterState*) GameState()->GetState("InfocenterState");
 			assert(state);
 
 			if (state && state->HasRegistered()) {
 				GameState()->Save(0);
+			}
+			break;
+		}
+		case VK_PAUSE: // Pause game
+			if (Lego()->IsPaused()) {
+				Lego()->Resume();
+			}
+			else {
+				Lego()->Pause();
+			}
+			break;
+		case VK_SPACE: // Interrupt/end animations or free navigation
+			AnimationManager()->StopAnimations(TRUE);
+			break;
+		case VK_ESCAPE: { // Return to infocenter
+			LegoWorld* currentWorld = CurrentWorld();
+			if (currentWorld != NULL) {
+				InfocenterState* state = (InfocenterState*) GameState()->GetState("InfocenterState");
+
+				if (state != NULL && state->m_step != InfocenterState::e_exitQueried && currentWorld->Escape()) {
+					BackgroundAudioManager()->Stop();
+					TransitionManager()->StartTransition(MxTransitionManager::e_mosaic, 50, FALSE, FALSE);
+					state->m_step = InfocenterState::e_exitQueried;
+				}
 			}
 			break;
 		}
@@ -1834,16 +1845,49 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 			else {
 				// password "protected" debug shortcuts
 				switch (key) {
-				case VK_TAB:
-					VideoManager()->ToggleFPS(g_fpsEnabled);
-					if (g_fpsEnabled) {
-						g_fpsEnabled = FALSE;
+				case 'U':
+					m_additionalHeightOffset = 1.0;
+					break;
+				case 'D':
+					m_additionalHeightOffset = -1.0;
+					break;
+				case 'S':
+					g_enableMusic = g_enableMusic == FALSE;
+					BackgroundAudioManager()->Enable(g_enableMusic);
+					break;
+				case 'A':
+					if (g_animationCalcStep == 1) {
+						Lego()->m_initialized = TRUE;
+						AnimationManager()->SetAnimSequenceActive(TRUE);
+						g_animationCalcStep = 0;
 					}
 					else {
-						g_fpsEnabled = TRUE;
+						LegoWorld* world = CurrentWorld();
+						if (world != NULL) {
+							MxDSAction action;
+							action.SetObjectId(1);
+							action.SetAtomId(world->GetAtomId());
+							LegoOmni::GetInstance()->Start(&action);
+						}
 					}
-				default:
-					m_keyPressed = FALSE;
+					break;
+				case 'F':
+					RealtimeView::SetUserMaxLOD(0.0);
+					break;
+				case 'H':
+					RealtimeView::SetUserMaxLOD(5.0);
+					break;
+				case 'X':
+					RealtimeView::SetUserMaxLOD(3.6);
+					break;
+				case 'C':
+					g_locationCalcStep = 1;
+					break;
+				case 'L':
+					g_changeLight = TRUE;
+					break;
+				case VK_OEM_MINUS:
+					g_playMode = LegoAnimationManager::e_userActor;
 					break;
 				case '0':
 				case '1':
@@ -1879,13 +1923,13 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 					else if (g_animationCalcStep) {
 						if (g_animationCalcStep == 1) {
 							// Calculate base offset into possible animation object IDs (up to 999)
-							g_nextAnimation = (key - '0') * 100;
 							g_animationCalcStep = 2;
+							g_nextAnimation = (key - '0') * 100;
 						}
 						else if (g_animationCalcStep == 2) {
 							// Add to animation object ID offset
-							g_nextAnimation += (key - '0') * 10;
 							g_animationCalcStep = 3;
+							g_nextAnimation += (key - '0') * 10;
 						}
 						else {
 							// Add to animation object ID offset
@@ -1970,37 +2014,6 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 						LegoOmni::GetInstance()->Start(&action);
 					}
 					break;
-				case 'A':
-					if (g_animationCalcStep == 1) {
-						Lego()->m_initialized = TRUE;
-						AnimationManager()->SetAnimSequenceActive(TRUE);
-						g_animationCalcStep = 0;
-					}
-					else {
-						LegoWorld* world = CurrentWorld();
-						if (world != NULL) {
-							MxDSAction action;
-							action.SetObjectId(1);
-							action.SetAtomId(world->GetAtomId());
-							LegoOmni::GetInstance()->Start(&action);
-						}
-					}
-					break;
-				case 'C':
-					g_locationCalcStep = 1;
-					break;
-				case 'D':
-					m_additionalHeightOffset = -1.0;
-					break;
-				case 'F':
-					RealtimeView::SetUserMaxLOD(0.0);
-					break;
-				case 'G':
-					g_switchAct = TRUE;
-					break;
-				case 'H':
-					RealtimeView::SetUserMaxLOD(5.0);
-					break;
 				case 'I': {
 					LegoROI* roi = VideoManager()->GetViewROI();
 					MxMatrix mat;
@@ -2017,17 +2030,6 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 					roi->WrappedUpdateWorldDataWithTransform(mat);
 					break;
 				}
-				case 'K': {
-					MxMatrix mat;
-					LegoROI* roi = LegoOmni::GetInstance()->GetVideoManager()->GetViewROI();
-					mat.SetIdentity();
-					mat.RotateZ(-0.2618f);
-					roi->WrappedUpdateWorldDataWithTransform(mat);
-					break;
-				}
-				case 'L':
-					g_changeLight = TRUE;
-					break;
 				case 'M': {
 					LegoROI* roi = LegoOmni::GetInstance()->GetVideoManager()->GetViewROI();
 					MxMatrix mat;
@@ -2041,35 +2043,14 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 						VideoManager()->SetRender3D(!VideoManager()->GetRender3D());
 					}
 					break;
-				case 'P':
-					if (!g_resetPlants) {
-						PlantManager()->LoadWorldInfo(LegoOmni::e_act1);
-						g_resetPlants = TRUE;
-					}
-					else {
-						PlantManager()->Reset(LegoOmni::e_act1);
-						g_resetPlants = FALSE;
-					}
+				case 'K': {
+					MxMatrix mat;
+					LegoROI* roi = LegoOmni::GetInstance()->GetVideoManager()->GetViewROI();
+					mat.SetIdentity();
+					mat.RotateZ(-0.2618f);
+					roi->WrappedUpdateWorldDataWithTransform(mat);
 					break;
-				case 'S':
-					g_enableMusic = g_enableMusic == FALSE;
-					BackgroundAudioManager()->Enable(g_enableMusic);
-					break;
-				case 'U':
-					m_additionalHeightOffset = 1.0;
-					break;
-				case 'V':
-					if (g_nextAnimation > 0 && g_animationCalcStep == 0) {
-						AnimationManager()->StopAnimations(FALSE);
-					}
-
-					if (g_animationCalcStep != 0) {
-						g_playMode = LegoAnimationManager::e_noUserActor;
-					}
-
-					g_nextAnimation = 0;
-					g_animationCalcStep = 1;
-					break;
+				}
 				case 'W': {
 					MxMatrix mat;
 					LegoROI* roi = LegoOmni::GetInstance()->GetVideoManager()->GetViewROI();
@@ -2085,11 +2066,9 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 					);
 					break;
 				}
-				case 'X':
-					RealtimeView::SetUserMaxLOD(3.6);
-					break;
 				case VK_MULTIPLY: {
-					MxU8 newActor = GameState()->GetActorId() + 1;
+					MxU8 newActor = GameState()->GetActorId();
+					newActor++;
 
 					if (newActor > LegoActor::e_laura) {
 						newActor = LegoActor::e_pepper;
@@ -2101,6 +2080,28 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 				case VK_DIVIDE:
 					GameState()->SetActorId(LegoActor::e_brickster);
 					break;
+				case 'P':
+					if (!g_resetPlants) {
+						PlantManager()->LoadWorldInfo(LegoOmni::e_act1);
+						g_resetPlants = TRUE;
+					}
+					else {
+						PlantManager()->Reset(LegoOmni::e_act1);
+						g_resetPlants = FALSE;
+					}
+					break;
+				case 'V':
+					if (g_nextAnimation > 0 && g_animationCalcStep == 0) {
+						AnimationManager()->StopAnimations(FALSE);
+					}
+
+					if (g_animationCalcStep != 0) {
+						g_playMode = LegoAnimationManager::e_noUserActor;
+					}
+
+					g_nextAnimation = 0;
+					g_animationCalcStep = 1;
+					break;
 				case VK_F11:
 					if (GameState()->m_isDirty) {
 						GameState()->m_isDirty = FALSE;
@@ -2109,8 +2110,19 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 						GameState()->m_isDirty = TRUE;
 					}
 					break;
-				case VK_OEM_MINUS:
-					g_playMode = LegoAnimationManager::e_userActor;
+				case 'G':
+					g_switchAct = TRUE;
+					break;
+				case VK_TAB:
+					VideoManager()->ToggleFPS(g_fpsEnabled);
+					if (g_fpsEnabled) {
+						g_fpsEnabled = FALSE;
+					}
+					else {
+						g_fpsEnabled = TRUE;
+					}
+				default:
+					m_keyPressed = FALSE;
 					break;
 				}
 			}

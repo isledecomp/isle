@@ -4,6 +4,7 @@
 #ifdef _DEBUG
 #include <stdio.h>
 #endif
+#include "decomp.h"
 #include "legotypes.h"
 
 class LegoStorage;
@@ -94,10 +95,58 @@ protected:
 	LegoResult Write(LegoStorage* p_storage, LegoTreeNode* p_node);
 	void Delete(LegoTreeNode* p_node);
 
-	// FUNCTION: LEGO1 0x10099f70
-	virtual LegoTreeNodeData* CreateData() { return new LegoTreeNodeData(); } // vtable+0x0c
+	virtual LegoTreeNodeData* CreateData(); // vtable+0x0c
 
 	LegoTreeNode* m_root; // 0x04
+};
+
+// Name of a node while a LegoForest is being put together
+// SIZE 0x08
+class LegoTreeNodeName : public LegoTreeNodeData {
+public:
+	LegoTreeNodeName() {}
+	~LegoTreeNodeName() override {}
+
+	const LegoChar* GetName() { return m_name; }
+	void SetName(const LegoChar* p_name) { m_name = p_name; }
+
+protected:
+	const LegoChar* m_name; // 0x04
+};
+
+// A node and the name of the node it belongs under. A node without a parent is the root of a tree.
+// SIZE 0x10
+class LegoTreeRecord {
+public:
+	const LegoChar* GetName() { return m_name; }
+	const LegoChar* GetParentName() { return m_parentName; }
+	LegoTreeNode* GetNode() { return m_node; }
+	void SetNode(LegoTreeNode* p_node) { m_node = p_node; }
+
+protected:
+	undefined4 m_unk0x00;         // 0x00
+	const LegoChar* m_name;       // 0x04
+	const LegoChar* m_parentName; // 0x08
+	LegoTreeNode* m_node;         // 0x0c
+};
+
+// A set of trees, put together from a flat list of records. Not used by the game.
+// VTABLE: BETA10 0x101c3810
+// SIZE 0x0c
+class LegoForest {
+public:
+	LegoForest();
+	virtual ~LegoForest();
+
+	void Add(LegoTreeRecord* p_records, LegoU32 p_numRecords);
+
+protected:
+	void Place(LegoTreeRecord* p_records, LegoU32 p_numRecords, LegoU32 p_index);
+
+	virtual LegoTree* CreateTree() = 0; // vtable+0x04
+
+	LegoTree** m_trees; // 0x04
+	LegoU32 m_numTrees; // 0x08
 };
 
 #endif // __LEGOTREE_H

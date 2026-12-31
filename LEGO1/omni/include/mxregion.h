@@ -156,17 +156,12 @@ public:
 // VTABLE: BETA10 0x101c2540
 // class MxListCursor<MxSpan *>
 
-// TODO: The initialize list param type should be MxSpanList, but doing that
-// drastically reduced the match percentage for MxRegion::AddRect.
-// (developer provided MxRegion.h file also uses MxSpanList*.)
-// It also works with MxPtrList, so we'll do that until we figure this out.
-
 // VTABLE: LEGO1 0x100dcb88
 // VTABLE: BETA10 0x101c2510
 class MxSpanListCursor : public MxPtrListCursor<MxSpan> {
 public:
 	// FUNCTION: BETA10 0x1014b470
-	MxSpanListCursor(MxPtrList<MxSpan>* p_list) : MxPtrListCursor<MxSpan>(p_list) {}
+	MxSpanListCursor(MxSpanList* p_list) : MxPtrListCursor<MxSpan>(p_list) {}
 };
 
 // VTABLE: LEGO1 0x100dcae8

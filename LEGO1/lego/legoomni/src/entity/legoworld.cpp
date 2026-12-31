@@ -17,6 +17,7 @@
 #include "misc.h"
 #include "mxactionnotificationparam.h"
 #include "mxcontrolpresenter.h"
+#include "mxdebug.h"
 #include "mxmisc.h"
 #include "mxnotificationmanager.h"
 #include "mxnotificationparam.h"
@@ -31,6 +32,7 @@ DECOMP_SIZE_ASSERT(LegoCacheSoundList, 0x18)
 DECOMP_SIZE_ASSERT(LegoCacheSoundListCursor, 0x10)
 
 // FUNCTION: LEGO1 0x1001ca40
+// FUNCTION: BETA10 0x100d95a0
 LegoWorld::LegoWorld() : m_pathControllerList(TRUE)
 {
 	m_startupTicks = e_four;
@@ -45,6 +47,7 @@ LegoWorld::LegoWorld() : m_pathControllerList(TRUE)
 }
 
 // FUNCTION: LEGO1 0x1001dfa0
+// FUNCTION: BETA10 0x100d970a
 LegoWorld::~LegoWorld()
 {
 	Destroy(TRUE);
@@ -54,6 +57,7 @@ LegoWorld::~LegoWorld()
 }
 
 // FUNCTION: LEGO1 0x1001e0b0
+// FUNCTION: BETA10 0x100d9815
 MxResult LegoWorld::Create(MxDSAction& p_dsAction)
 {
 	MxEntity::Create(p_dsAction);
@@ -108,17 +112,17 @@ void LegoWorld::Destroy(MxBool p_fromDestructor)
 
 	MxPresenterListCursor animPresenterCursor(&m_animPresenters);
 	MxPresenter* presenter;
+	MxDSAction* action;
 
 	while (animPresenterCursor.First(presenter)) {
 		animPresenterCursor.Detach();
 
-		MxDSAction* action = presenter->GetAction();
+		action = presenter->GetAction();
 		if (action) {
 			if (presenter->IsA("LegoLocomotionAnimPresenter")) {
-				LegoLocomotionAnimPresenter* animPresenter = (LegoLocomotionAnimPresenter*) presenter;
+				((LegoLocomotionAnimPresenter*) presenter)->DecrementWorldRefCounter();
 
-				animPresenter->DecrementWorldRefCounter();
-				if (animPresenter->GetWorldRefCounter() == 0) {
+				if (((LegoLocomotionAnimPresenter*) presenter)->GetWorldRefCounter() == 0) {
 					ApplyMask(action, MxDSAction::c_world, FALSE);
 					presenter->EndAction();
 				}
@@ -130,14 +134,17 @@ void LegoWorld::Destroy(MxBool p_fromDestructor)
 		}
 	}
 
+	MxCoreSet::iterator it;
+	MxCore* object;
+
 	while (!m_objects.empty()) {
-		MxCoreSet::iterator it = m_objects.begin();
-		MxCore* object = *it;
+		it = m_objects.begin();
+		object = *it;
 		m_objects.erase(it);
 
 		if (object->IsA("MxPresenter")) {
 			presenter = (MxPresenter*) object;
-			MxDSAction* action = presenter->GetAction();
+			action = presenter->GetAction();
 
 			if (action) {
 				ApplyMask(action, MxDSAction::c_world, FALSE);
@@ -154,7 +161,7 @@ void LegoWorld::Destroy(MxBool p_fromDestructor)
 	while (controlPresenterCursor.First(presenter)) {
 		controlPresenterCursor.Detach();
 
-		MxDSAction* action = presenter->GetAction();
+		action = presenter->GetAction();
 		if (action) {
 			ApplyMask(action, MxDSAction::c_world, FALSE);
 			presenter->EndAction();
@@ -173,7 +180,7 @@ void LegoWorld::Destroy(MxBool p_fromDestructor)
 		while (cursor.First(entity)) {
 			cursor.Detach();
 
-			if (!(entity->GetFlags() & LegoEntity::c_managerOwned)) {
+			if (!entity->GetFlagsIsSet(LegoEntity::c_managerOwned)) {
 				delete entity;
 			}
 		}
@@ -201,6 +208,8 @@ void LegoWorld::Destroy(MxBool p_fromDestructor)
 		delete roi;
 	}
 
+	MxTrace("World Destroyed (%s,%d).\n", m_atomId.GetInternal(), m_entityId);
+
 	if (!p_fromDestructor) {
 		LegoEntity::Destroy(FALSE);
 	}
@@ -213,12 +222,10 @@ MxLong LegoWorld::Notify(MxParam& p_param)
 	MxLong result = 0;
 
 	switch (((MxNotificationParam&) p_param).GetNotification()) {
-	case c_notificationEndAction: {
-		MxPresenter* presenter = (MxPresenter*) ((MxEndActionNotificationParam&) p_param).GetSender();
-		Remove(presenter);
+	case c_notificationEndAction:
+		Remove(((MxEndActionNotificationParam&) p_param).GetSender());
 		result = 1;
 		break;
-	}
 	case c_notificationNewPresenter:
 		TickleManager()->RegisterClient(this, 100);
 		break;
@@ -261,6 +268,23 @@ done:
 	return m_cameraController;
 }
 
+// FUNCTION: BETA10 0x100da182
+LegoEntity* LegoWorld::FindEntity(MxS32 p_entityId)
+{
+	if (m_entityList) {
+		LegoEntityListCursor cursor(m_entityList);
+		LegoEntity* entity;
+
+		while (cursor.Next(entity)) {
+			if (entity->GetEntityId() == p_entityId) {
+				return entity;
+			}
+		}
+	}
+
+	return NULL;
+}
+
 // FUNCTION: LEGO1 0x1001f720
 // FUNCTION: BETA10 0x100da24b
 MxResult LegoWorld::PlaceActor(
@@ -272,6 +296,7 @@ MxResult LegoWorld::PlaceActor(
 	float p_destScale
 )
 {
+	MxResult result = FAILURE;
 	LegoPathControllerListCursor cursor(&m_pathControllerList);
 	LegoPathController* controller;
 
@@ -288,6 +313,7 @@ MxResult LegoWorld::PlaceActor(
 // FUNCTION: BETA10 0x100da328
 MxResult LegoWorld::PlaceActor(LegoPathActor* p_actor)
 {
+	MxResult result = FAILURE;
 	LegoPathControllerListCursor cursor(&m_pathControllerList);
 	LegoPathController* controller;
 
@@ -388,9 +414,10 @@ LegoPathBoundary* LegoWorld::FindPathBoundary(const char* p_name)
 {
 	LegoPathControllerListCursor cursor(&m_pathControllerList);
 	LegoPathController* controller;
+	LegoPathBoundary* boundary;
 
 	while (cursor.Next(controller)) {
-		LegoPathBoundary* boundary = controller->GetPathBoundary(p_name);
+		boundary = controller->GetPathBoundary(p_name);
 
 		if (boundary) {
 			return boundary;
@@ -412,8 +439,9 @@ MxResult LegoWorld::GetCurrPathInfo(LegoPathBoundary** p_boundaries, MxS32& p_nu
 	if (!controller) {
 		return FAILURE;
 	}
-
-	return controller->GetBoundaries(*p_boundaries, p_numL);
+	else {
+		return controller->GetBoundaries(*p_boundaries, p_numL);
+	}
 }
 
 // FUNCTION: LEGO1 0x10020220
@@ -649,9 +677,7 @@ MxCore* LegoWorld::Find(const MxAtomId& p_atom, MxS32 p_entityId)
 	MxPresenter* presenter;
 
 	while (controlPresenterCursor.Next(presenter)) {
-		MxDSAction* action = presenter->GetAction();
-
-		if (action->GetAtomId() == p_atom && action->GetObjectId() == p_entityId) {
+		if (presenter->GetAction()->GetAtomId() == p_atom && presenter->GetAction()->GetObjectId() == p_entityId) {
 			return presenter;
 		}
 	}

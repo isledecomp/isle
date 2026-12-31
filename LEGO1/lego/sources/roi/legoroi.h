@@ -63,8 +63,19 @@ public:
 	);
 	void SetName(const LegoChar* p_name);
 
+	// DECOMP: ROI_INLINE_LAST is for ReproBit only, see legoroi.cpp.
+#ifndef ROI_INLINE_LAST
+	float IntrinsicImportance() const override { return .5; } // vtable+0x04
+#else
 	float IntrinsicImportance() const override; // vtable+0x04
-	void UpdateWorldBoundingVolumes() override; // vtable+0x18
+#endif
+
+	// FUNCTION: LEGO1 0x100aa350
+	// FUNCTION: BETA10 0x1018ccc0
+	void UpdateWorldBoundingVolumes() override // vtable+0x18
+	{
+		CalcWorldBoundingVolumes(m_sphere, m_local2world, m_world_bounding_box, m_world_bounding_sphere);
+	}
 
 	void ClearMeshOffset();
 	void SetDisplayBB(int p_displayBB);

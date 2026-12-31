@@ -1,8 +1,11 @@
+// DECOMP: Retail was built with /YX, which changes the order of the constants in this file. ReproBit does not
+// accept /YX, so these inline functions are defined at the end of the file instead. Remove this with ReproBit.
+#define MATRIX4D_H
+#define VECTOR4D_H
+#define ROI_INLINE_LAST
 
 #include "legolod.h"
 
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vectorlength.inl.h"
 #include "legoroi.h"
 #include "misc/legocontainer.h"
 #include "misc/legostorage.h"
@@ -31,12 +34,34 @@ const char* g_InhPrefix = "inh";
 // GLOBAL: BETA10 0x1020723c
 const char* g_IndPrefix = "ind";
 
+// FUNCTION: BETA10 0x1018dfc4
+inline BOOL GetMeshData(IDirect3DRMMesh** mesh, D3DRMGROUPINDEX& index, Tgl::Mesh* p_tglElem)
+{
+	assert(p_tglElem);
+	TglImpl::MeshImpl* meshImpl = (TglImpl::MeshImpl*) p_tglElem;
+	// Note: Diff in BETA10 (thunked in recompile but not in orig)
+	*mesh = meshImpl->ImplementationData()->groupMesh;
+	index = meshImpl->ImplementationData()->groupIndex;
+	return FALSE;
+}
+
 #ifdef BETA10
-inline BOOL GetD3DRM_legolod(IDirect3DRM2*& d3drm, Tgl::Renderer* pRenderer);
+// FUNCTION: BETA10 0x1018cfc5
+inline BOOL GetD3DRM_legolod(IDirect3DRM2*& d3drm, Tgl::Renderer* p_tglRenderer)
+{
+	// Note: Code duplication with viewmanager.cpp:GetD3DRM()
+	assert(p_tglRenderer);
+	TglImpl::RendererImpl* renderer = (TglImpl::RendererImpl*) p_tglRenderer;
+	// Note: Diff in BETA10 (thunked in recompile but not in orig)
+	d3drm = renderer->ImplementationData();
+	return 0;
+}
 #else
-inline IDirect3DRM2* GetD3DRM_legolod(Tgl::Renderer* pRenderer);
+inline IDirect3DRM2* GetD3DRM_legolod(Tgl::Renderer* pRenderer)
+{
+	return ((TglImpl::RendererImpl*) pRenderer)->ImplementationData();
+}
 #endif
-inline BOOL GetMeshData(IDirect3DRMMesh** mesh, D3DRMGROUPINDEX& index, Tgl::Mesh* pMesh);
 
 // FUNCTION: LEGO1 0x100aa380
 // FUNCTION: BETA10 0x1018ce90
@@ -139,12 +164,7 @@ LegoResult LegoLOD::Read(Tgl::Renderer* p_renderer, LegoTextureContainer* p_text
 	LegoU16 numVertices;
 	LegoU32 numTextureIndices, meshIndex;
 	LegoU32 i, indexBackwards, indexForwards, tempNumVertsAndNormals;
-	LegoFloat red, green, blue, alpha;
-	IDirect3DRMMesh* d3dmesh;
-	D3DRMGROUPINDEX index;
 	Tgl::Result tglResult;
-
-	unsigned char paletteEntries[256];
 
 	if (p_storage->Read(&m_flags, sizeof(LegoU32)) != SUCCESS) {
 		goto done;
@@ -228,8 +248,8 @@ LegoResult LegoLOD::Read(Tgl::Renderer* p_renderer, LegoTextureContainer* p_text
 	for (i = 0; i < m_numMeshes; i++) {
 		local4c = 0;
 		LegoU16 numPolys;
-		const LegoChar *textureName, *materialName;
 		Tgl::ShadingModel shadingModel;
+		const LegoChar *textureName, *materialName;
 
 		if (p_storage->Read(&numPolys, sizeof(LegoU16)) != SUCCESS) {
 			assert(0);
@@ -326,6 +346,8 @@ LegoResult LegoLOD::Read(Tgl::Renderer* p_renderer, LegoTextureContainer* p_text
 		// clang-format on
 
 		if (textureName != NULL) {
+			unsigned char paletteEntries[256];
+
 			if (legoMesh->GetUseAlias() &&
 				LegoROI::GetPaletteEntries(textureName, paletteEntries, sizeOfArray(paletteEntries))) {
 #ifdef BETA10
@@ -358,11 +380,11 @@ LegoResult LegoLOD::Read(Tgl::Renderer* p_renderer, LegoTextureContainer* p_text
 			m_melems[meshIndex].m_textured = TRUE;
 		}
 		else {
-			red = 1.0F;
+			LegoFloat red = 1.0F;
 			// LINE: BETA10 0x1018db2d
-			green = 0.0F;
-			blue = 1.0F;
-			alpha = 0.0F;
+			LegoFloat green = 0.0F;
+			LegoFloat blue = 1.0F;
+			LegoFloat alpha = 0.0F;
 
 			if (legoMesh->GetUseAlias()) {
 				LegoROI::GetRGBAColor(materialName, red, green, blue, alpha);
@@ -382,6 +404,9 @@ LegoResult LegoLOD::Read(Tgl::Renderer* p_renderer, LegoTextureContainer* p_text
 		}
 
 		if (legoMesh->GetMaterialFlag() > 0) {
+			IDirect3DRMMesh* d3dmesh;
+			D3DRMGROUPINDEX index;
+
 			GetMeshData(&d3dmesh, index, m_melems[meshIndex].m_tglMesh);
 			d3dmesh->SetGroupMaterial(index, g_lodMaterial);
 		}
@@ -558,35 +583,30 @@ void LegoLOD::ClearMeshOffset()
 	m_meshOffset = 0;
 }
 
-// FUNCTION: BETA10 0x1018dfc4
-inline BOOL GetMeshData(IDirect3DRMMesh** mesh, D3DRMGROUPINDEX& index, Tgl::Mesh* p_tglElem)
+// DECOMP: For ReproBit only, see the top of the file.
+#undef MATRIX4D_H
+#undef VECTOR4D_H
+#include "realtime/matrix4d.inl.h"
+#include "realtime/vector4d.inl.h"
+
+inline double ViewLOD::AveragePolyArea() const
 {
-	assert(p_tglElem);
-	TglImpl::MeshImpl* meshImpl = (TglImpl::MeshImpl*) p_tglElem;
-	// Note: Diff in BETA10 (thunked in recompile but not in orig)
-	*mesh = meshImpl->ImplementationData()->groupMesh;
-	index = meshImpl->ImplementationData()->groupIndex;
-	return FALSE;
+	return 2 * 3.14159 * 10.0 / NumPolys();
 }
 
-#ifdef BETA10
-// FUNCTION: BETA10 0x1018cfc5
-inline BOOL GetD3DRM_legolod(IDirect3DRM2*& d3drm, Tgl::Renderer* p_tglRenderer)
+inline float ViewROI::IntrinsicImportance() const
 {
-	// Note: Code duplication with viewmanager.cpp:GetD3DRM()
-	assert(p_tglRenderer);
-	TglImpl::RendererImpl* renderer = (TglImpl::RendererImpl*) p_tglRenderer;
-	// Note: Diff in BETA10 (thunked in recompile but not in orig)
-	d3drm = renderer->ImplementationData();
-	return 0;
+	return .5;
 }
-#else
-inline IDirect3DRM2* GetD3DRM_legolod(Tgl::Renderer* pRenderer)
+
+inline float LegoROI::IntrinsicImportance() const
 {
-	return ((TglImpl::RendererImpl*) pRenderer)->ImplementationData();
+	return .5;
 }
-#endif
 
-#include "viewmanager/viewlod.inl.h"
-
-#include "legolod.inl.h"
+// FUNCTION: LEGO1 0x100aae80
+// FUNCTION: BETA10 0x1018e670
+inline float LegoLOD::VTable0x10()
+{
+	return 0.0;
+}

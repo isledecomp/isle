@@ -120,13 +120,6 @@ MxLong MxStreamer::Close(const char* p_name)
 	return FAILURE;
 }
 
-// FUNCTION: LEGO1 0x100b9700
-// FUNCTION: BETA10 0x10146ed0
-MxNotificationParam* MxStreamerNotification::Clone() const
-{
-	return new MxStreamerNotification(m_type, m_sender, m_controller);
-}
-
 // FUNCTION: LEGO1 0x100b9870
 // FUNCTION: BETA10 0x1014584b
 MxStreamController* MxStreamer::GetOpenStream(const char* p_name)
@@ -170,8 +163,7 @@ MxResult MxStreamer::AddStreamControllerToOpenList(MxStreamController* p_stream)
 // FUNCTION: BETA10 0x101459ad
 MxResult MxStreamer::StartAction(MxDSAction* p_action)
 {
-	// TODO: MxAtomId operator== used here for NULL test. BETA10 0x1007dc20
-	if (p_action == NULL || p_action->GetAtomId().GetInternal() == NULL || p_action->GetObjectId() == -1) {
+	if (p_action == NULL || p_action->GetAtomId() == NULL || p_action->GetObjectId() == -1) {
 		return FAILURE;
 	}
 
@@ -200,8 +192,7 @@ MxResult MxStreamer::DeleteObject(MxDSAction* p_dsAction)
 
 	MxResult result = FAILURE;
 	for (list<MxStreamController*>::iterator it = m_controllers.begin(); it != m_controllers.end(); it++) {
-		// TODO: MxAtomId operator== used here for NULL test. BETA10 0x1007dc20
-		if (p_dsAction->GetAtomId().GetInternal() == NULL || p_dsAction->GetAtomId() == (*it)->GetAtom()) {
+		if (p_dsAction->GetAtomId() == NULL || p_dsAction->GetAtomId() == (*it)->GetAtom()) {
 			tempAction.SetAtomId((*it)->GetAtom());
 			result = (*it)->VTable0x24(&tempAction);
 		}

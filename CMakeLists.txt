@@ -589,6 +589,19 @@ if (MSVC_FOR_DECOMP)
     set_property(TARGET lego1 PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
   endif()
 
+  # The 3D libraries were built with automatic precompiled headers: inline functions from their headers come at the
+  # end of an object there, not behind the first function that uses them. One .pch per source file, for parallel builds.
+  if(TARGET lego1)
+    foreach(tgt tglrl realtime viewmanager roi geom shape anim misc 3dmanager)
+      target_compile_options(${tgt} PRIVATE "/YX")
+      get_target_property(_sources ${tgt} SOURCES)
+      foreach(_source IN LISTS _sources)
+        get_filename_component(_name "${_source}" NAME_WE)
+        set_property(SOURCE "${_source}" APPEND PROPERTY COMPILE_OPTIONS "/Fp${_name}.pch")
+      endforeach()
+    endforeach()
+  endif()
+
   set(CMAKE_CXX_FLAGS "/W3 /GX /D \"WIN32\" /D \"_WINDOWS\"")
   set(CMAKE_CXX_FLAGS_DEBUG "/Gm /Zi /Od /D \"_DEBUG\"")
   set(CMAKE_CXX_FLAGS_RELEASE "/O2 /D \"NDEBUG\"")

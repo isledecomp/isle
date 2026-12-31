@@ -62,7 +62,7 @@ void MxMatrix::operator=(const MxMatrix& p_matrix)
 // FUNCTION: BETA10 0x10010860
 float* MxMatrix::operator[](int idx)
 {
-	return m_data[idx];
+	return (float*) m_data[idx];
 }
 
 const float* MxMatrix::operator[](int idx) const

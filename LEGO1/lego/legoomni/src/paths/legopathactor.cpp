@@ -83,7 +83,7 @@ MxResult LegoPathActor::SetSpline(
 	m_BADuration = length.LenSquared();
 
 	if (m_BADuration > 0.0f) {
-		m_BADuration = sqrtf(m_BADuration);
+		m_BADuration = sqrt((double) m_BADuration);
 		tangentAtStart = p_tangentAtStart;
 		tangentAtEnd = p_tangentAtEnd;
 		m_spline.SetSpline(p_start, tangentAtStart, p_end, tangentAtEnd);
@@ -111,6 +111,8 @@ MxResult LegoPathActor::SetTransformAndDestinationFromEdge(
 	Vector3* v2 = p_srcEdge.CCWVertex(*p_boundary);
 	Vector3* v3 = p_destEdge.CWVertex(*p_boundary);
 	Vector3* v4 = p_destEdge.CCWVertex(*p_boundary);
+
+	assert(v1 && v2 && v3 && v4);
 
 	Mx3DPointFloat start, end, destNormal, startDirection, endDirection;
 
@@ -154,7 +156,11 @@ MxResult LegoPathActor::SetTransformAndDestinationFromEdge(
 	right.EqualsCross(up, dir);
 	m_roi->UpdateTransformationRelativeToParent(matrix);
 
-	if (!m_cameraFlag || !m_userNavFlag) {
+	if (m_cameraFlag && m_userNavFlag) {
+		m_boundary->AddActor(this);
+		TransformPointOfView();
+	}
+	else {
 		endDirection.EqualsCross(*p_boundary->GetUp(), destNormal);
 		endDirection.Unitize();
 
@@ -162,12 +168,9 @@ MxResult LegoPathActor::SetTransformAndDestinationFromEdge(
 			m_boundary->AddActor(this);
 		}
 		else {
+			MxTrace("Warning: m_BADuration = %g, roi = %s\n", m_BADuration, m_roi->GetName());
 			return FAILURE;
 		}
-	}
-	else {
-		m_boundary->AddActor(this);
-		TransformPointOfView();
 	}
 
 	m_local2World = m_roi->GetLocal2World();
@@ -351,9 +354,9 @@ MxS32 LegoPathActor::CalculateTransform(float p_time, Matrix4& p_transform)
 		}
 	}
 	else if (p_time >= 0 && m_worldSpeed > 0) {
-		float endTime = (m_BADuration - m_traveledDistance) / m_worldSpeed + m_transformTime;
+		float endTime;
 
-		if (endTime < p_time) {
+		if ((endTime = (m_BADuration - m_traveledDistance) / m_worldSpeed + m_transformTime) < p_time) {
 			m_finishedTravel = TRUE;
 			m_traveledDistance = m_BADuration;
 		}
@@ -496,26 +499,30 @@ MxU32 LegoPathActor::CheckPresenterAndActorIntersections(
 	LegoPathActorSet lpas(plpas);
 
 	for (LegoPathActorSet::iterator itpa = lpas.begin(); itpa != lpas.end(); itpa++) {
-		if (plpas.end() != plpas.find(*itpa)) {
-			LegoPathActor* actor = *itpa;
+		if (plpas.find(*itpa) == plpas.end()) {
+			continue;
+		}
 
-			if (this != actor && !(actor->GetActorState() & LegoPathActor::c_noCollide)) {
-				LegoROI* roi = actor->GetROI();
+		LegoPathActor* actor = *itpa;
 
-				if (roi != NULL && (roi->GetVisibility() || actor->GetCameraFlag())) {
-					if (roi->Intersect(
-							p_rayOrigin,
-							p_rayDirection,
-							p_rayLength,
-							p_radius,
-							p_intersectionPoint,
-							m_collideBox && actor->m_collideBox
-						)) {
-						HitActor(actor, TRUE);
-						actor->HitActor(this, FALSE);
-						return 2;
-					}
-				}
+		if (this == actor || (actor->GetActorState() & LegoPathActor::c_noCollide)) {
+			continue;
+		}
+
+		LegoROI* roi = actor->GetROI();
+
+		if (roi != NULL && (roi->GetVisibility() || actor->GetCameraFlag())) {
+			if (roi->Intersect(
+					p_rayOrigin,
+					p_rayDirection,
+					p_rayLength,
+					p_radius,
+					p_intersectionPoint,
+					m_collideBox && actor->m_collideBox
+				)) {
+				HitActor(actor, TRUE);
+				actor->HitActor(this, FALSE);
+				return 2;
 			}
 		}
 	}
@@ -577,41 +584,6 @@ MxS32 LegoPathActor::CheckIntersections(Vector3& p_rayOrigin, Vector3& p_rayEnd,
 	return 0;
 }
 #else
-// FUNCTION: LEGO1 0x1002ebe0
-MxS32 LegoPathActor::CheckIntersections(Vector3& p_rayOrigin, Vector3& p_rayEnd, Vector3& p_intersectionPoint)
-{
-	assert(m_boundary && m_roi);
-
-	Mx3DPointFloat rayDirection(p_rayEnd);
-	rayDirection -= p_rayOrigin;
-
-	float len = rayDirection.LenSquared();
-
-	if (len <= 0.001) {
-		return 0;
-	}
-
-	len = sqrt((double) len);
-	rayDirection /= len;
-
-	float radius = m_roi->GetWorldBoundingSphere().Radius();
-	list<LegoPathBoundary*> boundaries;
-	// This function is inlined once. The recursion calls into the actual function.
-	// Matching `CheckIntersectionBothFaces` will likely match `CheckIntersections` as well.
-	return CheckIntersectionBothFaces(
-		boundaries,
-		m_boundary,
-		p_rayOrigin,
-		rayDirection,
-		len,
-		radius,
-		p_intersectionPoint,
-		0
-	);
-}
-#endif
-
-// FUNCTION: LEGO1 0x1002edd0
 inline MxU32 LegoPathActor::CheckIntersectionBothFaces(
 	list<LegoPathBoundary*>& p_checkedBoundaries,
 	LegoPathBoundary* p_boundary,
@@ -671,6 +643,40 @@ inline MxU32 LegoPathActor::CheckIntersectionBothFaces(
 
 	return 0;
 }
+
+// FUNCTION: LEGO1 0x1002ebe0
+MxS32 LegoPathActor::CheckIntersections(Vector3& p_rayOrigin, Vector3& p_rayEnd, Vector3& p_intersectionPoint)
+{
+	assert(m_boundary && m_roi);
+
+	Mx3DPointFloat rayDirection(p_rayEnd);
+	rayDirection -= p_rayOrigin;
+
+	float len = rayDirection.LenSquared();
+
+	if (len <= 0.001) {
+		return 0;
+	}
+
+	len = sqrt((double) len);
+	rayDirection /= len;
+
+	float radius = m_roi->GetWorldBoundingSphere().Radius();
+	list<LegoPathBoundary*> boundaries;
+	// This function is inlined once. The recursion calls into the actual function.
+	// Matching `CheckIntersectionBothFaces` will likely match `CheckIntersections` as well.
+	return CheckIntersectionBothFaces(
+		boundaries,
+		m_boundary,
+		p_rayOrigin,
+		rayDirection,
+		len,
+		radius,
+		p_intersectionPoint,
+		0
+	);
+}
+#endif
 
 // FUNCTION: LEGO1 0x1002f020
 // FUNCTION: BETA10 0x100af54a
@@ -733,7 +739,7 @@ MxResult LegoPathActor::CalculateSpline()
 	MxU32 noPath1 = TRUE;
 	MxU32 noPath2 = TRUE;
 
-	if (m_grec) {
+	if (m_grec != NULL) {
 		if (m_grec->HasPath()) {
 			noPath1 = FALSE;
 			noPath2 = FALSE;
@@ -742,11 +748,13 @@ MxResult LegoPathActor::CalculateSpline()
 			switch (m_pathController
 						->GetNextPathEdge(*m_grec, targetPosition, endDirection, m_destScale, m_destEdge, m_boundary)) {
 			case 0:
+				break;
 			case 1:
 				break;
 			default:
 				assert(0);
 				return FAILURE;
+				break;
 			}
 		}
 		else {
@@ -800,7 +808,7 @@ MxResult LegoPathActor::CalculateSpline()
 		endDirection *= len;
 	}
 
-	if (!m_userNavFlag) {
+	if (m_userNavFlag == FALSE) {
 		direction *= -1.0f;
 	}
 
@@ -822,22 +830,22 @@ void LegoPathActor::GetWalkingBehavior(MxBool& p_countCounterclockWise, MxS32& p
 		p_countCounterclockWise = TRUE;
 		p_selectedEdgeIndex = 2;
 		break;
-	case e_mama:
-		p_countCounterclockWise = FALSE;
-		p_selectedEdgeIndex = 1;
-		break;
 	case e_papa:
 		p_countCounterclockWise = TRUE;
+		p_selectedEdgeIndex = 1;
+		break;
+	case e_laura:
+		p_countCounterclockWise = FALSE;
+		p_selectedEdgeIndex = 2;
+		break;
+	case e_mama:
+		p_countCounterclockWise = FALSE;
 		p_selectedEdgeIndex = 1;
 		break;
 	case e_nick:
 	case e_brickster:
 		p_countCounterclockWise = TRUE;
 		p_selectedEdgeIndex = rand() % p_selectedEdgeIndex + 1;
-		break;
-	case e_laura:
-		p_countCounterclockWise = FALSE;
-		p_selectedEdgeIndex = 2;
 		break;
 	default:
 		p_countCounterclockWise = TRUE;

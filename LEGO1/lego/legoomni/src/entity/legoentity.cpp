@@ -1,3 +1,6 @@
+// First, it has the first use of Vector3::operator=: that goes in front of Mx3DPointFloat::operator=
+#include "geom/legowegedge.h"
+
 #include "legoentity.h"
 
 #include "3dmanager/lego3dmanager.h"

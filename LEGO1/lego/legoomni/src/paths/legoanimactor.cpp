@@ -50,26 +50,26 @@ LegoAnimActorStruct::~LegoAnimActorStruct()
 // FUNCTION: BETA10 0x1003dd5e
 float LegoAnimActorStruct::GetDistance(float p_time)
 {
-	unsigned int i;
-	float f;
-
 	if (m_distanceKeys.size() == 0) {
 		return 0.0f;
 	}
 
-	if (((LegoDistanceKey*) m_distanceKeys.back())->GetTime() <= p_time) {
-		return ((LegoDistanceKey*) m_distanceKeys.back())->GetDistance();
+	if (((LegoDistanceKey*) m_distanceKeys[m_distanceKeys.size() - 1])->GetTime() <= p_time) {
+		return ((LegoDistanceKey*) m_distanceKeys[m_distanceKeys.size() - 1])->GetDistance();
 	}
 
-	if (((LegoDistanceKey*) m_distanceKeys.front())->GetTime() >= p_time) {
+	if (((LegoDistanceKey*) m_distanceKeys[0])->GetTime() >= p_time) {
 		return 0.0f;
 	}
 
-	for (i = 1; i < m_distanceKeys.size(); i++) {
-		if (((LegoDistanceKey*) m_distanceKeys[i])->GetTime() >= p_time) {
-			f = (p_time - ((LegoDistanceKey*) m_distanceKeys[i - 1])->GetTime()) /
-				(((LegoDistanceKey*) m_distanceKeys[i])->GetTime() -
-				 ((LegoDistanceKey*) m_distanceKeys[i - 1])->GetTime());
+	for (MxU32 i = 0; i < m_distanceKeys.size(); i++) {
+		if (((LegoDistanceKey*) m_distanceKeys[i])->GetTime() < p_time) {
+			continue;
+		}
+		else {
+			float f = (p_time - ((LegoDistanceKey*) m_distanceKeys[i - 1])->GetTime()) /
+					  (((LegoDistanceKey*) m_distanceKeys[i])->GetTime() -
+					   ((LegoDistanceKey*) m_distanceKeys[i - 1])->GetTime());
 			return ((LegoDistanceKey*) m_distanceKeys[i - 1])->GetDistance() +
 				   (((LegoDistanceKey*) m_distanceKeys[i])->GetDistance() -
 					((LegoDistanceKey*) m_distanceKeys[i - 1])->GetDistance()) *
@@ -95,8 +95,9 @@ float LegoAnimActorStruct::GetTotalDistance()
 	if (m_distanceKeys.size() == 0) {
 		return 0.0f;
 	}
-
-	return ((LegoDistanceKey*) m_distanceKeys.back())->GetDistance();
+	else {
+		return ((LegoDistanceKey*) m_distanceKeys[m_distanceKeys.size() - 1])->GetDistance();
+	}
 }
 
 // FUNCTION: LEGO1 0x1001c140
@@ -104,9 +105,7 @@ float LegoAnimActorStruct::GetTotalDistance()
 LegoAnimActor::~LegoAnimActor()
 {
 	for (MxS32 i = 0; i < m_animMaps.size(); i++) {
-		if (m_animMaps[i]) {
-			delete m_animMaps[i];
-		}
+		delete m_animMaps[i];
 	}
 }
 
@@ -151,6 +150,7 @@ void LegoAnimActor::Animate(float p_time)
 		}
 
 		m_transformTime = m_actorTime = p_time;
+		return;
 	}
 	else {
 		LegoPathActor::Animate(p_time);
@@ -206,9 +206,8 @@ MxResult LegoAnimActor::AnimateWithTransform(float p_time, Matrix4& p_transform)
 
 		return SUCCESS;
 	}
-	else {
-		return FAILURE;
-	}
+
+	return FAILURE;
 }
 
 // FUNCTION: LEGO1 0x1001c450
@@ -224,8 +223,9 @@ MxResult LegoAnimActor::CreateAnimActorStruct(
 	assert(p_AnimTreePtr && p_roiMap);
 
 	LegoAnimActorStruct* laas = new LegoAnimActorStruct(p_worldSpeed, p_AnimTreePtr, p_roiMap, p_numROIs);
+	MxS32 i = 0; // counts along in BETA10, but nothing reads it
 
-	for (vector<LegoAnimActorStruct*>::iterator it = m_animMaps.begin(); it != m_animMaps.end(); it++) {
+	for (vector<LegoAnimActorStruct*>::iterator it = m_animMaps.begin(); it != m_animMaps.end(); it++, i++) {
 		if (p_worldSpeed < (*it)->m_worldSpeed) {
 			m_animMaps.insert(it, laas);
 			SetWorldSpeed(m_worldSpeed);
@@ -246,7 +246,7 @@ void LegoAnimActor::ClearMaps()
 		delete m_animMaps[i];
 	}
 
-	m_animMaps.clear();
+	m_animMaps.erase(m_animMaps.begin(), m_animMaps.end());
 	m_curAnim = -1;
 }
 
@@ -290,9 +290,7 @@ void LegoAnimActor::ParseAction(char* p_extra)
 	if (world) {
 		if (KeyValueStringParse(value, g_strANIMATION, p_extra)) {
 			// name verified by BETA10 0x1003ea46
-			char* token = strtok(value, g_parseExtraTokens);
-
-			while (token) {
+			for (char* token = strtok(value, g_parseExtraTokens); token; token = strtok(NULL, g_parseExtraTokens)) {
 				// name verified by BETA10 0x1003e9f5
 				LegoLocomotionAnimPresenter* p = (LegoLocomotionAnimPresenter*) world->Find("LegoAnimPresenter", token);
 
@@ -306,8 +304,6 @@ void LegoAnimActor::ParseAction(char* p_extra)
 						p->CreateROIAndBuildMap(this, atof(token));
 					}
 				}
-
-				token = strtok(NULL, g_parseExtraTokens);
 			}
 		}
 	}

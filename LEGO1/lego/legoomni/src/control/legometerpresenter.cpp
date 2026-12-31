@@ -9,8 +9,6 @@
 #include "mxvariabletable.h"
 
 #include "roi/legoroi.h"
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vectorlength.inl.h"
 
 #include <assert.h>
 

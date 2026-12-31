@@ -15,6 +15,13 @@
 
 DECOMP_SIZE_ASSERT(Act3Ammo, 0x1a0)
 
+// DECOMP: The line numbers of the asserts in BETA10 leave one line for each of these.
+#define PLAY_SOUND(p_name)                                                                                             \
+	do {                                                                                                               \
+		assert(SoundManager()->GetCacheSoundManager());                                                                \
+		SoundManager()->GetCacheSoundManager()->Play(p_name, NULL, FALSE);                                             \
+	} while (0)
+
 // GLOBAL: LEGO1 0x100d841c
 static const float g_hitAnimationDelay = 2000.0f;
 
@@ -73,9 +80,8 @@ MxResult Act3Ammo::Remove()
 // FUNCTION: BETA10 0x1001d8b3
 MxResult Act3Ammo::Create(Act3* p_world, MxU32 p_isPizza, MxS32 p_index)
 {
-#ifdef BETA10
-	assert(m_ammoFlag);
-#endif
+	assert(m_ammoFlag == 0);
+
 	char name[12];
 
 	if (p_isPizza) {
@@ -139,7 +145,7 @@ MxResult Act3Ammo::CalculateArc(const Vector3& p_srcLoc, const Vector3& p_srcDir
 			return FAILURE;
 		}
 
-		m_eq[0][i] = (upRelative[i] * upRelative[i] + upRelative[i] * m_eq[1][i] * 2.0f) /
+		m_eq[0][i] = (upRelative[i] * upRelative[i] + m_eq[1][i] * upRelative[i] * 2.0f) /
 					 ((groundPoint[i] - p_srcLoc[i]) * 4.0f);
 	}
 
@@ -157,12 +163,10 @@ MxResult Act3Ammo::Shoot(LegoPathController* p_p, LegoPathBoundary* p_boundary, 
 	assert(IsValid());
 
 	if (IsPizza()) {
-		assert(SoundManager()->GetCacheSoundManager());
-		SoundManager()->GetCacheSoundManager()->Play("shootpz", NULL, FALSE);
+		PLAY_SOUND("shootpz");
 	}
 	else {
-		assert(SoundManager()->GetCacheSoundManager());
-		SoundManager()->GetCacheSoundManager()->Play("shootdn", NULL, FALSE);
+		PLAY_SOUND("shootdn");
 	}
 
 	m_pathController = p_p;
@@ -185,12 +189,10 @@ MxResult Act3Ammo::Shoot(LegoPathController* p_p, MxFloat p_apexParameter)
 	SetShootWithoutBoundary(TRUE);
 
 	if (IsPizza()) {
-		assert(SoundManager()->GetCacheSoundManager());
-		SoundManager()->GetCacheSoundManager()->Play("shootpz", NULL, FALSE);
+		PLAY_SOUND("shootpz");
 	}
 	else {
-		assert(SoundManager()->GetCacheSoundManager());
-		SoundManager()->GetCacheSoundManager()->Play("shootdn", NULL, FALSE);
+		PLAY_SOUND("shootdn");
 	}
 
 	m_pathController = p_p;
@@ -301,7 +303,6 @@ void Act3Ammo::Animate(float p_time)
 		m_traveledDistance = 0.0f;
 	}
 
-	float radius;
 	MxMatrix transform;
 	MxMatrix additionalTransform;
 
@@ -313,10 +314,8 @@ void Act3Ammo::Animate(float p_time)
 	MxU32 reachedTarget = FALSE;
 
 	if (f >= p_time) {
-		float delta = p_time - m_transformTime;
-
-		m_actorTime = delta * m_worldSpeed + m_actorTime;
-		m_traveledDistance = delta * m_worldSpeed + m_traveledDistance;
+		m_actorTime += (p_time - m_transformTime) * m_worldSpeed;
+		m_traveledDistance += (p_time - m_transformTime) * m_worldSpeed;
 		m_transformTime = p_time;
 	}
 	else {
@@ -375,7 +374,7 @@ void Act3Ammo::Animate(float p_time)
 	m_roi->SetLocal2World(transform);
 	m_roi->WrappedUpdateWorldData();
 
-	if (m_BADuration <= m_traveledDistance) {
+	if (m_traveledDistance >= m_BADuration) {
 		m_worldSpeed = 0.0f;
 	}
 
@@ -396,12 +395,10 @@ void Act3Ammo::Animate(float p_time)
 		}
 		else {
 			if (IsPizza()) {
-				assert(SoundManager()->GetCacheSoundManager());
-				SoundManager()->GetCacheSoundManager()->Play("stickpz", NULL, FALSE);
+				PLAY_SOUND("stickpz");
 			}
 			else {
-				assert(SoundManager()->GetCacheSoundManager());
-				SoundManager()->GetCacheSoundManager()->Play("stickdn", NULL, FALSE);
+				PLAY_SOUND("stickdn");
 			}
 		}
 
@@ -421,6 +418,7 @@ void Act3Ammo::Animate(float p_time)
 			assert(r);
 
 			if (!strncmp(r->GetName(), "pammo", 5)) {
+				float radius;
 				Mx3DPointFloat otherPosition;
 				Mx3DPointFloat distance;
 
@@ -441,15 +439,15 @@ void Act3Ammo::Animate(float p_time)
 #ifdef BETA10
 					m_world->EatPizza(index);
 #else
-					if (m_world->m_pizzas[index].IsValid() && !m_world->m_pizzas[index].IsSharkFood()) {
+					Act3Ammo& pizza = m_world->m_pizzas[index];
+					if (pizza.IsValid() && !pizza.IsSharkFood()) {
 						m_world->EatPizza(index);
 						m_world->m_brickster->SelectNextTarget();
 					}
 #endif
 
 					if (IsDonut()) {
-						assert(SoundManager()->GetCacheSoundManager());
-						SoundManager()->GetCacheSoundManager()->Play("dnhitpz", NULL, FALSE);
+						PLAY_SOUND("dnhitpz");
 						m_world->RemoveDonut(*this);
 						annihilated = TRUE;
 						break;
@@ -457,6 +455,7 @@ void Act3Ammo::Animate(float p_time)
 				}
 			}
 			else if (!strncmp(r->GetName(), "dammo", 5)) {
+				float radius;
 				Mx3DPointFloat otherPosition;
 				Mx3DPointFloat distance;
 
@@ -465,7 +464,7 @@ void Act3Ammo::Animate(float p_time)
 
 				distance -= otherPosition;
 
-				float radius = r->GetWorldBoundingSphere().Radius();
+				radius = r->GetWorldBoundingSphere().Radius();
 				if (distance.LenSquared() <= radius * radius) {
 					MxS32 index = -1;
 					if (sscanf(r->GetName(), "dammo%d", &index) != 1) {
@@ -477,8 +476,7 @@ void Act3Ammo::Animate(float p_time)
 					m_world->EatDonut(index);
 
 					if (IsPizza()) {
-						assert(SoundManager()->GetCacheSoundManager());
-						SoundManager()->GetCacheSoundManager()->Play("pzhitdn", NULL, FALSE);
+						PLAY_SOUND("pzhitdn");
 						m_world->RemovePizza(*this);
 						annihilated = TRUE;
 						break;

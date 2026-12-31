@@ -370,7 +370,7 @@ MxLong Hospital::HandleEndAction(MxEndActionNotificationParam& p_param)
 		m_hospitalState->m_state = HospitalState::e_beforeEnteringAmbulance;
 		act1State = (Act1State*) GameState()->GetState("Act1State");
 		assert(act1State);
-		act1State->SetState(Act1State::e_transitionToAmbulance);
+		act1State->m_state = Act1State::e_transitionToAmbulance;
 	case HospitalState::e_exitToFront:
 		if (m_exited == FALSE) {
 			m_exited = TRUE;

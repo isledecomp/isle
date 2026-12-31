@@ -39,6 +39,7 @@ public:
 	void SetTargets(int p_hPos, int p_vPos, MxBool p_accel);
 	void SetControlMax(int p_hMax, int p_vMax);
 	void SetToDefaultParams();
+	float UpdateLinearVel(float p_currentVel);
 	MxBool CalculateNewPosDir(
 		const Vector3& p_curPos,
 		const Vector3& p_curDir,

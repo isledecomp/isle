@@ -1,5 +1,7 @@
 #include "legostate.h"
 
+#include "legoworld.h"
+
 #include <stdlib.h>
 
 // FUNCTION: LEGO1 0x10014d00

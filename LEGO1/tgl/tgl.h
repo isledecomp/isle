@@ -372,7 +372,7 @@ class MeshBuilder : public Object {
 public:
 	virtual Mesh* CreateMesh(
 		unsigned long faceCount,
-		unsigned long vertexCount,
+		int vertexCount,
 		float (*pPositions)[3],
 		float (*pNormals)[3],
 		float (*pTextureCoordinates)[2],

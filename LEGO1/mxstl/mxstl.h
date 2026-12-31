@@ -86,6 +86,10 @@ public:
     : map<_K, _TYPE, _Pr, _A>(_Pred)
   {}
 
+  Map(const value_type* _F, const value_type* _L, const _Pr& _Pred = _Pr())
+    : map<_K, _TYPE, _Pr, _A>(_F, _L, _Pred)
+  {}
+
   void swap(_Myt& _X)
   {
     map<_K, _TYPE, _Pr, _A>::swap((map<_K, _TYPE, _Pr, _A>&)_X);
@@ -146,10 +150,11 @@ public:
   typedef Multiset<_K, _Pr> _Myt;
   typedef allocator<_K> _A;
 
-  explicit Multiset() : multiset<_K, _Pr, _A>()
+  explicit Multiset(const _Pr& _Pred = _Pr()) : multiset<_K, _Pr, _A>(_Pred)
   {}
 
-  explicit Multiset(const _Pr& _Pred) : multiset<_K, _Pr, _A>(_Pred)
+  Multiset(const value_type* _F, const value_type* _L, const _Pr& _Pred = _Pr())
+    : multiset<_K, _Pr, _A>(_F, _L, _Pred)
   {}
 
   void swap(_Myt& _X)

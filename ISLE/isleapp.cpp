@@ -1,13 +1,12 @@
 #include "isleapp.h"
 
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vectorlength.inl.h"
 #include "realtime/orientableroi.h"
 
 #include "legoanimationmanager.h"
 #include "3dmanager/lego3dmanager.h"
 #include "decomp.h"
 #include "legobuildingmanager.h"
+#include "legocharactermanager.h"
 #include "legogamestate.h"
 #include "legoinputmanager.h"
 #include "legomain.h"
@@ -23,7 +22,6 @@
 #include "mxmisc.h"
 #include "mxomnicreateflags.h"
 #include "mxomnicreateparam.h"
-#include "mxstillpresenter.h"
 #include "mxstreamer.h"
 #include "mxticklemanager.h"
 #include "mxtimer.h"

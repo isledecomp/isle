@@ -58,12 +58,20 @@ public:
 		}
 	}
 
-	float IntrinsicImportance() const override;                                  // vtable+0x04
-	void UpdateWorldData() override;                                             // vtable+0x1c
-	void SetLocal2WorldWithWorldDataUpdate(const Matrix4& p_transform) override; // vtable+0x20
-	void UpdateWorldDataWithTransform(const Matrix4& p_transform) override;      // vtable+0x24
-	virtual Tgl::Group* GetGeometry();                                           // vtable+0x30
-	virtual const Tgl::Group* GetGeometry() const;                               // vtable+0x34
+	// DECOMP: ROI_INLINE_LAST is for ReproBit only, see legoroi.cpp.
+#ifndef ROI_INLINE_LAST
+	float IntrinsicImportance() const override { return .5; } // vtable+0x04, for now
+#else
+	float IntrinsicImportance() const override; // vtable+0x04, for now
+#endif
+
+	// FUNCTION: LEGO1 0x100a9ec0
+	// FUNCTION: BETA10 0x1018c740
+	virtual Tgl::Group* GetGeometry() { return geometry; } // vtable+0x30
+
+	// FUNCTION: LEGO1 0x100a9ed0
+	// FUNCTION: BETA10 0x1018c760
+	virtual const Tgl::Group* GetGeometry() const { return geometry; } // vtable+0x34
 
 	// FUNCTION: BETA10 0x1007b5e0
 	int GetToken() { return m_token; }
@@ -74,10 +82,42 @@ public:
 	static unsigned char SetLightSupport(unsigned char p_lightSupport);
 
 protected:
-	void UpdateWorldDataWithTransformAndChildren(const Matrix4& parent2world) override; // vtable+0x28
+	// FUNCTION: LEGO1 0x100a9ee0
+	// FUNCTION: BETA10 0x1018c780
+	void UpdateWorldDataWithTransformAndChildren(const Matrix4& parent2world) override // vtable+0x28
+	{
+		OrientableROI::UpdateWorldDataWithTransformAndChildren(parent2world);
+		SetGeometryTransformation();
+	}
 
-	void SetGeometryTransformation();
+	inline void SetGeometryTransformation();
 
+public:
+	// FUNCTION: LEGO1 0x100a9fc0
+	// FUNCTION: BETA10 0x1018cad0
+	void UpdateWorldDataWithTransform(const Matrix4& p_transform) override // vtable+0x24
+	{
+		OrientableROI::UpdateWorldDataWithTransform(p_transform);
+		SetGeometryTransformation();
+	}
+
+	// FUNCTION: LEGO1 0x100aa0a0
+	// FUNCTION: BETA10 0x1018cb00
+	void SetLocal2WorldWithWorldDataUpdate(const Matrix4& p_transform) override // vtable+0x20
+	{
+		OrientableROI::SetLocal2WorldWithWorldDataUpdate(p_transform);
+		SetGeometryTransformation();
+	}
+
+	// FUNCTION: LEGO1 0x100aa180
+	// FUNCTION: BETA10 0x1018cb30
+	void UpdateWorldData() override // vtable+0x1c
+	{
+		OrientableROI::UpdateWorldData();
+		SetGeometryTransformation();
+	}
+
+protected:
 	Tgl::Group* geometry; // 0xdc
 	int m_token;          // 0xe0
 };

@@ -307,7 +307,185 @@ Result Image::InitializePalette(int paletteSize, PaletteEntry* pEntries)
 	return Success;
 }
 
-// FUNCTION: LEGO1 0x100a15e0
+// FUNCTION: BETA10 0x10169a20
+inline RendererImpl::RendererImpl() : m_data(0)
+{
+}
+
+// FUNCTION: BETA10 0x10169d20
+inline RendererImpl::~RendererImpl()
+{
+	Destroy();
+}
+
+// FUNCTION: LEGO1 0x100a1830
+// FUNCTION: BETA10 0x10169d90
+inline Device* RendererImpl::CreateDevice(const DeviceDirect3DCreateData& data)
+{
+	assert(m_data);
+	DeviceImpl* device = new DeviceImpl();
+
+	if (!CreateDevice(data, *device)) {
+		delete device;
+		device = NULL;
+	}
+
+	return device;
+}
+
+// FUNCTION: LEGO1 0x100a1900
+// FUNCTION: BETA10 0x10169ea0
+inline Device* RendererImpl::CreateDevice(const DeviceDirectDrawCreateData& data)
+{
+	assert(m_data);
+	DeviceImpl* device = new DeviceImpl();
+
+	if (!CreateDevice(data, *device)) {
+		delete device;
+		device = NULL;
+	}
+
+	return device;
+}
+
+// FUNCTION: LEGO1 0x100a1a00
+// FUNCTION: BETA10 0x10169fb0
+inline View* RendererImpl::CreateView(
+	const Device* pDevice,
+	const Camera* pCamera,
+	unsigned long x,
+	unsigned long y,
+	unsigned long width,
+	unsigned long height
+)
+{
+	assert(m_data);
+	assert(pDevice);
+	assert(pCamera);
+
+	ViewImpl* view = new ViewImpl();
+	if (!CreateView(
+			*static_cast<const DeviceImpl*>(pDevice),
+			*static_cast<const CameraImpl*>(pCamera),
+			x,
+			y,
+			width,
+			height,
+			*view
+		)) {
+		delete view;
+		view = NULL;
+	}
+
+	return view;
+}
+
+// FUNCTION: LEGO1 0x100a1b20
+// FUNCTION: BETA10 0x1016a130
+inline Group* RendererImpl::CreateGroup(const Group* pParent)
+{
+	assert(m_data);
+
+	GroupImpl* group = new GroupImpl();
+	if (!CreateGroup(static_cast<const GroupImpl*>(pParent), *group)) {
+		delete group;
+		group = NULL;
+	}
+	return group;
+}
+
+// FUNCTION: LEGO1 0x100a1c30
+// FUNCTION: BETA10 0x1016a980
+inline Camera* RendererImpl::CreateCamera()
+{
+	assert(m_data);
+	CameraImpl* camera = new CameraImpl();
+
+	if (!CreateCamera(*camera)) {
+		delete camera;
+		camera = NULL;
+	}
+
+	return camera;
+}
+
+// FUNCTION: LEGO1 0x100a1cf0
+// FUNCTION: BETA10 0x1016aa90
+inline Light* RendererImpl::CreateLight(LightType type, float r, float g, float b)
+{
+	assert(m_data);
+
+	LightImpl* pLightImpl = new LightImpl;
+
+	if (!CreateLight(type, r, g, b, *pLightImpl)) {
+		delete pLightImpl;
+		pLightImpl = 0;
+	}
+
+	return pLightImpl;
+}
+
+// FUNCTION: LEGO1 0x100a1e90
+// FUNCTION: BETA10 0x1016abf0
+inline MeshBuilder* RendererImpl::CreateMeshBuilder()
+{
+	assert(m_data);
+	MeshBuilderImpl* meshBuilder = new MeshBuilderImpl();
+
+	if (!CreateMeshBuilder(*static_cast<MeshBuilderImpl*>(meshBuilder))) {
+		delete meshBuilder;
+		meshBuilder = NULL;
+	}
+
+	return meshBuilder;
+}
+
+// FUNCTION: LEGO1 0x100a1f50
+// FUNCTION: BETA10 0x1016ad00
+inline Texture* RendererImpl::CreateTexture(
+	int width,
+	int height,
+	int bitsPerTexel,
+	const void* pTexels,
+	int texelsArePersistent,
+	int paletteEntryCount,
+	const PaletteEntry* pEntries
+)
+{
+	assert(m_data);
+
+	TextureImpl* texture = new TextureImpl();
+	if (!CreateTexture(
+			*texture,
+			width,
+			height,
+			bitsPerTexel,
+			const_cast<void*>(pTexels),
+			texelsArePersistent,
+			paletteEntryCount,
+			const_cast<PaletteEntry*>(pEntries)
+		)) {
+		delete texture;
+		texture = NULL;
+	}
+	return texture;
+}
+
+// FUNCTION: LEGO1 0x100a20d0
+// FUNCTION: BETA10 0x1016ae20
+inline Texture* RendererImpl::CreateTexture()
+{
+	assert(m_data);
+
+	TextureImpl* texture = new TextureImpl();
+	if (!CreateTexture(*texture)) {
+		delete texture;
+		texture = NULL;
+	}
+
+	return texture;
+}
+
 Renderer* Tgl::CreateRenderer()
 {
 	RendererImpl* pRenderer = new RendererImpl();

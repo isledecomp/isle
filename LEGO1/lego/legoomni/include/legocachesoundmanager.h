@@ -11,7 +11,12 @@
 // SIZE 0x08
 struct LegoCacheSoundEntry {
 	LegoCacheSoundEntry() : m_sound(NULL), m_name(NULL) {}
-	LegoCacheSoundEntry(LegoCacheSound* p_sound, const char* p_name) : m_sound(p_sound), m_name(p_name) {}
+	LegoCacheSoundEntry(const char* p_name)
+	{
+		m_name = new char[strlen(p_name) + 1];
+		strcpy(const_cast<char*>(m_name), p_name);
+		m_sound = NULL;
+	}
 	LegoCacheSoundEntry(LegoCacheSound* p_sound) : m_sound(p_sound), m_name(p_sound->GetName().GetData()) {}
 
 	// FUNCTION: LEGO1 0x1003d030
@@ -50,9 +55,6 @@ typedef list<LegoCacheSoundEntry> List100d6b4c;
 // SIZE 0x20
 class LegoCacheSoundManager {
 public:
-	// FUNCTION: BETA10 0x100d0a60
-	LegoCacheSoundManager() {}
-
 	~LegoCacheSoundManager();
 
 	virtual MxResult Tickle(); // vtable+0x00
@@ -68,6 +70,9 @@ private:
 	Set100d6b4c m_set;   // 0x04
 	List100d6b4c m_list; // 0x14
 };
+
+// SYNTHETIC: BETA10 0x100d0a60
+// LegoCacheSoundManager::LegoCacheSoundManager
 
 // SYNTHETIC: BETA10 0x100d06b0
 // LegoCacheSoundManager::`scalar deleting destructor'

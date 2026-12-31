@@ -347,6 +347,7 @@ MxLong GasStation::HandleEndAction(MxEndActionNotificationParam& p_param)
 }
 
 // FUNCTION: LEGO1 0x10005920
+// FUNCTION: BETA10 0x10028a09
 MxLong GasStation::HandleKeyPress(MxS8 p_key)
 {
 	if (p_key == VK_SPACE && g_animationSkipCounterGasStation == 0 && m_setWithCurrentAction != 0) {

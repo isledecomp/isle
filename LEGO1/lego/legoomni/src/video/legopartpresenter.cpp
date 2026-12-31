@@ -1,7 +1,7 @@
+#include "tgl/tglvector.h"
+
 #include "legopartpresenter.h"
 
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vectorlength.inl.h"
 #include "legovideomanager.h"
 #include "misc.h"
 #include "misc/legocontainer.h"
@@ -60,8 +60,8 @@ MxResult LegoPartPresenter::Read(MxDSChunk& p_chunk)
 	MxResult result = FAILURE;
 	LegoU32 numROIs, numLODs;
 	LegoMemory storage(p_chunk.GetData());
-	LegoU32 textureInfoOffset, i, j, numTextures;
-	LegoU32 roiNameLength, roiInfoOffset, surplusLODs;
+	LegoU32 textureInfoOffset, i, numTextures;
+	LegoU32 roiNameLength, roiInfoOffset;
 	LegoLODList* lods;
 	LegoNamedPart* namedPart;
 	LegoChar* roiName = NULL;
@@ -171,6 +171,8 @@ MxResult LegoPartPresenter::Read(MxDSChunk& p_chunk)
 			goto done;
 		}
 
+		LegoU32 surplusLODs;
+
 		if (numLODs > g_partPresenterConfig2) {
 			surplusLODs = numLODs - g_partPresenterConfig2;
 			numLODs = g_partPresenterConfig2;
@@ -181,7 +183,7 @@ MxResult LegoPartPresenter::Read(MxDSChunk& p_chunk)
 
 		lods = new LegoLODList();
 
-		for (j = 0; j < numLODs; j++) {
+		for (LegoU32 j = 0; j < numLODs; j++) {
 			LegoLOD* lod = new LegoLOD(VideoManager()->GetRenderer());
 
 			if (lod->Read(VideoManager()->GetRenderer(), TextureContainer(), &storage) != SUCCESS) {

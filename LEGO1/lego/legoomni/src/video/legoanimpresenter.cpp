@@ -107,7 +107,7 @@ void LegoAnimPresenter::Destroy(MxBool p_fromDestructor)
 		if (m_substMap != NULL) {
 			MxVariableTable* variableTable = VariableTable();
 
-			for (LegoAnimSubstMap::iterator it = m_substMap->begin(); it != m_substMap->end(); it++) {
+			for (LegoAnimSubstMap::iterator it = m_substMap->begin(); !(it == m_substMap->end()); ++it) {
 				variableTable->SetVariable((*it).first, "");
 
 				delete[] const_cast<char*>((*it).first);
@@ -153,7 +153,10 @@ MxResult LegoAnimPresenter::CreateAnim(MxStreamChunk* p_chunk)
 	LegoS32 parseScene = 0;
 	MxS32 val3;
 
-	if (storage.Read(&magicSig, sizeof(MxS32)) != SUCCESS || magicSig != 0x11) {
+	if (storage.Read(&magicSig, sizeof(MxS32)) != SUCCESS) {
+		goto done;
+	}
+	if (magicSig != 0x11) {
 		goto done;
 	}
 	if (storage.Read(&m_boundingRadius, sizeof(float)) != SUCCESS) {
@@ -175,8 +178,7 @@ MxResult LegoAnimPresenter::CreateAnim(MxStreamChunk* p_chunk)
 		goto done;
 	}
 
-	m_anim = new LegoAnim();
-	if (!m_anim) {
+	if ((m_anim = new LegoAnim()) == NULL) {
 		goto done;
 	}
 
@@ -188,7 +190,10 @@ MxResult LegoAnimPresenter::CreateAnim(MxStreamChunk* p_chunk)
 
 done:
 	if (result != SUCCESS) {
-		delete m_anim;
+		if (m_anim != NULL) {
+			delete m_anim;
+		}
+
 		Init();
 	}
 
@@ -273,12 +278,10 @@ void LegoAnimPresenter::CreateManagedActors()
 				strcpy(lodName, str + 1);
 				assert(*lodName);
 
-				for (LegoChar* c = &lodName[strlen(lodName) - 1]; c > lodName; c--) {
-					if ((*c < '0' || *c > '9') && *c != '_') {
-						break;
-					}
-
+				LegoChar* c = lodName + strlen(lodName) - 1;
+				while (c > lodName && ((*c >= '0' && *c <= '9') || *c == '_')) {
 					*c = '\0';
+					c--;
 				}
 
 				strlwr(lodName);
@@ -325,8 +328,10 @@ void LegoAnimPresenter::CreateSceneROIs()
 					assert(len < sizeof(lodName));
 					strcpy(lodName, actorName);
 
-					for (LegoChar* i = &lodName[len - 1]; isdigit(*i) || *i == '_'; i--) {
-						*i = '\0';
+					LegoChar* c = &lodName[len - 1];
+					while (isdigit(*c) || *c == '_') {
+						*c = '\0';
+						c--;
 					}
 
 					strlwr(lodName);
@@ -343,14 +348,13 @@ void LegoAnimPresenter::CreateSceneROIs()
 // FUNCTION: BETA10 0x1004f62c
 LegoChar* LegoAnimPresenter::GetVariableOrIdentity(const LegoChar* p_varName, const LegoChar* p_prefix)
 {
-	const LegoChar* str = p_varName;
 	const char* var = VariableTable()->GetVariable(p_varName);
 
 	if (*var) {
-		str = var;
+		p_varName = var;
 	}
 
-	LegoU32 len = strlen(str) + (p_prefix ? strlen(p_prefix) : 0) + 2;
+	LegoU32 len = strlen(p_varName) + (p_prefix ? strlen(p_prefix) : 0) + 2;
 	LegoChar* result = new LegoChar[len];
 
 	if (result != NULL) {
@@ -361,7 +365,7 @@ LegoChar* LegoAnimPresenter::GetVariableOrIdentity(const LegoChar* p_varName, co
 			strcat(result, ":");
 		}
 
-		strcat(result, str);
+		strcat(result, p_varName);
 	}
 
 	return result;
@@ -380,9 +384,9 @@ LegoBool LegoAnimPresenter::AppendROIToScene(const CompoundObject& p_rois, const
 		str = tmp;
 	}
 
-	if (str != NULL && *str != '\0' && p_rois.size() > 0) {
-		CompoundObject::const_iterator it;
+	CompoundObject::const_iterator it;
 
+	if (str != NULL && *str != '\0' && p_rois.size() > 0) {
 		for (it = p_rois.begin(); it != p_rois.end(); it++) {
 			LegoROI* roi = (LegoROI*) *it;
 			const char* name = roi->GetName();
@@ -405,11 +409,12 @@ LegoBool LegoAnimPresenter::AppendROIToScene(const CompoundObject& p_rois, const
 // FUNCTION: BETA10 0x1004f857
 LegoROI* LegoAnimPresenter::FindROI(const LegoChar* p_name)
 {
+	LegoChar* nameOrVar = NULL;
 	LegoROIListCursor cursor(m_sceneROIs);
 	LegoROI* roi;
 
 	while (cursor.Next(roi)) {
-		LegoChar* nameOrVar = GetVariableOrIdentity(roi->GetName(), NULL);
+		nameOrVar = GetVariableOrIdentity(roi->GetName(), NULL);
 
 		if (nameOrVar != NULL && !strcmpi(nameOrVar, p_name)) {
 			delete[] nameOrVar;
@@ -443,7 +448,7 @@ void LegoAnimPresenter::BuildROIMap()
 	m_roiMap = new LegoROI*[anims.size() + 1];
 	memset(m_roiMap, 0, (anims.size() + 1) * sizeof(*m_roiMap));
 
-	for (LegoAnimStructMap::iterator it = anims.begin(); it != anims.end(); ++it, m_roiMapSize++) {
+	for (LegoAnimStructMap::iterator it = anims.begin(); !(it == anims.end()); ++it, m_roiMapSize++) {
 		MxU32 index = (*it).second.m_index;
 		m_roiMap[index] = (*it).second.m_roi;
 
@@ -591,7 +596,7 @@ MxBool LegoAnimPresenter::VerifyAnimationNode(LegoTreeNode* p_node, LegoROI* p_r
 	MxS32 i, count;
 
 	if (name != NULL && *name != '-') {
-		varOrName = GetVariableOrIdentity(name, p_roi != NULL ? p_roi->GetName() : NULL);
+		varOrName = GetVariableOrIdentity(name, roi != NULL ? roi->GetName() : NULL);
 
 		if (p_roi == NULL) {
 			roi = FindROI(varOrName);
@@ -639,7 +644,7 @@ void LegoAnimPresenter::SubstituteVariables()
 	if (m_substMap != NULL) {
 		MxVariableTable* variableTable = VariableTable();
 
-		for (LegoAnimSubstMap::iterator it = m_substMap->begin(); it != m_substMap->end(); it++) {
+		for (LegoAnimSubstMap::iterator it = m_substMap->begin(); !(it == m_substMap->end()); ++it) {
 			variableTable->SetVariable((*it).first, (*it).second);
 		}
 	}
@@ -649,47 +654,51 @@ void LegoAnimPresenter::SubstituteVariables()
 // FUNCTION: BETA10 0x100502c2
 void LegoAnimPresenter::PutFrame()
 {
-	if (m_currentTickleState == e_streaming) {
-		MxLong time;
+	if (m_currentTickleState != e_streaming) {
+		return;
+	}
 
-		if (m_action->GetStartTime() <= m_action->GetElapsedTime()) {
-			time = m_action->GetElapsedTime() - m_action->GetStartTime();
-		}
-		else {
-			time = 0;
-		}
+	MxLong time;
 
-		ApplyTransformWithVisibilityAndCam(m_anim, time, m_transform);
+	if (m_action->GetStartTime() <= m_action->GetElapsedTime()) {
+		time = m_action->GetElapsedTime() - m_action->GetStartTime();
+	}
+	else {
+		time = 0;
+	}
 
-		if (m_ptAtCamROI != NULL && m_currentWorld != NULL && m_currentWorld->GetCameraController() != NULL) {
-			for (MxS32 i = 0; i < m_ptAtCamCount; i++) {
-				if (m_ptAtCamROI[i] != NULL) {
-					MxMatrix mat(m_ptAtCamROI[i]->GetLocal2World());
+	ApplyTransformWithVisibilityAndCam(m_anim, time, m_transform);
 
-					Vector3 pos(mat[0]);
-					Vector3 dir(mat[1]);
-					Vector3 up(mat[2]);
-					Vector3 und(mat[3]);
-
-					float possqr = sqrt(pos.LenSquared());
-					float dirsqr = sqrt(dir.LenSquared());
-					float upsqr = sqrt(up.LenSquared());
-
-					up = und;
-
-					up -= m_currentWorld->GetCameraController()->GetWorldLocation();
-					dir /= dirsqr;
-					pos.EqualsCross(dir, up);
-					pos.Unitize();
-					up.EqualsCross(pos, dir);
-					pos *= possqr;
-					dir *= dirsqr;
-					up *= upsqr;
-
-					m_ptAtCamROI[i]->SetLocal2World(mat);
-					m_ptAtCamROI[i]->WrappedUpdateWorldData();
-				}
+	if (m_ptAtCamROI != NULL && m_currentWorld != NULL && m_currentWorld->GetCameraController() != NULL) {
+		for (MxS32 i = 0; i < m_ptAtCamCount; i++) {
+			if (m_ptAtCamROI[i] == NULL) {
+				continue;
 			}
+
+			MxMatrix mat(m_ptAtCamROI[i]->GetLocal2World());
+
+			Vector3 pos(mat[0]);
+			Vector3 dir(mat[1]);
+			Vector3 up(mat[2]);
+			Vector3 und(mat[3]);
+
+			float possqr = sqrt(pos.LenSquared());
+			float dirsqr = sqrt(dir.LenSquared());
+			float upsqr = sqrt(up.LenSquared());
+
+			up = und;
+
+			up -= m_currentWorld->GetCameraController()->GetWorldLocation();
+			dir /= dirsqr;
+			pos.EqualsCross(dir, up);
+			pos.Unitize();
+			up.EqualsCross(pos, dir);
+			pos *= possqr;
+			dir *= dirsqr;
+			up *= upsqr;
+
+			m_ptAtCamROI[i]->SetLocal2World(mat);
+			m_ptAtCamROI[i]->WrappedUpdateWorldData();
 		}
 	}
 }
@@ -869,9 +878,11 @@ done:
 // FUNCTION: BETA10 0x10050f1b
 void LegoAnimPresenter::StreamingTickle()
 {
-	if (m_subscriber->PeekData()) {
-		MxStreamChunk* chunk = m_subscriber->PopData();
+	MxStreamChunk* chunk = m_subscriber->PeekData();
+
+	if (chunk != NULL) {
 		assert(chunk->GetChunkFlags() & DS_CHUNK_END_OF_STREAM);
+		chunk = m_subscriber->PopData();
 		m_subscriber->FreeDataChunk(chunk);
 	}
 
@@ -1118,7 +1129,8 @@ void LegoAnimPresenter::EndAction()
 	}
 
 	if (m_anim != NULL) {
-		ApplyTransformWithVisibilityAndCam(m_anim, m_anim->GetDuration(), m_transform);
+		LegoTime duration = m_anim->GetDuration();
+		ApplyTransformWithVisibilityAndCam(m_anim, duration, m_transform);
 	}
 
 	if (m_roiMapSize != 0 && m_roiMap != NULL && m_roiMap[1] != NULL && m_flags & c_hideOnStop) {
@@ -1145,7 +1157,8 @@ void LegoAnimPresenter::EndAction()
 void LegoAnimPresenter::ApplyFinishedTransform()
 {
 	if (m_anim != NULL) {
-		ApplyTransformWithVisibilityAndCam(m_anim, m_anim->GetDuration(), m_transform);
+		LegoTime duration = m_anim->GetDuration();
+		ApplyTransformWithVisibilityAndCam(m_anim, duration, m_transform);
 	}
 
 	m_animationFinished = TRUE;
@@ -1181,11 +1194,9 @@ void LegoAnimPresenter::RemoveFromWorld()
 	if (m_currentWorld != NULL) {
 		m_currentWorld->RemovePresenterFromBoundaries(this);
 
-		if (m_compositePresenter != NULL && m_compositePresenter->IsA("LegoAnimMMPresenter")) {
-			return;
+		if (m_compositePresenter == NULL || !m_compositePresenter->IsA("LegoAnimMMPresenter")) {
+			m_currentWorld->Remove(this);
 		}
-
-		m_currentWorld->Remove(this);
 	}
 }
 
@@ -1233,7 +1244,7 @@ MxU32 LegoAnimPresenter::Intersect(
 		return TRUE;
 	}
 
-	len = sqrt(len);
+	len = sqrt((double) len);
 	if (len <= m_boundingRadius + p_radius && m_roiMapSize != 0 && m_roiMap != NULL) {
 		for (MxU32 i = 1; i <= m_roiMapSize; i++) {
 			if (m_roiMap[i]->GetLODCount() != 0 &&
@@ -1266,9 +1277,11 @@ MxResult LegoAnimPresenter::AddActors(LegoPathBoundary* p_boundary)
 // FUNCTION: BETA10 0x1005223d
 void LegoLoopingAnimPresenter::StreamingTickle()
 {
-	if (m_subscriber->PeekData()) {
-		MxStreamChunk* chunk = m_subscriber->PopData();
+	MxStreamChunk* chunk = m_subscriber->PeekData();
+
+	if (chunk != NULL) {
 		assert(chunk->GetChunkFlags() & DS_CHUNK_END_OF_STREAM);
+		chunk = m_subscriber->PopData();
 		m_subscriber->FreeDataChunk(chunk);
 	}
 
@@ -1306,32 +1319,34 @@ void LegoLoopingAnimPresenter::PutFrame()
 
 	if (m_ptAtCamROI != NULL && m_currentWorld != NULL && m_currentWorld->GetCameraController() != NULL) {
 		for (MxS32 i = 0; i < m_ptAtCamCount; i++) {
-			if (m_ptAtCamROI[i] != NULL) {
-				MxMatrix mat(m_ptAtCamROI[i]->GetLocal2World());
-
-				Vector3 pos(mat[0]);
-				Vector3 dir(mat[1]);
-				Vector3 up(mat[2]);
-				Vector3 und(mat[3]);
-
-				float possqr = sqrt(pos.LenSquared());
-				float dirsqr = sqrt(dir.LenSquared());
-				float upsqr = sqrt(up.LenSquared());
-
-				up = und;
-
-				up -= m_currentWorld->GetCameraController()->GetWorldLocation();
-				dir /= dirsqr;
-				pos.EqualsCross(dir, up);
-				pos.Unitize();
-				up.EqualsCross(pos, dir);
-				pos *= possqr;
-				dir *= dirsqr;
-				up *= upsqr;
-
-				m_ptAtCamROI[i]->SetLocal2World(mat);
-				m_ptAtCamROI[i]->WrappedUpdateWorldData();
+			if (m_ptAtCamROI[i] == NULL) {
+				continue;
 			}
+
+			MxMatrix mat(m_ptAtCamROI[i]->GetLocal2World());
+
+			Vector3 pos(mat[0]);
+			Vector3 dir(mat[1]);
+			Vector3 up(mat[2]);
+			Vector3 und(mat[3]);
+
+			float possqr = sqrt(pos.LenSquared());
+			float dirsqr = sqrt(dir.LenSquared());
+			float upsqr = sqrt(up.LenSquared());
+
+			up = und;
+
+			up -= m_currentWorld->GetCameraController()->GetWorldLocation();
+			dir /= dirsqr;
+			pos.EqualsCross(dir, up);
+			pos.Unitize();
+			up.EqualsCross(pos, dir);
+			pos *= possqr;
+			dir *= dirsqr;
+			up *= upsqr;
+
+			m_ptAtCamROI[i]->SetLocal2World(mat);
+			m_ptAtCamROI[i]->WrappedUpdateWorldData();
 		}
 	}
 }
@@ -1354,8 +1369,8 @@ LegoLocomotionAnimPresenter::~LegoLocomotionAnimPresenter()
 // FUNCTION: BETA10 0x1005275b
 void LegoLocomotionAnimPresenter::Init()
 {
-	m_unk0xc0 = 0;
-	m_unk0xc4 = NULL;
+	m_numTranslationKeys = 0;
+	m_translationKeys = NULL;
 	m_unk0xcc = -1;
 	m_unk0xd0 = -1;
 	m_roiMapList = NULL;
@@ -1368,8 +1383,8 @@ void LegoLocomotionAnimPresenter::Destroy(MxBool p_fromDestructor)
 {
 	ENTER(m_criticalSection);
 
-	if (m_unk0xc4) {
-		delete[] m_unk0xc4;
+	if (m_translationKeys) {
+		delete[] m_translationKeys;
 	}
 
 	if (m_roiMapList) {
@@ -1391,7 +1406,12 @@ void LegoLocomotionAnimPresenter::Destroy(MxBool p_fromDestructor)
 MxResult LegoLocomotionAnimPresenter::CreateAnim(MxStreamChunk* p_chunk)
 {
 	MxResult result = LegoAnimPresenter::CreateAnim(p_chunk);
-	return result == SUCCESS ? SUCCESS : result;
+
+	if (result != SUCCESS) {
+		return result;
+	}
+
+	return SUCCESS;
 }
 
 // FUNCTION: LEGO1 0x1006d160
@@ -1441,9 +1461,11 @@ void LegoLocomotionAnimPresenter::ReadyTickle()
 // FUNCTION: BETA10 0x10052a34
 void LegoLocomotionAnimPresenter::StartingTickle()
 {
-	if (m_subscriber->PeekData()) {
-		MxStreamChunk* chunk = m_subscriber->PopData();
+	MxStreamChunk* chunk = m_subscriber->PeekData();
+
+	if (chunk != NULL) {
 		assert(chunk->GetChunkFlags() & DS_CHUNK_END_OF_STREAM);
+		chunk = m_subscriber->PopData();
 		m_subscriber->FreeDataChunk(chunk);
 	}
 
@@ -1497,6 +1519,68 @@ void LegoLocomotionAnimPresenter::CreateROIAndBuildMap(LegoAnimActor* p_actor, M
 		delete m_sceneROIs;
 		m_sceneROIs = NULL;
 	}
+}
+
+// VTABLE: BETA10 0x101bb470
+// SIZE 0x10
+class LegoROIMapListCursor : public MxPtrListCursor<LegoROI*> {
+public:
+	// FUNCTION: BETA10 0x1005cf40
+	LegoROIMapListCursor(LegoROIMapList* p_list) : MxPtrListCursor<LegoROI*>(p_list) {}
+};
+
+// FUNCTION: BETA10 0x10052c84
+void LegoLocomotionAnimPresenter::RemoveROIMap(LegoAnimActor* p_actor)
+{
+	AUTOLOCK(m_criticalSection);
+
+	LegoROIMapListCursor cursor(m_roiMapList);
+	LegoROI** roiMap;
+
+	while (cursor.Next(roiMap)) {
+		if (roiMap[1]->GetEntity() == p_actor) {
+			cursor.Detach();
+			delete[] roiMap;
+		}
+	}
+}
+
+// FUNCTION: BETA10 0x10052d9a
+MxFloat LegoLocomotionAnimPresenter::GetKeyDistance(MxU32 p_index)
+{
+	MxFloat x = m_translationKeys[p_index].GetX();
+	MxFloat y = m_translationKeys[p_index].GetY();
+	MxFloat z = m_translationKeys[p_index].GetZ();
+
+	return sqrt(x * x + y * y + z * z);
+}
+
+// FUNCTION: BETA10 0x10052e2a
+MxLong LegoLocomotionAnimPresenter::GetTimeAtDistance(MxU32 p_index, MxFloat p_distance)
+{
+	MxFloat d0, d1, length;
+
+	while (TRUE) {
+		p_index++;
+		if (m_numTranslationKeys <= p_index) {
+			p_index = 1;
+		}
+
+		d0 = GetKeyDistance(p_index - 1);
+		d1 = GetKeyDistance(p_index);
+
+		if ((length = d1 - d0) > p_distance) {
+			break;
+		}
+
+		p_distance -= length;
+	}
+
+	MxLong t0 = m_translationKeys[p_index - 1].GetTime();
+	MxLong t1 = m_translationKeys[p_index].GetTime();
+	MxLong time = (t1 - t0) * p_distance / length + t0;
+
+	return time;
 }
 
 // We do not have any hard evidence that `LegoHideAnimPresenter` is part of this file as well.

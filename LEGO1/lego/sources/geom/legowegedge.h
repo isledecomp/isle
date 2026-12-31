@@ -132,11 +132,12 @@ public:
 	}
 
 	// FUNCTION: BETA10 0x1004a830
-	LegoU32 BETA_1004a830(LegoWEGEdge& p_face, LegoU8 p_mask)
+	int BETA_1004a830(LegoWEGEdge& p_face, LegoU8 p_mask)
 	{
 		assert(p_face.IsEqual(m_faceA) || p_face.IsEqual(m_faceB));
-		return (p_face.IsEqual(m_faceB) && (m_flags & c_bit1) && (p_face.GetMask0x03() & p_mask) == p_mask) ||
-			   (p_face.IsEqual(m_faceA) && (m_flags & c_bit2) && (p_face.GetMask0x03() & p_mask) == p_mask);
+		// DECOMP: The inner parentheses decide how FindPath inlines this in retail.
+		return (p_face.IsEqual(m_faceB) && ((m_flags & c_bit1) && (p_face.GetMask0x03() & p_mask) == p_mask)) ||
+			   (p_face.IsEqual(m_faceA) && ((m_flags & c_bit2) && (p_face.GetMask0x03() & p_mask) == p_mask));
 	}
 
 	// FUNCTION: LEGO1 0x1002ddc0
@@ -273,5 +274,7 @@ inline LegoU32 LegoOrientedEdge::IsPointOnEdge(const Vector3& p_position)
 
 	return TRUE;
 }
+
+#include "mxgeometry/mxgeometry3d.inl.h"
 
 #endif // __LEGOWEGEDGE_H

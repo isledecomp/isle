@@ -89,6 +89,7 @@ public:
 	LegoExtraActor* GetExtraActor(const char* p_name);
 	LegoActorInfo* GetActorInfo(const char* p_name);
 	LegoActorInfo* GetActorInfo(LegoROI* p_roi);
+	MxBool ResetColors(LegoROI* p_roi);
 	MxBool SwitchColor(LegoROI* p_roi, LegoROI* p_targetROI);
 	MxBool SwitchVariant(LegoROI* p_roi);
 	MxBool SwitchSound(LegoROI* p_roi);

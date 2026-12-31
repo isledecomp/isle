@@ -2,8 +2,6 @@
 
 #include "legoeventnotificationparam.h"
 #include "legovideomanager.h"
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vectorlength.inl.h"
 #include "misc.h"
 #include "mxcontrolpresenter.h"
 #include "mxdsaction.h"
@@ -135,15 +133,12 @@ void LegoControlManager::Notify()
 // FUNCTION: BETA10 0x1007c81b
 void LegoControlManager::UpdateEnabledChild(MxU32 p_objectId, const char* p_atom, MxS16 p_enabledChild)
 {
-	const char* const& atom = p_atom;
 	if (m_presenterList) {
 		MxPresenterListCursor cursor(m_presenterList);
 		MxPresenter* control;
 
 		while (cursor.Next(control)) {
-			MxDSAction* action = control->GetAction();
-
-			if (action->GetObjectId() == p_objectId && action->GetAtomId().GetInternal() == atom) {
+			if (control->GetAction()->GetObjectId() == p_objectId && control->GetAction()->GetAtomId() == p_atom) {
 				((MxControlPresenter*) control)->UpdateEnabledChild(p_enabledChild);
 
 				if (((MxControlPresenter*) control)->GetEnabledChild() == 0) {
@@ -218,7 +213,7 @@ MxBool LegoControlManager::HandleButtonUp()
 
 	while (cursor.Next(presenter)) {
 		if (presenter->GetAction() && presenter->GetAction()->GetObjectId() == g_clickedObjectId &&
-			presenter->GetAction()->GetAtomId().GetInternal() == g_clickedAtom) {
+			presenter->GetAction()->GetAtomId() == g_clickedAtom) {
 			if (((MxControlPresenter*) presenter)->Notify(&m_event, m_handledPresenter)) {
 				Notify();
 			}

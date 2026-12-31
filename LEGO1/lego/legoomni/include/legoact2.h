@@ -49,10 +49,6 @@ public:
 	// FUNCTION: BETA10 0x100151b0
 	void SetState(MxU32 p_state) { m_state = p_state; }
 
-	MxU32 GetState() { return m_state; }
-
-	// TODO: Most likely getters/setters are not used according to BETA. (?)
-
 	MxU32 m_state;    // 0x08
 	MxBool m_enabled; // 0x0c
 };
