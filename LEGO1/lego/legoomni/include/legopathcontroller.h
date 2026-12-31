@@ -24,7 +24,7 @@ class Vector3;
 struct LegoPathCtrlEdge : public LegoOrientedEdge {};
 
 struct LegoPathCtrlEdgeCompare {
-	MxU32 operator()(const LegoPathCtrlEdge* p_lhs, const LegoPathCtrlEdge* p_rhs) const
+	MxU32 operator()(LegoPathCtrlEdge* const& p_lhs, LegoPathCtrlEdge* const& p_rhs) const
 	{
 		return (COMPARE_POINTER_TYPE) p_lhs < (COMPARE_POINTER_TYPE) p_rhs;
 	}
@@ -132,6 +132,12 @@ public:
 		LegoPathBoundary*& p_boundary
 	);
 	MxResult FindIntersectionBoundary(
+		Vector3& p_location,
+		Vector3& p_direction,
+		LegoPathBoundary*& p_boundary,
+		Mx3DPointFloat& p_intersectionPoint
+	);
+	MxResult FindIntersectionBoundary(
 		Vector3& p_param1,
 		Vector3& p_param2,
 		Mx3DPointFloat* p_param3,
@@ -163,6 +169,7 @@ private:
 	MxResult ReadBoundaries(LegoStorage* p_storage);
 	static MxResult ReadVector(LegoStorage* p_storage, Mx3DPointFloat& p_vec);
 	static MxResult ReadVector(LegoStorage* p_storage, Mx4DPointFloat& p_vec);
+	static MxResult FUN_100b88de();
 
 	// FUNCTION: BETA10 0x100c16f0
 	static MxU32 IsBetween(MxFloat p_v, MxFloat p_a, MxFloat p_b)

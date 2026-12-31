@@ -1,5 +1,3 @@
-#include "legoanim.h"
-
 // GLOBAL: LEGO1 0x100db830
 static const double g_unk0x100db830 = 0.5;
 
@@ -9,6 +7,9 @@ inline double UnkGet0x100db830()
 }
 
 #include "tgl/tglvector.h"
+
+#include "legoanim.h"
+
 #include "mxgeometry/mxmatrix.h"
 #include "mxgeometry/mxquaternion.h"
 

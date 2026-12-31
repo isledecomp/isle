@@ -84,6 +84,7 @@ public:
 	}
 
 	MxBool PresentersPending();
+	LegoEntity* FindEntity(MxS32 p_entityId);
 	void Remove(MxCore* p_object);
 	MxResult PlaceActor(
 		LegoPathActor* p_actor,

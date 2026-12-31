@@ -1,6 +1,11 @@
+// DECOMP: Retail was built with /YX, which changes the order of the constants in this file. ReproBit does not
+// accept /YX, so these inline functions are defined at the end of the file instead. Remove this with ReproBit.
+#define MATRIX4D_H
+#define VECTOR4D_H
+#include "tgl/tglvector.h"
+
 #include "legoanim.h"
 
-#include "tgl/tglvector.h"
 #include "mxgeometry/mxmatrix.h"
 #include "mxgeometry/mxquaternion.h"
 
@@ -964,3 +969,9 @@ LegoResult LegoMorphKey::Write(LegoStorage* p_storage)
 
 	return SUCCESS;
 }
+
+// DECOMP: For ReproBit only, see the top of the file.
+#undef MATRIX4D_H
+#undef VECTOR4D_H
+#include "realtime/matrix4d.inl.h"
+#include "realtime/vector4d.inl.h"

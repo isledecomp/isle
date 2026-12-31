@@ -268,6 +268,23 @@ done:
 	return m_cameraController;
 }
 
+// FUNCTION: BETA10 0x100da182
+LegoEntity* LegoWorld::FindEntity(MxS32 p_entityId)
+{
+	if (m_entityList) {
+		LegoEntityListCursor cursor(m_entityList);
+		LegoEntity* entity;
+
+		while (cursor.Next(entity)) {
+			if (entity->GetEntityId() == p_entityId) {
+				return entity;
+			}
+		}
+	}
+
+	return NULL;
+}
+
 // FUNCTION: LEGO1 0x1001f720
 // FUNCTION: BETA10 0x100da24b
 MxResult LegoWorld::PlaceActor(

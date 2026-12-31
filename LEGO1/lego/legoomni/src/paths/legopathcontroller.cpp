@@ -296,9 +296,9 @@ MxResult LegoPathController::PlaceActor(
 				LegoOrientedEdge* cwEdge = (LegoOrientedEdge*) edge->GetClockwiseEdge(*boundary);
 
 				if (cwEdge->GetFaceNormal(*boundary, vec) == SUCCESS && vec.Dot(vec, p_direction) < 0.0f) {
-					edge = (LegoOrientedEdge*) edge->GetCounterclockwiseEdge(*boundary)->GetCounterclockwiseEdge(
-						*boundary
-					);
+					edge =
+						(LegoOrientedEdge*) edge->GetCounterclockwiseEdge(*boundary)->GetCounterclockwiseEdge(*boundary
+						);
 				}
 
 				if (!edge->GetMask0x03()) {
@@ -776,6 +776,13 @@ MxResult LegoPathController::ReadVector(LegoStorage* p_storage, Mx4DPointFloat& 
 	return SUCCESS;
 }
 
+// FUNCTION: BETA10 0x100b88de
+MxResult LegoPathController::FUN_100b88de()
+{
+	assert(0);
+	return SUCCESS;
+}
+
 // FUNCTION: LEGO1 0x10048310
 // FUNCTION: BETA10 0x100b8911
 MxResult LegoPathController::FindPath(
@@ -799,7 +806,6 @@ MxResult LegoPathController::FindPath(
 		return SUCCESS;
 	}
 
-	LegoOrientedEdge* e;
 	list<LegoBEWithMidpoint> boundaryList;
 	list<LegoBEWithMidpoint>::iterator boundaryListIt;
 
@@ -817,24 +823,26 @@ MxResult LegoPathController::FindPath(
 		LegoPathCtrlEdge* edge = (LegoPathCtrlEdge*) p_oldBoundary->GetEdges()[i];
 
 		if (edge->GetMask0x03()) {
-			LegoPathBoundary* otherFace = (LegoPathBoundary*) edge->OtherFace(p_oldBoundary);
+			LegoWEEdge* otherFace = edge->OtherFace(p_oldBoundary);
 
-			if (otherFace != NULL && edge->BETA_1004a830(*otherFace, p_mask)) {
-				if (p_newBoundary == otherFace) {
-					float dist = edge->DistanceToMidpoint(p_newPosition) + edge->DistanceToMidpoint(p_oldPosition);
+			if (otherFace != NULL) {
+				if (edge->BETA_1004a830(*(LegoPathBoundary*) otherFace, p_mask)) {
+					if (p_newBoundary == otherFace) {
+						float dist = edge->DistanceToMidpoint(p_newPosition) + edge->DistanceToMidpoint(p_oldPosition);
 
-					if (dist < minDistance) {
-						minDistance = dist;
-						p_grec->erase(p_grec->begin(), p_grec->end());
-						p_grec->SetPath(TRUE);
-						p_grec->push_back(LegoBoundaryEdge(edge, p_oldBoundary));
+						if (dist < minDistance) {
+							minDistance = dist;
+							p_grec->erase(p_grec->begin(), p_grec->end());
+							p_grec->SetPath(TRUE);
+							p_grec->push_back(LegoBoundaryEdge(edge, p_oldBoundary));
+						}
 					}
-				}
-				else {
-					boundaryList.push_back(
-						LegoBEWithMidpoint(edge, p_oldBoundary, edge->DistanceToMidpoint(p_oldPosition))
-					);
-					boundarySet.insert(&boundaryList.back());
+					else {
+						boundaryList.push_back(
+							LegoBEWithMidpoint(edge, p_oldBoundary, edge->DistanceToMidpoint(p_oldPosition))
+						);
+						boundarySet.insert(&boundaryList.back());
+					}
 				}
 			}
 		}
@@ -843,10 +851,11 @@ MxResult LegoPathController::FindPath(
 	}
 
 	if (!p_grec->HasPath()) {
-		MxFloat minDist;
-
 		while (pathCtrlEdgeSet.size() > 0) {
+			LegoPathBoundary* bOther;
+			MxFloat minDist;
 			LegoBEWithMidpoint edgeWithMidpoint;
+
 			minDist = 999999.0f;
 
 			boundarySetItA = boundarySetItB = boundarySet.begin();
@@ -855,11 +864,11 @@ MxResult LegoPathController::FindPath(
 				boundarySetItB++;
 			}
 
-			MxU32 shouldRemove;
-			LegoPathBoundary* b;
-			LegoPathBoundary* bOther;
-
 			while (boundarySetItA != boundarySet.end()) {
+				MxU32 shouldRemove;
+				LegoPathCtrlEdge* e;
+				LegoPathBoundary* b;
+
 				shouldRemove = TRUE;
 
 				e = (*boundarySetItA)->m_edge;
@@ -956,10 +965,11 @@ MxResult LegoPathController::FindPath(
 			LegoPathCtrlEdge* edge = p_grec->back().m_edge;
 
 			if (edge->IsPointOnEdge(p_newPosition)) {
-				if (edge->OtherFace(p_grec->back().m_boundary) != NULL &&
-					edge->OtherFace(p_grec->back().m_boundary)->IsEqual(p_newBoundary)) {
-					p_grec->m_boundary = p_grec->back().m_boundary;
-					p_grec->pop_back();
+				if ((LegoPathBoundary*) edge->OtherFace(p_grec->back().m_boundary) != NULL) {
+					if (((LegoPathBoundary*) edge->OtherFace(p_grec->back().m_boundary))->IsEqual(p_newBoundary)) {
+						p_grec->m_boundary = p_grec->back().m_boundary;
+						p_grec->pop_back();
+					}
 				}
 			}
 		}
@@ -1008,6 +1018,74 @@ MxS32 LegoPathController::GetNextPathEdge(
 	p_edge->GetFaceNormal(*p_boundary, vec);
 	p_direction.EqualsCross(*p_boundary->GetUp(), vec);
 	return 0;
+}
+
+// FUNCTION: BETA10 0x100b92b8
+MxResult LegoPathController::FindIntersectionBoundary(
+	Vector3& p_location,
+	Vector3& p_direction,
+	LegoPathBoundary*& p_boundary,
+	Mx3DPointFloat& p_intersectionPoint
+)
+{
+	float length = p_direction.LenSquared();
+
+	if (length > 1.1 || length < 0.9) {
+		assert(0);
+	}
+
+	float minT = 999999.0f;
+	Mx3DPointFloat point;
+
+	for (MxS32 i = 0; i < m_numL; i++) {
+		if (m_boundaries[i].m_flags & LegoPathBoundary::c_bit3) {
+			continue;
+		}
+
+		LegoPathBoundary* b = &m_boundaries[i];
+		Mx4DPointFloat* up = b->GetUp();
+		float t = p_direction.Dot(p_direction, *up);
+
+		if (t < 0.001 && t > -0.001) {
+			continue;
+		}
+
+		t = -((p_location.Dot(p_location, *up) + up->index_operator(3)) / t);
+
+		if (t > 0.0f && t < minT) {
+			assert(b->GetNumEdges() > 1);
+
+			MxS32 j;
+			for (j = b->GetNumEdges() - 1; j >= 0; j--) {
+				point = p_direction;
+				point *= t;
+				point += p_location;
+
+				Mx4DPointFloat* edgeNormal = b->GetEdgeNormal(j);
+
+				if (point.Dot(*edgeNormal, point) + edgeNormal->index_operator(3) < -0.001) {
+					break;
+				}
+			}
+
+			if (j < 0) {
+				Mx3DPointFloat direction(p_location);
+				direction -= point;
+
+				if (direction.Dot(direction, *up) >= 0.0f) {
+					minT = t;
+					p_boundary = b;
+					p_intersectionPoint = point;
+				}
+			}
+		}
+	}
+
+	if (minT == 999999.0f) {
+		return FAILURE;
+	}
+
+	return SUCCESS;
 }
 
 // FUNCTION: LEGO1 0x1004a380

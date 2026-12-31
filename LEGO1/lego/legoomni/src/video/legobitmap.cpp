@@ -1,6 +1,7 @@
 #include "legobitmap.h"
 
 #include "decomp.h"
+#include "legovideomanager.h"
 
 DECOMP_SIZE_ASSERT(LegoBitmap, 0x24)
 

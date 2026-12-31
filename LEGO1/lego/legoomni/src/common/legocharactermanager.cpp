@@ -39,6 +39,7 @@ enum {
 	c_indexEnd = 0xff
 };
 
+// clang-format off
 // GLOBAL: LEGO1 0x100da3b0
 // GLOBAL: BETA10 0x101bba60
 const LegoActorLOD g_topLOD = {
@@ -136,6 +137,7 @@ const LegoActorLOD g_actorLODs[] = {
 	 1.0f,        0.0f,       1.0f,
 	 0.0f}
 };
+// clang-format on
 
 // GLOBAL: LEGO1 0x100da778
 const MxU8 g_hatPartIndices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 0xff};
@@ -1368,6 +1370,7 @@ void LegoCharacterManager::ReleaseAllActors()
 }
 
 // FUNCTION: LEGO1 0x10083310
+// FUNCTION: BETA10 0x10073ec9
 MxResult LegoCharacterManager::Write(LegoStorage* p_storage)
 {
 	MxResult result = FAILURE;
@@ -1375,51 +1378,34 @@ MxResult LegoCharacterManager::Write(LegoStorage* p_storage)
 	for (MxS32 i = 0; i < sizeOfArray(g_actorInfo); i++) {
 		LegoActorInfo* info = &g_actorInfo[i];
 
-		if (p_storage->Write(&info->m_sound, sizeof(info->m_sound)) != SUCCESS) {
+		if (p_storage->Write(&info->m_sound, sizeof(MxS32)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(&info->m_move, sizeof(info->m_move)) != SUCCESS) {
+		if (p_storage->Write(&info->m_move, sizeof(MxS32)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(&info->m_mood, sizeof(info->m_mood)) != SUCCESS) {
+		if (p_storage->Write(&info->m_mood, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(
-				&info->m_parts[c_infohatPart].m_partNameIndex,
-				sizeof(info->m_parts[c_infohatPart].m_partNameIndex)
-			) != SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_infohatPart].m_partNameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(
-				&info->m_parts[c_infohatPart].m_nameIndex,
-				sizeof(info->m_parts[c_infohatPart].m_nameIndex)
-			) != SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_infohatPart].m_nameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(
-				&info->m_parts[c_infogronPart].m_nameIndex,
-				sizeof(info->m_parts[c_infogronPart].m_nameIndex)
-			) != SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_infogronPart].m_nameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(
-				&info->m_parts[c_armlftPart].m_nameIndex,
-				sizeof(info->m_parts[c_armlftPart].m_nameIndex)
-			) != SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_armlftPart].m_nameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(&info->m_parts[c_armrtPart].m_nameIndex, sizeof(info->m_parts[c_armrtPart].m_nameIndex)) !=
-			SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_armrtPart].m_nameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(
-				&info->m_parts[c_leglftPart].m_nameIndex,
-				sizeof(info->m_parts[c_leglftPart].m_nameIndex)
-			) != SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_leglftPart].m_nameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
-		if (p_storage->Write(&info->m_parts[c_legrtPart].m_nameIndex, sizeof(info->m_parts[c_legrtPart].m_nameIndex)) !=
-			SUCCESS) {
+		if (p_storage->Write(&info->m_parts[c_legrtPart].m_nameIndex, sizeof(MxU8)) != SUCCESS) {
 			goto done;
 		}
 	}
@@ -1987,6 +1973,42 @@ LegoROI* LegoCharacterManager::FindChildROI(LegoROI* p_roi, const char* p_name)
 	}
 
 	return NULL;
+}
+
+// FUNCTION: BETA10 0x1007608b
+MxBool LegoCharacterManager::ResetColors(LegoROI* p_roi)
+{
+	const char* name = p_roi->GetName();
+	LegoFloat red, green, blue, alpha;
+	MxU32 index;
+
+	for (index = 0; index < sizeOfArray(g_actorInfo); index++) {
+		if (!strcmpi(g_actorInfo[index].m_name, name)) {
+			break;
+		}
+	}
+
+	if (index >= sizeOfArray(g_actorInfo)) {
+		return FALSE;
+	}
+
+	LegoActorInfo* info = &g_actorInfo[index];
+	LegoActorInfo* defaultInfo = &g_actorInfoInit[index];
+	MxS32 partIndices[] = {c_infohatPart, c_infogronPart, c_armlftPart, c_armrtPart, c_leglftPart, c_legrtPart};
+
+	for (MxU32 j = 0; j < sizeOfArray(partIndices); j++) {
+		MxS32 partIndex = partIndices[j];
+		LegoActorInfo::Part& part = info->m_parts[partIndex];
+		LegoActorInfo::Part& defaultPart = defaultInfo->m_parts[partIndex];
+
+		part.m_nameIndex = defaultPart.m_nameIndex;
+		LegoROI::GetRGBAColor(part.m_names[part.m_nameIndices[part.m_nameIndex]], red, green, blue, alpha);
+
+		LegoROI* childROI = FindChildROI(p_roi, g_actorLODs[partIndex].m_name);
+		childROI->SetLodColor(red, green, blue, alpha);
+	}
+
+	return TRUE;
 }
 
 // FUNCTION: LEGO1 0x10084d50

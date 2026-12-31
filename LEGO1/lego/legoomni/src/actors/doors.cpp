@@ -61,7 +61,7 @@ MxFloat Doors::CalculateAngle(float p_time)
 		return 1.570796012878418; // Pi / 2
 	}
 	else if (timeSinceHit <= g_totalTime) {
-		return (1.0 - ((timeSinceHit - g_timeMoving) - g_timeOpened) / g_timeMoving) * 1.570796;
+		return (1.0 - ((timeSinceHit - g_timeOpened) - g_timeMoving) / g_timeMoving) * 1.570796;
 	}
 
 	return 0.0f;

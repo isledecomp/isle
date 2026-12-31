@@ -139,6 +139,26 @@ MxBool TransformWorldToScreen(const MxFloat p_world[3], MxFloat p_screen[4])
 	return TRUE;
 }
 
+// FUNCTION: BETA10 0x100d3918
+MxU32 Factorial(MxU32 p_n)
+{
+	MxU32 result = 1;
+
+	if (p_n) {
+		for (MxU32 i = p_n; i > 1; i--) {
+			result *= i;
+		}
+	}
+
+	return result;
+}
+
+// FUNCTION: BETA10 0x100d3966
+MxBool IsSameDirection(const Vector3& p_a, const Vector3& p_b)
+{
+	return p_a.Dot(p_b, p_a) >= 0.0f;
+}
+
 // FUNCTION: LEGO1 0x1003df90
 // FUNCTION: BETA10 0x100d39a3
 MxS16 CountTotalTreeNodes(LegoTreeNode* p_node)

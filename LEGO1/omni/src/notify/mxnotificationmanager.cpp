@@ -16,8 +16,8 @@
 DECOMP_SIZE_ASSERT(MxNotification, 0x08);
 DECOMP_SIZE_ASSERT(MxNotificationManager, 0x40);
 
-// DECOMP: Not in retail and unused in BETA10; the name is a guess. Retail still pulled MxThread into the DLL
-// through this file, ahead of MxDSObject.
+// DECOMP: Not in retail and unused in BETA10. Retail still pulled MxThread into the DLL through this file,
+// ahead of MxDSObject.
 class MxNotificationThread : public MxThread {
 public:
 	MxResult Run() override;

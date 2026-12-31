@@ -6,8 +6,8 @@
 #include "mxtypes.h"
 #include "mxvariable.h"
 
-// DECOMP: Nothing uses this class and its name is a guess, but retail has MxCollection<MxVariable*> ahead of
-// MxVariableTable::Destroy, so something here needed it first.
+// DECOMP: Nothing uses this class, but retail has MxCollection<MxVariable*> ahead of MxVariableTable::Destroy,
+// so something here needed it first.
 class MxVariableList : public MxPtrList<MxVariable> {
 public:
 	MxVariableList() : MxPtrList<MxVariable>(FALSE) {}

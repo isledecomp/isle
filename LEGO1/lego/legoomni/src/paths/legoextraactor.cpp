@@ -491,7 +491,7 @@ inline MxU32 LegoExtraActor::CheckPresenterAndActorIntersections(
 				float local24 = p_rayDirection.Dot(p_rayDirection, local54) * 2.0f;
 				float local20 = local54.Dot(local54, local54);
 
-				if (m_hitBlockCounter != 0 && local20 < 10.0f) {
+				if (m_hitBlockCounter && local20 < 10.0f) {
 					return 0;
 				}
 

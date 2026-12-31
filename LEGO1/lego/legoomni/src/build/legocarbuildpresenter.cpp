@@ -1,3 +1,5 @@
+#include "tgl/tglvector.h"
+
 #include "legocarbuildpresenter.h"
 
 #include "3dmanager/lego3dmanager.h"

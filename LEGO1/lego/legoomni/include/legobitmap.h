@@ -4,7 +4,7 @@
 #include "mxbitmap.h"
 
 // Bitmap that can use a header and image owned by someone else. Nothing uses it, and it is missing from the retail
-// binary except for MxBitmap::VTable0x28, which was linked from here. The name of the class is not known.
+// binary except for MxBitmap::VTable0x28, which was linked from here.
 // VTABLE: BETA10 0x101bb590
 // SIZE 0x24
 class LegoBitmap : public MxBitmap {

@@ -349,6 +349,37 @@ void ViewManager::RemoveAll(ViewROI* p_roi)
 	}
 }
 
+// FUNCTION: BETA10 0x10172be5
+inline int ViewManager::CalculateLODLevel(float p_maximumScale, float p_initialScale, ViewROI* from)
+{
+	int lodLevel;
+
+	assert(from);
+
+	if (GetFirstLODIndex(from) != 0) {
+		if (p_maximumScale < g_minLODThreshold) {
+			return 0;
+		}
+		else {
+			// LINE: BETA10 0x10172c4d
+			lodLevel = 1;
+		}
+	}
+	else {
+		lodLevel = 0;
+	}
+
+	for (float i = p_initialScale; lodLevel < g_maxLODLevels; lodLevel++) {
+		if (i >= p_maximumScale) {
+			break;
+		}
+
+		i *= g_LODScaleFactor;
+	}
+
+	return lodLevel;
+}
+
 // FUNCTION: LEGO1 0x100a65b0
 // FUNCTION: BETA10 0x1017254b
 void ViewManager::UpdateROIDetailBasedOnLOD(ViewROI* p_roi, int p_lodLevel)
@@ -571,37 +602,6 @@ inline int ViewManager::CalculateFrustumTransformations()
 		UpdateViewTransformations();
 		return 0;
 	}
-}
-
-// FUNCTION: BETA10 0x10172be5
-inline int ViewManager::CalculateLODLevel(float p_maximumScale, float p_initialScale, ViewROI* from)
-{
-	int lodLevel;
-
-	assert(from);
-
-	if (GetFirstLODIndex(from) != 0) {
-		if (p_maximumScale < g_minLODThreshold) {
-			return 0;
-		}
-		else {
-			// LINE: BETA10 0x10172c4d
-			lodLevel = 1;
-		}
-	}
-	else {
-		lodLevel = 0;
-	}
-
-	for (float i = p_initialScale; lodLevel < g_maxLODLevels; lodLevel++) {
-		if (i >= p_maximumScale) {
-			break;
-		}
-
-		i *= g_LODScaleFactor;
-	}
-
-	return lodLevel;
 }
 
 // FUNCTION: BETA10 0x10172cb0

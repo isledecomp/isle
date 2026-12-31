@@ -9,6 +9,7 @@
 class LegoAnim;
 class LegoWorld;
 class LegoPathBoundary;
+class LegoTranslationKey;
 class MxMatrix;
 class Vector3;
 
@@ -240,6 +241,9 @@ public:
 	MxResult CreateAnim(MxStreamChunk* p_chunk) override; // vtable+0x88
 
 	void CreateROIAndBuildMap(LegoAnimActor* p_actor, MxFloat p_worldSpeed);
+	void RemoveROIMap(LegoAnimActor* p_actor);
+	MxFloat GetKeyDistance(MxU32 p_index);
+	MxLong GetTimeAtDistance(MxU32 p_index, MxFloat p_distance);
 
 	void DecrementWorldRefCounter()
 	{
@@ -257,12 +261,12 @@ private:
 	void Init();
 	void Destroy(MxBool p_fromDestructor);
 
-	undefined4 m_unk0xc0;         // 0xc0
-	undefined4* m_unk0xc4;        // 0xc4
-	LegoROIMapList* m_roiMapList; // 0xc8
-	MxS32 m_unk0xcc;              // 0xcc
-	MxS32 m_unk0xd0;              // 0xd0
-	MxS16 m_worldRefCounter;      // 0xd4
+	MxU32 m_numTranslationKeys;            // 0xc0
+	LegoTranslationKey* m_translationKeys; // 0xc4
+	LegoROIMapList* m_roiMapList;          // 0xc8
+	MxS32 m_unk0xcc;                       // 0xcc
+	MxS32 m_unk0xd0;                       // 0xd0
+	MxS16 m_worldRefCounter;               // 0xd4
 };
 
 class LegoPathBoundary;

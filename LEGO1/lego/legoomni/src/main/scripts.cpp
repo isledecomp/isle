@@ -1,5 +1,6 @@
 #include "scripts.h"
 
+#include "legoutils.h"
 #include "mxatom.h"
 
 // GLOBAL: LEGO1 0x100f451c

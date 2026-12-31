@@ -613,7 +613,6 @@ MxBool LegoAnimPresenter::VerifyAnimationNode(LegoTreeNode* p_node, LegoROI* p_r
 					if (VerifyAnimationNode(p_node, NULL)) {
 						result = TRUE;
 					}
-
 				}
 
 				goto done;
@@ -1370,8 +1369,8 @@ LegoLocomotionAnimPresenter::~LegoLocomotionAnimPresenter()
 // FUNCTION: BETA10 0x1005275b
 void LegoLocomotionAnimPresenter::Init()
 {
-	m_unk0xc0 = 0;
-	m_unk0xc4 = NULL;
+	m_numTranslationKeys = 0;
+	m_translationKeys = NULL;
 	m_unk0xcc = -1;
 	m_unk0xd0 = -1;
 	m_roiMapList = NULL;
@@ -1384,8 +1383,8 @@ void LegoLocomotionAnimPresenter::Destroy(MxBool p_fromDestructor)
 {
 	ENTER(m_criticalSection);
 
-	if (m_unk0xc4) {
-		delete[] m_unk0xc4;
+	if (m_translationKeys) {
+		delete[] m_translationKeys;
 	}
 
 	if (m_roiMapList) {
@@ -1520,6 +1519,68 @@ void LegoLocomotionAnimPresenter::CreateROIAndBuildMap(LegoAnimActor* p_actor, M
 		delete m_sceneROIs;
 		m_sceneROIs = NULL;
 	}
+}
+
+// VTABLE: BETA10 0x101bb470
+// SIZE 0x10
+class LegoROIMapListCursor : public MxPtrListCursor<LegoROI*> {
+public:
+	// FUNCTION: BETA10 0x1005cf40
+	LegoROIMapListCursor(LegoROIMapList* p_list) : MxPtrListCursor<LegoROI*>(p_list) {}
+};
+
+// FUNCTION: BETA10 0x10052c84
+void LegoLocomotionAnimPresenter::RemoveROIMap(LegoAnimActor* p_actor)
+{
+	AUTOLOCK(m_criticalSection);
+
+	LegoROIMapListCursor cursor(m_roiMapList);
+	LegoROI** roiMap;
+
+	while (cursor.Next(roiMap)) {
+		if (roiMap[1]->GetEntity() == p_actor) {
+			cursor.Detach();
+			delete[] roiMap;
+		}
+	}
+}
+
+// FUNCTION: BETA10 0x10052d9a
+MxFloat LegoLocomotionAnimPresenter::GetKeyDistance(MxU32 p_index)
+{
+	MxFloat x = m_translationKeys[p_index].GetX();
+	MxFloat y = m_translationKeys[p_index].GetY();
+	MxFloat z = m_translationKeys[p_index].GetZ();
+
+	return sqrt(x * x + y * y + z * z);
+}
+
+// FUNCTION: BETA10 0x10052e2a
+MxLong LegoLocomotionAnimPresenter::GetTimeAtDistance(MxU32 p_index, MxFloat p_distance)
+{
+	MxFloat d0, d1, length;
+
+	while (TRUE) {
+		p_index++;
+		if (m_numTranslationKeys <= p_index) {
+			p_index = 1;
+		}
+
+		d0 = GetKeyDistance(p_index - 1);
+		d1 = GetKeyDistance(p_index);
+
+		if ((length = d1 - d0) > p_distance) {
+			break;
+		}
+
+		p_distance -= length;
+	}
+
+	MxLong t0 = m_translationKeys[p_index - 1].GetTime();
+	MxLong t1 = m_translationKeys[p_index].GetTime();
+	MxLong time = (t1 - t0) * p_distance / length + t0;
+
+	return time;
 }
 
 // We do not have any hard evidence that `LegoHideAnimPresenter` is part of this file as well.

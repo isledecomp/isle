@@ -15,6 +15,13 @@
 
 DECOMP_SIZE_ASSERT(Act3Ammo, 0x1a0)
 
+// DECOMP: The line numbers of the asserts in BETA10 leave one line for each of these.
+#define PLAY_SOUND(p_name)                                                                                             \
+	do {                                                                                                               \
+		assert(SoundManager()->GetCacheSoundManager());                                                                \
+		SoundManager()->GetCacheSoundManager()->Play(p_name, NULL, FALSE);                                             \
+	} while (0)
+
 // GLOBAL: LEGO1 0x100d841c
 static const float g_hitAnimationDelay = 2000.0f;
 
@@ -156,12 +163,10 @@ MxResult Act3Ammo::Shoot(LegoPathController* p_p, LegoPathBoundary* p_boundary, 
 	assert(IsValid());
 
 	if (IsPizza()) {
-		assert(SoundManager()->GetCacheSoundManager());
-		SoundManager()->GetCacheSoundManager()->Play("shootpz", NULL, FALSE);
+		PLAY_SOUND("shootpz");
 	}
 	else {
-		assert(SoundManager()->GetCacheSoundManager());
-		SoundManager()->GetCacheSoundManager()->Play("shootdn", NULL, FALSE);
+		PLAY_SOUND("shootdn");
 	}
 
 	m_pathController = p_p;
@@ -184,12 +189,10 @@ MxResult Act3Ammo::Shoot(LegoPathController* p_p, MxFloat p_apexParameter)
 	SetShootWithoutBoundary(TRUE);
 
 	if (IsPizza()) {
-		assert(SoundManager()->GetCacheSoundManager());
-		SoundManager()->GetCacheSoundManager()->Play("shootpz", NULL, FALSE);
+		PLAY_SOUND("shootpz");
 	}
 	else {
-		assert(SoundManager()->GetCacheSoundManager());
-		SoundManager()->GetCacheSoundManager()->Play("shootdn", NULL, FALSE);
+		PLAY_SOUND("shootdn");
 	}
 
 	m_pathController = p_p;
@@ -392,12 +395,10 @@ void Act3Ammo::Animate(float p_time)
 		}
 		else {
 			if (IsPizza()) {
-				assert(SoundManager()->GetCacheSoundManager());
-				SoundManager()->GetCacheSoundManager()->Play("stickpz", NULL, FALSE);
+				PLAY_SOUND("stickpz");
 			}
 			else {
-				assert(SoundManager()->GetCacheSoundManager());
-				SoundManager()->GetCacheSoundManager()->Play("stickdn", NULL, FALSE);
+				PLAY_SOUND("stickdn");
 			}
 		}
 
@@ -446,8 +447,7 @@ void Act3Ammo::Animate(float p_time)
 #endif
 
 					if (IsDonut()) {
-						assert(SoundManager()->GetCacheSoundManager());
-						SoundManager()->GetCacheSoundManager()->Play("dnhitpz", NULL, FALSE);
+						PLAY_SOUND("dnhitpz");
 						m_world->RemoveDonut(*this);
 						annihilated = TRUE;
 						break;
@@ -476,8 +476,7 @@ void Act3Ammo::Animate(float p_time)
 					m_world->EatDonut(index);
 
 					if (IsPizza()) {
-						assert(SoundManager()->GetCacheSoundManager());
-						SoundManager()->GetCacheSoundManager()->Play("pzhitdn", NULL, FALSE);
+						PLAY_SOUND("pzhitdn");
 						m_world->RemovePizza(*this);
 						annihilated = TRUE;
 						break;

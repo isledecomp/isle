@@ -63,9 +63,14 @@ public:
 	);
 	void SetName(const LegoChar* p_name);
 
+	// DECOMP: ROI_INLINE_LAST is for ReproBit only, see legoroi.cpp.
 	// FUNCTION: LEGO1 0x100aa340
 	// FUNCTION: BETA10 0x1018cca0
+#ifndef ROI_INLINE_LAST
 	float IntrinsicImportance() const override { return .5; } // vtable+0x04
+#else
+	float IntrinsicImportance() const override; // vtable+0x04
+#endif
 
 	// FUNCTION: LEGO1 0x100aa350
 	// FUNCTION: BETA10 0x1018ccc0

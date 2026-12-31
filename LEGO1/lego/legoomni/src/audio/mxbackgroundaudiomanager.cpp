@@ -1,6 +1,7 @@
 #include "mxbackgroundaudiomanager.h"
 
 #include "legomain.h"
+#include "legosoundmanager.h"
 #include "misc.h"
 #include "mxaudiopresenter.h"
 #include "mxdssound.h"

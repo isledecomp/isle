@@ -189,6 +189,7 @@ public:
 	LegoTranInfo* GetTranInfo(MxU32 p_index);
 	void LoadTransitionSounds();
 	void PurgeExtra(MxBool p_und);
+	void MarkExtraForRemoval(LegoExtraActor* p_actor);
 	void AddExtra(MxS32 p_location, MxBool p_und);
 	void ProcessExtraROIs(LegoROIList* p_list, LegoAnimPresenter* p_presenter);
 	void CollectActorROIs(LegoROIList* p_list);

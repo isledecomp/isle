@@ -4,7 +4,6 @@
 #include "3dmanager/lego3dmanager.h"
 #include "anim/legoanim.h"
 #include "define.h"
-#include "islepathactor.h"
 #include "legoanimmmpresenter.h"
 #include "legoanimpresenter.h"
 #include "legocharactermanager.h"
@@ -1259,8 +1258,8 @@ void LegoAnimationManager::CameraTriggerFire(LegoPathActor* p_actor, MxBool, MxU
 		for (i = unk0x0e; i <= unk0x10; i++) {
 			AnimInfo& animInfo = m_anims[i];
 
-			if ((p_bool || !HasOverlappingActor(animInfo)) && !IsAnimationUnavailable(animInfo) &&
-				animInfo.m_enabled && animInfo.m_playCount < unk0x22) {
+			if ((p_bool || !HasOverlappingActor(animInfo)) && !IsAnimationUnavailable(animInfo) && animInfo.m_enabled &&
+				animInfo.m_playCount < unk0x22) {
 				if ((animInfo.m_playCount != 0 && *animInfo.animName == 'i') || *animInfo.animName == 'I') {
 					continue;
 				}
@@ -1313,7 +1312,7 @@ void LegoAnimationManager::StopAnimations(MxBool p_und)
 }
 #else
 // The compiler counts the unused copies of the parameters before it removes them,
-// and StopAnimations depends on that. Which byte of LegoTranInfo comes first is a guess.
+// and StopAnimations depends on that.
 inline void RestoreBackgroundVolume(MxBool p_enableSound, MxBool p_lowered)
 {
 	MxBool& enableSound = p_enableSound;
@@ -1986,6 +1985,20 @@ void LegoAnimationManager::PurgeExtra(MxBool p_und)
 				g_characters[m_extras[i].m_characterId].m_available = FALSE;
 				m_extras[i].m_characterId = -1;
 			}
+		}
+	}
+}
+
+// FUNCTION: BETA10 0x10043b8f
+void LegoAnimationManager::MarkExtraForRemoval(LegoExtraActor* p_actor)
+{
+	LegoROI* roi = p_actor->GetROI();
+
+	for (MxS32 i = 0; i < (MxS32) sizeOfArray(m_extras); i++) {
+		if (m_extras[i].roi == roi) {
+			m_extras[i].m_unk0x0d = TRUE;
+			m_unk0x401 = TRUE;
+			break;
 		}
 	}
 }

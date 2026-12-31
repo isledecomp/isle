@@ -1,3 +1,5 @@
+#include "tgl/tglvector.h"
+
 #include "legopartpresenter.h"
 
 #include "legovideomanager.h"
