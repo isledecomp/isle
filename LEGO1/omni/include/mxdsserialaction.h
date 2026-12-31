@@ -16,6 +16,10 @@ public:
 	void CopyFrom(MxDSSerialAction& p_dsSerialAction);
 	MxDSSerialAction& operator=(MxDSSerialAction& p_dsSerialAction);
 
+	// FUNCTION: LEGO1 0x100caac0
+	// FUNCTION: BETA10 0x1015b280
+	void SetDuration(MxLong p_duration) override { m_duration = p_duration; } // vtable+0x28
+
 	// FUNCTION: LEGO1 0x100caad0
 	// FUNCTION: BETA10 0x1015b2b0
 	const char* ClassName() const override // vtable+0x0c
@@ -31,9 +35,8 @@ public:
 		return !strcmp(p_name, MxDSSerialAction::ClassName()) || MxDSMultiAction::IsA(p_name);
 	}
 
-	MxLong GetDuration() override;                // vtable+0x24
-	void SetDuration(MxLong p_duration) override; // vtable+0x28
-	MxDSAction* Clone() override;                 // vtable+0x2c
+	MxLong GetDuration() override; // vtable+0x24
+	MxDSAction* Clone() override;  // vtable+0x2c
 
 	// SYNTHETIC: LEGO1 0x100cabf0
 	// SYNTHETIC: BETA10 0x1015b330

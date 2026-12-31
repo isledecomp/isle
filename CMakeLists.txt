@@ -224,12 +224,7 @@ function(add_lego_libraries NAME)
     LEGO1/omni/src/notify/mxactionnotificationparam.cpp
     LEGO1/omni/src/common/mxobjectfactory.cpp
     LEGO1/omni/src/audio/mxsoundpresenter.cpp
-    LEGO1/omni/src/audio/mxwavepresenter.cpp
     LEGO1/omni/src/video/mxvideopresenter.cpp
-    LEGO1/omni/src/video/mxflcpresenter.cpp
-    LEGO1/omni/src/video/mxsmkpresenter.cpp
-    LEGO1/omni/src/video/mxloopingflcpresenter.cpp
-    LEGO1/omni/src/video/mxloopingsmkpresenter.cpp
     LEGO1/omni/src/common/mxpresenter.cpp
     LEGO1/omni/src/common/mxmediapresenter.cpp
     LEGO1/omni/src/common/mxcompositepresenter.cpp
@@ -239,7 +234,6 @@ function(add_lego_libraries NAME)
     LEGO1/omni/src/common/mxvariabletable.cpp
     LEGO1/omni/src/stream/mxdssubscriber.cpp
     LEGO1/omni/src/common/mxpresentationmanager.cpp
-    LEGO1/omni/src/system/mxticklethread.cpp
     LEGO1/omni/src/audio/mxaudiomanager.cpp
     LEGO1/omni/src/system/mxautolock.cpp
     LEGO1/omni/src/stream/mxstreamer.cpp
@@ -250,8 +244,6 @@ function(add_lego_libraries NAME)
     LEGO1/omni/src/common/mxticklemanager.cpp
     LEGO1/omni/src/stream/mxdschunk.cpp
     LEGO1/omni/src/video/mxvideomanager.cpp
-    LEGO1/omni/src/video/mxvideoparamflags.cpp
-    LEGO1/omni/src/video/mxvideoparam.cpp
     LEGO1/omni/src/video/mxpalette.cpp
     LEGO1/omni/src/system/mxthread.cpp
     LEGO1/omni/src/action/mxdsobject.cpp
@@ -259,8 +251,6 @@ function(add_lego_libraries NAME)
     LEGO1/omni/src/audio/mxmusicmanager.cpp
     LEGO1/omni/src/stream/mxstreamcontroller.cpp
     LEGO1/omni/src/audio/mxmusicpresenter.cpp
-    LEGO1/omni/src/audio/mxmidipresenter.cpp
-    LEGO1/omni/src/audio/mxloopingmidipresenter.cpp
     LEGO1/omni/src/event/mxeventpresenter.cpp
     LEGO1/omni/src/stream/mxstreamchunk.cpp
     LEGO1/omni/src/video/mxregion.cpp
@@ -271,14 +261,7 @@ function(add_lego_libraries NAME)
     LEGO1/omni/src/system/mxsemaphore.cpp
     LEGO1/omni/src/action/mxdsobjectaction.cpp
     LEGO1/omni/src/action/mxdsmediaaction.cpp
-    LEGO1/omni/src/action/mxdsanim.cpp
-    LEGO1/omni/src/action/mxdssound.cpp
-    LEGO1/omni/src/action/mxdsevent.cpp
-    LEGO1/omni/src/action/mxdsstill.cpp
     LEGO1/omni/src/action/mxdsmultiaction.cpp
-    LEGO1/omni/src/action/mxdsserialaction.cpp
-    LEGO1/omni/src/action/mxdsparallelaction.cpp
-    LEGO1/omni/src/action/mxdsselectaction.cpp
     LEGO1/omni/src/stream/mxdsfile.cpp
     LEGO1/omni/src/stream/mxio.cpp
     LEGO1/omni/src/action/mxdsstreamingaction.cpp
@@ -354,6 +337,7 @@ function(add_lego_libraries NAME)
     LEGO1/lego/legoomni/src/common/legoanimmmpresenter.cpp
     LEGO1/lego/legoomni/src/common/mxtransitionmanager.cpp
     LEGO1/lego/legoomni/src/actors/towtrack.cpp
+    LEGO1/lego/legoomni/src/video/legobitmap.cpp
     LEGO1/lego/legoomni/src/entity/act2policestation.cpp
     LEGO1/lego/legoomni/src/video/legophonemepresenter.cpp
     LEGO1/lego/legoomni/src/video/legotexturepresenter.cpp

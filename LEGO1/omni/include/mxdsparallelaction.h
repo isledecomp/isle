@@ -15,6 +15,10 @@ public:
 	void CopyFrom(MxDSParallelAction& p_dsParallelAction);
 	MxDSParallelAction& operator=(MxDSParallelAction& p_dsParallelAction);
 
+	// FUNCTION: LEGO1 0x100caef0
+	// FUNCTION: BETA10 0x1015b370
+	void SetDuration(MxLong p_duration) override { m_duration = p_duration; } // vtable+0x28
+
 	// FUNCTION: LEGO1 0x100caf00
 	// FUNCTION: BETA10 0x1015b3a0
 	const char* ClassName() const override // vtable+0x0c
@@ -31,10 +35,6 @@ public:
 	}
 
 	MxLong GetDuration() override; // vtable+0x24
-
-	// FUNCTION: LEGO1 0x100caef0
-	// FUNCTION: BETA10 0x1015b370
-	void SetDuration(MxLong p_duration) override { m_duration = p_duration; } // vtable+0x28
 
 	MxDSAction* Clone() override; // vtable+0x2c
 

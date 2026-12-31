@@ -1,10 +1,12 @@
 #include "score.h"
 
 #include "ambulance.h"
+#include "pizza.h"
+#include "towtrack.h"
+#include "jetskirace.h"
 #include "carrace.h"
 #include "infoscor_actions.h"
 #include "jetski.h"
-#include "jetskirace.h"
 #include "jukebox.h"
 #include "jukebox_actions.h"
 #include "legocontrolmanager.h"
@@ -18,9 +20,7 @@
 #include "mxnotificationmanager.h"
 #include "mxnotificationparam.h"
 #include "mxtransitionmanager.h"
-#include "pizza.h"
 #include "scripts.h"
-#include "towtrack.h"
 
 DECOMP_SIZE_ASSERT(Score, 0x104)
 DECOMP_SIZE_ASSERT(ScoreState, 0x0c)
