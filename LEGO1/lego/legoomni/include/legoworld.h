@@ -76,6 +76,30 @@ public:
 		return "LegoWorld";
 	}
 
+	// The place of the members among the functions decides the code VC++ 4.2 generates for m_objects' template
+	// functions.
+
+protected:
+	LegoPathControllerList m_pathControllerList; // 0x68
+	MxPresenterList m_animPresenters;            // 0x80
+	LegoCameraController* m_cameraController;    // 0x98
+	LegoEntityList* m_entityList;                // 0x9c
+	LegoCacheSoundList* m_cacheSoundList;        // 0xa0
+	MxBool m_destroyed;                          // 0xa4
+	MxCoreSet m_objects;                         // 0xa8
+	MxPresenterList m_controlPresenters;         // 0xb8
+	MxCoreSet m_disabledObjects;                 // 0xd0
+	list<LegoROI*> m_roiList;                    // 0xe0
+	LegoOmni::World m_worldId;                   // 0xec
+
+	// name verified by BETA10 0x100c7f59
+	LegoHideAnimPresenter* m_hideAnim; // 0xf0
+
+	MxS16 m_startupTicks;  // 0xf4
+	MxBool m_worldStarted; // 0xf6
+	undefined m_unk0xf7;   // 0xf7
+
+public:
 	// FUNCTION: LEGO1 0x1001d6a0
 	// FUNCTION: BETA10 0x100175f0
 	MxBool IsA(const char* p_name) const override // vtable+0x10
@@ -126,26 +150,6 @@ public:
 
 	// SYNTHETIC: LEGO1 0x1001dee0
 	// LegoWorld::`scalar deleting destructor'
-
-protected:
-	LegoPathControllerList m_pathControllerList; // 0x68
-	MxPresenterList m_animPresenters;            // 0x80
-	LegoCameraController* m_cameraController;    // 0x98
-	LegoEntityList* m_entityList;                // 0x9c
-	LegoCacheSoundList* m_cacheSoundList;        // 0xa0
-	MxBool m_destroyed;                          // 0xa4
-	MxCoreSet m_objects;                         // 0xa8
-	MxPresenterList m_controlPresenters;         // 0xb8
-	MxCoreSet m_disabledObjects;                 // 0xd0
-	list<LegoROI*> m_roiList;                    // 0xe0
-	LegoOmni::World m_worldId;                   // 0xec
-
-	// name verified by BETA10 0x100c7f59
-	LegoHideAnimPresenter* m_hideAnim; // 0xf0
-
-	MxS16 m_startupTicks;  // 0xf4
-	MxBool m_worldStarted; // 0xf6
-	undefined m_unk0xf7;   // 0xf7
 };
 
 // clang-format off

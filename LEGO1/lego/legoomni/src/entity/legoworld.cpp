@@ -1,5 +1,9 @@
-#include "decomp_pad.h"
-DECOMP_PAD(LegoworldFront, 0, 2, 7)
+// Nothing here needs these. VC++ 4.2 only generates the original code for the set of objects when as much has been
+// declared before it as these four headers do.
+#include <conio.h>
+#include <limits>
+#include <locale.h>
+#include <tchar.h>
 
 #include "legoworld.h"
 
@@ -28,13 +32,15 @@ DECOMP_PAD(LegoworldFront, 0, 2, 7)
 #include "mxutilities.h"
 #include "viewmanager/viewmanager.h"
 
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legoworld, 3, 6, 1)
+
 DECOMP_SIZE_ASSERT(LegoWorld, 0xf8)
 DECOMP_SIZE_ASSERT(LegoEntityList, 0x18)
 DECOMP_SIZE_ASSERT(LegoEntityListCursor, 0x10)
 DECOMP_SIZE_ASSERT(LegoCacheSoundList, 0x18)
 DECOMP_SIZE_ASSERT(LegoCacheSoundListCursor, 0x10)
-
-DECOMP_PAD(LegoworldLegoWorld, 0, 0, 4)
 
 // FUNCTION: LEGO1 0x1001ca40
 // FUNCTION: BETA10 0x100d95a0
@@ -413,9 +419,6 @@ void LegoWorld::AddPath(LegoPathController* p_controller)
 	m_pathControllerList.Append(p_controller);
 }
 
-DECOMP_PAD(LegoworldFindPathBoundary, 1, 1, 6)
-DECOMP_PAD_CALLS(LegoworldFindPathBoundary, 4, 3)
-
 // FUNCTION: LEGO1 0x10020020
 // FUNCTION: BETA10 0x100da77c
 LegoPathBoundary* LegoWorld::FindPathBoundary(const char* p_name)
@@ -451,6 +454,8 @@ MxResult LegoWorld::GetCurrPathInfo(LegoPathBoundary** p_boundaries, MxS32& p_nu
 		return controller->GetBoundaries(*p_boundaries, p_numL);
 	}
 }
+
+DECOMP_PAD_CALLS(LegoworldAdd, 4, 8)
 
 // FUNCTION: LEGO1 0x10020220
 // FUNCTION: BETA10 0x100da90b
@@ -843,6 +848,8 @@ void LegoWorld::Enable(MxBool p_enable)
 	}
 }
 
+DECOMP_PAD_CALLS(LegoworldTickle, 0, 1)
+
 // FUNCTION: LEGO1 0x10022080
 MxResult LegoWorld::Tickle()
 {
@@ -913,4 +920,4 @@ void LegoWorld::ReadyWorld()
 	TickleManager()->UnregisterClient(this);
 }
 
-DECOMP_PAD(LegoworldEnd, 0, 3, 6)
+DECOMP_PAD(LegoworldEnd, 8, 1, 8)
