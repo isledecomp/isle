@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegoutilsFront, 0, 4, 9)
+DECOMP_PAD(LegoutilsFront, 0, 9, 2)
 
 #include "legoutils.h"
 
@@ -38,7 +38,7 @@ DECOMP_PAD(LegoutilsFront, 0, 4, 9)
 #include <string.h>
 #include <vec.h>
 
-DECOMP_PAD(Legoutils, 2, 3, 8)
+DECOMP_PAD(Legoutils, 2, 0, 6)
 
 // FUNCTION: LEGO1 0x1003dd70
 // FUNCTION: BETA10 0x100d3410
@@ -52,7 +52,7 @@ LegoROI* PickROI(MxLong p_x, MxLong p_y)
 // GLOBAL: LEGO1 0x100f407c
 undefined4 g_unk0x100f407c = 2;
 
-DECOMP_PAD(LegoutilsPickRootROI, 2, 2, 4)
+DECOMP_PAD(LegoutilsPickRootROI, 2, 1, 3)
 
 // FUNCTION: LEGO1 0x1003dd90
 // FUNCTION: BETA10 0x100d3449

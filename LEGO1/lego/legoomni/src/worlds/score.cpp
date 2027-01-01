@@ -9,6 +9,9 @@
 #include "jetski.h"
 #include "jukebox.h"
 #include "jukebox_actions.h"
+#include "decomp_pad.h"
+DECOMP_PAD(ScoreControlManager, 0, 0, 6)
+
 #include "legocontrolmanager.h"
 #include "legogamestate.h"
 #include "legoinputmanager.h"
@@ -23,7 +26,7 @@
 #include "scripts.h"
 #include "decomp_pad.h"
 
-DECOMP_PAD(Score, 0, 3, 9)
+DECOMP_PAD(Score, 0, 3, 0)
 
 DECOMP_SIZE_ASSERT(Score, 0x104)
 DECOMP_SIZE_ASSERT(ScoreState, 0x0c)
@@ -34,6 +37,8 @@ Score::Score()
 	m_destLocation = LegoGameState::e_undefined;
 	NotificationManager()->Register(this);
 }
+
+DECOMP_PAD(ScoreScore, 0, 0, 3)
 
 // FUNCTION: LEGO1 0x10001200
 Score::~Score()
@@ -323,3 +328,5 @@ MxBool Score::Escape()
 	m_destLocation = LegoGameState::e_infomain;
 	return TRUE;
 }
+
+DECOMP_PAD(ScoreEnd, 0, 2, 8)

@@ -585,4 +585,4 @@ void LegoLOD::ClearMeshOffset()
 	m_meshOffset = 0;
 }
 
-DECOMP_PAD(LegolodEnd, 1, 9, 1)
+DECOMP_PAD(LegolodEnd, 1, 5, 7)

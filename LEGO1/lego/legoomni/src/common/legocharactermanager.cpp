@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegocharactermanagerFront, 0, 1, 4)
+DECOMP_PAD(LegocharactermanagerFront, 0, 0, 7)
 
 #include "legocharactermanager.h"
 
@@ -24,7 +24,7 @@ DECOMP_PAD(LegocharactermanagerFront, 0, 1, 4)
 #include <assert.h>
 #include <vec.h>
 
-DECOMP_PAD(Legocharactermanager, 0, 1, 4)
+DECOMP_PAD(Legocharactermanager, 0, 2, 1)
 
 DECOMP_SIZE_ASSERT(LegoCharacter, 0x08)
 DECOMP_SIZE_ASSERT(LegoCharacterManager, 0x08)

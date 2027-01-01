@@ -23,6 +23,10 @@ class LegoContainerInfo : public map<const char*, T*, LegoContainerInfoComparato
 // SIZE 0x18
 template <class T>
 class LegoContainer {
+protected:
+	LegoBool m_ownership;       // 0x04
+	LegoContainerInfo<T> m_map; // 0x08
+
 public:
 	LegoContainer() { m_ownership = TRUE; }
 
@@ -84,10 +88,6 @@ public:
 	}
 
 	void SetOwnership(LegoBool p_ownership) { m_ownership = p_ownership; }
-
-protected:
-	LegoBool m_ownership;       // 0x04
-	LegoContainerInfo<T> m_map; // 0x08
 };
 
 template <class T>

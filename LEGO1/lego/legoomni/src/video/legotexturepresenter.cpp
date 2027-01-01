@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegotexturepresenterFront, 0, 3, 6)
+DECOMP_PAD(LegotexturepresenterFront, 0, 5, 2)
 
 #include "legotexturepresenter.h"
 
@@ -32,7 +32,7 @@ MxResult LegoTexturePresenter::AddToManager()
 	return SUCCESS;
 }
 
-DECOMP_PAD(LegotexturepresenterRead, 0, 1, 6)
+DECOMP_PAD(LegotexturepresenterRead, 0, 0, 0)
 
 // FUNCTION: LEGO1 0x1004ebd0
 MxResult LegoTexturePresenter::Read(MxDSChunk& p_chunk)
