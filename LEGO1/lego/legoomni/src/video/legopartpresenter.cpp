@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegopartpresenterFront, 0, 0, 4)
+
 #include "tgl/tglvector.h"
 
 #include "legopartpresenter.h"
@@ -11,6 +14,8 @@
 #include "mxdsaction.h"
 #include "mxdssubscriber.h"
 #include "viewmanager/viewlodlist.h"
+
+DECOMP_PAD(Legopartpresenter, 0, 0, 4)
 
 DECOMP_SIZE_ASSERT(LegoLODList, 0x18)
 DECOMP_SIZE_ASSERT(LegoNamedPart, 0x14)
@@ -275,3 +280,5 @@ void LegoPartPresenter::Store()
 
 	m_parts = NULL;
 }
+
+DECOMP_PAD(LegopartpresenterEnd, 1, 4, 3)
