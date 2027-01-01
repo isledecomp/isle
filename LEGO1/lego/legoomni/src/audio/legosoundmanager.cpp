@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegosoundmanagerFront, 1, 5, 1)
+DECOMP_PAD(LegosoundmanagerFront, 0, 1, 3)
 
 #include "legosoundmanager.h"
 
@@ -8,6 +8,8 @@ DECOMP_PAD(LegosoundmanagerFront, 1, 5, 1)
 #include "mxmain.h"
 
 #include <assert.h>
+
+DECOMP_PAD(Legosoundmanager, 0, 0, 9)
 
 DECOMP_SIZE_ASSERT(LegoSoundManager, 0x44)
 
@@ -148,4 +150,4 @@ void LegoSoundManager::UpdateListener(
 	}
 }
 
-DECOMP_PAD(LegosoundmanagerEnd, 9, 8, 2)
+DECOMP_PAD(LegosoundmanagerEnd, 0, 8, 7)
