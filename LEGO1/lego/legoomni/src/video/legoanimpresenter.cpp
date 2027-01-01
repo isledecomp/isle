@@ -30,7 +30,7 @@ DECOMP_PAD(LegoanimpresenterFront, 0, 0, 4)
 #include "realtime/realtime.h"
 #include "viewmanager/viewmanager.h"
 
-DECOMP_PAD(Legoanimpresenter, 0, 1, 8)
+DECOMP_PAD(Legoanimpresenter, 0, 1, 9)
 
 DECOMP_SIZE_ASSERT(LegoAnimPresenter, 0xbc)
 DECOMP_SIZE_ASSERT(LegoLoopingAnimPresenter, 0xc0)
@@ -112,7 +112,7 @@ void LegoAnimPresenter::Destroy(MxBool p_fromDestructor)
 		if (m_substMap != NULL) {
 			MxVariableTable* variableTable = VariableTable();
 
-			for (LegoAnimSubstMap::iterator it = m_substMap->begin(); !(it == m_substMap->end()); ++it) {
+			for (LegoAnimSubstMap::iterator it = m_substMap->begin(); !(it == m_substMap->end()); it++) {
 				variableTable->SetVariable((*it).first, "");
 
 				delete[] const_cast<char*>((*it).first);
@@ -233,8 +233,11 @@ LegoChar* LegoAnimPresenter::GetActorName(const LegoChar* p_name)
 	return str;
 }
 
-DECOMP_PAD(LegoanimpresenterCreateManagedActors, 2, 1, 0)
-DECOMP_PAD_CALLS(LegoanimpresenterCreateManagedActors, 3, 8)
+DECOMP_PAD(LegoanimpresenterCreateManagedActors, 1, 9, 2)
+DECOMP_PAD_CALLS(LegoanimpresenterCreateManagedActors, 9, 9)
+DECOMP_PAD_CALLS(LegoanimpresenterCreateManagedActors2, 9, 9)
+DECOMP_PAD_CALLS(LegoanimpresenterCreateManagedActors3, 9, 9)
+DECOMP_PAD_CALLS(LegoanimpresenterCreateManagedActors4, 9, 3)
 
 // FUNCTION: LEGO1 0x100692b0
 // FUNCTION: BETA10 0x1004efb6
@@ -435,6 +438,26 @@ LegoROI* LegoAnimPresenter::FindROI(const LegoChar* p_name)
 	return NULL;
 }
 
+DECOMP_PAD_CALLS(LegoanimpresenterBuildROIMap, 3, 5)
+
+#if defined(_MSC_VER) && _MSC_VER == MSVC420_VERSION
+// Instantiate the map early, so the filler in here counts for the map and the filler below only for BuildROIMap.
+inline void PadAnimMap()
+{
+	LegoAnimStructMap anims;
+	DECOMP_PAD(LegoanimpresenterAnimMap, 0, 5, 5)
+}
+
+// Destroying the pair does nothing. The empty statements move VC4.2's counter inside the map's destructor and erase,
+// so their register choices can match alongside BuildROIMap.
+inline void _Destroy(pair<const char* const, LegoAnimStruct>* p_pair)
+{
+	DECOMP_PAD_C5(if (p_pair){})
+}
+#endif
+
+DECOMP_PAD(LegoanimpresenterBuildROIMap, 0, 1, 3)
+
 // FUNCTION: LEGO1 0x10069b10
 // FUNCTION: BETA10 0x1004f976
 void LegoAnimPresenter::BuildROIMap()
@@ -474,6 +497,8 @@ void LegoAnimPresenter::BuildROIMap()
 		delete[] const_cast<char*>((*it).first);
 	}
 }
+
+DECOMP_PAD(LegoanimpresenterUpdateStructMapAndROIIndex, 0, 1, 5)
 
 // FUNCTION: LEGO1 0x1006a3c0
 // FUNCTION: BETA10 0x1004fc10
@@ -528,8 +553,8 @@ void LegoAnimPresenter::UpdateStructMapAndROIIndex(LegoAnimStructMap& p_map, Leg
 	}
 }
 
-DECOMP_PAD(LegoanimpresenterUpdateStructMapAndROIIndexForNode, 1, 8, 6)
-DECOMP_PAD_CALLS(LegoanimpresenterUpdateStructMapAndROIIndexForNode, 2, 1)
+DECOMP_PAD(LegoanimpresenterUpdateStructMapAndROIIndexForNode, 0, 9, 2)
+DECOMP_PAD_CALLS(LegoanimpresenterUpdateStructMapAndROIIndexForNode, 4, 8)
 
 // FUNCTION: LEGO1 0x1006a4f0
 // FUNCTION: BETA10 0x1004fe1f
@@ -662,7 +687,7 @@ void LegoAnimPresenter::SubstituteVariables()
 }
 
 DECOMP_PAD(LegoanimpresenterPutFrame, 0, 1, 1)
-DECOMP_PAD_CALLS(LegoanimpresenterPutFrame, 2, 1)
+DECOMP_PAD_CALLS(LegoanimpresenterPutFrame, 5, 0)
 
 // FUNCTION: LEGO1 0x1006ad30
 // FUNCTION: BETA10 0x100502c2
@@ -946,7 +971,7 @@ const char* LegoAnimPresenter::GetActionObjectName()
 }
 
 DECOMP_PAD(LegoanimpresenterApplyTransform, 3, 8, 1)
-DECOMP_PAD_CALLS(LegoanimpresenterApplyTransform, 0, 9)
+DECOMP_PAD_CALLS(LegoanimpresenterApplyTransform, 7, 7)
 
 // FUNCTION: LEGO1 0x1006b900
 // FUNCTION: BETA10 0x100510d8
@@ -1131,7 +1156,7 @@ MxResult LegoAnimPresenter::StartAction(MxStreamController* p_controller, MxDSAc
 }
 
 DECOMP_PAD(LegoanimpresenterEndAction, 1, 2, 4)
-DECOMP_PAD_CALLS(LegoanimpresenterEndAction, 2, 3)
+DECOMP_PAD_CALLS(LegoanimpresenterEndAction, 9, 5)
 
 // FUNCTION: LEGO1 0x1006c640
 // FUNCTION: BETA10 0x10051b7a
@@ -1697,8 +1722,8 @@ void LegoHideAnimPresenter::ApplyVisibility(LegoTime p_time)
 	ApplyVisibility(m_anim->GetRoot(), p_time);
 }
 
-DECOMP_PAD(LegoanimpresenterApplyVisibility, 0, 5, 1)
-DECOMP_PAD_CALLS(LegoanimpresenterApplyVisibility, 0, 1)
+DECOMP_PAD(LegoanimpresenterApplyVisibility, 0, 1, 8)
+DECOMP_PAD_CALLS(LegoanimpresenterApplyVisibility, 9, 3)
 
 // FUNCTION: LEGO1 0x1006db60
 // FUNCTION: BETA10 0x100531de
@@ -1732,6 +1757,29 @@ void LegoHideAnimPresenter::ApplyVisibility(LegoTreeNode* p_node, LegoTime p_tim
 		ApplyVisibility(p_node->GetChild(i), p_time);
 	}
 }
+
+#if defined(_MSC_VER) && _MSC_VER == MSVC420_VERSION
+// Instantiate the map early so VC4.2 emits its tree destructor before AssignIndiciesWithMap.
+void PadHideAnimMap()
+{
+	LegoHideAnimStructMap anims;
+	DECOMP_PAD(LegoanimpresenterHideAnimMap, 0, 4, 4)
+}
+
+DECOMP_PAD(LegoanimpresenterAssignIndiciesWithMap, 0, 0, 5)
+
+// The same as above for this map's destructor and erase.
+inline void PadHideAnimDestroy()
+{
+}
+
+inline void _Destroy(pair<const char* const, LegoHideAnimStruct>* p_pair)
+{
+	DECOMP_PAD_C8(if (p_pair){})
+	DECOMP_PAD_T1(PadHideAnimDestroy())
+	DECOMP_PAD_C1(PadHideAnimDestroy())
+}
+#endif
 
 // FUNCTION: LEGO1 0x1006dc10
 // FUNCTION: BETA10 0x100532fd
@@ -1778,8 +1826,8 @@ void LegoHideAnimPresenter::BuildMap(LegoHideAnimStructMap& p_map, LegoTreeNode*
 	}
 }
 
-DECOMP_PAD(LegoanimpresenterCheckedAdd, 0, 7, 1)
-DECOMP_PAD_CALLS(LegoanimpresenterCheckedAdd, 2, 0)
+DECOMP_PAD(LegoanimpresenterCheckedAdd, 0, 3, 6)
+DECOMP_PAD_CALLS(LegoanimpresenterCheckedAdd, 1, 4)
 
 // FUNCTION: LEGO1 0x1006e470
 // FUNCTION: BETA10 0x10053520
@@ -1823,4 +1871,4 @@ void LegoHideAnimPresenter::EndAction()
 	}
 }
 
-DECOMP_PAD(LegoanimpresenterEnd, 1, 5, 7)
+DECOMP_PAD(LegoanimpresenterEnd, 1, 3, 6)
