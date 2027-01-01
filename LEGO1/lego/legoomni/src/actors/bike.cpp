@@ -12,6 +12,9 @@
 #include "mxsoundpresenter.h"
 #include "mxtransitionmanager.h"
 #include "scripts.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Bike, 0, 1, 1)
 
 DECOMP_SIZE_ASSERT(Bike, 0x164)
 

@@ -5,6 +5,9 @@
 #include "decomp.h"
 #include "viewmanager/viewlodlist.h"
 #include "viewmanager/viewmanager.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Lego3dmanager, 0, 0, 1)
 
 DECOMP_SIZE_ASSERT(Lego3DManager, 0x10);
 

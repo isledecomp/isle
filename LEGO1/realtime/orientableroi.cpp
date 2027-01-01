@@ -5,8 +5,11 @@
 #include "realtime/vector4d.inl.h"
 
 #include <vec.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(OrientableROI, 0xdc)
+
+DECOMP_PAD(OrientableroiOrientableROI, 1, 2, 1)
 
 // FUNCTION: LEGO1 0x100a4420
 // FUNCTION: BETA10 0x10164ce0
@@ -62,6 +65,8 @@ void OrientableROI::UpdateTransformationRelativeToParent(const Matrix4& p_transf
 	UpdateWorldDataWithTransformAndChildren(mat);
 }
 
+DECOMP_PAD(OrientableroiWrappedUpdateWorldDataWithTransform, 0, 1, 9)
+
 // Maybe an overload based on MxMatrix type
 // FUNCTION: LEGO1 0x100a5090
 // FUNCTION: BETA10 0x10165fd1
@@ -101,6 +106,8 @@ void OrientableROI::GetLocalTransform(Matrix4& p_transform)
 		p_transform = m_local2world;
 	}
 }
+
+DECOMP_PAD(OrientableroiSetLocal2World, 0, 0, 4)
 
 // FUNCTION: LEGO1 0x100a58f0
 // FUNCTION: BETA10 0x10167b77
@@ -212,3 +219,5 @@ void CalcLocalTransform(const Vector3& p_posVec, const Vector3& p_dirVec, const 
 	SET4from3(p_outMatrix[2], z_axis, 0);
 	SET4from3(p_outMatrix[3], p_posVec, 1);
 }
+
+DECOMP_PAD(OrientableroiEnd, 0, 2, 1)

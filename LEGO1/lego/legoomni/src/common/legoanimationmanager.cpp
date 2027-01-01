@@ -30,6 +30,9 @@
 
 #include <io.h>
 #include <vec.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legoanimationmanager, 0, 1, 0)
 
 inline void LegoTranInfoList::Append(LegoTranInfo* p_obj)
 {
@@ -763,6 +766,8 @@ done:
 	return result;
 }
 
+DECOMP_PAD(LegoanimationmanagerFindVehicle, 0, 0, 5)
+
 // FUNCTION: LEGO1 0x10060140
 // FUNCTION: BETA10 0x10040c2e
 MxBool LegoAnimationManager::FindVehicle(const char* p_name, MxU32& p_index)
@@ -842,6 +847,8 @@ MxResult LegoAnimationManager::ReadAnimInfo(LegoStorage* p_storage, AnimInfo* p_
 done:
 	return result;
 }
+
+DECOMP_PAD(LegoanimationmanagerReadModelInfo, 0, 6, 0)
 
 // FUNCTION: LEGO1 0x10060310
 // FUNCTION: BETA10 0x10040fad
@@ -1479,6 +1486,8 @@ MxResult LegoAnimationManager::GetAnimationRange(MxS32 p_location, MxU16& p_anim
 	return result;
 }
 
+DECOMP_PAD(LegoanimationmanagerGetTranInfo, 0, 0, 9)
+
 // FUNCTION: LEGO1 0x100618f0
 // FUNCTION: BETA10 0x100425f0
 LegoTranInfo* LegoAnimationManager::GetTranInfo(MxU32 p_index)
@@ -1690,6 +1699,8 @@ MxResult LegoAnimationManager::Tickle()
 
 	return SUCCESS;
 }
+
+DECOMP_PAD(LegoanimationmanagerFindBestAnimation, 2, 9, 4)
 
 // FUNCTION: LEGO1 0x10062110
 // FUNCTION: BETA10 0x10042f41
@@ -2194,6 +2205,8 @@ void LegoAnimationManager::AddExtra(MxS32 p_location, MxBool p_und)
 	}
 }
 
+DECOMP_PAD(LegoanimationmanagerSpawnExtraActor, 0, 1, 6)
+
 // FUNCTION: LEGO1 0x10062e20
 // FUNCTION: BETA10 0x100444cb
 MxBool LegoAnimationManager::SpawnExtraActor(LegoROI* p_roi, LegoAnimPresenter* p_presenter)
@@ -2350,6 +2363,8 @@ MxBool LegoAnimationManager::SpawnExtraActor(LegoROI* p_roi, LegoAnimPresenter* 
 
 	return FALSE;
 }
+
+DECOMP_PAD(LegoanimationmanagerProcessExtraROIs, 0, 0, 7)
 
 // FUNCTION: LEGO1 0x10063270
 // FUNCTION: BETA10 0x10044b9a
@@ -2538,6 +2553,8 @@ MxBool LegoAnimationManager::CreateExtraActorAnimation(
 
 	return FALSE;
 }
+
+DECOMP_PAD(LegoanimationmanagerUpdateExtras, 0, 1, 8)
 
 // FUNCTION: LEGO1 0x10063d10
 // FUNCTION: BETA10 0x10045034
@@ -2751,6 +2768,8 @@ MxBool LegoAnimationManager::FindHiddenEdgePair(LegoLocation::Boundary* p_bounda
 	return FALSE;
 }
 
+DECOMP_PAD(LegoanimationmanagerPlaceExtraActor, 0, 2, 1)
+
 // FUNCTION: LEGO1 0x10064380
 // FUNCTION: BETA10 0x1004583a
 MxResult LegoAnimationManager::PlaceExtraActor(
@@ -2910,6 +2929,8 @@ MxResult LegoAnimationManager::SpawnMamaPapa(Vector3* p_position)
 
 	return FAILURE;
 }
+
+DECOMP_PAD(LegoanimationmanagerSetCharacterTimeout, 0, 1, 0)
 
 // FUNCTION: LEGO1 0x10064880
 // FUNCTION: BETA10 0x10045d02
@@ -3208,3 +3229,5 @@ MxBool AnimState::Reset()
 
 	return FALSE;
 }
+
+DECOMP_PAD(LegoanimationmanagerEnd, 4, 6, 3)

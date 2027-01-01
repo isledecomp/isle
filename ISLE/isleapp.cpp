@@ -32,6 +32,9 @@
 #include "viewmanager/viewmanager.h"
 
 #include <dsound.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Isleapp, 0, 0, 8)
 
 DECOMP_SIZE_ASSERT(IsleApp, 0x8c)
 
@@ -953,3 +956,5 @@ void DeleteApps(IsleApp* p_apps)
 {
 	delete[] p_apps;
 }
+
+DECOMP_PAD(IsleappEnd, 0, 0, 2)

@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxdisplaysurfaceFront, 1, 4, 8)
+
 #include "mxdisplaysurface.h"
 
 #include "mxbitmap.h"
@@ -10,6 +13,8 @@
 
 #include <assert.h>
 #include <windows.h>
+
+DECOMP_PAD(Mxdisplaysurface, 0, 0, 1)
 
 DECOMP_SIZE_ASSERT(MxDisplaySurface, 0xac);
 
@@ -86,6 +91,8 @@ void MxDisplaySurface::ClearScreen()
 		}
 	}
 }
+
+DECOMP_PAD(MxdisplaysurfaceCountTotalBitsSetTo1, 0, 0, 8)
 
 // FUNCTION: LEGO1 0x100ba750
 // FUNCTION: BETA10 0x1013f6df
@@ -338,6 +345,8 @@ void MxDisplaySurface::SetPalette(MxPalette* p_palette)
 	}
 }
 
+DECOMP_PAD(MxdisplaysurfaceVTable0x28, 0, 0, 5)
+
 // FUNCTION: LEGO1 0x100bacc0
 // FUNCTION: BETA10 0x1014012b
 void MxDisplaySurface::VTable0x28(
@@ -503,6 +512,8 @@ void MxDisplaySurface::VTable0x28(
 	m_ddSurface2->Unlock(ddsd.lpSurface);
 }
 
+DECOMP_PAD(MxdisplaysurfaceVTable0x30, 0, 9, 2)
+
 // FUNCTION: LEGO1 0x100bb1d0
 // FUNCTION: BETA10 0x1014088e
 void MxDisplaySurface::VTable0x30(
@@ -608,6 +619,8 @@ void MxDisplaySurface::VTable0x30(
 
 	m_ddSurface2->Unlock(ddsd.lpSurface);
 }
+
+DECOMP_PAD(MxdisplaysurfaceDrawTransparentRLE, 1, 0, 3)
 
 // FUNCTION: LEGO1 0x100bb500
 // FUNCTION: BETA10 0x10140cd6
@@ -888,6 +901,8 @@ void MxDisplaySurface::Display(MxS32 p_left, MxS32 p_top, MxS32 p_left2, MxS32 p
 	}
 }
 
+DECOMP_PAD(MxdisplaysurfaceGetDC, 0, 0, 9)
+
 // FUNCTION: LEGO1 0x100bbc10
 // FUNCTION: BETA10 0x101416a6
 void MxDisplaySurface::GetDC(HDC* p_hdc)
@@ -1050,6 +1065,8 @@ error:
 
 	return NULL;
 }
+
+DECOMP_PAD(MxdisplaysurfaceCopySurface, 2, 1, 4)
 
 // FUNCTION: LEGO1 0x100bbfb0
 LPDIRECTDRAWSURFACE MxDisplaySurface::CopySurface(LPDIRECTDRAWSURFACE p_src)
@@ -1310,6 +1327,8 @@ void MxDisplaySurface::VTable0x24(
 	}
 }
 
+DECOMP_PAD(MxdisplaysurfaceVTable0x2c, 0, 7, 2)
+
 // FUNCTION: LEGO1 0x100bc630
 void MxDisplaySurface::VTable0x2c(
 	LPDDSURFACEDESC p_desc,
@@ -1428,3 +1447,5 @@ LPDIRECTDRAWSURFACE MxDisplaySurface::CreateOffscreenSurface(MxS32 p_width, MxS3
 
 	return surface;
 }
+
+DECOMP_PAD(MxdisplaysurfaceEnd, 1, 9, 6)

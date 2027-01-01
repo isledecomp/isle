@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(Act3actorsFront, 0, 1, 6)
+
 #include "act3actors.h"
 
 #include "act3.h"
@@ -91,12 +94,17 @@ Act3Cop::Act3CopDest g_copDest[5] = {
 // GLOBAL: LEGO1 0x10104ef0
 Mx3DPointFloat Act3Actor::g_positionOffset = Mx3DPointFloat(0.0, 5.0, 0.0);
 
+DECOMP_PAD(Act3actorsAct3Actor, 0, 0, 4)
+
 // FUNCTION: LEGO1 0x1003fa50
 // FUNCTION: BETA10 0x10017fb8
 Act3Actor::Act3Actor()
 {
 	m_hitAnimationEndTime = 0;
 }
+
+DECOMP_PAD(Act3actorsStepState, 0, 0, 4)
+DECOMP_PAD_CALLS(Act3actorsStepState, 0, 2)
 
 // FUNCTION: LEGO1 0x1003fb70
 // FUNCTION: BETA10 0x100180ab
@@ -319,6 +327,9 @@ void Act3Cop::Animate(float p_time)
 		SelectNextDestination();
 	}
 }
+
+DECOMP_PAD(Act3actorsHitByAmmo, 0, 3, 3)
+DECOMP_PAD_CALLS(Act3actorsHitByAmmo, 1, 3)
 
 // FUNCTION: LEGO1 0x10040350
 // FUNCTION: BETA10 0x10018c4a
@@ -569,6 +580,9 @@ void Act3Brickster::ParseAction(char* p_extra)
 	assert(m_shootAnim);
 }
 
+DECOMP_PAD(Act3actorsAnimate, 0, 3, 9)
+DECOMP_PAD_CALLS(Act3actorsAnimate, 1, 9)
+
 // FUNCTION: LEGO1 0x10041050
 // FUNCTION: BETA10 0x100197d7
 void Act3Brickster::Animate(float p_time)
@@ -738,6 +752,8 @@ void Act3Brickster::Animate(float p_time)
 		break;
 	}
 }
+
+DECOMP_PAD(Act3actorsHitActor, 0, 0, 7)
 
 // FUNCTION: LEGO1 0x100416b0
 // FUNCTION: BETA10 0x1001a299
@@ -1229,3 +1245,5 @@ void Act3Shark::ParseAction(char* p_extra)
 	m_unk0x38->SetVisibility(FALSE);
 	m_world->PlaceActor(this);
 }
+
+DECOMP_PAD(Act3actorsEnd, 0, 6, 6)

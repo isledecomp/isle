@@ -21,6 +21,9 @@
 #include "mxnotificationparam.h"
 #include "mxtransitionmanager.h"
 #include "scripts.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Score, 0, 3, 9)
 
 DECOMP_SIZE_ASSERT(Score, 0x104)
 DECOMP_SIZE_ASSERT(ScoreState, 0x0c)

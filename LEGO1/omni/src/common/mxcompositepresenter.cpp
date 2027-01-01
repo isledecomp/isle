@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxcompositepresenterFront, 0, 5, 0)
+
 #include "mxcompositepresenter.h"
 
 #include "decomp.h"
@@ -23,6 +26,8 @@ MxCompositePresenter::~MxCompositePresenter()
 {
 	NotificationManager()->Unregister(this);
 }
+
+DECOMP_PAD_CALLS(MxcompositepresenterStartAction, 0, 1)
 
 // FUNCTION: LEGO1 0x100b6410
 // FUNCTION: BETA10 0x10137344
@@ -77,6 +82,8 @@ MxResult MxCompositePresenter::StartAction(MxStreamController* p_controller, MxD
 
 	return result;
 }
+
+DECOMP_PAD(MxcompositepresenterEndAction, 0, 3, 2)
 
 // FUNCTION: LEGO1 0x100b65e0
 // FUNCTION: BETA10 0x101375bc
@@ -176,6 +183,8 @@ void MxCompositePresenter::HandleEndAction(MxEndActionNotificationParam& p_param
 	}
 }
 
+DECOMP_PAD(MxcompositepresenterHandlePresenter, 1, 4, 8)
+
 // FUNCTION: LEGO1 0x100b69b0
 void MxCompositePresenter::HandlePresenter(MxNotificationParam& p_param)
 {
@@ -263,6 +272,8 @@ void MxCompositePresenter::Enable(MxBool p_enable)
 		presenter->Enable(p_enable);
 	}
 }
+
+DECOMP_PAD(MxcompositepresenterHasTickleStatePassed, 0, 0, 8)
 
 // FUNCTION: LEGO1 0x100b6c80
 MxBool MxCompositePresenter::HasTickleStatePassed(TickleState p_tickleState)

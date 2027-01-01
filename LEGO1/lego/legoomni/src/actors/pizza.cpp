@@ -27,6 +27,9 @@
 #ifdef BETA10
 #include "legocontrolmanager.h"
 #endif
+#include "decomp_pad.h"
+
+DECOMP_PAD(Pizza, 0, 0, 6)
 
 DECOMP_SIZE_ASSERT(Pizza, 0x9c)
 DECOMP_SIZE_ASSERT(PizzaMissionState, 0xb4)
@@ -153,6 +156,8 @@ Pizza::Pizza()
 	m_startTime = INT_MIN;
 }
 
+DECOMP_PAD_CALLS(PizzaDestroyPizza, 0, 6)
+
 // FUNCTION: LEGO1 0x10038100
 Pizza::~Pizza()
 {
@@ -186,6 +191,8 @@ void Pizza::CreateState()
 		m_act1state = (Act1State*) GameState()->CreateState("Act1State");
 	}
 }
+
+DECOMP_PAD(PizzaStart, 0, 1, 1)
 
 // FUNCTION: LEGO1 0x10038220
 // FUNCTION: BETA10 0x100edb81
@@ -691,6 +698,8 @@ PizzaMissionState::Mission* PizzaMissionState::GetMission(MxU8 p_actorId)
 	assert("No pizza mission for this character!" == NULL);
 	return NULL;
 }
+
+DECOMP_PAD(PizzaGetActorState, 2, 2, 2)
 
 // FUNCTION: LEGO1 0x10039540
 // FUNCTION: BETA10 0x100eedde

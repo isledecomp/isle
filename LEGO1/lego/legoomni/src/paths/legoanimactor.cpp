@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegoanimactorFront, 0, 0, 4)
+
 #include "legoanimactor.h"
 
 #include "anim/legoanim.h"
@@ -9,6 +12,8 @@
 #include "mxutilities.h"
 
 #include <assert.h>
+
+DECOMP_PAD(Legoanimactor, 0, 0, 1)
 
 DECOMP_SIZE_ASSERT(LegoAnimActor, 0x174)
 DECOMP_SIZE_ASSERT(LegoAnimActorStruct, 0x20)
@@ -22,6 +27,8 @@ public:
 protected:
 	float m_distance; // 0x08
 };
+
+DECOMP_PAD(LegoanimactorLegoAnimActorStruct, 0, 0, 1)
 
 // FUNCTION: LEGO1 0x1001bf80
 // FUNCTION: BETA10 0x1003dc10
@@ -37,6 +44,8 @@ LegoAnimActorStruct::LegoAnimActorStruct(
 	m_roiMap = p_roiMap;
 	m_numROIs = p_numROIs;
 }
+
+DECOMP_PAD_CALLS(LegoanimactorDestroyLegoAnimActorStruct, 1, 4)
 
 // FUNCTION: LEGO1 0x1001c0a0
 // FUNCTION: BETA10 0x1003dca1
@@ -99,6 +108,8 @@ float LegoAnimActorStruct::GetTotalDistance()
 		return ((LegoDistanceKey*) m_distanceKeys[m_distanceKeys.size() - 1])->GetDistance();
 	}
 }
+
+DECOMP_PAD(LegoanimactorDestroyLegoAnimActor, 0, 0, 7)
 
 // FUNCTION: LEGO1 0x1001c140
 // FUNCTION: BETA10 0x1003dfe4
@@ -238,6 +249,9 @@ MxResult LegoAnimActor::CreateAnimActorStruct(
 	return SUCCESS;
 }
 
+DECOMP_PAD(LegoanimactorClearMaps, 1, 1, 6)
+DECOMP_PAD_CALLS(LegoanimactorClearMaps, 2, 9)
+
 // FUNCTION: LEGO1 0x1001c800
 // FUNCTION: BETA10 0x1003e747
 void LegoAnimActor::ClearMaps()
@@ -308,3 +322,5 @@ void LegoAnimActor::ParseAction(char* p_extra)
 		}
 	}
 }
+
+DECOMP_PAD(LegoanimactorEnd, 0, 4, 2)

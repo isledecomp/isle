@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegopathactorFront, 0, 1, 6)
+
 #include "legopathactor.h"
 
 #include "define.h"
@@ -38,6 +41,8 @@ const char* g_strHIT_WALL_SOUND = "HIT_WALL_SOUND";
 // GLOBAL: BETA10 0x101f1e1c
 MxLong g_timeLastHitSoundPlayed = 0;
 
+DECOMP_PAD(LegopathactorLegoPathActor, 0, 0, 4)
+
 // FUNCTION: LEGO1 0x1002d700
 // FUNCTION: BETA10 0x100ae6e0
 LegoPathActor::LegoPathActor()
@@ -57,6 +62,9 @@ LegoPathActor::LegoPathActor()
 	m_wallHitDampening = 0.8f;
 	m_linearRotationRatio = 2.0f;
 }
+
+DECOMP_PAD(LegopathactorDestroyLegoPathActor, 0, 7, 1)
+DECOMP_PAD_CALLS(LegopathactorDestroyLegoPathActor, 5, 5)
 
 // FUNCTION: LEGO1 0x1002d820
 // FUNCTION: BETA10 0x100ae80e
@@ -678,6 +686,8 @@ MxS32 LegoPathActor::CheckIntersections(Vector3& p_rayOrigin, Vector3& p_rayEnd,
 }
 #endif
 
+DECOMP_PAD(LegopathactorParseAction, 0, 7, 6)
+
 // FUNCTION: LEGO1 0x1002f020
 // FUNCTION: BETA10 0x100af54a
 void LegoPathActor::ParseAction(char* p_extra)
@@ -888,3 +898,5 @@ void LegoPathActor::PlaceActor(LegoNamedPlane& p_namedPlane)
 		SetLocation(p_namedPlane.GetPosition(), p_namedPlane.GetDirection(), p_namedPlane.GetUp(), TRUE);
 	}
 }
+
+DECOMP_PAD(LegopathactorEnd, 0, 2, 2)

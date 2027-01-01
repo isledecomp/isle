@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegoextraactorFront, 1, 6, 2)
+
 #include "legoextraactor.h"
 
 #include "anim/legoanim.h"
@@ -70,6 +73,8 @@ inline void LegoExtraActor::InitializeReassemblyAnim()
 	}
 }
 
+DECOMP_PAD(LegoextraactorLegoExtraActor, 0, 1, 6)
+
 // FUNCTION: LEGO1 0x1002a500
 // FUNCTION: BETA10 0x10080908
 LegoExtraActor::LegoExtraActor()
@@ -83,6 +88,9 @@ LegoExtraActor::LegoExtraActor()
 	m_disAnim = NULL;
 	m_hitBlockCounter = 0;
 }
+
+DECOMP_PAD(LegoextraactorDestroyLegoExtraActor, 0, 2, 7)
+DECOMP_PAD_CALLS(LegoextraactorDestroyLegoExtraActor, 4, 2)
 
 // FUNCTION: LEGO1 0x1002a6b0
 // FUNCTION: BETA10 0x10080a7e
@@ -162,6 +170,9 @@ MxU32 LegoExtraActor::StepState(float p_time, Matrix4& p_transform)
 
 	return FALSE;
 }
+
+DECOMP_PAD(LegoextraactorGetWalkingBehavior, 0, 1, 0)
+DECOMP_PAD_CALLS(LegoextraactorGetWalkingBehavior, 0, 4)
 
 // FUNCTION: LEGO1 0x1002aa90
 // FUNCTION: BETA10 0x10080ea9
@@ -291,6 +302,8 @@ MxResult LegoExtraActor::HitActor(LegoPathActor* p_actor, MxBool p_bool)
 	return SUCCESS;
 }
 
+DECOMP_PAD_CALLS(LegoextraactorCalculateSpline, 0, 4)
+
 // FUNCTION: LEGO1 0x1002b290
 // FUNCTION: BETA10 0x10081783
 MxResult LegoExtraActor::CalculateSpline()
@@ -401,6 +414,9 @@ void LegoExtraActor::Animate(float p_time)
 		}
 	}
 }
+
+DECOMP_PAD(LegoextraactorApplyTransform, 0, 0, 7)
+DECOMP_PAD_CALLS(LegoextraactorApplyTransform, 0, 1)
 
 // FUNCTION: LEGO1 0x1002b5d0
 // FUNCTION: BETA10 0x10081c8a
@@ -559,3 +575,5 @@ inline MxU32 LegoExtraActor::CheckPresenterAndActorIntersections(
 
 	return 0;
 }
+
+DECOMP_PAD(LegoextraactorEnd, 1, 1, 1)

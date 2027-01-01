@@ -15,6 +15,9 @@ inline double UnkGet0x100db830()
 
 #include <assert.h>
 #include <limits.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legoanimscene, 0, 5, 2)
 
 DECOMP_SIZE_ASSERT(LegoAnimKey, 0x08)
 DECOMP_SIZE_ASSERT(LegoTranslationKey, 0x14)
@@ -309,3 +312,5 @@ LegoResult LegoAnimScene::CalculateCameraTransform(LegoFloat p_time, Matrix4& p_
 
 	return SUCCESS;
 }
+
+DECOMP_PAD(LegoanimsceneEnd, 1, 6, 3)

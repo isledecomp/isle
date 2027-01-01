@@ -8,6 +8,7 @@
 
 #include <assert.h>
 #include <limits.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(LegoAnimKey, 0x08)
 DECOMP_SIZE_ASSERT(LegoTranslationKey, 0x14)
@@ -469,6 +470,8 @@ void LegoAnimNodeData::SetName(LegoChar* p_name)
 	strcpy(m_name, p_name);
 }
 
+DECOMP_PAD(LegoanimCreateLocalTransform, 0, 1, 6)
+
 // FUNCTION: LEGO1 0x100a03c0
 // FUNCTION: BETA10 0x1017f254
 LegoResult LegoAnimNodeData::CreateLocalTransform(LegoFloat p_time, Matrix4& p_matrix)
@@ -745,6 +748,8 @@ LegoU32 LegoAnimNodeData::FindKeys(
 	return numKeys;
 }
 
+DECOMP_PAD(LegoanimInterpolate, 0, 1, 6)
+
 // FUNCTION: LEGO1 0x100a0b00
 // FUNCTION: BETA10 0x10180e00
 inline LegoFloat LegoAnimNodeData::Interpolate(
@@ -903,6 +908,8 @@ LegoResult LegoAnim::Write(LegoStorage* p_storage)
 done:
 	return result;
 }
+
+DECOMP_PAD(LegoanimGetActorName, 0, 0, 1)
 
 // FUNCTION: LEGO1 0x100a0f20
 // FUNCTION: BETA10 0x101801fd

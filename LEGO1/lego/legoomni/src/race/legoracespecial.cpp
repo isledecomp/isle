@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegoracespecialFront, 0, 0, 1)
+
 #include "legoracespecial.h"
 
 #include "geom/legowegedge.h"
@@ -9,6 +12,8 @@
 #include "mxvariabletable.h"
 
 #include <vec.h>
+
+DECOMP_PAD(Legoracespecial, 0, 6, 5)
 
 // File name verified by BETA10 0x100cedf7
 
@@ -44,6 +49,8 @@ LegoCarRaceActor::LegoCarRaceActor()
 	m_canRotate = 1;
 	VariableTable()->SetVariable(g_fuel, "0.8");
 }
+
+DECOMP_PAD(LegoracespecialUpdateWorldSpeed, 0, 0, 1)
 
 // FUNCTION: LEGO1 0x10080590
 // FUNCTION: BETA10 0x100cd8cf
@@ -202,12 +209,16 @@ MxS32 LegoCarRaceActor::HandleJump(LegoPathBoundary* p_boundary, LegoEdge* p_edg
 	}
 }
 
+DECOMP_PAD(LegoracespecialSwitchBoundary, 0, 6, 4)
+
 // FUNCTION: LEGO1 0x10080b40
 // FUNCTION: BETA10 0x100cdb3c
 void LegoCarRaceActor::SwitchBoundary(LegoPathBoundary*& p_boundary, LegoOrientedEdge*& p_edge, float& p_scale)
 {
 	LegoPathActor::SwitchBoundary(m_boundary, m_destEdge, m_destScale);
 }
+
+DECOMP_PAD(LegoracespecialAnimate, 0, 0, 8)
 
 // FUNCTION: LEGO1 0x10080b70
 // FUNCTION: BETA10 0x100cdbae
@@ -292,6 +303,8 @@ LegoJetskiRaceActor::LegoJetskiRaceActor()
 	m_rubberBandFactor = 0.5f;
 	m_linearRotationRatio = 1.5f;
 }
+
+DECOMP_PAD(LegoracespecialHandleJump, 0, 0, 2)
 
 // FUNCTION: LEGO1 0x10081120
 // FUNCTION: BETA10 0x100ce19f
@@ -566,3 +579,5 @@ inline MxU32 LegoJetskiRaceActor::CheckPresenterAndActorIntersections(
 
 	return 0;
 }
+
+DECOMP_PAD(LegoracespecialEnd, 3, 8, 8)

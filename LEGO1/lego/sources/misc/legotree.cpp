@@ -8,6 +8,9 @@
 
 #include <crtdbg.h>
 #include <string.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legotree, 1, 4, 4)
 
 DECOMP_SIZE_ASSERT(LegoTreeNodeData, 0x04)
 DECOMP_SIZE_ASSERT(LegoTreeNode, 0x010)
@@ -255,3 +258,5 @@ void LegoForest::Place(LegoTreeRecord* p_records, LegoU32 p_numRecords, LegoU32 
 
 	_RPT1(_CRT_ASSERT, "Cannot place child %s(could be duplicate)\n", name);
 }
+
+DECOMP_PAD(LegotreeEnd, 1, 7, 5)

@@ -21,6 +21,9 @@
 #include "scripts.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Hospital, 0, 0, 6)
 
 DECOMP_SIZE_ASSERT(Hospital, 0x12c)
 DECOMP_SIZE_ASSERT(HospitalState, 0x18)
@@ -714,3 +717,5 @@ MxResult HospitalState::Serialize(LegoStorage* p_storage)
 
 	return SUCCESS;
 }
+
+DECOMP_PAD(HospitalEnd, 0, 1, 8)

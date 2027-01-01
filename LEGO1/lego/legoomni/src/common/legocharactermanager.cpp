@@ -1,3 +1,5 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegocharactermanagerFront, 1, 3, 0)
 
 #include "legocharactermanager.h"
 
@@ -21,6 +23,8 @@
 
 #include <assert.h>
 #include <vec.h>
+
+DECOMP_PAD(Legocharactermanager, 0, 1, 7)
 
 DECOMP_SIZE_ASSERT(LegoCharacter, 0x08)
 DECOMP_SIZE_ASSERT(LegoCharacterManager, 0x08)
@@ -1416,6 +1420,8 @@ done:
 	return result;
 }
 
+DECOMP_PAD(LegocharactermanagerRead, 0, 5, 3)
+
 // FUNCTION: LEGO1 0x100833f0
 // FUNCTION: BETA10 0x100740da
 MxResult LegoCharacterManager::Read(LegoStorage* p_storage)
@@ -1532,6 +1538,8 @@ LegoROI* LegoCharacterManager::GetActorROI(const char* p_name, MxBool p_createEn
 	}
 }
 
+DECOMP_PAD(LegocharactermanagerExists, 2, 3, 7)
+
 // FUNCTION: LEGO1 0x10083b20
 // FUNCTION: BETA10 0x10074608
 MxBool LegoCharacterManager::Exists(const char* p_name)
@@ -1604,6 +1612,8 @@ void LegoCharacterManager::ReleaseActor(const char* p_name)
 		}
 	}
 }
+
+DECOMP_PAD(LegocharactermanagerReleaseActor, 4, 2, 9)
 
 // FUNCTION: LEGO1 0x10083db0
 void LegoCharacterManager::ReleaseActor(LegoROI* p_roi)
@@ -1931,6 +1941,8 @@ LegoActorInfo* LegoCharacterManager::GetActorInfo(const char* p_name)
 		return NULL;
 	}
 }
+
+DECOMP_PAD(LegocharactermanagerGetActorInfo, 0, 1, 0)
 
 // FUNCTION: LEGO1 0x10084cb0
 // FUNCTION: BETA10 0x10075f66
@@ -2390,3 +2402,5 @@ void CustomizeAnimFileVariable::SetValue(const char* p_value)
 		BuildingManager()->SetCustomizeAnimFile(p_value);
 	}
 }
+
+DECOMP_PAD(LegocharactermanagerEnd, 0, 5, 9)

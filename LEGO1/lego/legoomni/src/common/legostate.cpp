@@ -3,6 +3,9 @@
 #include "legoworld.h"
 
 #include <stdlib.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legostate, 0, 1, 9)
 
 // FUNCTION: LEGO1 0x10014d00
 // FUNCTION: BETA10 0x10022580

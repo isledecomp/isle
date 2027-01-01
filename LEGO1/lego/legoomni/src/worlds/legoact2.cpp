@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(Legoact2Front, 0, 0, 8)
+
 #include "legoact2.h"
 
 #include "3dmanager/lego3dmanager.h"

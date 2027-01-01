@@ -3,6 +3,9 @@
 #include "decomp.h"
 #include "legostorage.h"
 #include "memory.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legoimage, 2, 0, 5)
 
 DECOMP_SIZE_ASSERT(LegoPaletteEntry, 0x03);
 DECOMP_SIZE_ASSERT(LegoImage, 0x310);
@@ -174,3 +177,5 @@ LegoResult LegoImage::Write(LegoStorage* p_storage)
 	}
 	return SUCCESS;
 }
+
+DECOMP_PAD(LegoimageEnd, 2, 1, 0)

@@ -14,6 +14,7 @@
 #include <crtdbg.h>
 #include <string.h>
 #include <vec.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(LegoROI, 0x108)
 DECOMP_SIZE_ASSERT(TimeROI, 0x10c)
@@ -61,6 +62,8 @@ ColorOverride g_colorOverride = NULL;
 // GLOBAL: BETA10 0x10206f24
 TextureHandler g_textureHandler = NULL;
 
+DECOMP_PAD(LegoroiReportError, 0, 0, 4)
+
 // FUNCTION: LEGO1 0x100a81b0
 // FUNCTION: BETA10 0x101898c0
 // FUNCTION: ALPHA 0x100bb1c0
@@ -69,6 +72,9 @@ void LegoROI::ReportError(const LegoChar* p_error, ...)
 	// Probably a printf-like debug function that was removed early.
 	// No known implementation in any of the binaries.
 }
+
+DECOMP_PAD(LegoroiconfigureLegoROI, 0, 2, 1)
+DECOMP_PAD_CALLS(LegoroiconfigureLegoROI, 0, 5)
 
 // FUNCTION: LEGO1 0x100a81c0
 // FUNCTION: BETA10 0x101898d0
@@ -115,6 +121,8 @@ LegoROI::~LegoROI()
 		delete[] m_name;
 	}
 }
+
+DECOMP_PAD(LegoroiRead, 0, 0, 7)
 
 // FUNCTION: LEGO1 0x100a84a0
 // FUNCTION: BETA10 0x10189b99
@@ -358,6 +366,9 @@ done:
 	return result;
 }
 
+DECOMP_PAD(LegoroiCreateLocalTransform, 0, 3, 7)
+DECOMP_PAD_CALLS(LegoroiCreateLocalTransform, 0, 9)
+
 // FUNCTION: LEGO1 0x100a8cb0
 // FUNCTION: BETA10 0x1018a7e8
 LegoResult LegoROI::CreateLocalTransform(LegoAnimNodeData* p_data, LegoTime p_time, Matrix4& p_matrix)
@@ -507,6 +518,8 @@ void LegoROI::ApplyTransform(LegoTreeNode* p_node, Matrix4& p_matrix, LegoTime p
 		}
 	}
 }
+
+DECOMP_PAD(LegoroiSetFrame, 0, 1, 5)
 
 // FUNCTION: LEGO1 0x100a90f0
 // FUNCTION: BETA10 0x1018ada8
@@ -932,3 +945,5 @@ inline void ViewROI::SetGeometryTransformation()
 		geometry->SetTransformation(matrix);
 	}
 }
+
+DECOMP_PAD(LegoroiEnd, 0, 7, 4)

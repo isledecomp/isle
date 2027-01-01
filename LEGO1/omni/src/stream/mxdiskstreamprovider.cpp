@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxdiskstreamproviderFront, 0, 1, 2)
+
 #include "mxdiskstreamprovider.h"
 
 #include "mxautolock.h"
@@ -114,6 +117,8 @@ MxResult MxDiskStreamProvider::SetResourceToGet(MxStreamController* p_resource)
 done:
 	return result;
 }
+
+DECOMP_PAD(MxdiskstreamproviderVTable0x20, 0, 1, 5)
 
 // FUNCTION: LEGO1 0x100d15e0
 void MxDiskStreamProvider::VTable0x20(MxDSAction* p_action)

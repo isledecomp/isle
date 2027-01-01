@@ -13,6 +13,9 @@
 #include "mxnotificationmanager.h"
 #include "mxtimer.h"
 #include "scripts.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Radio, 1, 3, 2)
 
 DECOMP_SIZE_ASSERT(Radio, 0x10)
 DECOMP_SIZE_ASSERT(RadioState, 0x30)

@@ -5,6 +5,9 @@
 #include "realtime/vector4d.inl.h"
 
 #include <vec.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Viewmanager, 0, 1, 4)
 
 using namespace Tgl;
 DECOMP_SIZE_ASSERT(ViewManager, 0x1bc)
@@ -774,3 +777,5 @@ ViewROI* ViewManager::Pick(Tgl::View* p_view, unsigned long x, unsigned long y)
 
 	return result;
 }
+
+DECOMP_PAD(ViewmanagerEnd, 0, 1, 4)

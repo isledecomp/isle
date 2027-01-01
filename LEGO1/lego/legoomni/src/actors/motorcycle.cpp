@@ -15,6 +15,9 @@
 #include "mxtimer.h"
 #include "mxtransitionmanager.h"
 #include "mxvariabletable.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Motorcycle, 0, 2, 3)
 
 DECOMP_SIZE_ASSERT(Motocycle, 0x16c)
 

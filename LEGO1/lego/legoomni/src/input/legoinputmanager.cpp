@@ -10,6 +10,9 @@
 #include "mxautolock.h"
 #include "mxdebug.h"
 #include "roi/legoroi.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legoinputmanager, 0, 1, 6)
 
 DECOMP_SIZE_ASSERT(LegoInputManager, 0x338)
 DECOMP_SIZE_ASSERT(LegoNotifyList, 0x18)

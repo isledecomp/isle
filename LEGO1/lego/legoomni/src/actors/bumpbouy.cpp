@@ -13,6 +13,9 @@
 #include "scripts.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Bumpbouy, 0, 0, 2)
 
 DECOMP_SIZE_ASSERT(BumpBouy, 0x174)
 

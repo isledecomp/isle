@@ -5,6 +5,9 @@
 #include "misc.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Raceskel, 0, 0, 1)
 
 DECOMP_SIZE_ASSERT(RaceSkel, 0x178)
 

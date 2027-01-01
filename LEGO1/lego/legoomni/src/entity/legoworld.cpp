@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegoworldFront, 0, 2, 7)
+
 #include "legoworld.h"
 
 #include "anim/legoanim.h"
@@ -30,6 +33,8 @@ DECOMP_SIZE_ASSERT(LegoEntityList, 0x18)
 DECOMP_SIZE_ASSERT(LegoEntityListCursor, 0x10)
 DECOMP_SIZE_ASSERT(LegoCacheSoundList, 0x18)
 DECOMP_SIZE_ASSERT(LegoCacheSoundListCursor, 0x10)
+
+DECOMP_PAD(LegoworldLegoWorld, 0, 0, 4)
 
 // FUNCTION: LEGO1 0x1001ca40
 // FUNCTION: BETA10 0x100d95a0
@@ -407,6 +412,9 @@ void LegoWorld::AddPath(LegoPathController* p_controller)
 	p_controller->SetWorld(this);
 	m_pathControllerList.Append(p_controller);
 }
+
+DECOMP_PAD(LegoworldFindPathBoundary, 1, 1, 6)
+DECOMP_PAD_CALLS(LegoworldFindPathBoundary, 4, 3)
 
 // FUNCTION: LEGO1 0x10020020
 // FUNCTION: BETA10 0x100da77c
@@ -904,3 +912,5 @@ void LegoWorld::ReadyWorld()
 {
 	TickleManager()->UnregisterClient(this);
 }
+
+DECOMP_PAD(LegoworldEnd, 0, 3, 6)

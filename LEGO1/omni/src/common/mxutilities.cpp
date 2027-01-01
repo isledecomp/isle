@@ -9,6 +9,9 @@
 #include "mxpresenterlist.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxutilities, 1, 3, 5)
 
 // GLOBAL: LEGO1 0x101020e8
 void (*g_omniUserMessage)(const char*, MxS32) = NULL;
@@ -78,6 +81,8 @@ void MakeSourceName(char* p_output, const char* p_input)
 		*extLoc = 0;
 	}
 }
+
+DECOMP_PAD(MxutilitiesKeyValueStringParse, 0, 4, 7)
 
 // FUNCTION: LEGO1 0x100b7050
 // FUNCTION: BETA10 0x10136c19

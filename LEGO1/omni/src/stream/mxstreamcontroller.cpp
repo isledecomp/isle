@@ -13,10 +13,13 @@
 #include "mxutilities.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(MxStreamController, 0x64)
 DECOMP_SIZE_ASSERT(MxNextActionDataStart, 0x14)
 DECOMP_SIZE_ASSERT(MxNextActionDataStartList, 0x0c)
+
+DECOMP_PAD(MxstreamcontrollerMxStreamController, 0, 0, 4)
 
 // FUNCTION: LEGO1 0x100c0b90
 MxStreamController::MxStreamController()
@@ -87,6 +90,9 @@ void MxStreamController::AddSubscriber(MxDSSubscriber* p_subscriber)
 {
 	m_subscribers.PushBack(p_subscriber);
 }
+
+DECOMP_PAD(MxstreamcontrollerRemoveSubscriber, 0, 2, 3)
+DECOMP_PAD_CALLS(MxstreamcontrollerRemoveSubscriber, 0, 9)
 
 // FUNCTION: LEGO1 0x100c1620
 // FUNCTION: BETA10 0x1014e7b4
@@ -217,6 +223,9 @@ MxResult MxStreamController::AddStreamingAction(MxDSAction* p_action, MxU32 p_of
 	m_streamingActions.PushBack(streamingAction);
 	return SUCCESS;
 }
+
+DECOMP_PAD(MxstreamcontrollerVTable0x2c, 0, 2, 0)
+DECOMP_PAD_CALLS(MxstreamcontrollerVTable0x2c, 3, 7)
 
 // FUNCTION: LEGO1 0x100c1c10
 // FUNCTION: BETA10 0x1014ed8c
@@ -384,3 +393,5 @@ MxNextActionDataStart* MxNextActionDataStartList::FindAndErase(MxU32 p_id, MxS16
 
 	return match;
 }
+
+DECOMP_PAD(MxstreamcontrollerEnd, 1, 1, 1)

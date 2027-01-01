@@ -24,6 +24,7 @@
 #include "scripts.h"
 
 #include <vec.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(Act3, 0x4274)
 DECOMP_SIZE_ASSERT(Act3State, 0x0c)
@@ -107,6 +108,8 @@ MxU8 g_copSelector = 0;
 // GLOBAL: LEGO1 0x100d95e8
 const Act3Script::Script g_explanationAnimations[] =
 	{Act3Script::c_tlp053in_RunAnim, Act3Script::c_tlp064la_RunAnim, Act3Script::c_tlp068in_RunAnim};
+
+DECOMP_PAD(Act3Insert, 0, 0, 4)
 
 // FUNCTION: LEGO1 0x10071d40
 void Act3List::Insert(MxS32 p_objectId, Act3ListElement::InsertMode p_option)
@@ -237,6 +240,9 @@ void Act3List::RemoveByObjectIdOrFirst(MxU32 p_objectId)
 		}
 	}
 }
+
+DECOMP_PAD(Act3Act3, 0, 0, 6)
+DECOMP_PAD_CALLS(Act3Act3, 2, 3)
 
 // FUNCTION: LEGO1 0x10072270
 // FUNCTION: BETA10 0x10015470
@@ -377,6 +383,8 @@ MxResult Act3::ShootPizza(LegoPathController* p_controller, Vector3& p_location,
 
 	return FAILURE;
 }
+
+DECOMP_PAD(Act3ShootDonut, 0, 0, 9)
 
 // FUNCTION: LEGO1 0x10072980
 // FUNCTION: BETA10 0x10015c69
@@ -1002,3 +1010,5 @@ MxBool Act3::Escape()
 	m_destLocation = LegoGameState::e_infomain;
 	return TRUE;
 }
+
+DECOMP_PAD(Act3End, 1, 3, 7)

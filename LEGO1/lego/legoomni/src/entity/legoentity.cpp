@@ -20,6 +20,9 @@
 #include "mxmisc.h"
 #include "mxutilities.h"
 #include "realtime/realtime.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legoentity, 0, 1, 1)
 
 DECOMP_SIZE_ASSERT(LegoEntity, 0x68)
 

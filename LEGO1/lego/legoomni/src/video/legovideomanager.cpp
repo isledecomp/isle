@@ -22,10 +22,13 @@
 
 #include <assert.h>
 #include <stdio.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(LegoVideoManager, 0x590)
 DECOMP_SIZE_ASSERT(MxStopWatch, 0x18)
 DECOMP_SIZE_ASSERT(MxFrequencyMeter, 0x20)
+
+DECOMP_PAD(LegovideomanagerLegoVideoManager, 0, 0, 2)
 
 // FUNCTION: LEGO1 0x1007aa20
 // FUNCTION: BETA10 0x100d5a00
@@ -401,6 +404,8 @@ inline void LegoVideoManager::DrawCursor()
 	ddSurface2
 		->BltFast(m_cursorXCopy, m_cursorYCopy, m_cursorSurface, &m_cursorRect, DDBLTFAST_WAIT | DDBLTFAST_SRCCOLORKEY);
 }
+
+DECOMP_PAD(LegovideomanagerDrawFPS, 0, 2, 1)
 
 // FUNCTION: LEGO1 0x1007bbc0
 void LegoVideoManager::DrawFPS()
@@ -826,3 +831,5 @@ MxResult LegoVideoManager::ConfigureD3DRM()
 
 	return SUCCESS;
 }
+
+DECOMP_PAD(LegovideomanagerEnd, 0, 2, 4)

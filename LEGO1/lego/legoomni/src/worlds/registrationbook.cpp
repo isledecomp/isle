@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(RegistrationbookFront, 0, 3, 2)
+
 #include "registrationbook.h"
 
 #include "copter_actions.h"
@@ -28,6 +31,8 @@
 #include "racecar_actions.h"
 #include "regbook_actions.h"
 #include "scripts.h"
+
+DECOMP_PAD(Registrationbook, 2, 2, 4)
 
 DECOMP_SIZE_ASSERT(RegistrationBook, 0x2d0)
 
@@ -226,6 +231,8 @@ MxLong RegistrationBook::HandleKeyPress(MxU8 p_key)
 
 	return 1;
 }
+
+DECOMP_PAD(RegistrationbookHandleControl, 0, 1, 8)
 
 // FUNCTION: LEGO1 0x100774a0
 MxLong RegistrationBook::HandleControl(LegoControlManagerNotificationParam& p_param)
@@ -551,6 +558,8 @@ void RegistrationBook::Enable(MxBool p_enable)
 	}
 }
 
+DECOMP_PAD_CALLS(RegistrationbookHandlePathStruct, 6, 0)
+
 // FUNCTION: LEGO1 0x100781d0
 MxLong RegistrationBook::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 {
@@ -639,6 +648,8 @@ MxBool RegistrationBook::CreateSurface()
 
 	return FALSE;
 }
+
+DECOMP_PAD(RegistrationbookEscape, 0, 0, 1)
 
 // FUNCTION: LEGO1 0x100783e0
 MxBool RegistrationBook::Escape()

@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegopathcontrollerFront, 1, 7, 0)
+
 #include "legopathedgecontainer.h"
 
 #include "legopathcontroller.h"
@@ -65,6 +68,8 @@ LegoPathController::CtrlBoundary* LegoPathController::g_ctrlBoundariesB = NULL;
 
 // GLOBAL: LEGO1 0x100f435c
 LegoPathController::CtrlEdge* LegoPathController::g_ctrlEdgesB = NULL;
+
+DECOMP_PAD(LegopathcontrollerLegoPathController, 0, 8, 3)
 
 // FUNCTION: LEGO1 0x10044f40
 // FUNCTION: BETA10 0x100b6860
@@ -453,6 +458,9 @@ MxResult LegoPathController::Init()
 	g_ctrlEdgesB = new CtrlEdge[sizeOfArray(g_ctrlBoundariesNamesB)];
 	return SUCCESS;
 }
+
+DECOMP_PAD(LegopathcontrollerReset, 0, 1, 8)
+DECOMP_PAD_CALLS(LegopathcontrollerReset, 0, 4)
 
 // FUNCTION: LEGO1 0x10046de0
 // FUNCTION: BETA10 0x100b779e
@@ -984,6 +992,8 @@ MxResult LegoPathController::FindPath(
 	return FAILURE;
 }
 
+DECOMP_PAD(LegopathcontrollerGetNextPathEdge, 0, 2, 6)
+
 // FUNCTION: LEGO1 0x1004a240
 // FUNCTION: BETA10 0x100b9160
 MxS32 LegoPathController::GetNextPathEdge(
@@ -1182,3 +1192,5 @@ MxResult LegoPathController::FindIntersectionBoundary(
 
 	return SUCCESS;
 }
+
+DECOMP_PAD(LegopathcontrollerEnd, 0, 3, 0)

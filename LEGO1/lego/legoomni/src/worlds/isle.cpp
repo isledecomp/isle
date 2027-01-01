@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(IsleFront, 0, 0, 5)
+
 #include "isle.h"
 
 #include "3dmanager/lego3dmanager.h"
@@ -47,6 +50,8 @@ extern MxU32 g_isleFlags;
 // GLOBAL: LEGO1 0x100f37f0
 IsleScript::Script g_cptClickDialogue[] =
 	{IsleScript::c_Avo905Ps_PlayWav, IsleScript::c_Avo906Ps_PlayWav, IsleScript::c_Avo907Ps_PlayWav};
+
+DECOMP_PAD(IsleIsle, 0, 1, 6)
 
 // FUNCTION: LEGO1 0x10030820
 Isle::Isle()
@@ -539,6 +544,9 @@ MxLong Isle::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 
 	return result;
 }
+
+DECOMP_PAD(IsleEnable, 0, 9, 8)
+DECOMP_PAD_CALLS(IsleEnable, 2, 2)
 
 // FUNCTION: LEGO1 0x10031820
 // FUNCTION: BETA10 0x10034158
@@ -1838,3 +1846,5 @@ void Act1State::PlaceActors()
 		}
 	}
 }
+
+DECOMP_PAD(IsleEnd, 0, 4, 2)

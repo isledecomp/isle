@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegomainFront, 0, 1, 7)
+
 #include "legomain.h"
 
 #include "3dmanager/lego3dmanager.h"
@@ -43,6 +46,8 @@ DECOMP_SIZE_ASSERT(LegoWorldListCursor, 0x10)
 // GLOBAL: BETA10 0x101ee748
 // STRING: LEGO1 0x100f6710
 const char* g_current = "current";
+
+DECOMP_PAD(LegomainLegoOmni, 0, 0, 4)
 
 // FUNCTION: LEGO1 0x10058a00
 // FUNCTION: BETA10 0x1008d090
@@ -164,6 +169,9 @@ void EmptyFunction(int p_unused)
 {
 }
 #endif
+
+DECOMP_PAD(LegomainCreate, 1, 0, 1)
+DECOMP_PAD_CALLS(LegomainCreate, 2, 3)
 
 // FUNCTION: LEGO1 0x10058e70
 // FUNCTION: BETA10 0x1008d6bf
@@ -446,6 +454,8 @@ LegoWorld* LegoOmni::FindWorld(const MxAtomId& p_atom, MxS32 p_entityid)
 	return NULL;
 }
 
+DECOMP_PAD(LegomainDeleteObject, 0, 2, 8)
+
 // FUNCTION: LEGO1 0x1005b1d0
 // FUNCTION: BETA10 0x1008e93e
 void LegoOmni::DeleteObject(MxDSAction& p_dsAction)
@@ -695,3 +705,5 @@ void LegoOmni::Resume()
 	MxOmni::Resume();
 	SetAppCursor(e_cursorArrow);
 }
+
+DECOMP_PAD(LegomainEnd, 0, 2, 5)

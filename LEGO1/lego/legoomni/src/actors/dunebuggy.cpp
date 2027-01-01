@@ -17,6 +17,9 @@
 #include "mxtimer.h"
 #include "mxtransitionmanager.h"
 #include "mxvariabletable.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Dunebuggy, 0, 1, 0)
 
 DECOMP_SIZE_ASSERT(DuneBuggy, 0x16c)
 

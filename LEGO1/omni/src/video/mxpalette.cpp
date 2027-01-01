@@ -2,6 +2,9 @@
 
 #include "mxmisc.h"
 #include "mxvideomanager.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxpalette, 0, 4, 6)
 
 // GLOBAL: LEGO1 0x10102188
 // GLOBAL: BETA10 0x10203558

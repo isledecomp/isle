@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegosoundmanagerFront, 1, 5, 1)
+
 #include "legosoundmanager.h"
 
 #include "legocachesoundmanager.h"
@@ -144,3 +147,5 @@ void LegoSoundManager::UpdateListener(
 		m_listener->CommitDeferredSettings();
 	}
 }
+
+DECOMP_PAD(LegosoundmanagerEnd, 9, 8, 2)

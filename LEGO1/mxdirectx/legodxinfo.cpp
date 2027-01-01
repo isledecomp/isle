@@ -1,9 +1,14 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegodxinfoFront, 0, 6, 6)
+
 #include "legodxinfo.h"
 
 // DECOMP: new.h is not used, see mxdirectxinfo.cpp.
 #include <assert.h>
 #include <new.h>
 #include <stdio.h> // for vsprintf
+
+DECOMP_PAD(Legodxinfo, 0, 8, 2)
 
 // File name validated by BETA10 0x1011cba3; directory unknown
 
@@ -86,6 +91,8 @@ int LegoDeviceEnumerate::ProcessDeviceBytes(int p_deviceNum, GUID& p_guid)
 	return -1;
 }
 
+DECOMP_PAD(LegodxinfoGetDevice, 1, 5, 7)
+
 // FUNCTION: CONFIG 0x00402730
 // FUNCTION: LEGO1 0x1009d030
 // FUNCTION: BETA10 0x1011ca54
@@ -112,6 +119,8 @@ int LegoDeviceEnumerate::GetDevice(int p_deviceNum, MxDriver*& p_driver, Direct3
 
 	return -1;
 }
+
+DECOMP_PAD(LegodxinfoFormatDeviceName, 0, 7, 5)
 
 // FUNCTION: CONFIG 0x004027d0
 // FUNCTION: BETA10 0x1011cb70
@@ -202,6 +211,8 @@ int LegoDeviceEnumerate::GetBestDevice()
 
 	return k;
 }
+
+DECOMP_PAD(LegodxinfoSupportsMMX, 1, 1, 4)
 
 // FUNCTION: CONFIG 0x00402930
 // FUNCTION: LEGO1 0x1009d1a0
@@ -336,6 +347,8 @@ int LegoDeviceEnumerate::FilterUnsupportedDevices()
 	return 0;
 }
 
+DECOMP_PAD(LegodxinfoDriverSupportsRequiredDisplayMode, 1, 6, 6)
+
 // FUNCTION: CONFIG 0x00402b00
 // FUNCTION: LEGO1 0x1009d370
 // FUNCTION: BETA10 0x1011d176
@@ -381,3 +394,5 @@ unsigned char LegoDeviceEnumerate::DeviceSupportsRequiredCaps(Direct3DDeviceInfo
 
 	return FALSE;
 }
+
+DECOMP_PAD(LegodxinfoEnd, 2, 2, 1)

@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(GasstationFront, 0, 0, 7)
+
 #include "gasstation.h"
 
 #include "garage_actions.h"
@@ -32,6 +35,8 @@ MxS32 g_animationSkipCounterGasStation = 3;
 
 // GLOBAL: LEGO1 0x100f0164
 MxBool g_trackLedEnabled = FALSE;
+
+DECOMP_PAD(GasstationGasStation, 0, 4, 3)
 
 // FUNCTION: LEGO1 0x100046a0
 GasStation::GasStation()
@@ -346,6 +351,8 @@ MxLong GasStation::HandleEndAction(MxEndActionNotificationParam& p_param)
 	return result;
 }
 
+DECOMP_PAD(GasstationHandleKeyPress, 0, 6, 8)
+
 // FUNCTION: LEGO1 0x10005920
 // FUNCTION: BETA10 0x10028a09
 MxLong GasStation::HandleKeyPress(MxS8 p_key)
@@ -568,3 +575,5 @@ void GasStationState::StopActions()
 
 	BackgroundAudioManager()->RaiseVolume();
 }
+
+DECOMP_PAD(GasstationEnd, 0, 4, 9)

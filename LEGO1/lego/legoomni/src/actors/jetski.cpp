@@ -15,6 +15,9 @@
 #include "mxtransitionmanager.h"
 #include "mxvariabletable.h"
 #include "scripts.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Jetski, 0, 2, 0)
 
 DECOMP_SIZE_ASSERT(Jetski, 0x164)
 

@@ -1,4 +1,7 @@
 #include "mxvariabletable.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxvariabletable, 1, 2, 1)
 
 // FUNCTION: LEGO1 0x100b7330
 // FUNCTION: BETA10 0x1012a470
@@ -50,6 +53,8 @@ void MxVariableTable::SetVariable(MxVariable* p_var)
 
 	MxHashTable<MxVariable*>::Add(p_var);
 }
+
+DECOMP_PAD(MxvariabletableGetVariable, 1, 7, 9)
 
 // FUNCTION: LEGO1 0x100b78f0
 // FUNCTION: BETA10 0x1012a6bd

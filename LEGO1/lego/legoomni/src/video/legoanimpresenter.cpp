@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegoanimpresenterFront, 4, 4, 1)
+
 #include "legoanimpresenter.h"
 
 #include "3dmanager/lego3dmanager.h"
@@ -26,6 +29,8 @@
 #include "mxvideomanager.h"
 #include "realtime/realtime.h"
 #include "viewmanager/viewmanager.h"
+
+DECOMP_PAD(Legoanimpresenter, 1, 8, 3)
 
 DECOMP_SIZE_ASSERT(LegoAnimPresenter, 0xbc)
 DECOMP_SIZE_ASSERT(LegoLoopingAnimPresenter, 0xc0)
@@ -142,6 +147,8 @@ void LegoAnimPresenter::Destroy(MxBool p_fromDestructor)
 		MxVideoPresenter::Destroy(FALSE);
 	}
 }
+
+DECOMP_PAD(LegoanimpresenterCreateAnim, 0, 9, 4)
 
 // FUNCTION: LEGO1 0x10068fb0
 // FUNCTION: BETA10 0x1004ebde
@@ -467,6 +474,8 @@ void LegoAnimPresenter::BuildROIMap()
 	}
 }
 
+DECOMP_PAD(LegoanimpresenterUpdateStructMapAndROIIndex, 1, 5, 5)
+
 // FUNCTION: LEGO1 0x1006a3c0
 // FUNCTION: BETA10 0x1004fc10
 void LegoAnimPresenter::UpdateStructMapAndROIIndex(LegoAnimStructMap& p_map, LegoTreeNode* p_node, LegoROI* p_roi)
@@ -650,6 +659,8 @@ void LegoAnimPresenter::SubstituteVariables()
 	}
 }
 
+DECOMP_PAD(LegoanimpresenterPutFrame, 1, 3, 3)
+
 // FUNCTION: LEGO1 0x1006ad30
 // FUNCTION: BETA10 0x100502c2
 void LegoAnimPresenter::PutFrame()
@@ -791,6 +802,8 @@ done:
 
 	return FAILURE;
 }
+
+DECOMP_PAD(LegoanimpresenterReadyTickle, 1, 6, 6)
 
 // FUNCTION: LEGO1 0x1006b550
 // FUNCTION: BETA10 0x10050a9c
@@ -1273,6 +1286,8 @@ MxResult LegoAnimPresenter::AddActors(LegoPathBoundary* p_boundary)
 	return SUCCESS;
 }
 
+DECOMP_PAD(LegoanimpresenterStreamingTickle, 0, 1, 4)
+
 // FUNCTION: LEGO1 0x1006caa0
 // FUNCTION: BETA10 0x1005223d
 void LegoLoopingAnimPresenter::StreamingTickle()
@@ -1350,6 +1365,8 @@ void LegoLoopingAnimPresenter::PutFrame()
 		}
 	}
 }
+
+DECOMP_PAD(LegoanimpresenterLegoLocomotionAnimPresenter, 1, 0, 5)
 
 // FUNCTION: LEGO1 0x1006cdd0
 // FUNCTION: BETA10 0x10052672
@@ -1753,6 +1770,8 @@ void LegoHideAnimPresenter::BuildMap(LegoHideAnimStructMap& p_map, LegoTreeNode*
 	}
 }
 
+DECOMP_PAD(LegoanimpresenterCheckedAdd, 0, 0, 1)
+
 // FUNCTION: LEGO1 0x1006e470
 // FUNCTION: BETA10 0x10053520
 void LegoHideAnimPresenter::CheckedAdd(
@@ -1794,3 +1813,5 @@ void LegoHideAnimPresenter::EndAction()
 		}
 	}
 }
+
+DECOMP_PAD(LegoanimpresenterEnd, 4, 1, 3)

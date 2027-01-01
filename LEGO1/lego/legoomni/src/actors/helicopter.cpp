@@ -1,3 +1,7 @@
+#include "decomp_pad.h"
+DECOMP_PAD(HelicopterFront, 9, 9, 9)
+DECOMP_PAD(HelicopterFront2, 0, 1, 5)
+
 #include "helicopter.h"
 
 #include "act3.h"
@@ -18,6 +22,8 @@
 #include "mxtimer.h"
 #include "mxtransitionmanager.h"
 #include "scripts.h"
+
+DECOMP_PAD(Helicopter, 0, 1, 3)
 
 DECOMP_SIZE_ASSERT(Helicopter, 0x230)
 DECOMP_SIZE_ASSERT(HelicopterState, 0x0c)
@@ -505,3 +511,5 @@ void Helicopter::StartBadEndingTransition(const Matrix4& p_matrix)
 		StartCameraTransition(p_matrix);
 	}
 }
+
+DECOMP_PAD(HelicopterEnd, 0, 3, 1)

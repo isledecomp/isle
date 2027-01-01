@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(Act3ammoFront, 0, 0, 2)
+
 #include "act3ammo.h"
 
 #include "act3.h"
@@ -28,6 +31,8 @@ static const float g_hitAnimationDelay = 2000.0f;
 // Initialized at LEGO1 0x100537c0
 // GLOBAL: LEGO1 0x10104f08
 Mx3DPointFloat Act3Ammo::g_hitTranslation = Mx3DPointFloat(0.0, 5.0, 0.0);
+
+DECOMP_PAD(Act3ammoAct3Ammo, 0, 0, 4)
 
 // FUNCTION: LEGO1 0x100537f0
 // FUNCTION: BETA10 0x1001d648
@@ -154,6 +159,9 @@ MxResult Act3Ammo::CalculateArc(const Vector3& p_srcLoc, const Vector3& p_srcDir
 	m_apexParameter = upRelative[0] / (m_eq[0][0] * 2.0f);
 	return SUCCESS;
 }
+
+DECOMP_PAD(Act3ammoShoot, 0, 2, 4)
+DECOMP_PAD_CALLS(Act3ammoShoot, 5, 5)
 
 // FUNCTION: LEGO1 0x10053cb0
 // FUNCTION: BETA10 0x1001ddf4
@@ -497,3 +505,5 @@ void Act3Ammo::Animate(float p_time)
 		}
 	}
 }
+
+DECOMP_PAD(Act3ammoEnd, 1, 5, 7)

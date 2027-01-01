@@ -18,6 +18,9 @@
 #include "mxutilities.h"
 #include "mxvariabletable.h"
 #include "raceskel.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legoracers, 0, 0, 5)
 
 DECOMP_SIZE_ASSERT(EdgeReference, 0x08)
 DECOMP_SIZE_ASSERT(SkeletonKickPhase, 0x10)

@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxnotificationmanagerFront, 0, 1, 3)
+
 #include "mxnotificationmanager.h"
 
 #include "compat.h"
@@ -12,6 +15,8 @@
 #include "mxtypes.h"
 
 #include <assert.h>
+
+DECOMP_PAD(Mxnotificationmanager, 0, 1, 5)
 
 DECOMP_SIZE_ASSERT(MxNotification, 0x08);
 DECOMP_SIZE_ASSERT(MxNotificationManager, 0x40);
@@ -246,3 +251,5 @@ MxResult MxNotificationThread::Run()
 
 	return MxThread::Run();
 }
+
+DECOMP_PAD(MxnotificationmanagerEnd, 9, 8, 9)

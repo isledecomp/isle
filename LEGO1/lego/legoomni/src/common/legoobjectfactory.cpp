@@ -67,6 +67,7 @@
 #include "jukeboxentity.h"
 #include "mxcompositemediapresenter.h"
 #include "jukebox.h"
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(LegoObjectFactory, 0x1c8)
 
@@ -498,3 +499,5 @@ void LegoObjectFactory::Destroy(MxCore* p_object)
 {
 	delete p_object;
 }
+
+DECOMP_PAD(LegoobjectfactoryEnd, 0, 2, 7)

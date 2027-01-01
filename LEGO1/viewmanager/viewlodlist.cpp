@@ -7,6 +7,7 @@
 #include "decomp.h"
 
 #include <stdio.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(ViewLODListManager, 0x14)
 DECOMP_SIZE_ASSERT(LODListBase, 0x10)
@@ -30,11 +31,16 @@ inline void ViewLODList::Dump(void (*pTracer)(const char*, ...)) const
 }
 #endif
 
+DECOMP_PAD(ViewlodlistViewLODListManager, 0, 1, 5)
+
 // FUNCTION: LEGO1 0x100a6fd0
 // FUNCTION: BETA10 0x101783a3
 ViewLODListManager::ViewLODListManager()
 {
 }
+
+DECOMP_PAD(ViewlodlistDestroyViewLODListManager, 0, 4, 8)
+DECOMP_PAD_CALLS(ViewlodlistDestroyViewLODListManager, 3, 4)
 
 // FUNCTION: LEGO1 0x100a7130
 // FUNCTION: BETA10 0x1017841c
@@ -63,6 +69,9 @@ ViewLODListManager::~ViewLODListManager()
 
 	assert(m_map.begin() == m_map.end());
 }
+
+DECOMP_PAD(ViewlodlistCreate, 0, 2, 3)
+DECOMP_PAD_CALLS(ViewlodlistCreate, 0, 7)
 
 // FUNCTION: LEGO1 0x100a72c0
 // FUNCTION: BETA10 0x101785ef
@@ -105,6 +114,9 @@ ViewLODList* ViewLODListManager::Create(const ROIName& rROIName, int lodCount)
 
 	return pLODList;
 }
+
+DECOMP_PAD(ViewlodlistLookup, 0, 6, 1)
+DECOMP_PAD_CALLS(ViewlodlistLookup, 1, 6)
 
 // FUNCTION: LEGO1 0x100a75b0
 // FUNCTION: BETA10 0x101787d8
@@ -153,3 +165,5 @@ unsigned char ViewLODListManager::Destroy(ViewLODList* lodList)
 
 	return deleted;
 }
+
+DECOMP_PAD(ViewlodlistEnd, 0, 1, 6)

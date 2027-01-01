@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegopalettepresenterFront, 0, 0, 8)
+
 #include "legopalettepresenter.h"
 
 #include "legovideomanager.h"

@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxdsmultiactionFront, 0, 8, 1)
+
 #include "mxdsmultiaction.h"
 
 #include "mxdebug.h"
@@ -10,6 +13,8 @@
 #include "mxvariabletable.h"
 
 #include <assert.h>
+
+DECOMP_PAD(Mxdsmultiaction, 1, 2, 5)
 
 DECOMP_SIZE_ASSERT(MxDSMultiAction, 0x9c)
 DECOMP_SIZE_ASSERT(MxDSActionList, 0x1c);
@@ -235,6 +240,8 @@ MxDSSerialAction::MxDSSerialAction(MxDSSerialAction& p_dsSerialAction) : MxDSMul
 	CopyFrom(p_dsSerialAction);
 }
 
+DECOMP_PAD(MxdsmultiactionOperator, 2, 5, 0)
+
 // FUNCTION: LEGO1 0x100caca0
 // FUNCTION: BETA10 0x10159f43
 MxDSSerialAction& MxDSSerialAction::operator=(MxDSSerialAction& p_dsSerialAction)
@@ -260,6 +267,8 @@ MxDSAction* MxDSSerialAction::Clone()
 
 	return clone;
 }
+
+DECOMP_PAD(MxdsmultiactionGetDuration, 0, 0, 4)
 
 // FUNCTION: LEGO1 0x100cad60
 // FUNCTION: BETA10 0x1015a034
@@ -434,6 +443,8 @@ MxDSSelectAction& MxDSSelectAction::operator=(MxDSSelectAction& p_dsSelectAction
 	return *this;
 }
 
+DECOMP_PAD(MxdsmultiactionClone, 1, 4, 6)
+
 // FUNCTION: LEGO1 0x100cbd80
 // FUNCTION: BETA10 0x1015a88e
 MxDSAction* MxDSSelectAction::Clone()
@@ -467,6 +478,8 @@ MxU32 MxDSSelectAction::GetSizeOnDisk()
 
 	return totalSizeOnDisk;
 }
+
+DECOMP_PAD(MxdsmultiactionDeserialize, 1, 3, 9)
 
 // FUNCTION: LEGO1 0x100cbf60
 // FUNCTION: BETA10 0x1015aa30
@@ -532,3 +545,5 @@ void MxDSSelectAction::Deserialize(MxU8*& p_source, MxS16 p_flags)
 
 	p_source += extraFlag;
 }
+
+DECOMP_PAD(MxdsmultiactionEnd, 4, 4, 6)

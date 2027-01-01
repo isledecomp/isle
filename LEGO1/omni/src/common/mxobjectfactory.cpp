@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxobjectfactoryFront, 0, 2, 0)
+
 #include "mxobjectfactory.h"
 
 #include "decomp.h"
@@ -13,6 +16,8 @@
 #include "mxmidipresenter.h"
 #include "mxloopingmidipresenter.h"
 #include "mxeventpresenter.h"
+
+DECOMP_PAD(Mxobjectfactory, 0, 5, 2)
 
 DECOMP_SIZE_ASSERT(MxObjectFactory, 0x38); // 100af1db
 

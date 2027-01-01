@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegotexturepresenterFront, 0, 3, 6)
+
 #include "legotexturepresenter.h"
 
 #include "legovideomanager.h"
@@ -8,6 +11,8 @@
 #include "mxcompositepresenter.h"
 #include "mxdirectx/mxdirect3d.h"
 #include "mxdssubscriber.h"
+
+DECOMP_PAD(Legotexturepresenter, 0, 2, 8)
 
 DECOMP_SIZE_ASSERT(LegoTexturePresenter, 0x54)
 DECOMP_SIZE_ASSERT(LegoNamedTexture, 0x14)
@@ -26,6 +31,8 @@ MxResult LegoTexturePresenter::AddToManager()
 	VideoManager()->RegisterPresenter(*this);
 	return SUCCESS;
 }
+
+DECOMP_PAD(LegotexturepresenterRead, 0, 1, 6)
 
 // FUNCTION: LEGO1 0x1004ebd0
 MxResult LegoTexturePresenter::Read(MxDSChunk& p_chunk)
@@ -85,6 +92,8 @@ done:
 	return result;
 }
 
+DECOMP_PAD(LegotexturepresenterStore, 0, 4, 5)
+
 // FUNCTION: LEGO1 0x1004f290
 MxResult LegoTexturePresenter::Store()
 {
@@ -115,6 +124,8 @@ MxResult LegoTexturePresenter::Store()
 	m_textures = NULL;
 	return SUCCESS;
 }
+
+DECOMP_PAD_CALLS(LegotexturepresenterPutData, 1, 1)
 
 // FUNCTION: LEGO1 0x1004fc60
 MxResult LegoTexturePresenter::PutData()

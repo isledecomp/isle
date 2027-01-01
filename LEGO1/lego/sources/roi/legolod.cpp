@@ -6,6 +6,7 @@
 #include "misc/legostorage.h"
 #include "shape/legomesh.h"
 #include "tgl/d3drm/tglimpl.h"
+#include "decomp_pad.h"
 
 using namespace Tgl;
 DECOMP_SIZE_ASSERT(LODObject, 0x04)
@@ -129,6 +130,8 @@ public:
 	undefined4 m_unk0x1c;
 };
 #endif
+
+DECOMP_PAD(LegolodSetLightSupport, 0, 2, 3)
 
 // FUNCTION: LEGO1 0x100aa500
 // FUNCTION: BETA10 0x1018d137
@@ -521,6 +524,8 @@ LegoResult LegoLOD::SetTextureInfo(LegoTextureInfo* p_textureInfo)
 	return SUCCESS;
 }
 
+DECOMP_PAD(LegolodUpdateTextureInfo, 0, 0, 8)
+
 // FUNCTION: LEGO1 0x100aad70
 // FUNCTION: BETA10 0x1018e32c
 LegoResult LegoLOD::UpdateTextureInfo(LegoTextureInfo* p_textureInfo)
@@ -559,6 +564,8 @@ LegoResult LegoLOD::GetTextureInfo(LegoTextureInfo*& p_textureInfo)
 	return FAILURE;
 }
 
+DECOMP_PAD(LegolodHasInhPrefix, 0, 2, 5)
+
 // FUNCTION: LEGO1 0x100aae20
 // FUNCTION: BETA10 0x1018e46d
 LegoBool LegoLOD::HasInhPrefix(const LegoChar* p_name)
@@ -577,3 +584,5 @@ void LegoLOD::ClearMeshOffset()
 {
 	m_meshOffset = 0;
 }
+
+DECOMP_PAD(LegolodEnd, 1, 9, 1)

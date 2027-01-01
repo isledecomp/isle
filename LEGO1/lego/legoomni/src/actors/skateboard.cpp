@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(SkateboardFront, 0, 0, 8)
+
 #include "skateboard.h"
 
 #include "decomp.h"

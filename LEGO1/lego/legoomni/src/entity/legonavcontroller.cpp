@@ -27,6 +27,7 @@
 #include "viewmanager/viewmanager.h"
 
 #include <vec.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(LegoNavController, 0x70)
 DECOMP_SIZE_ASSERT(LegoLocation, 0x60)
@@ -1184,6 +1185,8 @@ MxU32 g_fpsEnabled = TRUE;
 // GLOBAL: LEGO1 0x100d8544
 static const float g_maxReverseVelFactor = 0.4f;
 
+DECOMP_PAD(LegonavcontrollerLegoNavController, 0, 0, 7)
+
 // FUNCTION: LEGO1 0x10054ac0
 LegoNavController::LegoNavController()
 {
@@ -2131,3 +2134,5 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 
 	return 0;
 }
+
+DECOMP_PAD(LegonavcontrollerEnd, 1, 5, 3)
