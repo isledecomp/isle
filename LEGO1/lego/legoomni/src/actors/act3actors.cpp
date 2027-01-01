@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(Act3actorsFront, 0, 1, 6)
+DECOMP_PAD(Act3actorsFront, 0, 2, 8)
 
 #include "act3actors.h"
 
@@ -22,6 +22,8 @@ DECOMP_PAD(Act3actorsFront, 0, 1, 6)
 #include "roi/legoroi.h"
 
 #include <assert.h>
+
+DECOMP_PAD(Act3actors, 0, 6, 5)
 
 DECOMP_SIZE_ASSERT(Act3Actor, 0x178)
 DECOMP_SIZE_ASSERT(Act3Cop, 0x188)
@@ -94,17 +96,12 @@ Act3Cop::Act3CopDest g_copDest[5] = {
 // GLOBAL: LEGO1 0x10104ef0
 Mx3DPointFloat Act3Actor::g_positionOffset = Mx3DPointFloat(0.0, 5.0, 0.0);
 
-DECOMP_PAD(Act3actorsAct3Actor, 0, 0, 4)
-
 // FUNCTION: LEGO1 0x1003fa50
 // FUNCTION: BETA10 0x10017fb8
 Act3Actor::Act3Actor()
 {
 	m_hitAnimationEndTime = 0;
 }
-
-DECOMP_PAD(Act3actorsStepState, 0, 0, 4)
-DECOMP_PAD_CALLS(Act3actorsStepState, 0, 2)
 
 // FUNCTION: LEGO1 0x1003fb70
 // FUNCTION: BETA10 0x100180ab
@@ -157,6 +154,8 @@ MxU32 Act3Actor::StepState(float p_time, Matrix4& p_transform)
 
 	return FALSE;
 }
+
+DECOMP_PAD_CALLS(Act3actorsHitActor, 2, 7)
 
 // FUNCTION: LEGO1 0x1003fd90
 // FUNCTION: BETA10 0x10018328
@@ -328,8 +327,7 @@ void Act3Cop::Animate(float p_time)
 	}
 }
 
-DECOMP_PAD(Act3actorsHitByAmmo, 0, 3, 3)
-DECOMP_PAD_CALLS(Act3actorsHitByAmmo, 1, 3)
+DECOMP_PAD(Act3actorsHitByAmmo, 0, 2, 0)
 
 // FUNCTION: LEGO1 0x10040350
 // FUNCTION: BETA10 0x10018c4a
@@ -561,6 +559,8 @@ Act3Brickster::~Act3Brickster()
 	// empty
 }
 
+DECOMP_PAD_CALLS(Act3actorsParseAction, 0, 1)
+
 // FUNCTION: LEGO1 0x10040ff0
 // FUNCTION: BETA10 0x100196ff
 void Act3Brickster::ParseAction(char* p_extra)
@@ -580,8 +580,7 @@ void Act3Brickster::ParseAction(char* p_extra)
 	assert(m_shootAnim);
 }
 
-DECOMP_PAD(Act3actorsAnimate, 0, 3, 9)
-DECOMP_PAD_CALLS(Act3actorsAnimate, 1, 9)
+DECOMP_PAD(Act3actorsAnimate, 0, 1, 9)
 
 // FUNCTION: LEGO1 0x10041050
 // FUNCTION: BETA10 0x100197d7
@@ -753,8 +752,6 @@ void Act3Brickster::Animate(float p_time)
 	}
 }
 
-DECOMP_PAD(Act3actorsHitActor, 0, 0, 7)
-
 // FUNCTION: LEGO1 0x100416b0
 // FUNCTION: BETA10 0x1001a299
 MxResult Act3Brickster::HitActor(LegoPathActor* p_actor, MxBool p_bool)
@@ -801,6 +798,9 @@ MxResult Act3Brickster::HitByAmmo(Act3Ammo& p_ammo, const Vector3&)
 
 	return SUCCESS;
 }
+
+DECOMP_PAD(Act3actorsSelectNextTarget, 0, 1, 0)
+DECOMP_PAD_CALLS(Act3actorsSelectNextTarget, 1, 9)
 
 // FUNCTION: LEGO1 0x100417c0
 // FUNCTION: BETA10 0x1001a407
@@ -1016,6 +1016,9 @@ MxResult Act3Brickster::SelectNextTarget()
 
 	return SUCCESS;
 }
+
+DECOMP_PAD(Act3actorsCheckCopProximity, 0, 1, 4)
+DECOMP_PAD_CALLS(Act3actorsCheckCopProximity, 0, 5)
 
 // FUNCTION: LEGO1 0x10042300
 // FUNCTION: BETA10 0x1001b017
@@ -1246,4 +1249,4 @@ void Act3Shark::ParseAction(char* p_extra)
 	m_world->PlaceActor(this);
 }
 
-DECOMP_PAD(Act3actorsEnd, 0, 6, 6)
+DECOMP_PAD(Act3actorsEnd, 0, 4, 7)
