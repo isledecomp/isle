@@ -1,3 +1,4 @@
+#include <stdlib.h>
 #include "tgl/tglvector.h"
 
 #include "legoanim.h"

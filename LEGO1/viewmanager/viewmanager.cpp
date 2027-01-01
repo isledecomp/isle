@@ -2,6 +2,7 @@
 
 #include "mxdirectx/mxstopwatch.h"
 #include "tgl/d3drm/tglimpl.h"
+#include "realtime/vector4d.inl.h"
 
 #include <vec.h>
 

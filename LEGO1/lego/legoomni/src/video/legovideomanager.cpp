@@ -18,6 +18,7 @@
 #include "roi/legoroi.h"
 #include "tgl/d3drm/tglimpl.h"
 #include "viewmanager/viewroi.h"
+#include "realtime/vector4d.inl.h"
 
 #include <assert.h>
 #include <stdio.h>

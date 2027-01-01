@@ -6,6 +6,8 @@
 #include <math.h>
 #include <memory.h>
 
+DECOMP_PAD(Vector4, 0, 6, 0)
+
 // FUNCTION: LEGO1 0x10002870
 // FUNCTION: BETA10 0x10048500
 void Vector4::AddImpl(const float* p_value)
@@ -60,14 +62,29 @@ void Vector4::DivImpl(const float& p_value)
 // FUNCTION: BETA10 0x10048720
 float Vector4::DotImpl(const float* p_a, const float* p_b) const
 {
-	return p_a[0] * p_b[0] + p_a[2] * p_b[2] + (p_a[1] * p_b[1] + p_a[3] * p_b[3]);
+	return p_a[0] * p_b[0] + p_a[1] * p_b[1] + p_a[2] * p_b[2] + p_a[3] * p_b[3];
+}
+
+// FUNCTION: BETA10 0x10048780
+Vector4::Vector4(float* p_data) : Vector3(p_data)
+{
+}
+
+// FUNCTION: BETA10 0x100701b0
+Vector4::Vector4(const float* p_data) : Vector3((float*) p_data)
+{
+}
+
+float& Vector4::operator[](int idx)
+{
+	return m_data[idx];
 }
 
 // FUNCTION: LEGO1 0x10002a20
 // FUNCTION: BETA10 0x100487c0
 void Vector4::EqualsImpl(const float* p_data)
 {
-	memcpy(m_data, p_data, sizeof(float) * 4);
+	memcpy(m_data, (float*) p_data, sizeof(float) * 4);
 }
 
 // FUNCTION: LEGO1 0x10002a40
@@ -101,6 +118,12 @@ float Vector4::LenSquared() const
 	return m_data[1] * m_data[1] + m_data[0] * m_data[0] + m_data[2] * m_data[2] + m_data[3] * m_data[3];
 }
 
+// FUNCTION: BETA10 0x10010890
+const float& Vector4::operator[](int idx) const
+{
+	return m_data[idx];
+}
+
 // FUNCTION: LEGO1 0x10002b40
 // FUNCTION: BETA10 0x10048a60
 void Vector4::Fill(const float& p_value)
@@ -119,7 +142,7 @@ int Vector4::NormalizeQuaternion()
 
 	if (length > 0.0f) {
 		float theta = m_data[3] * 0.5f;
-		float magnitude = sin((double) theta);
+		float magnitude = (float) sin((double) theta);
 		m_data[3] = cos((double) theta);
 
 		magnitude = magnitude / (float) sqrt((double) length);

@@ -2,6 +2,7 @@
 
 #include "decomp.h"
 #include "realtime.h"
+#include "realtime/vector4d.inl.h"
 
 #include <vec.h>
 

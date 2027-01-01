@@ -497,3 +497,5 @@ Renderer* Tgl::CreateRenderer()
 	}
 	return pRenderer;
 }
+
+DECOMP_PAD_EMIT(Tglrl, Tgl1, Tgl2, Tgl3)

@@ -3,8 +3,6 @@
 
 #include "tglimpl.h"
 
-#include <d3drmwin.h>
-
 // The D3D Retained Mode 4.0 implementation layer.
 
 struct ViewportAppData {
@@ -92,7 +90,7 @@ inline D3DRMMATRIX4D* Translate(FloatMatrix4& tglMatrix4x4, D3DRMMATRIX4D& rD3DR
 {
 	for (int i = 0; i < (sizeof(rD3DRMMatrix4x4) / sizeof(rD3DRMMatrix4x4[0])); i++) {
 		for (int j = 0; j < (sizeof(rD3DRMMatrix4x4[0]) / sizeof(rD3DRMMatrix4x4[0][0])); j++) {
-			rD3DRMMatrix4x4[i][j] = D3DVAL(tglMatrix4x4[i][j]);
+			rD3DRMMatrix4x4[i][j] = D3DVAL(((float*) tglMatrix4x4)[i * 4 + j]);
 		}
 	}
 	return &rD3DRMMatrix4x4;
@@ -1111,7 +1109,7 @@ struct FaceVertex {
 inline Result CreateMesh(
 	IDirect3DRMMesh* pD3DRM,
 	unsigned long p_numFaces,
-	int p_numVertices,
+	unsigned long p_numVertices,
 	float(*p_positions),
 	float(*p_normals),
 	float(*p_textureCoordinates),
@@ -1121,53 +1119,54 @@ inline Result CreateMesh(
 	MeshImpl::MeshDataType& rpMesh
 )
 {
-	FaceVertex* faceVertices = (FaceVertex*) p_faceIndices;
+	FaceVertex* faces = (FaceVertex*) p_faceIndices;
 	D3DRMGROUPINDEX groupIndex = 0;
-	int faceCount = p_numFaces * 3;
+	int nIndices = p_numFaces * 3;
 	int count = 0;
 	Result result;
 
-	unsigned int* fData = new unsigned int[faceCount];
+	unsigned int* fData = new unsigned int[nIndices];
 
-	D3DRMVERTEX* vertices = new D3DRMVERTEX[p_numVertices];
-	memset(vertices, 0, sizeof(*vertices) * p_numVertices);
+	D3DRMVERTEX* pVertexBuffer = new D3DRMVERTEX[p_numVertices];
+	memset(pVertexBuffer, 0, sizeof(*pVertexBuffer) * p_numVertices);
 
 	rpMesh = new MeshImpl::MeshData;
 	rpMesh->groupMesh = pD3DRM;
 
-	for (int i = 0; i < faceCount; i++) {
-		if (faceVertices[i].isNew) {
-			unsigned long j = 3 * faceVertices[i].vertex;
-			vertices[count].position.x = p_positions[j];
-			vertices[count].position.y = p_positions[j + 1];
-			vertices[count].position.z = p_positions[j + 2];
+	for (int i = 0; i < nIndices; i++) {
+		if (faces[i].isNew) {
+			int kk;
+			unsigned long j = 3 * faces[i].vertex;
+			pVertexBuffer[count].position.x = p_positions[j];
+			pVertexBuffer[count].position.y = p_positions[j + 1];
+			pVertexBuffer[count].position.z = p_positions[j + 2];
 
-			int k = 3 * faceVertices[i].normal;
-			vertices[count].normal.x = p_normals[k];
-			vertices[count].normal.y = p_normals[k + 1];
-			vertices[count].normal.z = p_normals[k + 2];
+			int k = 3 * faces[i].normal;
+			pVertexBuffer[count].normal.x = p_normals[k];
+			pVertexBuffer[count].normal.y = p_normals[k + 1];
+			pVertexBuffer[count].normal.z = p_normals[k + 2];
 
 			if (p_textureIndices != NULL && p_textureCoordinates != NULL) {
-				int kk = 2 * ((unsigned long*) p_textureIndices)[i];
-				vertices[count].tu = p_textureCoordinates[kk];
-				vertices[count].tv = p_textureCoordinates[kk + 1];
+				kk = 2 * ((unsigned long*) p_textureIndices)[i];
+				pVertexBuffer[count].tu = p_textureCoordinates[kk];
+				pVertexBuffer[count].tv = p_textureCoordinates[kk + 1];
 			}
 
 			fData[i] = count;
 			count++;
 		}
 		else {
-			fData[i] = faceVertices[i].vertex;
+			fData[i] = faces[i].vertex;
 		}
 	}
 
-	assert(count == p_numVertices);
+	assert(count == (int) p_numVertices);
 
 	result = ResultVal(pD3DRM->AddGroup(p_numVertices, p_numFaces, 3, fData, &groupIndex));
 
 	if (Succeeded(result)) {
 		rpMesh->groupIndex = groupIndex;
-		result = ResultVal(pD3DRM->SetVertices(groupIndex, 0, p_numVertices, vertices));
+		result = ResultVal(pD3DRM->SetVertices(groupIndex, 0, p_numVertices, pVertexBuffer));
 	}
 
 	if (!Succeeded(result)) {
@@ -1185,8 +1184,8 @@ inline Result CreateMesh(
 		delete[] fData;
 	}
 
-	if (vertices != NULL) {
-		delete[] vertices;
+	if (pVertexBuffer != NULL) {
+		delete[] pVertexBuffer;
 	}
 
 	return result;

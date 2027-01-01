@@ -26,7 +26,7 @@ void Matrix4::Product(float (*p_a)[4], float (*p_b)[4])
 		for (col = 0; col < 4; col++) {
 			*cur = 0.0f;
 			for (k = 0; k < 4; k++) {
-				*cur += p_b[k][col] * p_a[row][k];
+				*cur += ((float*) p_b)[k * 4 + col] * ((float*) p_a)[row * 4 + k];
 			}
 			cur++;
 		}
