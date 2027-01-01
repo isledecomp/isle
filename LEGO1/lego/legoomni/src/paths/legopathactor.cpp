@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegopathactorFront, 0, 1, 6)
+DECOMP_PAD(LegopathactorFront, 0, 3, 4)
 
 #include "legopathactor.h"
 
@@ -22,6 +22,8 @@ DECOMP_PAD(LegopathactorFront, 0, 1, 6)
 #include <mxdebug.h>
 #include <vec.h>
 
+DECOMP_PAD(Legopathactor, 0, 0, 8)
+
 DECOMP_SIZE_ASSERT(LegoPathActor, 0x154)
 DECOMP_SIZE_ASSERT(LegoPathEdgeContainer, 0x3c)
 
@@ -40,8 +42,6 @@ const char* g_strHIT_WALL_SOUND = "HIT_WALL_SOUND";
 // GLOBAL: LEGO1 0x100f3308
 // GLOBAL: BETA10 0x101f1e1c
 MxLong g_timeLastHitSoundPlayed = 0;
-
-DECOMP_PAD(LegopathactorLegoPathActor, 0, 0, 4)
 
 // FUNCTION: LEGO1 0x1002d700
 // FUNCTION: BETA10 0x100ae6e0
@@ -62,9 +62,6 @@ LegoPathActor::LegoPathActor()
 	m_wallHitDampening = 0.8f;
 	m_linearRotationRatio = 2.0f;
 }
-
-DECOMP_PAD(LegopathactorDestroyLegoPathActor, 0, 7, 1)
-DECOMP_PAD_CALLS(LegopathactorDestroyLegoPathActor, 5, 5)
 
 // FUNCTION: LEGO1 0x1002d820
 // FUNCTION: BETA10 0x100ae80e
@@ -629,28 +626,31 @@ inline MxU32 LegoPathActor::CheckIntersectionBothFaces(
 		LegoPathBoundary* boundary = (LegoPathBoundary*) edge->OtherFace(p_boundary);
 
 		// LINE: LEGO1 0x1002ee9f
-		if (boundary != NULL) {
-			if (find(p_checkedBoundaries.begin(), p_checkedBoundaries.end(), boundary) == p_checkedBoundaries.end()) {
-				result = CheckIntersectionBothFaces(
-					p_checkedBoundaries,
-					boundary,
-					p_rayOrigin,
-					p_rayDirection,
-					p_rayLength,
-					p_radius,
-					p_intersectionPoint,
-					p_depth + 1
-				);
+		if (boundary == NULL ||
+			find(p_checkedBoundaries.begin(), p_checkedBoundaries.end(), boundary) != p_checkedBoundaries.end()) {
+			continue;
+		}
 
-				if (result != 0) {
-					return result;
-				}
-			}
+		result = CheckIntersectionBothFaces(
+			p_checkedBoundaries,
+			boundary,
+			p_rayOrigin,
+			p_rayDirection,
+			p_rayLength,
+			p_radius,
+			p_intersectionPoint,
+			p_depth + 1
+		);
+
+		if (result != 0) {
+			return result;
 		}
 	}
 
 	return 0;
 }
+
+DECOMP_PAD(LegopathactorCheckIntersections, 0, 0, 1)
 
 // FUNCTION: LEGO1 0x1002ebe0
 MxS32 LegoPathActor::CheckIntersections(Vector3& p_rayOrigin, Vector3& p_rayEnd, Vector3& p_intersectionPoint)
@@ -672,7 +672,6 @@ MxS32 LegoPathActor::CheckIntersections(Vector3& p_rayOrigin, Vector3& p_rayEnd,
 	float radius = m_roi->GetWorldBoundingSphere().Radius();
 	list<LegoPathBoundary*> boundaries;
 	// This function is inlined once. The recursion calls into the actual function.
-	// Matching `CheckIntersectionBothFaces` will likely match `CheckIntersections` as well.
 	return CheckIntersectionBothFaces(
 		boundaries,
 		m_boundary,
@@ -685,8 +684,6 @@ MxS32 LegoPathActor::CheckIntersections(Vector3& p_rayOrigin, Vector3& p_rayEnd,
 	);
 }
 #endif
-
-DECOMP_PAD(LegopathactorParseAction, 0, 7, 6)
 
 // FUNCTION: LEGO1 0x1002f020
 // FUNCTION: BETA10 0x100af54a
@@ -899,4 +896,4 @@ void LegoPathActor::PlaceActor(LegoNamedPlane& p_namedPlane)
 	}
 }
 
-DECOMP_PAD(LegopathactorEnd, 0, 2, 2)
+DECOMP_PAD(LegopathactorEnd, 5, 2, 5)
