@@ -1,8 +1,3 @@
-// DECOMP: Retail was built with /YX, which changes the order of the constants in this file. ReproBit does not
-// accept /YX, so these inline functions are defined at the end of the file instead. Remove this with ReproBit.
-#define MATRIX4D_H
-#define VECTOR4D_H
-#define ROI_INLINE_LAST
 #include "legoroi.h"
 
 #include "anim/legoanim.h"
@@ -936,33 +931,4 @@ inline void ViewROI::SetGeometryTransformation()
 		SETMAT4(in, m_local2world);
 		geometry->SetTransformation(matrix);
 	}
-}
-
-// DECOMP: For ReproBit only, see the top of the file.
-#undef MATRIX4D_H
-#undef VECTOR4D_H
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vector4d.inl.h"
-
-// FUNCTION: LEGO1 0x100a9eb0
-inline float ViewROI::IntrinsicImportance() const
-{
-	return .5;
-}
-
-// FUNCTION: LEGO1 0x100aa340
-// FUNCTION: BETA10 0x1018cca0
-inline float LegoROI::IntrinsicImportance() const
-{
-	return .5;
-}
-
-inline double ViewLOD::AveragePolyArea() const
-{
-	return 2 * 3.14159 * 10.0 / NumPolys();
-}
-
-inline float LegoLOD::VTable0x10()
-{
-	return 0.0;
 }
