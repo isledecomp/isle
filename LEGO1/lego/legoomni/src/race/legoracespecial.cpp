@@ -209,7 +209,8 @@ MxS32 LegoCarRaceActor::HandleJump(LegoPathBoundary* p_boundary, LegoEdge* p_edg
 	}
 }
 
-DECOMP_PAD(LegoracespecialSwitchBoundary, 0, 6, 4)
+DECOMP_PAD(LegoracespecialSwitchBoundary, 0, 6, 0)
+DECOMP_PAD_CALLS(LegoracespecialSwitchBoundary, 2, 0)
 
 // FUNCTION: LEGO1 0x10080b40
 // FUNCTION: BETA10 0x100cdb3c
@@ -580,4 +581,4 @@ inline MxU32 LegoJetskiRaceActor::CheckPresenterAndActorIntersections(
 	return 0;
 }
 
-DECOMP_PAD(LegoracespecialEnd, 3, 8, 8)
+DECOMP_PAD(LegoracespecialEnd, 0, 2, 2)
