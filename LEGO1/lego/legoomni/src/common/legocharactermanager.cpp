@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegocharactermanagerFront, 1, 3, 0)
+DECOMP_PAD(LegocharactermanagerFront, 0, 1, 4)
 
 #include "legocharactermanager.h"
 
@@ -24,7 +24,7 @@ DECOMP_PAD(LegocharactermanagerFront, 1, 3, 0)
 #include <assert.h>
 #include <vec.h>
 
-DECOMP_PAD(Legocharactermanager, 0, 1, 7)
+DECOMP_PAD(Legocharactermanager, 0, 1, 4)
 
 DECOMP_SIZE_ASSERT(LegoCharacter, 0x08)
 DECOMP_SIZE_ASSERT(LegoCharacterManager, 0x08)
@@ -1351,6 +1351,8 @@ void LegoCharacterManager::Init()
 	}
 }
 
+DECOMP_PAD(LegocharactermanagerReleaseAllActors, 0, 8, 6)
+
 // FUNCTION: LEGO1 0x100832a0
 void LegoCharacterManager::ReleaseAllActors()
 {
@@ -1420,8 +1422,6 @@ done:
 	return result;
 }
 
-DECOMP_PAD(LegocharactermanagerRead, 0, 5, 3)
-
 // FUNCTION: LEGO1 0x100833f0
 // FUNCTION: BETA10 0x100740da
 MxResult LegoCharacterManager::Read(LegoStorage* p_storage)
@@ -1481,12 +1481,16 @@ const char* LegoCharacterManager::GetActorName(MxS32 p_index)
 	}
 }
 
+DECOMP_PAD(LegocharactermanagerGetNumActors, 0, 0, 9)
+
 // FUNCTION: LEGO1 0x100834f0
 // FUNCTION: BETA10 0x1007432a
 MxU32 LegoCharacterManager::GetNumActors()
 {
 	return sizeOfArray(g_actorInfo);
 }
+
+DECOMP_PAD_CALLS(LegocharactermanagerGetActorROI, 2, 2)
 
 // FUNCTION: LEGO1 0x10083500
 // FUNCTION: BETA10 0x10074345
@@ -1538,7 +1542,7 @@ LegoROI* LegoCharacterManager::GetActorROI(const char* p_name, MxBool p_createEn
 	}
 }
 
-DECOMP_PAD(LegocharactermanagerExists, 2, 3, 7)
+DECOMP_PAD_CALLS(LegocharactermanagerExists, 0, 7)
 
 // FUNCTION: LEGO1 0x10083b20
 // FUNCTION: BETA10 0x10074608
@@ -1613,8 +1617,6 @@ void LegoCharacterManager::ReleaseActor(const char* p_name)
 	}
 }
 
-DECOMP_PAD(LegocharactermanagerReleaseActor, 4, 2, 9)
-
 // FUNCTION: LEGO1 0x10083db0
 void LegoCharacterManager::ReleaseActor(LegoROI* p_roi)
 {
@@ -1660,6 +1662,8 @@ void LegoCharacterManager::ReleaseActor(LegoROI* p_roi)
 	}
 }
 
+DECOMP_PAD_CALLS(LegocharactermanagerReleaseAutoROI, 0, 7)
+
 // FUNCTION: LEGO1 0x10083f10
 void LegoCharacterManager::ReleaseAutoROI(LegoROI* p_roi)
 {
@@ -1700,6 +1704,9 @@ void LegoCharacterManager::RemoveROI(LegoROI* p_roi)
 {
 	VideoManager()->Get3DManager()->Remove(*p_roi);
 }
+
+DECOMP_PAD(LegocharactermanagerCreateActorROI, 0, 5, 3)
+DECOMP_PAD_CALLS(LegocharactermanagerCreateActorROI, 0, 7)
 
 // FUNCTION: LEGO1 0x10084030
 // FUNCTION: BETA10 0x10074e4f
@@ -1942,7 +1949,7 @@ LegoActorInfo* LegoCharacterManager::GetActorInfo(const char* p_name)
 	}
 }
 
-DECOMP_PAD(LegocharactermanagerGetActorInfo, 0, 1, 0)
+DECOMP_PAD(LegocharactermanagerGetActorInfo, 0, 1, 2)
 
 // FUNCTION: LEGO1 0x10084cb0
 // FUNCTION: BETA10 0x10075f66
@@ -2022,6 +2029,8 @@ MxBool LegoCharacterManager::ResetColors(LegoROI* p_roi)
 
 	return TRUE;
 }
+
+DECOMP_PAD_CALLS(LegocharactermanagerSwitchColor, 1, 4)
 
 // FUNCTION: LEGO1 0x10084d50
 // FUNCTION: BETA10 0x10076223
@@ -2403,4 +2412,4 @@ void CustomizeAnimFileVariable::SetValue(const char* p_value)
 	}
 }
 
-DECOMP_PAD(LegocharactermanagerEnd, 0, 5, 9)
+DECOMP_PAD(LegocharactermanagerEnd, 1, 1, 6)
