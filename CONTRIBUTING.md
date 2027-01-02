@@ -43,17 +43,23 @@ Please make yourself familiar with the [available tooling and annotations](/tool
 As outlined in the [`README`](/README.md), Microsoft Visual C++ 4.20 is the compiler we use to build the game. 
 
 One important aspect of this compiler is that it keeps hidden bookkeeping state.
-A seemingly unrelated declaration, file path, or compiler-process boundary can
-therefore change the machine code produced for a function. The project used to
-call this effect "compiler randomness" or entropy. The
-[ReproBit](https://github.com/isledecomp/reprobit) build now records and verifies
-the required compiler conditions, allowing the project to reproduce the retail
-binaries byte for byte without hiding source changes from review.
+A seemingly unrelated declaration or a different file path can therefore change
+the machine code of a function: other registers, or another order of
+instructions. The project used to call this effect "compiler randomness" or
+entropy. The project video explains the problem visually
+[starting at 9:03](https://youtu.be/gthm-0Av93Q?t=543s).
 
-This still matters when contributing: a harmless-looking edit can move other
-compiled output. Use [`reccmp`](/tools/README.md) while iterating and let the
-ReproBit CI check the complete exact build. The project video explains the
-problem visually [starting at 9:03](https://youtu.be/gthm-0Av93Q?t=543s).
+We don't have all the declarations that the original files had, so some files
+contain filler in their place: `DECOMP_PAD` and its variants from
+[`util/decomp_pad.h`](/util/decomp_pad.h). It adds names, but no code or data to
+the game. If you change a file and functions that you didn't touch stop
+matching, its filler probably has to be adjusted: try other numbers. Replacing
+filler with something that is more likely to have been in the original is very
+welcome.
+
+CI checks that the three files stay identical to the retail ones. To check it
+yourself, see [Building](/README.md#building). Use [`reccmp`](/tools/README.md)
+to find out which function is different.
 
 ## Code Style
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize the reccmp match on the ReproBit outcome.
+"""Summarize the reccmp match.
 
 Reads <TARGET>PROGRESS.json for every target given on the command line and
 lists every row that scores below 100% and every annotated function that was

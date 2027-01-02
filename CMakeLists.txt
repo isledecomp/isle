@@ -79,6 +79,7 @@ option(ISLE_DECOMP_ASSERT "Assert struct size" ${MSVC_FOR_DECOMP})
 cmake_dependent_option(ISLE_USE_DX5_LIBS "Build with internal DirectX 5 SDK Libraries" ON ISLE_USE_DX5 OFF)
 option(ISLE_BUILD_LEGO1 "Build LEGO1.DLL library" ON)
 option(ISLE_BUILD_BETA10 "Build BETA10.DLL library" OFF)
+option(ISLE_RETAIL_LINK "Link without debug information, like the retail files" OFF)
 
 if(NOT (ISLE_BUILD_LEGO1 OR ISLE_BUILD_BETA10))
   message(FATAL_ERROR "ISLE_BUILD_LEGO1 AND ISLE_BUILD_BETA10 cannot be both disabled")
@@ -623,14 +624,14 @@ if (MSVC_FOR_DECOMP)
   set(CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug")
   set(CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL "/incremental:no")
 
-  if(REPROBIT_TERMINAL)
+  # The retail files were linked without /debug. /Zi stays, so the code is the same.
+  if(ISLE_RETAIL_LINK)
     foreach(_cfg "" _DEBUG _RELEASE _RELWITHDEBINFO _MINSIZEREL)
       foreach(_kind EXE SHARED STATIC)
         string(REPLACE "/debug" "" CMAKE_${_kind}_LINKER_FLAGS${_cfg}
                "${CMAKE_${_kind}_LINKER_FLAGS${_cfg}}")
       endforeach()
     endforeach()
-    message(STATUS "REPROBIT_TERMINAL: linking without /debug (no DEBUG data directory); /Zi retained so codegen is unchanged")
   endif()
 
   # Older MSVC versions don't support building in parallel.
@@ -652,18 +653,6 @@ if (MSVC_FOR_DECOMP)
       set_property(TARGET config PROPERTY JOB_POOL_LINK "msvc_config")
     endif()
   endif()
-endif()
-
-if(DEFINED REPROBIT_PROJECT_PLAN AND NOT REPROBIT_PROJECT_PLAN STREQUAL "")
-  if(NOT DEFINED REPROBIT_CMAKE_MODULE OR REPROBIT_CMAKE_MODULE STREQUAL "")
-    message(FATAL_ERROR "REPROBIT_CMAKE_MODULE is required with REPROBIT_PROJECT_PLAN")
-  endif()
-  if(NOT EXISTS "${REPROBIT_CMAKE_MODULE}" OR
-     NOT EXISTS "${REPROBIT_PROJECT_PLAN}")
-    message(FATAL_ERROR "ReproBit CMake module or generated project plan is absent")
-  endif()
-  include("${REPROBIT_CMAKE_MODULE}")
-  include("${REPROBIT_PROJECT_PLAN}")
 endif()
 
 find_program(CLANGFORMAT_BIN NAMES clang-format)

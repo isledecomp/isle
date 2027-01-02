@@ -46,9 +46,8 @@ function(reccmp_configure)
         get_property(id TARGET "${target}" PROPERTY INTERFACE_RECCMP_ID)
         string(APPEND build_yml_txt "  ${id}:\n")
         string(APPEND build_yml_txt "    path: '$<TARGET_FILE:${target}>'\n")
-        # ReproBit's exact terminal image has no PDB. Its separately published
-        # comparison image/PDB pair is consumed outside this ordinary build.
-        if(WIN32 AND MSVC AND NOT REPROBIT_TERMINAL)
+        # Without /debug there is no PDB
+        if(WIN32 AND MSVC AND NOT ISLE_RETAIL_LINK)
             string(APPEND build_yml_txt "    pdb: '$<TARGET_PDB_FILE:${target}>'\n")
         endif()
     endforeach()
