@@ -2,8 +2,8 @@
 // clang-format off
 #include "mxstl/stlcompat.h"
 
-#include "decomp_pad.h"
-DECOMP_PAD(LegopathcontrollerFrontFiller, 1, 2, 6)
+#include "decomp_pad_large.h"
+DECOMP_PAD(LegopathcontrollerFrontFiller, 1, 2, 5)
 #include "legopathedgecontainer.h"
 DECOMP_PAD(LegopathcontrollerEdge, 1, 1, 5)
 #include "legopathboundary.h"
@@ -1276,6 +1276,4 @@ MxResult LegoPathController::FindIntersectionBoundary(
 	return SUCCESS;
 }
 
-DECOMP_PAD(LegopathcontrollerEnd0, 9, 9, 9)
-DECOMP_PAD(LegopathcontrollerEnd1, 9, 9, 9)
-DECOMP_PAD(LegopathcontrollerEnd2, 6, 9, 8)
+DECOMP_PAD_LARGE(LegopathcontrollerEnd, 2, 6, 9, 6)

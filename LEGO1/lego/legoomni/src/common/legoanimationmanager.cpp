@@ -1,17 +1,17 @@
 
-#undef PADAAAAAAAAAAAAAAAAAAAAAAAAA
-#undef PADBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+#undef DECOMP_PAD_ORDER_A_LONG_NAME
+#undef DECOMP_PAD_ORDER_AND_THIS_NAME_IS_EVEN_LONGER
 #include "decomp.h"
-#undef PADCCCCCCC
+#undef PAD_SHORT
 #include "mxtypes.h"
 #include "legolocations.h"
 #include "compat.h"
 #include "mxstl/stlcompat.h"
-#undef PADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+#undef DECOMP_PAD_ORDER_A_LONG_NAME_2
 #include "mxcore.h"
 #include "mxatom.h"
 #include "mxdsobject.h"
-#undef PADEEE
+#undef PAD_2
 #include "legoanimationmanager.h"
 
 #include "3dmanager/lego3dmanager.h"

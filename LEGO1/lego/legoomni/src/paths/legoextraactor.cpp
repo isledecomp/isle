@@ -1,8 +1,5 @@
-#include "decomp_pad.h"
-DECOMP_PAD(LegoextraactorFront1, 9, 9, 9)
-DECOMP_PAD(LegoextraactorFront2, 9, 9, 9)
-DECOMP_PAD(LegoextraactorFront3, 9, 9, 9)
-DECOMP_PAD(LegoextraactorFront4, 5, 4, 3)
+#include "decomp_pad_large.h"
+DECOMP_PAD_LARGE(LegoextraactorBeforeIncludes, 3, 5, 3, 9)
 
 // Filler between the two sets of LegoPathBoundary, see legopathboundary.h
 #define LEGOPATHBOUNDARY_PAD DECOMP_PAD(LegopathboundaryActors, 0, 1, 8)
@@ -586,6 +583,4 @@ inline MxU32 LegoExtraActor::CheckPresenterAndActorIntersections(
 	return 0;
 }
 
-DECOMP_PAD(LegoextraactorEnd, 9, 9, 9)
-DECOMP_PAD(LegoextraactorEnd2, 9, 9, 9)
-DECOMP_PAD(LegoextraactorEnd3, 5, 1, 7)
+DECOMP_PAD_LARGE(LegoextraactorEnd, 2, 5, 1, 5)

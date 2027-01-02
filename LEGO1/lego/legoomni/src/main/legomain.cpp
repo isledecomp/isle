@@ -2,15 +2,15 @@
 DECOMP_PAD(LegomainFront, 0, 6, 1)
 
 #include "misc.h"
-#undef PADAAAAAAAAAAAAAAAAAAAAAAAA
-#undef PADBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+#undef DECOMP_PAD_ORDER_SHORTER
+#undef DECOMP_PAD_ORDER_A_LONGER_NAME
 #include "legomain.h"
 
 #include "3dmanager/lego3dmanager.h"
 #include "islepathactor.h"
 #include "legoanimationmanager.h"
 #include "legobuildingmanager.h"
-#undef PADCCCCCCCCCCCCCCCCCCCCCCC
+#undef DECOMP_PAD_ORDER_LAST
 #include "legogamestate.h"
 #include "legoinputmanager.h"
 #include "legoobjectfactory.h"

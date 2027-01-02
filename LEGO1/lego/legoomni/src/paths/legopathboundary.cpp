@@ -1,14 +1,5 @@
-#include "decomp_pad.h"
-DECOMP_PAD(LegopathboundaryFront, 9, 9, 9)
-DECOMP_PAD(LegopathboundaryFront2, 9, 9, 9)
-DECOMP_PAD(LegopathboundaryFront3, 9, 9, 9)
-DECOMP_PAD(LegopathboundaryFront4, 9, 9, 9)
-DECOMP_PAD(LegopathboundaryFront5, 9, 9, 9)
-DECOMP_PAD(LegopathboundaryFront6, 9, 9, 9)
-DECOMP_PAD(LegopathboundaryFront7, 9, 9, 9)
-DECOMP_PAD(LegopathboundaryFront8, 9, 9, 9)
-DECOMP_PAD(LegopathboundaryFront9, 9, 9, 9)
-DECOMP_PAD(LegopathboundaryFront10, 9, 6, 8)
+#include "decomp_pad_large.h"
+DECOMP_PAD_LARGE(LegopathboundaryFront, 9, 9, 5, 8)
 
 #include "legopathboundary.h"
 

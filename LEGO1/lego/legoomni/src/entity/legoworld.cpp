@@ -1,9 +1,9 @@
 // Nothing here needs these. VC++ 4.2 only generates the original code for the set of objects when as much has been
 // declared before it as these four headers do.
 #include <conio.h>
-#undef PADACA_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FIL
+#undef DECOMP_PAD_ORDER_1
 #include <limits>
-#undef PADADA_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLE
+#undef DECOMP_PAD_ORDER_ONLY_THE_LENGTH_OF_THIS_NAME_MATTERS_SEE_DECOMP_PAD_H
 #include <locale.h>
 #include <tchar.h>
 
@@ -12,18 +12,17 @@
 #include "mxstl/stlcompat.h"
 #include "mxpresenterlist.h"
 #include "decomp_pad.h"
-#undef PADALA_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_F
-#undef PADALB_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FIL
+#undef DECOMP_PAD_ORDER_ONLY_THE_LENGTH_OF_THIS_NAME_MATTERS_BECAUSE_IT_MOVES_THE_VTABLES_SEE_DECOMP_PAD_H
+#undef DECOMP_PAD_ORDER_ONLY_THE_LENGTH_OF_THIS_NAME_MATTERS_BECAUSE_IT_MOVES_THE_VTABLES_SEE_DECOMP_PAD_H_FOR_DETAILS
 DECOMP_PAD(LegoworldHead, 0, 1, 2)
 #include "legomain.h"
 #include "legopathstruct.h"
-#undef PADAOA_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLE
-#undef PADAOB_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_F
+#undef DECOMP_PAD_ORDER_2
 
 #include "decomp_pad.h"
 #include "legoentitylist.h"
 #include "mxnotificationparam.h"
-#undef PADASA_FILLER_FILLER_FILLER_FILLER_FILLER_FI
+#undef DECOMP_PAD_ORDER_3
 #include "legocachesoundlist.h"
 #include "legopathactor.h"
 

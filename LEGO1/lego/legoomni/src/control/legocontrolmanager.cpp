@@ -17,7 +17,6 @@ DECOMP_PAD(LegocontrolmanagerLeadIn, 0, 0, 4)
 #include "legocontrolmanager.h"
 
 #include "legoeventnotificationparam.h"
-#include "decomp_pad.h"
 #include "legovideomanager.h"
 #include "misc.h"
 #include "mxcontrolpresenter.h"
