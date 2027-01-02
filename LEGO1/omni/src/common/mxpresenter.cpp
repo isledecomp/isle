@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxpresenterFront, 0, 0, 8)
 
 #include "mxpresenter.h"
 
@@ -31,7 +30,7 @@ DECOMP_PAD(MxpresenterFront, 0, 0, 8)
 #include <assert.h>
 #include <string.h>
 
-DECOMP_PAD(Mxpresenter, 0, 3, 4)
+DECOMP_PAD(Mxpresenter, 0, 0, 5)
 
 DECOMP_SIZE_ASSERT(MxPresenter, 0x40);
 

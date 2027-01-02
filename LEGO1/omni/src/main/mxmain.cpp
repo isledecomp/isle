@@ -21,8 +21,6 @@ DECOMP_PAD(MxmainAheadOfIncludes, 2, 0, 7)
 #include "mxvariabletable.h"
 #include "mxvideomanager.h"
 
-DECOMP_PAD(Mxmain, 0, 2, 6)
-
 // GLOBAL: LEGO1 0x101015b0
 MxOmni* MxOmni::g_instance = NULL;
 
@@ -50,8 +48,6 @@ MxOmni::~MxOmni()
 {
 	Destroy();
 }
-
-DECOMP_PAD(MxmainInit, 0, 3, 4)
 
 // FUNCTION: LEGO1 0x100af080
 // FUNCTION: BETA10 0x1012f359
@@ -475,4 +471,4 @@ MxOmniCreateParam::MxOmniCreateParam(
 	this->m_createFlags = p_flags;
 }
 
-DECOMP_PAD(MxmainEnd, 2, 5, 3)
+DECOMP_PAD(MxmainEnd, 3, 1, 3)

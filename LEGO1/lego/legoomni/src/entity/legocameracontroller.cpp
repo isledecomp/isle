@@ -13,7 +13,7 @@
 #include <vec.h>
 #include "decomp_pad.h"
 
-DECOMP_PAD(Legocameracontroller, 0, 3, 2)
+DECOMP_PAD(Legocameracontroller, 0, 0, 1)
 
 DECOMP_SIZE_ASSERT(LegoCameraController, 0xc8)
 
@@ -104,8 +104,6 @@ void LegoCameraController::OnRButtonDown(MxPoint32 p_point)
 	RightDown(p_point.GetX(), p_point.GetY());
 }
 
-DECOMP_PAD(LegocameracontrollerOnRButtonUp, 0, 1, 7)
-
 // FUNCTION: LEGO1 0x10012210
 void LegoCameraController::OnRButtonUp(MxPoint32 p_point)
 {
@@ -146,8 +144,6 @@ void LegoCameraController::RotateY(float p_angle)
 	m_currentTransform = m_originalTransform;
 	m_currentTransform.RotateY(p_angle);
 }
-
-DECOMP_PAD(LegocameracontrollerGetPointOfView, 0, 2, 1)
 
 // FUNCTION: LEGO1 0x100123b0
 MxResult LegoCameraController::GetPointOfView(Matrix4& p_matrix)
@@ -236,4 +232,4 @@ Mx3DPointFloat LegoCameraController::GetWorldDirection()
 	}
 }
 
-DECOMP_PAD(LegocameracontrollerEnd, 3, 1, 9)
+DECOMP_PAD(LegocameracontrollerEnd, 0, 1, 0)

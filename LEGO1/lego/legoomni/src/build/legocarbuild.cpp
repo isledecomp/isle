@@ -1752,4 +1752,4 @@ DECOMP_SIZE_ASSERT(LegoCarBuild, 0x34c)
 DECOMP_SIZE_ASSERT(LegoVehicleBuildState, 0x50)
 DECOMP_SIZE_ASSERT(LegoCarBuild::LookupTableActions, 0x1c);
 
-DECOMP_PAD(LegocarbuildEnd, 0, 0, 9)
+DECOMP_PAD(LegocarbuildEnd, 0, 0, 5)

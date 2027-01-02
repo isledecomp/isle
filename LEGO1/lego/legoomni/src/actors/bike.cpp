@@ -14,7 +14,7 @@
 #include "scripts.h"
 #include "decomp_pad.h"
 
-DECOMP_PAD(Bike, 0, 1, 1)
+DECOMP_PAD(Bike, 0, 0, 8)
 
 DECOMP_SIZE_ASSERT(Bike, 0x164)
 

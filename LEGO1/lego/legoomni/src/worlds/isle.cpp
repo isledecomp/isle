@@ -51,8 +51,6 @@ extern MxU32 g_isleFlags;
 IsleScript::Script g_cptClickDialogue[] =
 	{IsleScript::c_Avo905Ps_PlayWav, IsleScript::c_Avo906Ps_PlayWav, IsleScript::c_Avo907Ps_PlayWav};
 
-DECOMP_PAD(IsleIsle, 0, 1, 6)
-
 // FUNCTION: LEGO1 0x10030820
 Isle::Isle()
 {
@@ -545,7 +543,7 @@ MxLong Isle::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 	return result;
 }
 
-DECOMP_PAD(IsleEnable, 0, 9, 8)
+DECOMP_PAD(IsleEnable, 1, 1, 4)
 DECOMP_PAD_CALLS(IsleEnable, 2, 2)
 
 // FUNCTION: LEGO1 0x10031820

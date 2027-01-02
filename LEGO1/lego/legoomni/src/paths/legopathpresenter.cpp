@@ -10,7 +10,7 @@
 #include "mxutilities.h"
 #include "decomp_pad.h"
 
-DECOMP_PAD(Legopathpresenter, 0, 0, 7)
+DECOMP_PAD(Legopathpresenter, 0, 0, 6)
 
 DECOMP_SIZE_ASSERT(LegoPathPresenter, 0x54)
 

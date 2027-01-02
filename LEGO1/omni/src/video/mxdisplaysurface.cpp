@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxdisplaysurfaceFront, 1, 4, 8)
+DECOMP_PAD(MxdisplaysurfaceFront, 1, 4, 9)
 
 #include "mxdisplaysurface.h"
 
@@ -13,8 +13,6 @@ DECOMP_PAD(MxdisplaysurfaceFront, 1, 4, 8)
 
 #include <assert.h>
 #include <windows.h>
-
-DECOMP_PAD(Mxdisplaysurface, 0, 0, 1)
 
 DECOMP_SIZE_ASSERT(MxDisplaySurface, 0xac);
 

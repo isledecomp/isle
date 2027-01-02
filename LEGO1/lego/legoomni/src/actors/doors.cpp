@@ -9,7 +9,7 @@
 #include <assert.h>
 #include "decomp_pad.h"
 
-DECOMP_PAD(Doors, 0, 3, 9)
+DECOMP_PAD(Doors, 0, 0, 2)
 
 DECOMP_SIZE_ASSERT(Doors, 0x1f8)
 

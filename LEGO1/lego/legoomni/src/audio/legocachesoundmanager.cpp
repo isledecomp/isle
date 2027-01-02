@@ -9,8 +9,6 @@ DECOMP_PAD(LegocachesoundmanagerFront, 0, 1, 2)
 DECOMP_SIZE_ASSERT(LegoCacheSoundEntry, 0x08)
 DECOMP_SIZE_ASSERT(LegoCacheSoundManager, 0x20);
 
-DECOMP_PAD(LegocachesoundmanagerDestroyLegoCacheSoundManager, 0, 0, 7)
-
 // FUNCTION: LEGO1 0x1003cf20
 // STUB: BETA10 0x100d0700
 LegoCacheSoundManager::~LegoCacheSoundManager()
@@ -33,7 +31,7 @@ LegoCacheSoundManager::~LegoCacheSoundManager()
 	}
 }
 
-DECOMP_PAD(LegocachesoundmanagerTickle, 0, 2, 2)
+DECOMP_PAD(LegocachesoundmanagerTickle, 0, 2, 9)
 DECOMP_PAD_CALLS(LegocachesoundmanagerTickle, 0, 9)
 
 // FUNCTION: LEGO1 0x1003d050

@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxstillpresenterFront, 1, 0, 9)
 
 #include "mxstillpresenter.h"
 
@@ -15,7 +14,7 @@ DECOMP_PAD(MxstillpresenterFront, 1, 0, 9)
 #include "mxutilities.h"
 #include "mxvideomanager.h"
 
-DECOMP_PAD(Mxstillpresenter, 1, 3, 5)
+DECOMP_PAD(Mxstillpresenter, 3, 7, 5)
 
 DECOMP_SIZE_ASSERT(MxStillPresenter, 0x6c);
 
@@ -35,8 +34,6 @@ void MxStillPresenter::Destroy(MxBool p_fromDestructor)
 		MxVideoPresenter::Destroy(FALSE);
 	}
 }
-
-DECOMP_PAD(MxstillpresenterLoadHeader, 1, 3, 1)
 
 // FUNCTION: LEGO1 0x100b9cc0
 void MxStillPresenter::LoadHeader(MxStreamChunk* p_chunk)
@@ -143,7 +140,7 @@ void MxStillPresenter::StreamingTickle()
 	}
 }
 
-DECOMP_PAD(MxstillpresenterRepeatingTickle, 1, 0, 9)
+DECOMP_PAD(MxstillpresenterRepeatingTickle, 0, 4, 1)
 
 // FUNCTION: LEGO1 0x100b9ff0
 void MxStillPresenter::RepeatingTickle()
@@ -283,5 +280,3 @@ done:
 
 	return presenter;
 }
-
-DECOMP_PAD(MxstillpresenterEnd, 9, 8, 1)

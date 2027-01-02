@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegoplantmanagerFront, 1, 0, 9)
+DECOMP_PAD(LegoplantmanagerFront, 4, 1, 8)
 
 #include "legoplantmanager.h"
 
@@ -22,8 +22,6 @@ DECOMP_PAD(LegoplantmanagerFront, 1, 0, 9)
 #include <assert.h>
 #include <stdio.h>
 #include <vec.h>
-
-DECOMP_PAD(Legoplantmanager, 1, 2, 0)
 
 DECOMP_SIZE_ASSERT(LegoPlantManager, 0x2c)
 DECOMP_SIZE_ASSERT(LegoPlantManager::AnimEntry, 0x0c)
@@ -2043,8 +2041,6 @@ void LegoPlantManager::Init()
 	m_numEntries = 0;
 }
 
-DECOMP_PAD(LegoplantmanagerLoadWorldInfo, 1, 5, 8)
-
 // FUNCTION: LEGO1 0x10026360
 // FUNCTION: BETA10 0x100c5032
 void LegoPlantManager::LoadWorldInfo(LegoOmni::World p_worldId)
@@ -2256,8 +2252,6 @@ MxResult LegoPlantManager::Write(LegoStorage* p_storage)
 done:
 	return result;
 }
-
-DECOMP_PAD(LegoplantmanagerRead, 0, 2, 9)
 
 // FUNCTION: LEGO1 0x100267b0
 // FUNCTION: BETA10 0x100c5a76

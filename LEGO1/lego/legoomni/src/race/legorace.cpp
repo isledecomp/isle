@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegoraceFront, 0, 2, 2)
+DECOMP_PAD(LegoraceFront, 0, 4, 3)
 
 #include "legorace.h"
 
@@ -29,8 +29,6 @@ DECOMP_PAD(LegoraceFront, 0, 2, 2)
 #include "mxtransitionmanager.h"
 #include "mxvariabletable.h"
 #include "scripts.h"
-
-DECOMP_PAD(Legorace, 0, 2, 1)
 
 DECOMP_SIZE_ASSERT(LegoRace, 0x144)
 

@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxdiskstreamproviderFront, 0, 1, 2)
 
 #include "mxdiskstreamprovider.h"
 
@@ -118,7 +117,7 @@ done:
 	return result;
 }
 
-DECOMP_PAD(MxdiskstreamproviderVTable0x20, 0, 1, 5)
+DECOMP_PAD(MxdiskstreamproviderVTable0x20, 0, 2, 7)
 
 // FUNCTION: LEGO1 0x100d15e0
 void MxDiskStreamProvider::VTable0x20(MxDSAction* p_action)

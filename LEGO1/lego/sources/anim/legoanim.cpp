@@ -475,7 +475,7 @@ void LegoAnimNodeData::SetName(LegoChar* p_name)
 	strcpy(m_name, p_name);
 }
 
-DECOMP_PAD(LegoanimCreateLocalTransform, 0, 1, 6)
+DECOMP_PAD(LegoanimCreateLocalTransform, 0, 1, 5)
 
 // FUNCTION: LEGO1 0x100a03c0
 // FUNCTION: BETA10 0x1017f254
@@ -753,7 +753,7 @@ LegoU32 LegoAnimNodeData::FindKeys(
 	return numKeys;
 }
 
-DECOMP_PAD(LegoanimInterpolate, 0, 1, 6)
+DECOMP_PAD(LegoanimInterpolate, 0, 1, 4)
 
 // FUNCTION: LEGO1 0x100a0b00
 // FUNCTION: BETA10 0x10180e00
@@ -913,8 +913,6 @@ LegoResult LegoAnim::Write(LegoStorage* p_storage)
 done:
 	return result;
 }
-
-DECOMP_PAD(LegoanimGetActorName, 0, 0, 1)
 
 // FUNCTION: LEGO1 0x100a0f20
 // FUNCTION: BETA10 0x101801fd

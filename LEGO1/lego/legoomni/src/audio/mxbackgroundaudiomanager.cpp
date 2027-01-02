@@ -14,7 +14,7 @@
 #include "mxwavepresenter.h"
 #include "decomp_pad.h"
 
-DECOMP_PAD(Mxbackgroundaudiomanager, 0, 1, 4)
+DECOMP_PAD(Mxbackgroundaudiomanager, 0, 1, 1)
 
 DECOMP_SIZE_ASSERT(MxBackgroundAudioManager, 0x150)
 
@@ -305,8 +305,6 @@ void MxBackgroundAudioManager::Update(MxS32 p_volume, MxS32 p_speed, MxPresenter
 	m_speed = p_speed;
 	m_targetVolume = p_volume;
 }
-
-DECOMP_PAD(MxbackgroundaudiomanagerStop, 0, 0, 6)
 
 // FUNCTION: LEGO1 0x1007f470
 // FUNCTION: BETA10 0x100e9388

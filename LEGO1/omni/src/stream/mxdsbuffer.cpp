@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxdsbufferFront, 0, 1, 1)
 
 #include "mxdsbuffer.h"
 
@@ -13,7 +12,7 @@ DECOMP_PAD(MxdsbufferFront, 0, 1, 1)
 #include "mxstreamer.h"
 #include "mxstreamprovider.h"
 
-DECOMP_PAD(Mxdsbuffer, 2, 2, 9)
+DECOMP_PAD(Mxdsbuffer, 0, 1, 6)
 
 DECOMP_SIZE_ASSERT(MxDSBuffer, 0x34);
 

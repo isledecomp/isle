@@ -336,7 +336,7 @@ MxU16 MXIOINFO::SetBuffer(char* p_buf, MxLong p_len, MxLong p_unused)
 	return result;
 }
 
-DECOMP_PAD(MxioFlush, 0, 2, 8)
+DECOMP_PAD(MxioFlush, 0, 1, 1)
 
 // FUNCTION: LEGO1 0x100ccc10
 // FUNCTION: BETA10 0x1015ea3e

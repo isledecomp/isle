@@ -65,7 +65,7 @@ void OrientableROI::UpdateTransformationRelativeToParent(const Matrix4& p_transf
 	UpdateWorldDataWithTransformAndChildren(mat);
 }
 
-DECOMP_PAD(OrientableroiWrappedUpdateWorldDataWithTransform, 0, 1, 9)
+DECOMP_PAD(OrientableroiWrappedUpdateWorldDataWithTransform, 0, 0, 2)
 
 // Maybe an overload based on MxMatrix type
 // FUNCTION: LEGO1 0x100a5090
@@ -219,5 +219,3 @@ void CalcLocalTransform(const Vector3& p_posVec, const Vector3& p_dirVec, const 
 	SET4from3(p_outMatrix[2], z_axis, 0);
 	SET4from3(p_outMatrix[3], p_posVec, 1);
 }
-
-DECOMP_PAD(OrientableroiEnd, 0, 2, 1)

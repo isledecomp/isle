@@ -258,5 +258,3 @@ void LegoForest::Place(LegoTreeRecord* p_records, LegoU32 p_numRecords, LegoU32 
 
 	_RPT1(_CRT_ASSERT, "Cannot place child %s(could be duplicate)\n", name);
 }
-
-DECOMP_PAD(LegotreeEnd, 1, 7, 5)

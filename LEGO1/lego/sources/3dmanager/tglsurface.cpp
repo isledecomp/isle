@@ -43,8 +43,6 @@ TglSurface::~TglSurface()
 	Destroy();
 }
 
-DECOMP_PAD(TglsurfaceDestroy, 0, 0, 2)
-
 // FUNCTION: LEGO1 0x100abde0
 // FUNCTION: BETA10 0x1017d647
 void TglSurface::Destroy()

@@ -19,8 +19,6 @@ DECOMP_SIZE_ASSERT(MxStreamController, 0x64)
 DECOMP_SIZE_ASSERT(MxNextActionDataStart, 0x14)
 DECOMP_SIZE_ASSERT(MxNextActionDataStartList, 0x0c)
 
-DECOMP_PAD(MxstreamcontrollerMxStreamController, 0, 0, 4)
-
 // FUNCTION: LEGO1 0x100c0b90
 MxStreamController::MxStreamController()
 {
@@ -91,7 +89,7 @@ void MxStreamController::AddSubscriber(MxDSSubscriber* p_subscriber)
 	m_subscribers.PushBack(p_subscriber);
 }
 
-DECOMP_PAD(MxstreamcontrollerRemoveSubscriber, 0, 2, 3)
+DECOMP_PAD(MxstreamcontrollerRemoveSubscriber, 0, 2, 7)
 DECOMP_PAD_CALLS(MxstreamcontrollerRemoveSubscriber, 0, 9)
 
 // FUNCTION: LEGO1 0x100c1620

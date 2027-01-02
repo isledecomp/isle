@@ -83,8 +83,6 @@ MxResult MxCompositePresenter::StartAction(MxStreamController* p_controller, MxD
 	return result;
 }
 
-DECOMP_PAD(MxcompositepresenterEndAction, 0, 3, 2)
-
 // FUNCTION: LEGO1 0x100b65e0
 // FUNCTION: BETA10 0x101375bc
 void MxCompositePresenter::EndAction()
@@ -183,7 +181,7 @@ void MxCompositePresenter::HandleEndAction(MxEndActionNotificationParam& p_param
 	}
 }
 
-DECOMP_PAD(MxcompositepresenterHandlePresenter, 1, 4, 8)
+DECOMP_PAD(MxcompositepresenterHandlePresenter, 1, 8, 0)
 
 // FUNCTION: LEGO1 0x100b69b0
 void MxCompositePresenter::HandlePresenter(MxNotificationParam& p_param)

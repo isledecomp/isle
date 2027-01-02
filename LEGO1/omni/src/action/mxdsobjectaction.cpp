@@ -1,8 +1,6 @@
 #include "mxdsobjectaction.h"
 #include "decomp_pad.h"
 
-DECOMP_PAD(Mxdsobjectaction, 1, 1, 1)
-
 DECOMP_SIZE_ASSERT(MxDSObjectAction, 0xb8)
 
 // FUNCTION: LEGO1 0x100c8870
@@ -56,4 +54,4 @@ MxDSAction* MxDSObjectAction::Clone()
 	return clone;
 }
 
-DECOMP_PAD(MxdsobjectactionEnd, 0, 2, 5)
+DECOMP_PAD(MxdsobjectactionEnd, 0, 2, 2)

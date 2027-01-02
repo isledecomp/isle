@@ -241,7 +241,6 @@ void Act3List::RemoveByObjectIdOrFirst(MxU32 p_objectId)
 	}
 }
 
-DECOMP_PAD(Act3Act3, 0, 0, 6)
 DECOMP_PAD_CALLS(Act3Act3, 2, 3)
 
 // FUNCTION: LEGO1 0x10072270
@@ -384,7 +383,7 @@ MxResult Act3::ShootPizza(LegoPathController* p_controller, Vector3& p_location,
 	return FAILURE;
 }
 
-DECOMP_PAD(Act3ShootDonut, 0, 0, 9)
+DECOMP_PAD(Act3ShootDonut, 0, 1, 5)
 
 // FUNCTION: LEGO1 0x10072980
 // FUNCTION: BETA10 0x10015c69

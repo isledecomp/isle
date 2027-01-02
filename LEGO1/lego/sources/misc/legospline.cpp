@@ -3,8 +3,6 @@
 #include "mxgeometry/mxmatrix.h"
 #include "decomp_pad.h"
 
-DECOMP_PAD(Legospline, 0, 6, 5)
-
 DECOMP_SIZE_ASSERT(LegoSpline, 0x50)
 
 // FUNCTION: LEGO1 0x1009a0f0
@@ -93,4 +91,4 @@ LegoResult LegoSpline::Evaluate(float p_alpha, Matrix4& p_mat, Vector3& p_up, Le
 
 #include "realtime/vector3d.inl.h"
 
-DECOMP_PAD(LegosplineEnd, 1, 8, 4)
+DECOMP_PAD(LegosplineEnd, 0, 0, 9)

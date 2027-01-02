@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(Act2actorFront, 0, 2, 7)
 
 #include "act2actor.h"
 
@@ -135,7 +134,7 @@ MxResult Act2GenActor::HitActor(LegoPathActor* p_actor, MxBool)
 	return SUCCESS;
 }
 
-DECOMP_PAD(Act2actorAct2Actor, 0, 9, 2)
+DECOMP_PAD(Act2actorAct2Actor, 0, 2, 5)
 DECOMP_PAD_CALLS(Act2actorAct2Actor, 1, 4)
 
 // FUNCTION: LEGO1 0x100187e0
@@ -171,8 +170,6 @@ void Act2Actor::SetROI(LegoROI* p_roi, MxBool p_bool1, MxBool p_updateTransform)
 	LegoAnimActor::SetROI(p_roi, p_bool1, p_updateTransform);
 	m_roi->SetVisibility(FALSE);
 }
-
-DECOMP_PAD(Act2actorInitializeNextShot, 0, 0, 1)
 
 // FUNCTION: LEGO1 0x10018980
 // FUNCTION: BETA10 0x1000c963

@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(RegistrationbookFront, 0, 3, 2)
 
 #include "registrationbook.h"
 
@@ -32,7 +31,7 @@ DECOMP_PAD(RegistrationbookFront, 0, 3, 2)
 #include "regbook_actions.h"
 #include "scripts.h"
 
-DECOMP_PAD(Registrationbook, 2, 2, 4)
+DECOMP_PAD(Registrationbook, 2, 5, 6)
 
 DECOMP_SIZE_ASSERT(RegistrationBook, 0x2d0)
 
@@ -648,8 +647,6 @@ MxBool RegistrationBook::CreateSurface()
 
 	return FALSE;
 }
-
-DECOMP_PAD(RegistrationbookEscape, 0, 0, 1)
 
 // FUNCTION: LEGO1 0x100783e0
 MxBool RegistrationBook::Escape()

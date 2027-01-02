@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxtransitionmanagerFront, 1, 2, 4)
 
 #include "mxtransitionmanager.h"
 
@@ -15,7 +14,7 @@ DECOMP_PAD(MxtransitionmanagerFront, 1, 2, 4)
 #include "mxticklemanager.h"
 #include "mxvideopresenter.h"
 
-DECOMP_PAD(Mxtransitionmanager, 1, 7, 8)
+DECOMP_PAD(Mxtransitionmanager, 3, 0, 2)
 
 DECOMP_SIZE_ASSERT(MxTransitionManager, 0x900)
 
@@ -624,4 +623,4 @@ void MxTransitionManager::SetupCopyRect(LPDDSURFACEDESC p_ddsc)
 	}
 }
 
-DECOMP_PAD(MxtransitionmanagerEnd, 1, 1, 7)
+DECOMP_PAD(MxtransitionmanagerEnd, 0, 1, 6)

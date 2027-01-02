@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegobuildingmanagerFront, 0, 3, 2)
+DECOMP_PAD(LegobuildingmanagerFront, 1, 0, 1)
 
 #include "legobuildingmanager.h"
 
@@ -18,8 +18,6 @@ DECOMP_PAD(LegobuildingmanagerFront, 0, 3, 2)
 #include "mxtimer.h"
 
 #include <vec.h>
-
-DECOMP_PAD(Legobuildingmanager, 0, 6, 0)
 
 DECOMP_SIZE_ASSERT(LegoBuildingManager, 0x30)
 DECOMP_SIZE_ASSERT(LegoBuildingInfo, 0x2c)
@@ -270,8 +268,6 @@ void LegoBuildingManager::Init()
 	m_sound = NULL;
 	m_hideAfterAnimation = FALSE;
 }
-
-DECOMP_PAD(LegobuildingmanagerLoadWorldInfo, 0, 0, 8)
 
 // FUNCTION: LEGO1 0x1002fa00
 // FUNCTION: BETA10 0x10063ad1
@@ -711,8 +707,6 @@ void LegoBuildingManager::ScheduleAnimation(
 	entry->m_muted = p_haveSound == FALSE;
 	AdjustCounter(p_entity, -2);
 }
-
-DECOMP_PAD(LegobuildingmanagerTickle, 0, 0, 3)
 
 // FUNCTION: LEGO1 0x10030220
 // FUNCTION: BETA10 0x100646e8

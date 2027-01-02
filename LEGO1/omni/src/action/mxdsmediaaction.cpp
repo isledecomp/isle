@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxdsmediaactionFront, 0, 2, 5)
 
 #include "mxdsmediaaction.h"
 
@@ -10,7 +9,7 @@ DECOMP_PAD(MxdsmediaactionFront, 0, 2, 5)
 #include "mxdsstill.h"
 #include "mxutilities.h"
 
-DECOMP_PAD(Mxdsmediaaction, 1, 9, 2)
+DECOMP_PAD(Mxdsmediaaction, 2, 1, 7)
 
 DECOMP_SIZE_ASSERT(MxDSMediaAction, 0xb8)
 DECOMP_SIZE_ASSERT(MxDSAnim, 0xb8)
@@ -40,8 +39,6 @@ MxDSMediaAction::~MxDSMediaAction()
 	delete[] m_mediaSrcPath;
 }
 
-DECOMP_PAD(MxdsmediaactionCopyFrom, 0, 9, 9)
-
 // FUNCTION: LEGO1 0x100c8d60
 // FUNCTION: BETA10 0x1015c8cc
 void MxDSMediaAction::CopyFrom(MxDSMediaAction& p_dsMediaAction)
@@ -60,8 +57,6 @@ MxDSMediaAction::MxDSMediaAction(MxDSMediaAction& p_dsMediaAction) : MxDSAction(
 {
 	CopyFrom(p_dsMediaAction);
 }
-
-DECOMP_PAD(MxdsmediaactionOperator, 1, 9, 1)
 
 // FUNCTION: LEGO1 0x100c8dc0
 // FUNCTION: BETA10 0x1015c9da
@@ -119,8 +114,6 @@ undefined4 MxDSMediaAction::VTable0x14()
 {
 	return MxDSAction::VTable0x14();
 }
-
-DECOMP_PAD(MxdsmediaactionGetSizeOnDisk, 0, 0, 1)
 
 // FUNCTION: LEGO1 0x100c8f10
 // FUNCTION: BETA10 0x1015cc13
@@ -191,7 +184,7 @@ MxDSAnim::MxDSAnim(MxDSAnim& p_dsAnim) : MxDSMediaAction(p_dsAnim)
 	CopyFrom(p_dsAnim);
 }
 
-DECOMP_PAD(MxdsmediaactionOperator2, 1, 8, 8)
+DECOMP_PAD(MxdsmediaactionOperator2, 4, 7, 9)
 
 // FUNCTION: LEGO1 0x100c9200
 // FUNCTION: BETA10 0x1015ceea
@@ -382,8 +375,6 @@ MxDSStill& MxDSStill::operator=(MxDSStill& p_dsStill)
 	return *this;
 }
 
-DECOMP_PAD(MxdsmediaactionClone, 1, 5, 9)
-
 // FUNCTION: LEGO1 0x100c9b00
 // FUNCTION: BETA10 0x1015d70f
 MxDSAction* MxDSStill::Clone()
@@ -399,4 +390,4 @@ MxDSAction* MxDSStill::Clone()
 
 DECOMP_SIZE_ASSERT(MxDSStill, 0xb8)
 
-DECOMP_PAD(MxdsmediaactionEnd, 7, 8, 5)
+DECOMP_PAD(MxdsmediaactionEnd, 0, 1, 6)

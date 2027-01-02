@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegoanimmmpresenterPrologue, 1, 1, 0)
+DECOMP_PAD(LegoanimmmpresenterPrologue, 2, 1, 5)
 
 #include "legoanimmmpresenter.h"
 
@@ -24,8 +24,6 @@ DECOMP_PAD(LegoanimmmpresenterPrologue, 1, 1, 0)
 #include "mxutilities.h"
 
 #include <assert.h>
-
-DECOMP_PAD(Legoanimmmpresenter, 0, 7, 1)
 
 DECOMP_SIZE_ASSERT(LegoAnimMMPresenter, 0x74)
 
@@ -55,8 +53,6 @@ LegoAnimMMPresenter::~LegoAnimMMPresenter()
 
 	NotificationManager()->Unregister(this);
 }
-
-DECOMP_PAD(LegoanimmmpresenterStartAction, 0, 3, 4)
 
 // FUNCTION: LEGO1 0x1004aaf0
 MxResult LegoAnimMMPresenter::StartAction(MxStreamController* p_controller, MxDSAction* p_action)
@@ -401,8 +397,6 @@ MxBool LegoAnimMMPresenter::FUN_1004b600(MxLong p_time)
 	return TRUE;
 }
 
-DECOMP_PAD(LegoanimmmpresenterStartChildPresenters, 0, 3, 2)
-
 // FUNCTION: LEGO1 0x1004b610
 // FUNCTION: BETA10 0x1004cc6e
 MxBool LegoAnimMMPresenter::StartChildPresenters(MxLong p_time)
@@ -437,7 +431,7 @@ MxBool LegoAnimMMPresenter::WaitForPresenterIdle(MxLong p_time)
 	return TRUE;
 }
 
-DECOMP_PAD(LegoanimmmpresenterPlaceUserActor, 1, 1, 6)
+DECOMP_PAD(LegoanimmmpresenterPlaceUserActor, 1, 4, 8)
 
 // FUNCTION: LEGO1 0x1004b6d0
 // FUNCTION: BETA10 0x1004ce18

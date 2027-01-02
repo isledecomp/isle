@@ -840,8 +840,6 @@ MxResult LegoPathActor::CalculateSpline()
 	return FAILURE;
 }
 
-DECOMP_PAD_CALLS(LegopathactorGetWalkingBehavior, 0, 2)
-
 // FUNCTION: LEGO1 0x1002f650
 // FUNCTION: BETA10 0x100afd67
 void LegoPathActor::GetWalkingBehavior(MxBool& p_countCounterclockWise, MxS32& p_selectedEdgeIndex)
@@ -875,7 +873,7 @@ void LegoPathActor::GetWalkingBehavior(MxBool& p_countCounterclockWise, MxS32& p
 	}
 }
 
-DECOMP_PAD(LegopathactorApplyLocal2World, 0, 4, 8)
+DECOMP_PAD(LegopathactorApplyLocal2World, 0, 5, 4)
 DECOMP_PAD_CALLS(LegopathactorApplyLocal2World, 0, 2)
 
 // FUNCTION: LEGO1 0x1002f700

@@ -32,8 +32,6 @@ MxResult LegoTexturePresenter::AddToManager()
 	return SUCCESS;
 }
 
-DECOMP_PAD(LegotexturepresenterRead, 0, 0, 0)
-
 // FUNCTION: LEGO1 0x1004ebd0
 MxResult LegoTexturePresenter::Read(MxDSChunk& p_chunk)
 {
@@ -92,7 +90,7 @@ done:
 	return result;
 }
 
-DECOMP_PAD(LegotexturepresenterStore, 0, 4, 5)
+DECOMP_PAD(LegotexturepresenterStore, 0, 5, 1)
 
 // FUNCTION: LEGO1 0x1004f290
 MxResult LegoTexturePresenter::Store()
@@ -124,8 +122,6 @@ MxResult LegoTexturePresenter::Store()
 	m_textures = NULL;
 	return SUCCESS;
 }
-
-DECOMP_PAD_CALLS(LegotexturepresenterPutData, 1, 1)
 
 // FUNCTION: LEGO1 0x1004fc60
 MxResult LegoTexturePresenter::PutData()

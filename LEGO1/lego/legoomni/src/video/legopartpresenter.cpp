@@ -20,7 +20,7 @@ inline LegoLODList::LegoLODList() : MxPtrList<LegoLOD>(FALSE)
 #include "mxdssubscriber.h"
 #include "viewmanager/viewlodlist.h"
 
-DECOMP_PAD(Legopartpresenter, 2, 9, 1)
+DECOMP_PAD(Legopartpresenter, 3, 4, 3)
 
 DECOMP_SIZE_ASSERT(LegoLODList, 0x18)
 DECOMP_SIZE_ASSERT(LegoNamedPart, 0x14)
@@ -63,8 +63,6 @@ void LegoPartPresenter::Destroy(MxBool p_fromDestructor)
 		MxMediaPresenter::Destroy(FALSE);
 	}
 }
-
-DECOMP_PAD(LegopartpresenterRead, 0, 5, 2)
 
 // FUNCTION: LEGO1 0x1007ca30
 MxResult LegoPartPresenter::Read(MxDSChunk& p_chunk)

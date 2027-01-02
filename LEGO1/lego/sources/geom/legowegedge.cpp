@@ -292,5 +292,3 @@ LegoS32 LegoWEGEdge::ValidateFacePlanarity()
 
 	return 0;
 }
-
-DECOMP_PAD(LegowegedgeEnd, 0, 2, 8)

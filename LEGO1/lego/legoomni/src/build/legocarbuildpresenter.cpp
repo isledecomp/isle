@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegocarbuildpresenterFront, 0, 0, 1)
 
 #include "tgl/tglvector.h"
 
@@ -24,7 +23,7 @@ DECOMP_PAD(LegocarbuildpresenterFront, 0, 0, 1)
 DECOMP_SIZE_ASSERT(LegoCarBuildAnimPresenter::CarBuildPart, 0x0c)
 DECOMP_SIZE_ASSERT(LegoCarBuildAnimPresenter, 0x150)
 
-DECOMP_PAD(LegocarbuildpresenterLegoCarBuildAnimPresenter, 0, 0, 4)
+DECOMP_PAD(LegocarbuildpresenterLegoCarBuildAnimPresenter, 0, 0, 5)
 
 // FUNCTION: LEGO1 0x10078400
 // FUNCTION: BETA10 0x100707c0

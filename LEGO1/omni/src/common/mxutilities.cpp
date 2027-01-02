@@ -82,7 +82,7 @@ void MakeSourceName(char* p_output, const char* p_input)
 	}
 }
 
-DECOMP_PAD(MxutilitiesKeyValueStringParse, 0, 4, 7)
+DECOMP_PAD(MxutilitiesKeyValueStringParse, 0, 1, 0)
 
 // FUNCTION: LEGO1 0x100b7050
 // FUNCTION: BETA10 0x10136c19

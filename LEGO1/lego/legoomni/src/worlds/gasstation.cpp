@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(GasstationFront, 0, 1, 6)
+DECOMP_PAD(GasstationFront, 0, 1, 5)
 
 #include "decomp.h"
 #include "legostate.h"
@@ -358,7 +358,7 @@ MxLong GasStation::HandleEndAction(MxEndActionNotificationParam& p_param)
 	return result;
 }
 
-DECOMP_PAD(GasstationHandleKeyPress, 0, 6, 8)
+DECOMP_PAD(GasstationHandleKeyPress, 0, 0, 3)
 
 // FUNCTION: LEGO1 0x10005920
 // FUNCTION: BETA10 0x10028a09
@@ -582,5 +582,3 @@ void GasStationState::StopActions()
 
 	BackgroundAudioManager()->RaiseVolume();
 }
-
-DECOMP_PAD(GasstationEnd, 1, 2, 0)

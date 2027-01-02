@@ -40,8 +40,6 @@ const char* g_varAMBULSPEED = "ambulSPEED";
 // STRING: LEGO1 0x100f39a0
 const char* g_varAMBULFUEL = "ambulFUEL";
 
-DECOMP_PAD(AmbulanceAmbulance, 0, 0, 4)
-
 // FUNCTION: LEGO1 0x10035ee0
 // FUNCTION: BETA10 0x10022820
 Ambulance::Ambulance()
@@ -96,7 +94,7 @@ MxResult Ambulance::Create(MxDSAction& p_dsAction)
 	return result;
 }
 
-DECOMP_PAD(AmbulanceAnimate, 0, 0, 6)
+DECOMP_PAD(AmbulanceAnimate, 0, 1, 0)
 DECOMP_PAD_CALLS(AmbulanceAnimate, 3, 0)
 
 // FUNCTION: LEGO1 0x10036300
@@ -371,7 +369,6 @@ MxLong Ambulance::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 	return 0;
 }
 
-DECOMP_PAD(AmbulanceHandleClick, 0, 0, 8)
 DECOMP_PAD_CALLS(AmbulanceHandleClick, 1, 8)
 
 // FUNCTION: LEGO1 0x10036ce0
@@ -677,4 +674,4 @@ AmbulanceMissionState::AmbulanceMissionState()
 	m_laHighScore = 0;
 }
 
-DECOMP_PAD(AmbulanceEnd, 1, 3, 4)
+DECOMP_PAD(AmbulanceEnd, 1, 4, 2)

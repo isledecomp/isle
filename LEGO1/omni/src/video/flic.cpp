@@ -1,9 +1,6 @@
 #include "decomp_pad.h"
-DECOMP_PAD(FlicFront, 0, 2, 2)
 
 #include "flic.h"
-
-DECOMP_PAD(Flic, 1, 4, 1)
 
 DECOMP_SIZE_ASSERT(FLIC_CHUNK, 0x06)
 DECOMP_SIZE_ASSERT(FLIC_HEADER, 0x14)
@@ -64,8 +61,6 @@ void WritePixel(LPBITMAPINFOHEADER p_bitmapHeader, BYTE* p_pixelData, short p_co
 	*(((p_bitmapHeader->biWidth + 3) & -4) * p_row + p_column + p_pixelData) = p_pixel;
 }
 
-DECOMP_PAD(FlicWritePixels, 2, 2, 1)
-
 // FUNCTION: LEGO1 0x100bd580
 // FUNCTION: BETA10 0x1013ddef
 void WritePixels(
@@ -124,7 +119,7 @@ int ClampLine(LPBITMAPINFOHEADER p_bitmapHeader, short& p_column, short& p_row, 
 	return 1;
 }
 
-DECOMP_PAD(FlicWritePixelRun, 1, 4, 6)
+DECOMP_PAD(FlicWritePixelRun, 5, 3, 1)
 
 // FUNCTION: LEGO1 0x100bd680
 // FUNCTION: BETA10 0x1013df77
@@ -180,8 +175,6 @@ void WritePixelPairs(
 		*p_pixelData = lo;
 	}
 }
-
-DECOMP_PAD(FlicDecodeChunks, 0, 0, 1)
 
 // FUNCTION: LEGO1 0x100bd760
 // FUNCTION: BETA10 0x1013e097
@@ -279,7 +272,7 @@ void DecodeColorPacket(LPBITMAPINFOHEADER p_bitmapHeader, BYTE* p_data, short in
 	}
 }
 
-DECOMP_PAD(FlicDecodeColors64, 0, 6, 6)
+DECOMP_PAD(FlicDecodeColors64, 0, 3, 3)
 
 // FUNCTION: LEGO1 0x100bd940
 // FUNCTION: BETA10 0x1013e364
@@ -522,5 +515,3 @@ void DecodeFLCFrame(
 		return;
 	}
 }
-
-DECOMP_PAD(FlicEnd, 7, 4, 3)

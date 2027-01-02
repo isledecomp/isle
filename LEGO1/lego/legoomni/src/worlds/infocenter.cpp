@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(InfocenterFront, 0, 5, 9)
 
 #include "infocenter.h"
 
@@ -35,7 +34,7 @@ DECOMP_PAD(InfocenterFront, 0, 5, 9)
 #include "sndanim_actions.h"
 #include "viewmanager/viewmanager.h"
 
-DECOMP_PAD(Infocenter, 2, 5, 5)
+DECOMP_PAD(Infocenter, 3, 1, 4)
 
 DECOMP_SIZE_ASSERT(Infocenter, 0x1d8)
 DECOMP_SIZE_ASSERT(InfocenterMapEntry, 0x18)
@@ -183,8 +182,6 @@ Infocenter::~Infocenter()
 
 	TickleManager()->UnregisterClient(this);
 }
-
-DECOMP_PAD(InfocenterCreate, 0, 0, 3)
 
 // FUNCTION: LEGO1 0x1006ed90
 MxResult Infocenter::Create(MxDSAction& p_dsAction)
@@ -443,8 +440,6 @@ MxLong Infocenter::HandleEndAction(MxEndActionNotificationParam& p_param)
 
 	return result;
 }
-
-DECOMP_PAD(InfocenterReadyWorld, 0, 0, 8)
 
 // FUNCTION: LEGO1 0x1006f4e0
 void Infocenter::ReadyWorld()
@@ -708,8 +703,6 @@ MxU8 Infocenter::HandleMouseMove(MxS32 p_x, MxS32 p_y)
 
 	return 0;
 }
-
-DECOMP_PAD(InfocenterHandleKeyPress, 0, 2, 1)
 
 // FUNCTION: LEGO1 0x1006fda0
 // FUNCTION: BETA10 0x1002f907
@@ -1458,8 +1451,6 @@ MxBool Infocenter::Escape()
 	return FALSE;
 }
 
-DECOMP_PAD(InfocenterStartCredits, 2, 2, 1)
-
 // FUNCTION: LEGO1 0x10071030
 void Infocenter::StartCredits()
 {
@@ -1513,7 +1504,7 @@ void Infocenter::StartCredits()
 	SetAppCursor(e_cursorArrow);
 }
 
-DECOMP_PAD(InfocenterStopCredits, 2, 5, 2)
+DECOMP_PAD(InfocenterStopCredits, 5, 0, 5)
 
 // FUNCTION: LEGO1 0x10071250
 void Infocenter::StopCredits()
@@ -1552,8 +1543,6 @@ void Infocenter::StopCurrentAction()
 		m_currentInfomainScript = InfomainScript::c_noneInfomain;
 	}
 }
-
-DECOMP_PAD(InfocenterPlayBookAnimation, 0, 1, 7)
 
 // FUNCTION: LEGO1 0x100714a0
 void Infocenter::PlayBookAnimation()

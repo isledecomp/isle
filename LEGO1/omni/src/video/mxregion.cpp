@@ -8,8 +8,6 @@ DECOMP_SIZE_ASSERT(MxSpan, 0x0c)
 DECOMP_SIZE_ASSERT(MxSegment, 0x08)
 DECOMP_SIZE_ASSERT(MxRegionCursor, 0x18)
 
-DECOMP_PAD(MxregionMxRegion, 0, 0, 3)
-
 // FUNCTION: LEGO1 0x100c31c0
 // FUNCTION: BETA10 0x10148f00
 MxRegion::MxRegion()
@@ -18,7 +16,7 @@ MxRegion::MxRegion()
 	m_boundingRect = MxRect32(INT_MAX, INT_MAX, -1, -1);
 }
 
-DECOMP_PAD(MxregionDestroyMxRegion, 0, 2, 4)
+DECOMP_PAD(MxregionDestroyMxRegion, 0, 2, 7)
 DECOMP_PAD_CALLS(MxregionDestroyMxRegion, 0, 6)
 
 // FUNCTION: LEGO1 0x100c3690
@@ -413,7 +411,7 @@ void MxRegionCursor::PrevSpan(MxRect32& p_rect)
 	Reset();
 }
 
-DECOMP_PAD(MxregionMxSpan, 0, 1, 2)
+DECOMP_PAD(MxregionMxSpan, 0, 2, 8)
 DECOMP_PAD_CALLS(MxregionMxSpan, 1, 5)
 
 // FUNCTION: LEGO1 0x100c4c90
@@ -515,5 +513,3 @@ MxBool MxSpan::IntersectsH(MxRect32& p_rect)
 
 	return FALSE;
 }
-
-DECOMP_PAD(MxregionEnd, 0, 1, 6)

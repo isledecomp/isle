@@ -10,7 +10,7 @@
 #include "mxutilities.h"
 #include "decomp_pad.h"
 
-DECOMP_PAD(Legoracemap, 0, 0, 3)
+DECOMP_PAD(Legoracemap, 0, 0, 1)
 
 DECOMP_SIZE_ASSERT(LegoRaceMap, 0x1b4)
 

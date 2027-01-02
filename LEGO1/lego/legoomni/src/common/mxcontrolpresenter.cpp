@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxcontrolpresenterFront, 0, 0, 4)
 
 #include "mxcontrolpresenter.h"
 
@@ -76,7 +75,7 @@ void MxControlPresenter::EndAction()
 	}
 }
 
-DECOMP_PAD(MxcontrolpresenterCheckButtonDown, 0, 2, 4)
+DECOMP_PAD(MxcontrolpresenterCheckButtonDown, 0, 2, 8)
 
 // FUNCTION: LEGO1 0x10044270
 // FUNCTION: BETA10 0x100eae68

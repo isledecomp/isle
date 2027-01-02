@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxobjectfactoryFront, 0, 2, 0)
+DECOMP_PAD(MxobjectfactoryFront, 0, 1, 5)
 
 #include "mxobjectfactory.h"
 

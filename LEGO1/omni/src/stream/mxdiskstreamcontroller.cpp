@@ -13,7 +13,7 @@
 
 DECOMP_SIZE_ASSERT(MxDiskStreamController, 0xc8);
 
-DECOMP_PAD(MxdiskstreamcontrollerMxDiskStreamController, 0, 3, 1)
+DECOMP_PAD(MxdiskstreamcontrollerMxDiskStreamController, 0, 4, 0)
 
 // FUNCTION: LEGO1 0x100c7120
 MxDiskStreamController::MxDiskStreamController()
@@ -21,7 +21,6 @@ MxDiskStreamController::MxDiskStreamController()
 	m_activeBufferCount = 0;
 }
 
-DECOMP_PAD(MxdiskstreamcontrollerDestroyMxDiskStreamController, 0, 0, 4)
 DECOMP_PAD_CALLS(MxdiskstreamcontrollerDestroyMxDiskStreamController, 0, 1)
 
 // FUNCTION: LEGO1 0x100c7530
@@ -124,7 +123,6 @@ MxResult MxDiskStreamController::AddRestartAction(MxDSStreamingAction* p_action)
 	return SUCCESS;
 }
 
-DECOMP_PAD(MxdiskstreamcontrollerVTable0x34, 0, 0, 5)
 DECOMP_PAD_CALLS(MxdiskstreamcontrollerVTable0x34, 0, 7)
 
 // FUNCTION: LEGO1 0x100c7960
@@ -310,7 +308,6 @@ MxDSStreamingAction* MxDiskStreamController::FindNextReadyAction()
 	return NULL;
 }
 
-DECOMP_PAD(MxdiskstreamcontrollerAddLoadedAction, 0, 0, 2)
 DECOMP_PAD_CALLS(MxdiskstreamcontrollerAddLoadedAction, 1, 2)
 
 // FUNCTION: LEGO1 0x100c7f40
@@ -469,9 +466,6 @@ void MxDiskStreamController::ReleaseUnreferencedBuffers()
 	}
 }
 
-DECOMP_PAD(MxdiskstreamcontrollerTickle, 0, 0, 7)
-DECOMP_PAD_CALLS(MxdiskstreamcontrollerTickle, 3, 1)
-
 // FUNCTION: LEGO1 0x100c8640
 // FUNCTION: BETA10 0x10155ba0
 MxResult MxDiskStreamController::Tickle()
@@ -510,4 +504,4 @@ void MxDiskStreamController::FlushPendingDeletes()
 	}
 }
 
-DECOMP_PAD(MxdiskstreamcontrollerEnd, 0, 9, 8)
+DECOMP_PAD(MxdiskstreamcontrollerEnd, 1, 1, 3)

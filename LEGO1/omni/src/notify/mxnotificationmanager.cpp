@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxnotificationmanagerFront, 0, 1, 3)
+DECOMP_PAD(MxnotificationmanagerFront, 0, 2, 8)
 
 #include "mxnotificationmanager.h"
 
@@ -15,8 +15,6 @@ DECOMP_PAD(MxnotificationmanagerFront, 0, 1, 3)
 #include "mxtypes.h"
 
 #include <assert.h>
-
-DECOMP_PAD(Mxnotificationmanager, 0, 1, 5)
 
 DECOMP_SIZE_ASSERT(MxNotification, 0x08);
 DECOMP_SIZE_ASSERT(MxNotificationManager, 0x40);

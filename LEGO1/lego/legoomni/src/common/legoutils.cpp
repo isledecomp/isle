@@ -684,8 +684,6 @@ void EnableAnimations(MxBool p_enable)
 	AnimationManager()->EnableAllCharacters(p_enable);
 }
 
-DECOMP_PAD(LegoutilsSetAppCursor, 0, 1, 1)
-
 // FUNCTION: LEGO1 0x1003ef40
 void SetAppCursor(Cursor p_cursor)
 {
@@ -904,4 +902,4 @@ void LoadFromNamedTexture(LegoNamedTexture* p_namedTexture)
 	}
 }
 
-DECOMP_PAD(LegoutilsEnd, 4, 7, 2)
+DECOMP_PAD(LegoutilsEnd, 4, 6, 7)

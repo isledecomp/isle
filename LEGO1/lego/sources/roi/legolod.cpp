@@ -566,7 +566,7 @@ LegoResult LegoLOD::GetTextureInfo(LegoTextureInfo*& p_textureInfo)
 	return FAILURE;
 }
 
-DECOMP_PAD(LegolodHasInhPrefix, 0, 2, 5)
+DECOMP_PAD(LegolodHasInhPrefix, 1, 8, 2)
 
 // FUNCTION: LEGO1 0x100aae20
 // FUNCTION: BETA10 0x1018e46d
@@ -586,5 +586,3 @@ void LegoLOD::ClearMeshOffset()
 {
 	m_meshOffset = 0;
 }
-
-DECOMP_PAD(LegolodEnd, 1, 5, 7)
