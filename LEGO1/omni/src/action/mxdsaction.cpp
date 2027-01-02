@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxdsactionFront, 0, 1, 0)
+
 #include "mxdsaction.h"
 
 #include "mxmisc.h"

@@ -1,6 +1,14 @@
+#include "decomp_pad.h"
+#undef PADAAG
+DECOMP_PAD(LegopartpresenterFront, 1, 4, 8)
+
 #include "tgl/tglvector.h"
 
 #include "legopartpresenter.h"
+
+inline LegoLODList::LegoLODList() : MxPtrList<LegoLOD>(FALSE)
+{
+}
 
 #include "legovideomanager.h"
 #include "misc.h"
@@ -11,6 +19,8 @@
 #include "mxdsaction.h"
 #include "mxdssubscriber.h"
 #include "viewmanager/viewlodlist.h"
+
+DECOMP_PAD(Legopartpresenter, 3, 4, 3)
 
 DECOMP_SIZE_ASSERT(LegoLODList, 0x18)
 DECOMP_SIZE_ASSERT(LegoNamedPart, 0x14)
@@ -275,3 +285,5 @@ void LegoPartPresenter::Store()
 
 	m_parts = NULL;
 }
+
+DECOMP_PAD(LegopartpresenterEnd, 0, 9, 8)

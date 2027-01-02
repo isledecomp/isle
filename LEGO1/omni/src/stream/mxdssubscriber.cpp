@@ -1,6 +1,9 @@
 #include "mxdssubscriber.h"
 
 #include "mxstreamcontroller.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxdssubscriber, 0, 2, 4)
 
 DECOMP_SIZE_ASSERT(MxDSSubscriber, 0x4c)
 DECOMP_SIZE_ASSERT(MxDSSubscriberList, 0x0c)

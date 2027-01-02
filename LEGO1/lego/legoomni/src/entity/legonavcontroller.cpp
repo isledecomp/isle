@@ -27,6 +27,9 @@
 #include "viewmanager/viewmanager.h"
 
 #include <vec.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legonavcontroller, 0, 0, 7)
 
 DECOMP_SIZE_ASSERT(LegoNavController, 0x70)
 DECOMP_SIZE_ASSERT(LegoLocation, 0x60)
@@ -1721,6 +1724,8 @@ MxResult LegoNavController::ProcessKeyboardInput()
 	return SUCCESS;
 }
 
+DECOMP_PAD(LegonavcontrollerNotify, 0, 0, 2)
+
 // FUNCTION: LEGO1 0x10055a60
 // FUNCTION: BETA10 0x1009c712
 MxLong LegoNavController::Notify(MxParam& p_param)
@@ -1766,9 +1771,9 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 			break;
 		}
 		case 'Z': { // Make nearby plants "dance"
-			LegoOmni* omni = Lego();
+			LegoWorld* world = Lego()->GetCurrentWorld();
 
-			if (omni->GetCurrentWorld() != NULL && omni->GetCurrentWorld()->GetWorldId() == LegoOmni::e_act1) {
+			if (world != NULL && world->GetWorldId() == LegoOmni::e_act1) {
 				LegoVideoManager* videoMgr = LegoOmni::GetInstance()->GetVideoManager();
 				ViewROI* roi = videoMgr->GetViewROI();
 				ViewManager* view = videoMgr->Get3DManager()->GetLego3DView()->GetViewManager();
@@ -1779,19 +1784,19 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 				for (MxS32 i = 0; i < numPlants; i++) {
 					LegoEntity* entity = plantMgr->CreatePlant(i, NULL, LegoOmni::e_act1);
 
-					if (entity != NULL && !entity->IsInteraction(LegoEntity::c_disabled)) {
-						LegoROI* roi = entity->GetROI();
+					if (entity == NULL || entity->IsInteraction(LegoEntity::c_disabled)) {
+						continue;
+					}
 
-						if (roi != NULL && roi->GetVisibility()) {
-							const BoundingBox& box = roi->GetWorldBoundingBox();
+					LegoROI* roi = entity->GetROI();
 
-							if (view->IsBoundingBoxInFrustum(box)) {
-								Mx3DPointFloat roiPosition(roi->GetWorldPosition());
-								roiPosition -= viewPosition;
+					if (roi != NULL && roi->GetVisibility()) {
+						if (view->IsBoundingBoxInFrustum(roi->GetWorldBoundingBox())) {
+							Mx3DPointFloat roiPosition(roi->GetWorldPosition());
+							roiPosition -= viewPosition;
 
-								if (roiPosition.LenSquared() < 2000.0 || roi->GetToken() > 0) {
-									entity->ClickAnimation();
-								}
+							if (roiPosition.LenSquared() < 2000.0 || roi->GetToken() > 0) {
+								entity->ClickAnimation();
 							}
 						}
 					}
@@ -2131,3 +2136,5 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 
 	return 0;
 }
+
+DECOMP_PAD(LegonavcontrollerEnd, 0, 2, 0)

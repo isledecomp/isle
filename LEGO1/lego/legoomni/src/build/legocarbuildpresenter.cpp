@@ -1,3 +1,5 @@
+#include "decomp_pad.h"
+
 #include "tgl/tglvector.h"
 
 #include "legocarbuildpresenter.h"
@@ -21,6 +23,8 @@
 DECOMP_SIZE_ASSERT(LegoCarBuildAnimPresenter::CarBuildPart, 0x0c)
 DECOMP_SIZE_ASSERT(LegoCarBuildAnimPresenter, 0x150)
 
+DECOMP_PAD(LegocarbuildpresenterLegoCarBuildAnimPresenter, 0, 0, 5)
+
 // FUNCTION: LEGO1 0x10078400
 // FUNCTION: BETA10 0x100707c0
 LegoCarBuildAnimPresenter::LegoCarBuildAnimPresenter()
@@ -40,6 +44,8 @@ LegoCarBuildAnimPresenter::LegoCarBuildAnimPresenter()
 	m_unk0x148 = -1;
 	m_mainSourceId = NULL;
 }
+
+DECOMP_PAD_CALLS(LegocarbuildpresenterDestroyLegoCarBuildAnimPresenter, 2, 3)
 
 // FUNCTION: LEGO1 0x10078680
 // FUNCTION: BETA10 0x1007091e
@@ -317,6 +323,8 @@ MxResult LegoCarBuildAnimPresenter::Serialize(LegoStorage* p_storage)
 	return SUCCESS;
 }
 
+DECOMP_PAD_CALLS(LegocarbuildpresenterMakePartPlaced, 1, 5)
+
 // FUNCTION: LEGO1 0x10079050
 // FUNCTION: BETA10 0x1007151e
 void LegoCarBuildAnimPresenter::MakePartPlaced(MxS16 p_index)
@@ -534,6 +542,8 @@ LegoTreeNode* LegoCarBuildAnimPresenter::FindNodeByName(LegoTreeNode* p_treeNode
 
 	return NULL;
 }
+
+DECOMP_PAD(LegocarbuildpresenterAddPartToBuildByName, 1, 4, 8)
 
 // FUNCTION: LEGO1 0x10079790
 // FUNCTION: BETA10 0x100720a3

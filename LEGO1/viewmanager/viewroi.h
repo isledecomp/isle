@@ -58,12 +58,8 @@ public:
 		}
 	}
 
-	// DECOMP: ROI_INLINE_LAST is for ReproBit only, see legoroi.cpp.
-#ifndef ROI_INLINE_LAST
+	// FUNCTION: LEGO1 0x100a9eb0
 	float IntrinsicImportance() const override { return .5; } // vtable+0x04, for now
-#else
-	float IntrinsicImportance() const override; // vtable+0x04, for now
-#endif
 
 	// FUNCTION: LEGO1 0x100a9ec0
 	// FUNCTION: BETA10 0x1018c740

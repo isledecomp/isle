@@ -20,6 +20,7 @@
 #include "roi/legoroi.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(LegoModelPresenter, 0x6c)
 
@@ -193,6 +194,8 @@ done:
 
 	return result;
 }
+
+DECOMP_PAD(LegomodelpresenterCreateROI, 3, 0, 8)
 
 // FUNCTION: LEGO1 0x1007ff70
 // FUNCTION: BETA10 0x10099061

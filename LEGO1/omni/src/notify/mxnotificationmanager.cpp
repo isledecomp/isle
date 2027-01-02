@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxnotificationmanagerFront, 0, 2, 8)
+
 #include "mxnotificationmanager.h"
 
 #include "compat.h"
@@ -246,3 +249,5 @@ MxResult MxNotificationThread::Run()
 
 	return MxThread::Run();
 }
+
+DECOMP_PAD(MxnotificationmanagerEnd, 9, 8, 9)

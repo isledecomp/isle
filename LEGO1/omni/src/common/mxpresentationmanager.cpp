@@ -8,6 +8,9 @@
 #include "mxticklemanager.h"
 #include "mxticklethread.h"
 #include "mxtimer.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxpresentationmanager, 0, 1, 1)
 
 DECOMP_SIZE_ASSERT(MxPresentationManager, 0x2c);
 DECOMP_SIZE_ASSERT(MxPresenterList, 0x18);

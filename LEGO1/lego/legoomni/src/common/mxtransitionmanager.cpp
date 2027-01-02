@@ -1,3 +1,5 @@
+#include "decomp_pad.h"
+
 #include "mxtransitionmanager.h"
 
 #include "legoinputmanager.h"
@@ -11,6 +13,8 @@
 #include "mxparam.h"
 #include "mxticklemanager.h"
 #include "mxvideopresenter.h"
+
+DECOMP_PAD(Mxtransitionmanager, 3, 0, 2)
 
 DECOMP_SIZE_ASSERT(MxTransitionManager, 0x900)
 
@@ -618,3 +622,5 @@ void MxTransitionManager::SetupCopyRect(LPDDSURFACEDESC p_ddsc)
 		);
 	}
 }
+
+DECOMP_PAD(MxtransitionmanagerEnd, 0, 1, 6)

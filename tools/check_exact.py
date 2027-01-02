@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Check that a plain build of a program is byte for byte the retail one.
+"""Check that the built files are byte for byte the retail ones.
 
-Usage:  python3 tools/check_exact.py RETAIL REBUILT
+Usage:  python3 tools/check_exact.py RETAIL_DIRECTORY BUILD_DIRECTORY
 
 The linker and the resource compiler write the time of the build into the file.
 Those time stamps are the only thing the source can't reproduce, so they are
-taken from the retail file before the comparison. Build with
--DCMAKE_BUILD_TYPE=RelWithDebInfo -DREPROBIT_TERMINAL=ON: the retail programs
-were linked without /debug.
+taken from the retail file before the comparison. Build the files with
+tools/build_retail.cmd.
 """
 
 import argparse
 import struct
 import sys
 from pathlib import Path
+
+FILES = ("CONFIG.EXE", "ISLE.EXE", "LEGO1.DLL")
 
 DIRECTORY_EXPORT = 0
 DIRECTORY_RESOURCE = 2
@@ -104,21 +105,26 @@ def differences(retail, rebuilt):
             yield f"{name}: {len(different)} bytes differ, the first at {base + different[0]:#x}"
 
 
+def check(retail_path, rebuilt_path):
+    retail = retail_path.read_bytes()
+    rebuilt = with_time_stamps(rebuilt_path.read_bytes(), retail)
+    if rebuilt == retail:
+        print(f"{rebuilt_path.name}: identical to retail")
+        return True
+    print(f"{rebuilt_path.name}: NOT identical to retail")
+    for line in differences(retail, rebuilt):
+        print(f"  {line}")
+    return False
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("retail", type=Path)
     parser.add_argument("rebuilt", type=Path)
     args = parser.parse_args()
 
-    retail = args.retail.read_bytes()
-    rebuilt = with_time_stamps(args.rebuilt.read_bytes(), retail)
-    if rebuilt == retail:
-        print(f"{args.rebuilt.name}: identical to retail")
-        return 0
-    print(f"{args.rebuilt.name}: NOT identical to retail")
-    for line in differences(retail, rebuilt):
-        print(f"  {line}")
-    return 1
+    results = [check(args.retail / name, args.rebuilt / name) for name in FILES]
+    return 0 if all(results) else 1
 
 
 if __name__ == "__main__":

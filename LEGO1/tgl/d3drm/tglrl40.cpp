@@ -1,6 +1,7 @@
 #include "tglrl40.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
 
 using namespace TglImpl;
 
@@ -63,6 +64,8 @@ ViewportAppData::~ViewportAppData()
 	refCount = m_pLightFrame->Release();
 	assert(refCount == 0);
 }
+
+DECOMP_PAD(Tglrl40ViewportCreateAppData, 0, 2, 7)
 
 // FUNCTION: LEGO1 0x100a1160
 // FUNCTION: BETA10 0x10168ba5
@@ -497,3 +500,7 @@ Renderer* Tgl::CreateRenderer()
 	}
 	return pRenderer;
 }
+
+DECOMP_PAD_EMIT(Tglrl, Tgl1, Tgl2, Tgl3)
+
+DECOMP_PAD(Tglrl40End, 2, 5, 5)

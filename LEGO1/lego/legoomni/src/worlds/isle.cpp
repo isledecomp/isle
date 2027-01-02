@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(IsleFront, 0, 0, 5)
+
 #include "isle.h"
 
 #include "3dmanager/lego3dmanager.h"
@@ -539,6 +542,8 @@ MxLong Isle::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 
 	return result;
 }
+
+DECOMP_PAD(IsleEnable, 0, 1, 5)
 
 // FUNCTION: LEGO1 0x10031820
 // FUNCTION: BETA10 0x10034158
@@ -1838,3 +1843,5 @@ void Act1State::PlaceActors()
 		}
 	}
 }
+
+DECOMP_PAD(IsleEnd, 0, 0, 9)

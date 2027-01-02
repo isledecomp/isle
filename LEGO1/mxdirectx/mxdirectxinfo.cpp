@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxdirectxinfoFront, 2, 9, 3)
+
 // DECOMP: Nothing here uses conio.h, crtdbg.h and signal.h. The number of declarations, and how many of them come
 // before the header, decides details of the compiled code. With these it is the code of CONFIG.EXE.
 #include <conio.h>
@@ -8,6 +11,8 @@
 #include <crtdbg.h>
 #include <signal.h>
 #include <stdio.h> // for vsprintf
+
+DECOMP_PAD(Mxdirectxinfo, 0, 0, 9)
 
 DECOMP_SIZE_ASSERT(Direct3DDeviceInfo, 0x1a4)
 DECOMP_SIZE_ASSERT(MxDisplayMode, 0x0c)
@@ -607,3 +612,5 @@ const char* MxDeviceEnumerate::EnumerateErrorToString(HRESULT p_error)
 
 DECOMP_SIZE_ASSERT(MxDriver, 0x190)
 DECOMP_SIZE_ASSERT(MxDeviceEnumerate, 0x14)
+
+DECOMP_PAD(MxdirectxinfoEnd, 7, 9, 0)

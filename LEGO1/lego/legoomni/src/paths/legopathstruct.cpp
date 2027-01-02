@@ -13,6 +13,9 @@
 #include "scripts.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legopathstruct, 0, 0, 3)
 
 DECOMP_SIZE_ASSERT(LegoPathStructBase, 0x0c)
 DECOMP_SIZE_ASSERT(LegoPathStruct, 0x14)

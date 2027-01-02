@@ -1,3 +1,5 @@
+#include "decomp_pad.h"
+
 #include "mxdsmediaaction.h"
 
 #include "mxdebug.h"
@@ -6,6 +8,8 @@
 #include "mxdssound.h"
 #include "mxdsstill.h"
 #include "mxutilities.h"
+
+DECOMP_PAD(Mxdsmediaaction, 2, 1, 7)
 
 DECOMP_SIZE_ASSERT(MxDSMediaAction, 0xb8)
 DECOMP_SIZE_ASSERT(MxDSAnim, 0xb8)
@@ -179,6 +183,8 @@ MxDSAnim::MxDSAnim(MxDSAnim& p_dsAnim) : MxDSMediaAction(p_dsAnim)
 {
 	CopyFrom(p_dsAnim);
 }
+
+DECOMP_PAD(MxdsmediaactionOperator2, 4, 7, 9)
 
 // FUNCTION: LEGO1 0x100c9200
 // FUNCTION: BETA10 0x1015ceea
@@ -383,3 +389,5 @@ MxDSAction* MxDSStill::Clone()
 }
 
 DECOMP_SIZE_ASSERT(MxDSStill, 0xb8)
+
+DECOMP_PAD(MxdsmediaactionEnd, 0, 1, 6)

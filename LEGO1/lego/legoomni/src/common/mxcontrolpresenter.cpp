@@ -1,3 +1,5 @@
+#include "decomp_pad.h"
+
 #include "mxcontrolpresenter.h"
 
 #include "define.h"
@@ -72,6 +74,8 @@ void MxControlPresenter::EndAction()
 		MxCompositePresenter::EndAction();
 	}
 }
+
+DECOMP_PAD(MxcontrolpresenterCheckButtonDown, 0, 2, 8)
 
 // FUNCTION: LEGO1 0x10044270
 // FUNCTION: BETA10 0x100eae68
@@ -209,6 +213,8 @@ void MxControlPresenter::ReadyTickle()
 	TickleManager()->UnregisterClient(this);
 	ProgressTickleState(e_repeating);
 }
+
+DECOMP_PAD_CALLS(MxcontrolpresenterParseExtra, 0, 5)
 
 // FUNCTION: LEGO1 0x10044640
 // FUNCTION: BETA10 0x100eb5e3

@@ -9,6 +9,9 @@
 #include "jetski.h"
 #include "jukebox.h"
 #include "jukebox_actions.h"
+#include "decomp_pad.h"
+DECOMP_PAD(ScoreControlManager, 0, 0, 7)
+
 #include "legocontrolmanager.h"
 #include "legogamestate.h"
 #include "legoinputmanager.h"

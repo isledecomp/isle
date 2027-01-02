@@ -10,6 +10,9 @@
 #include "mxsoundmanager.h"
 #include "mxutilities.h"
 #include "mxwavepresenter.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxsoundpresenter, 0, 0, 1)
 
 DECOMP_SIZE_ASSERT(MxSoundPresenter, 0x54)
 DECOMP_SIZE_ASSERT(MxWavePresenter, 0x6c);

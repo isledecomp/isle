@@ -11,9 +11,6 @@ inputs:
   original:
     description: Directory with the retail binaries
     default: legobin
-  suffix:
-    description: Report name suffix, for example -dev
-    default: ""
   baseline-url:
     description: Where master publishes the reports the diff compares against
     default: https://github.com/isledecomp/isle/releases/download/continuous
@@ -43,12 +40,10 @@ runs:
     - name: Write the accuracy reports
       shell: bash
       working-directory: ${{ inputs.source-root }}
-      env:
-        SUFFIX: ${{ inputs.suffix }}
       run: |
         set -euo pipefail
         for target in CONFIG ISLE LEGO1; do
-          report="$GITHUB_WORKSPACE/${target}PROGRESS$SUFFIX"
+          report="$GITHUB_WORKSPACE/${target}PROGRESS"
           reccmp-reccmp --target "$target" --json "$report.json" --html "$report.HTML" \
             --svg "$report.SVG" --svg-icon "assets/${target,,}.png"
           test -s "$report.json" && test -s "$report.SVG" && test -s "$report.HTML"
@@ -58,12 +53,11 @@ runs:
       shell: bash
       working-directory: ${{ inputs.source-root }}
       env:
-        SUFFIX: ${{ inputs.suffix }}
         BASELINE_URL: ${{ inputs.baseline-url }}
       run: |
         set -euo pipefail
         for target in CONFIG ISLE LEGO1; do
-          name="${target}PROGRESS$SUFFIX"
+          name="${target}PROGRESS"
           baseline="$GITHUB_WORKSPACE/$name-old.json"
           if curl --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 20 \
                -fLSs -o "$baseline" "$BASELINE_URL/$name.json"; then

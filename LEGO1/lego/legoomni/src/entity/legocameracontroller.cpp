@@ -11,6 +11,9 @@
 #include "roi/legoroi.h"
 
 #include <vec.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legocameracontroller, 0, 0, 1)
 
 DECOMP_SIZE_ASSERT(LegoCameraController, 0xc8)
 
@@ -228,3 +231,5 @@ Mx3DPointFloat LegoCameraController::GetWorldDirection()
 		return Mx3DPointFloat(0, 0, 0);
 	}
 }
+
+DECOMP_PAD(LegocameracontrollerEnd, 0, 1, 0)

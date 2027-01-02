@@ -22,6 +22,9 @@
 #include "scripts.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Buildings, 0, 0, 3)
 
 DECOMP_SIZE_ASSERT(BeachHouseEntity, 0x68)
 DECOMP_SIZE_ASSERT(BuildingEntity, 0x68)

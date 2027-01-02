@@ -12,6 +12,9 @@
 #include "mxticklemanager.h"
 #include "mxutilities.h"
 #include "mxwavepresenter.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxbackgroundaudiomanager, 0, 1, 1)
 
 DECOMP_SIZE_ASSERT(MxBackgroundAudioManager, 0x150)
 

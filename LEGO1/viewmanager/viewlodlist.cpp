@@ -1,3 +1,11 @@
+// Nothing here needs these. VC++ 4.2 only generates the original code for the map when as much has been declared
+// before it as these four headers do. Filler can't go in front of the first #include in a library built with /YX.
+#include <dsound.h>
+#undef PADAAA
+#include <process.h>
+#include <signal.h>
+#include <sys/stat.h>
+
 #include "tgl/tglvector.h"
 
 #include "viewlodlist.h"
@@ -7,6 +15,7 @@
 #include "decomp.h"
 
 #include <stdio.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(ViewLODListManager, 0x14)
 DECOMP_SIZE_ASSERT(LODListBase, 0x10)
@@ -29,6 +38,8 @@ inline void ViewLODList::Dump(void (*pTracer)(const char*, ...)) const
 	}
 }
 #endif
+
+DECOMP_PAD_CALLS(ViewlodlistViewLODListManager, 0, 1)
 
 // FUNCTION: LEGO1 0x100a6fd0
 // FUNCTION: BETA10 0x101783a3
@@ -63,6 +74,8 @@ ViewLODListManager::~ViewLODListManager()
 
 	assert(m_map.begin() == m_map.end());
 }
+
+DECOMP_PAD_CALLS(ViewlodlistCreate, 0, 5)
 
 // FUNCTION: LEGO1 0x100a72c0
 // FUNCTION: BETA10 0x101785ef
@@ -106,6 +119,8 @@ ViewLODList* ViewLODListManager::Create(const ROIName& rROIName, int lodCount)
 	return pLODList;
 }
 
+DECOMP_PAD(ViewlodlistLookup, 0, 1, 2)
+
 // FUNCTION: LEGO1 0x100a75b0
 // FUNCTION: BETA10 0x101787d8
 ViewLODList* ViewLODListManager::Lookup(const ROIName& p_roiName) const
@@ -125,6 +140,8 @@ ViewLODList* ViewLODListManager::Lookup(const ROIName& p_roiName) const
 
 	return pLODList;
 }
+
+DECOMP_PAD_CALLS(ViewlodlistDestroy, 1, 4)
 
 // FUNCTION: LEGO1 0x100a7680
 // FUNCTION: BETA10 0x1017886b
@@ -153,3 +170,5 @@ unsigned char ViewLODListManager::Destroy(ViewLODList* lodList)
 
 	return deleted;
 }
+
+DECOMP_PAD(ViewlodlistEnd, 0, 9, 6)

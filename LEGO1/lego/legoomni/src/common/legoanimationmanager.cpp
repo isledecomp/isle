@@ -1,4 +1,17 @@
 
+#undef DECOMP_PAD_ORDER_A_LONG_NAME
+#undef DECOMP_PAD_ORDER_AND_THIS_NAME_IS_EVEN_LONGER
+#include "decomp.h"
+#undef PAD_SHORT
+#include "mxtypes.h"
+#include "legolocations.h"
+#include "compat.h"
+#include "mxstl/stlcompat.h"
+#undef DECOMP_PAD_ORDER_A_LONG_NAME_2
+#include "mxcore.h"
+#include "mxatom.h"
+#include "mxdsobject.h"
+#undef PAD_2
 #include "legoanimationmanager.h"
 
 #include "3dmanager/lego3dmanager.h"
@@ -30,6 +43,7 @@
 
 #include <io.h>
 #include <vec.h>
+#include "decomp_pad.h"
 
 inline void LegoTranInfoList::Append(LegoTranInfo* p_obj)
 {
@@ -335,6 +349,8 @@ float g_averageFrameTime = 0.1f;
 
 // GLOBAL: LEGO1 0x100f7504
 MxS32 g_pathWalkingModeSelector = 0;
+
+DECOMP_PAD(LegoanimationmanagerconfigureLegoAnimationManager, 0, 8, 0)
 
 // FUNCTION: LEGO1 0x1005eb50
 void LegoAnimationManager::configureLegoAnimationManager(MxS32 p_legoAnimationManagerConfig)
@@ -885,6 +901,8 @@ done:
 	return result;
 }
 
+DECOMP_PAD(LegoanimationmanagerDeleteAnimations, 0, 2, 4)
+
 // FUNCTION: LEGO1 0x100603c0
 // FUNCTION: BETA10 0x10041156
 void LegoAnimationManager::DeleteAnimations()
@@ -932,6 +950,8 @@ void LegoAnimationManager::EnableAllCharacters(MxBool p_enabled)
 		g_characters[i].m_enabled = p_enabled;
 	}
 }
+
+DECOMP_PAD_CALLS(LegoanimationmanagerEnableAnimations, 4, 3)
 
 // FUNCTION: LEGO1 0x100604f0
 // FUNCTION: BETA10 0x1004137b
@@ -1075,6 +1095,8 @@ MxResult LegoAnimationManager::StartAnimation(
 
 	return result;
 }
+
+DECOMP_PAD_CALLS(LegoanimationmanagerStartActionByObjectId, 5, 5)
 
 // FUNCTION: LEGO1 0x100609f0
 // FUNCTION: BETA10 0x10041a38
@@ -1497,6 +1519,8 @@ LegoTranInfo* LegoAnimationManager::GetTranInfo(MxU32 p_index)
 	return NULL;
 }
 
+DECOMP_PAD(LegoanimationmanagerNotify, 0, 4, 0)
+
 // FUNCTION: LEGO1 0x100619f0
 // FUNCTION: BETA10 0x100426b1
 MxLong LegoAnimationManager::Notify(MxParam& p_param)
@@ -1690,6 +1714,8 @@ MxResult LegoAnimationManager::Tickle()
 
 	return SUCCESS;
 }
+
+DECOMP_PAD(LegoanimationmanagerFindBestAnimation, 0, 0, 3)
 
 // FUNCTION: LEGO1 0x10062110
 // FUNCTION: BETA10 0x10042f41
@@ -1892,6 +1918,8 @@ MxBool LegoAnimationManager::IsROIInRange(Mx3DPointFloat& p_position, float p_un
 
 	return FALSE;
 }
+
+DECOMP_PAD(LegoanimationmanagerIsAnimationUnavailable, 0, 4, 2)
 
 // FUNCTION: LEGO1 0x10062710
 // FUNCTION: BETA10 0x10043787
@@ -2194,6 +2222,8 @@ void LegoAnimationManager::AddExtra(MxS32 p_location, MxBool p_und)
 	}
 }
 
+DECOMP_PAD_CALLS(LegoanimationmanagerSpawnExtraActor, 4, 0)
+
 // FUNCTION: LEGO1 0x10062e20
 // FUNCTION: BETA10 0x100444cb
 MxBool LegoAnimationManager::SpawnExtraActor(LegoROI* p_roi, LegoAnimPresenter* p_presenter)
@@ -2350,6 +2380,8 @@ MxBool LegoAnimationManager::SpawnExtraActor(LegoROI* p_roi, LegoAnimPresenter* 
 
 	return FALSE;
 }
+
+DECOMP_PAD(LegoanimationmanagerProcessExtraROIs, 0, 0, 8)
 
 // FUNCTION: LEGO1 0x10063270
 // FUNCTION: BETA10 0x10044b9a
@@ -2622,6 +2654,8 @@ MxBool LegoAnimationManager::IsLocationOutsideView(LegoLocation::Boundary& p_hl,
 	return FALSE;
 }
 
+DECOMP_PAD(LegoanimationmanagerIsEdgePointOutsideView, 0, 0, 3)
+
 // FUNCTION: LEGO1 0x10064010
 // FUNCTION: BETA10 0x100453a5
 MxBool LegoAnimationManager::IsEdgePointOutsideView(
@@ -2750,6 +2784,8 @@ MxBool LegoAnimationManager::FindHiddenEdgePair(LegoLocation::Boundary* p_bounda
 
 	return FALSE;
 }
+
+DECOMP_PAD_CALLS(LegoanimationmanagerPlaceExtraActor, 2, 2)
 
 // FUNCTION: LEGO1 0x10064380
 // FUNCTION: BETA10 0x1004583a
@@ -2911,6 +2947,8 @@ MxResult LegoAnimationManager::SpawnMamaPapa(Vector3* p_position)
 	return FAILURE;
 }
 
+DECOMP_PAD(LegoanimationmanagerSetCharacterTimeout, 0, 4, 2)
+
 // FUNCTION: LEGO1 0x10064880
 // FUNCTION: BETA10 0x10045d02
 MxResult LegoAnimationManager::SetCharacterTimeout(const char* p_name, MxS32 p_speedUpdateDelay, MxS32 p_unk0x10)
@@ -2929,6 +2967,8 @@ MxResult LegoAnimationManager::SetCharacterTimeout(const char* p_name, MxS32 p_s
 
 	return FAILURE;
 }
+
+DECOMP_PAD(LegoanimationmanagerStartCameraTransition, 0, 1, 1)
 
 // FUNCTION: LEGO1 0x100648f0
 // FUNCTION: BETA10 0x10045daf
@@ -3049,6 +3089,8 @@ AnimState::AnimState()
 	m_numCams = 0;
 	m_camAnimFired = NULL;
 }
+
+DECOMP_PAD(LegoanimationmanagerDestroyAnimState, 5, 5, 9)
 
 // FUNCTION: LEGO1 0x10065150
 // FUNCTION: BETA10 0x100462be

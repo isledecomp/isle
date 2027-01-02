@@ -3,6 +3,9 @@
 #include "mxbitmap.h"
 
 #include <string.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxsmk, 0, 8, 3)
 
 DECOMP_SIZE_ASSERT(SmackTag, 0x390);
 DECOMP_SIZE_ASSERT(MxSmk, 0x6b8);

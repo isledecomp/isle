@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxdsobjectFront, 0, 3, 1)
+
 #include "mxdsobject.h"
 
 #include "mxdsaction.h"

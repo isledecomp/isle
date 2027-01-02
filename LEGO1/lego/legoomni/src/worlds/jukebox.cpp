@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(JukeboxFront, 0, 0, 1)
+
 #include "jukebox.h"
 
 #include "isle.h"

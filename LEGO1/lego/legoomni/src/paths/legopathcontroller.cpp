@@ -1,11 +1,23 @@
-#include "legopathedgecontainer.h"
+// FindPath and the template functions behind it need the filler between exactly these headers.
+// clang-format off
+#include "mxstl/stlcompat.h"
 
+#include "decomp_pad_large.h"
+DECOMP_PAD(LegopathcontrollerFrontFiller, 1, 2, 5)
+#include "legopathedgecontainer.h"
+DECOMP_PAD(LegopathcontrollerEdge, 1, 1, 5)
+#include "legopathboundary.h"
+DECOMP_PAD(LegopathcontrollerBoundary, 1, 2, 8)
 #include "legopathcontroller.h"
+// clang-format on
 
 #include "misc/legostorage.h"
 #include "mxmisc.h"
 #include "mxticklemanager.h"
 #include "mxtimer.h"
+
+DECOMP_PAD(Legopathcontroller, 0, 2, 6)
+DECOMP_PAD_CALLER(Legopathcontroller)
 
 DECOMP_SIZE_ASSERT(LegoPathController, 0x40)
 DECOMP_SIZE_ASSERT(LegoPathCtrlEdge, 0x40)
@@ -79,6 +91,8 @@ LegoPathController::LegoPathController()
 	m_numN = 0;
 	m_numT = 0;
 }
+
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerCreate, Legopathcontroller, 0, 7, 0, 4)
 
 // FUNCTION: LEGO1 0x10045880
 // FUNCTION: BETA10 0x100b6959
@@ -243,6 +257,10 @@ MxResult LegoPathController::PlaceActor(
 	return SUCCESS;
 }
 
+DECOMP_PAD(LegopathcontrollerPlaceActor, 0, 0, 7)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerPlaceActorA, Legopathcontroller, 1, 2, 1, 1)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerPlaceActorB, Legopathcontroller, 1, 2, 1, 0)
+
 // FUNCTION: LEGO1 0x10046050
 // FUNCTION: BETA10 0x100b6f35
 MxResult LegoPathController::PlaceActor(
@@ -321,6 +339,8 @@ MxResult LegoPathController::PlaceActor(
 	return FAILURE;
 }
 
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerPlaceActor2, Legopathcontroller, 0, 4, 1, 7)
+
 // FUNCTION: LEGO1 0x100466a0
 // FUNCTION: BETA10 0x100b71fe
 MxResult LegoPathController::PlaceActor(LegoPathActor* p_actor)
@@ -374,6 +394,8 @@ void LegoPathController::RemovePresenterFromBoundaries(LegoAnimPresenter* p_pres
 		m_boundaries[i].RemovePresenter(p_presenter);
 	}
 }
+
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerAnimateActors, Legopathcontroller, 0, 4, 1, 7)
 
 // FUNCTION: LEGO1 0x10046970
 // FUNCTION: BETA10 0x100b73d8
@@ -473,6 +495,9 @@ MxResult LegoPathController::Reset()
 	return SUCCESS;
 }
 
+DECOMP_PAD(LegopathcontrollerRead, 0, 1, 8)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerRead, Legopathcontroller, 0, 0, 0, 9)
+
 // FUNCTION: LEGO1 0x10046e50
 // FUNCTION: BETA10 0x100b781f
 MxResult LegoPathController::Read(LegoStorage* p_storage)
@@ -562,6 +587,8 @@ MxResult LegoPathController::ReadStructs(LegoStorage* p_storage)
 
 	return SUCCESS;
 }
+
+DECOMP_PAD(LegopathcontrollerReadEdges, 0, 7, 6)
 
 // FUNCTION: LEGO1 0x10047c10
 // FUNCTION: BETA10 0x100b7df3
@@ -783,6 +810,70 @@ MxResult LegoPathController::FUN_100b88de()
 	return SUCCESS;
 }
 
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerFindPathA, Legopathcontroller, 2, 0, 0, 2)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerFindPathB, Legopathcontroller, 2, 0, 1, 6)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerFindPathC, Legopathcontroller, 2, 0, 1, 6)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerFindPathD, Legopathcontroller, 2, 0, 1, 6)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerFindPathE, Legopathcontroller, 2, 0, 1, 6)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerFindPathF, Legopathcontroller, 2, 0, 1, 6)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerFindPathG, Legopathcontroller, 2, 0, 1, 6)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerFindPathH, Legopathcontroller, 2, 0, 1, 6)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerFindPathI, Legopathcontroller, 2, 0, 1, 6)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerFindPathJ, Legopathcontroller, 2, 0, 1, 6)
+DECOMP_PAD_MORE_CALLS(LegopathcontrollerFindPathK, Legopathcontroller, 2, 0, 1, 6)
+
+#if defined(_MSC_VER) && _MSC_VER == MSVC420_VERSION
+// These do what the templates they replace do. The calls only move the compiler's counter.
+inline void PadNestedCall()
+{
+	PadCallLegopathcontroller();
+}
+
+inline void _Destroy(LegoBoundaryEdge* p_edge)
+{
+	DECOMP_PAD_C3(PadCallLegopathcontroller())
+	DECOMP_PAD_C2(PadNestedCall())
+}
+
+inline void _Destroy(LegoBEWithMidpoint* p_edge)
+{
+	DECOMP_PAD_T1(PadCallLegopathcontroller())
+	DECOMP_PAD_C7(PadCallLegopathcontroller())
+}
+
+inline void _Destroy(LegoBEWithMidpoint** p_edge)
+{
+	DECOMP_PAD_T1(PadCallLegopathcontroller())
+	DECOMP_PAD_C2(PadNestedCall())
+}
+
+// Never called. Makes the compiler see these templates before FindPath does.
+inline void PadFindPath()
+{
+	list<LegoBEWithMidpoint> boundaryList;
+	DECOMP_PAD(LegopathcontrollerList, 0, 1, 3)
+
+	LegoBEWithMidpointSet boundarySet;
+	boundarySet.rbegin();
+	boundarySet.equal_range(0);
+	size_t n = 0;
+	_Distance(boundarySet.begin(), boundarySet.begin(), n);
+	LegoBEWithMidpointComparator a, b;
+	swap(a, b);
+	DECOMP_PAD(LegopathcontrollerSet, 1, 2, 9)
+}
+
+inline void _Construct(LegoBEWithMidpoint* p_edge, const LegoBEWithMidpoint& p_value)
+{
+	DECOMP_PAD_T1(PadCallLegopathcontroller())
+	DECOMP_PAD_C1(PadCallLegopathcontroller())
+	DECOMP_PAD_C1(PadNestedCall())
+	new ((void*) p_edge) LegoBEWithMidpoint(p_value);
+}
+
+DECOMP_PAD(LegopathcontrollerFindPath2, 2, 0, 3)
+#endif
+
 // FUNCTION: LEGO1 0x10048310
 // FUNCTION: BETA10 0x100b8911
 MxResult LegoPathController::FindPath(
@@ -797,6 +888,8 @@ MxResult LegoPathController::FindPath(
 	MxFloat* p_distance
 )
 {
+	DECOMP_PAD(LegopathcontrollerFindPathLocal, 0, 3, 4)
+
 	p_grec->m_position = p_newPosition;
 	p_grec->m_direction = p_newDirection;
 	p_grec->m_boundary = p_newBoundary;
@@ -807,13 +900,11 @@ MxResult LegoPathController::FindPath(
 	}
 
 	list<LegoBEWithMidpoint> boundaryList;
-	list<LegoBEWithMidpoint>::iterator boundaryListIt;
-
 	LegoBEWithMidpointSet boundarySet;
 	LegoBEWithMidpointSet::iterator boundarySetItA;
-	LegoBEWithMidpointSet::iterator boundarySetItB;
-
 	LegoPathCtrlEdgeSet pathCtrlEdgeSet(m_pfsE);
+	list<LegoBEWithMidpoint>::iterator boundaryListIt;
+	LegoBEWithMidpointSet::iterator boundarySetItB;
 
 	MxFloat minDistance = 999999.0f;
 
@@ -983,6 +1074,8 @@ MxResult LegoPathController::FindPath(
 
 	return FAILURE;
 }
+
+DECOMP_PAD(LegopathcontrollerGetNextPathEdge, 0, 1, 0)
 
 // FUNCTION: LEGO1 0x1004a240
 // FUNCTION: BETA10 0x100b9160
@@ -1182,3 +1275,5 @@ MxResult LegoPathController::FindIntersectionBoundary(
 
 	return SUCCESS;
 }
+
+DECOMP_PAD_LARGE(LegopathcontrollerEnd, 2, 6, 9, 6)

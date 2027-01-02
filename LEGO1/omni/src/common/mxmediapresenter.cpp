@@ -8,6 +8,9 @@
 #include "mxnotificationmanager.h"
 #include "mxstreamchunk.h"
 #include "mxtimer.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxmediapresenter, 0, 1, 7)
 
 DECOMP_SIZE_ASSERT(MxMediaPresenter, 0x50);
 DECOMP_SIZE_ASSERT(MxStreamChunkList, 0x18);
@@ -78,6 +81,8 @@ MxStreamChunk* MxMediaPresenter::CurrentChunk()
 
 	return chunk;
 }
+
+DECOMP_PAD(MxmediapresenterNextChunk, 0, 1, 7)
 
 // FUNCTION: LEGO1 0x100b56b0
 MxStreamChunk* MxMediaPresenter::NextChunk()
@@ -200,6 +205,8 @@ void MxMediaPresenter::StreamingTickle()
 		}
 	}
 }
+
+DECOMP_PAD(MxmediapresenterRepeatingTickle, 0, 1, 1)
 
 // FUNCTION: LEGO1 0x100b5e10
 // FUNCTION: BETA10 0x10136597

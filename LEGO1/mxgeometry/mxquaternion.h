@@ -109,6 +109,8 @@ int MxQuaternionTransformer::InterpolateToMatrix(Matrix4& p_matrix, float p_f)
 	return -1;
 }
 
+DECOMP_PAD(Quaternion, 0, 2, 3)
+
 // FUNCTION: LEGO1 0x100040a0
 // FUNCTION: BETA10 0x1004ab10
 int MxQuaternionTransformer::Interpolate(Vector4& p_v, float p_f)

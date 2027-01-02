@@ -1,8 +1,5 @@
-// DECOMP: Retail was built with /YX, which changes the order of the constants in this file. ReproBit does not
-// accept /YX, so these inline functions are defined at the end of the file instead. Remove this with ReproBit.
-#define MATRIX4D_H
-#define VECTOR4D_H
-#define ROI_INLINE_LAST
+
+#include "tgl/tglvector.h"
 
 #include "legolod.h"
 
@@ -11,6 +8,7 @@
 #include "misc/legostorage.h"
 #include "shape/legomesh.h"
 #include "tgl/d3drm/tglimpl.h"
+#include "decomp_pad.h"
 
 using namespace Tgl;
 DECOMP_SIZE_ASSERT(LODObject, 0x04)
@@ -134,6 +132,8 @@ public:
 	undefined4 m_unk0x1c;
 };
 #endif
+
+DECOMP_PAD(LegolodSetLightSupport, 0, 2, 3)
 
 // FUNCTION: LEGO1 0x100aa500
 // FUNCTION: BETA10 0x1018d137
@@ -526,6 +526,8 @@ LegoResult LegoLOD::SetTextureInfo(LegoTextureInfo* p_textureInfo)
 	return SUCCESS;
 }
 
+DECOMP_PAD(LegolodUpdateTextureInfo, 0, 0, 7)
+
 // FUNCTION: LEGO1 0x100aad70
 // FUNCTION: BETA10 0x1018e32c
 LegoResult LegoLOD::UpdateTextureInfo(LegoTextureInfo* p_textureInfo)
@@ -564,6 +566,8 @@ LegoResult LegoLOD::GetTextureInfo(LegoTextureInfo*& p_textureInfo)
 	return FAILURE;
 }
 
+DECOMP_PAD(LegolodHasInhPrefix, 0, 2, 7)
+
 // FUNCTION: LEGO1 0x100aae20
 // FUNCTION: BETA10 0x1018e46d
 LegoBool LegoLOD::HasInhPrefix(const LegoChar* p_name)
@@ -581,32 +585,4 @@ LegoBool LegoLOD::HasInhPrefix(const LegoChar* p_name)
 void LegoLOD::ClearMeshOffset()
 {
 	m_meshOffset = 0;
-}
-
-// DECOMP: For ReproBit only, see the top of the file.
-#undef MATRIX4D_H
-#undef VECTOR4D_H
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vector4d.inl.h"
-
-inline double ViewLOD::AveragePolyArea() const
-{
-	return 2 * 3.14159 * 10.0 / NumPolys();
-}
-
-inline float ViewROI::IntrinsicImportance() const
-{
-	return .5;
-}
-
-inline float LegoROI::IntrinsicImportance() const
-{
-	return .5;
-}
-
-// FUNCTION: LEGO1 0x100aae80
-// FUNCTION: BETA10 0x1018e670
-inline float LegoLOD::VTable0x10()
-{
-	return 0.0;
 }

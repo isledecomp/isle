@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}
-  # The ReproBit release collects this workflow's reports; let master runs finish.
+  # A master run replaces the continuous release; let it finish.
   cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 jobs:
@@ -68,6 +68,97 @@ jobs:
             -Werror=dev -Wno-error=non-target-directive
           cmake --build build -- -k0
 
+  exact:
+    name: Identical to retail
+    runs-on: windows-2022
+    timeout-minutes: 45
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.11'
+
+    - name: Setup cmake
+      uses: jwlawson/actions-setup-cmake@v2
+      with:
+        # Use minimum supported version
+        cmake-version: '3.15.x'
+
+    - name: Fetch MSVC 4.2
+      uses: ./.github/actions/msvc42
+
+    - name: Build
+      shell: cmd
+      run: tools\build_retail.cmd "%MSVC420_ROOT%"
+
+    - name: Download the retail binaries
+      uses: ./.github/actions/retail-binaries
+
+    - name: Compare with retail
+      run: python tools/check_exact.py legobin build
+
+    - name: Verify the Smacker generator
+      run: python tools/gen_smacker_lib.py --check
+
+    - name: Upload Artifact
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: Retail-Build
+        path: |
+          build/CONFIG.EXE
+          build/ISLE.EXE
+          build/LEGO1.DLL
+        if-no-files-found: error
+
+  exact-wine:
+    name: Identical to retail (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - { name: Linux, runner: ubuntu-24.04 }
+        - { name: macOS, runner: macos-15 }
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Install Wine (Linux)
+      if: runner.os == 'Linux'
+      run: |
+        sudo dpkg --add-architecture i386
+        sudo apt-get update
+        sudo apt-get install --yes --no-install-recommends wine wine64 wine32:i386
+
+    - name: Install Wine (macOS)
+      if: runner.os == 'macOS'
+      env:
+        WINE: wine-stable-11.0_1-macos-x64.tar.xz
+        WINE_SHA256: b50dc50ec7f41d58b115a6b685d4d1315ba3c797bd3aa0f49213f2703cb82388
+      run: |
+        # Homebrew no longer installs Wine, this is the build that it used
+        cd "$RUNNER_TEMP"
+        curl --retry 5 --retry-all-errors -fLSsO "https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.0_1/$WINE"
+        echo "$WINE_SHA256  $WINE" | shasum -a 256 --check
+        tar -xf "$WINE"
+        echo "$RUNNER_TEMP/Wine Stable.app/Contents/Resources/wine/bin" >> "$GITHUB_PATH"
+
+    - name: Fetch MSVC 4.2
+      run: python3 tools/get_msvc420.py "$RUNNER_TEMP/msvc42"
+
+    - name: Build
+      run: tools/build_retail.sh "$RUNNER_TEMP/msvc42"
+
+    - name: Download the retail binaries
+      uses: ./.github/actions/retail-binaries
+
+    - name: Compare with retail
+      run: python3 tools/check_exact.py legobin build
+
   build:
     name: 'MSVC 4.20'
     runs-on: windows-2022
@@ -79,7 +170,6 @@ jobs:
     - uses: actions/setup-python@v7
       with:
         python-version: '3.11'
-        cache: pip
 
     - name: Setup cmake
       uses: jwlawson/actions-setup-cmake@v2
@@ -87,14 +177,12 @@ jobs:
         # Use minimum supported version
         cmake-version: '3.15.x'
 
-    - name: Provision MSVC 4.2
+    - name: Fetch MSVC 4.2
       uses: ./.github/actions/msvc42
 
     - name: Build
       shell: cmd
-      run: |
-        cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -G "NMake Makefiles"
-        cmake --build build
+      run: tools\build_retail.cmd "%MSVC420_ROOT%" debug
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
@@ -110,12 +198,10 @@ jobs:
         if-no-files-found: error
 
   compare:
-    name: Compare the developer build
+    name: Compare with reccmp
     needs: build
     runs-on: windows-2022
     timeout-minutes: 30
-    # Informative only: the exact ReproBit verification is the gate.
-    continue-on-error: true
 
     steps:
     - uses: actions/checkout@v7
@@ -125,7 +211,7 @@ jobs:
         python-version: '3.11'
         cache: pip
 
-    - name: Download the developer build
+    - name: Download the build with debug information
       uses: actions/download-artifact@v8
       with:
         name: CMake-MSVC420-Development
@@ -134,64 +220,27 @@ jobs:
     - name: Download the retail binaries
       uses: ./.github/actions/retail-binaries
 
-    - name: Score the developer build with reccmp
+    - name: Score the build with reccmp
       uses: ./.github/actions/reccmp
       with:
         source-root: .
         recompiled: build
-        suffix: -dev
+
+    - name: Summarize the reccmp match
+      shell: bash
+      run: python .github/scripts/summarize-match.py CONFIG ISLE LEGO1
 
     - name: Upload accuracy reports
       if: always()
       uses: actions/upload-artifact@v7
       with:
-        name: CMake-MSVC420-Accuracy-Report
+        name: Accuracy-Report
         path: |
-          *PROGRESS-dev.json
-          *PROGRESS-dev.SVG
-          *PROGRESS-dev.HTML
-        if-no-files-found: warn
+          *PROGRESS.json
+          *PROGRESS.SVG
+          *PROGRESS.HTML
+        if-no-files-found: error
         retention-days: 14
-
-  exact:
-    name: Exact ISLE.EXE and CONFIG.EXE
-    runs-on: windows-2022
-    timeout-minutes: 45
-
-    steps:
-    - uses: actions/checkout@v7
-
-    - uses: actions/setup-python@v7
-      with:
-        python-version: '3.11'
-        cache: pip
-
-    - name: Setup cmake
-      uses: jwlawson/actions-setup-cmake@v2
-      with:
-        # Use minimum supported version
-        cmake-version: '3.15.x'
-
-    - name: Provision MSVC 4.2
-      uses: ./.github/actions/msvc42
-
-    - name: Build
-      shell: cmd
-      run: |
-        cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DREPROBIT_TERMINAL=ON -G "NMake Makefiles"
-        cmake --build build --target isle config
-
-    - name: Download the retail binaries
-      uses: ./.github/actions/retail-binaries
-
-    - name: Compare with retail
-      shell: bash
-      run: |
-        result=0
-        for name in ISLE.EXE CONFIG.EXE; do
-          python tools/check_exact.py "legobin/$name" "build/$name" || result=1
-        done
-        exit $result
 
   build-msdev:
     name: 'MSVC 4.20 (Developer Studio project)'
@@ -204,12 +253,11 @@ jobs:
     - uses: actions/setup-python@v7
       with:
         python-version: '3.11'
-        cache: pip
 
     - name: Check that isle.mak is up to date
       run: python tools/gen_msdev_project.py --check
 
-    - name: Provision MSVC 4.2
+    - name: Fetch MSVC 4.2
       uses: ./.github/actions/msvc42
 
     - name: Build
@@ -229,7 +277,6 @@ jobs:
     - uses: actions/setup-python@v7
       with:
         python-version: '3.11'
-        cache: pip
 
     - name: Setup cmake
       uses: jwlawson/actions-setup-cmake@v2
@@ -237,7 +284,7 @@ jobs:
         # Use minimum supported version
         cmake-version: '3.15.x'
 
-    - name: Provision MSVC 4.2
+    - name: Fetch MSVC 4.2
       uses: ./.github/actions/msvc42
 
     - name: Build
@@ -254,3 +301,65 @@ jobs:
           build/BETA10.DLL
           build/BETA10.PDB
         if-no-files-found: error
+
+  publish:
+    name: Publish continuous release
+    needs: [exact, compare]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository == 'isledecomp/isle'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - name: Check out the publish script
+      uses: actions/checkout@v7
+      with:
+        sparse-checkout: .github/scripts
+
+    - name: Download the binaries
+      uses: actions/download-artifact@v8
+      with:
+        name: Retail-Build
+        path: build
+
+    - name: Download accuracy reports
+      uses: actions/download-artifact@v8
+      with:
+        name: Accuracy-Report
+
+    - name: Publish the release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GH_REPO: ${{ github.repository }}
+      run: >-
+        .github/scripts/publish-continuous-release.sh
+        build/CONFIG.EXE build/ISLE.EXE build/LEGO1.DLL
+        ./*PROGRESS.json ./*PROGRESS.SVG
+
+  pages:
+    name: Publish progress pages
+    needs: [exact, compare]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository == 'isledecomp/isle'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+
+    steps:
+    - name: Download accuracy reports
+      uses: actions/download-artifact@v8
+      with:
+        name: Accuracy-Report
+
+    - name: Prepare the progress pages
+      run: |
+        mkdir progress
+        cp ./*PROGRESS.SVG ./*PROGRESS.HTML progress/
+
+    - name: Upload the pages artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: progress/
+
+    - name: Deploy to GitHub Pages
+      uses: actions/deploy-pages@v5

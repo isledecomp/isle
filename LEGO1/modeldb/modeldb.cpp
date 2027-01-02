@@ -1,9 +1,16 @@
 #include "modeldb.h"
 
+#include "tgl/tglvector.h"
+
+#include "realtime/matrix4d.inl.h"
+
 #include <assert.h>
 #include <conio.h>
 #include <io.h>
 #include <stdlib.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Modeldb, 1, 4, 3)
 
 DECOMP_SIZE_ASSERT(ModelDbWorld, 0x18)
 DECOMP_SIZE_ASSERT(ModelDbPart, 0x18)
@@ -275,6 +282,8 @@ void DumpModelDbWorlds(FILE* p_file, ModelDbWorld* p_worlds, MxS32 p_numWorlds)
 		}
 	}
 }
+
+DECOMP_PAD(ModeldbFreeModelDbWorlds, 0, 1, 7)
 
 // FUNCTION: LEGO1 0x10028080
 // FUNCTION: BETA10 0x100e6431

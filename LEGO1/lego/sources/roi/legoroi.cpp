@@ -1,12 +1,14 @@
-// DECOMP: Retail was built with /YX, which changes the order of the constants in this file. ReproBit does not
-// accept /YX, so these inline functions are defined at the end of the file instead. Remove this with ReproBit.
+// The matrix functions follow at the end of this file, which decides the order of its constants.
 #define MATRIX4D_H
-#define VECTOR4D_H
-#define ROI_INLINE_LAST
+#include "legoroipad.h"
+
 #include "legoroi.h"
 
 #include "anim/legoanim.h"
 #include "legolod.h"
+#include "decomp_pad.h"
+DECOMP_PAD(LegoroiContainer, 2, 0, 1)
+
 #include "misc/legocontainer.h"
 #include "misc/legostorage.h"
 #include "mxgeometry/mxgeometry3d.inl.h"
@@ -75,6 +77,9 @@ void LegoROI::ReportError(const LegoChar* p_error, ...)
 	// No known implementation in any of the binaries.
 }
 
+DECOMP_PAD(LegoroiconfigureLegoROI, 0, 1, 4)
+DECOMP_PAD_CALLS(LegoroiconfigureLegoROI, 0, 9)
+
 // FUNCTION: LEGO1 0x100a81c0
 // FUNCTION: BETA10 0x101898d0
 void LegoROI::configureLegoROI(int p_roiConfig)
@@ -120,6 +125,8 @@ LegoROI::~LegoROI()
 		delete[] m_name;
 	}
 }
+
+DECOMP_PAD(LegoroiRead, 0, 4, 0)
 
 // FUNCTION: LEGO1 0x100a84a0
 // FUNCTION: BETA10 0x10189b99
@@ -363,6 +370,9 @@ done:
 	return result;
 }
 
+DECOMP_PAD(LegoroiCreateLocalTransform, 0, 7, 0)
+DECOMP_PAD_CALLS(LegoroiCreateLocalTransform, 1, 2)
+
 // FUNCTION: LEGO1 0x100a8cb0
 // FUNCTION: BETA10 0x1018a7e8
 LegoResult LegoROI::CreateLocalTransform(LegoAnimNodeData* p_data, LegoTime p_time, Matrix4& p_matrix)
@@ -512,6 +522,8 @@ void LegoROI::ApplyTransform(LegoTreeNode* p_node, Matrix4& p_matrix, LegoTime p
 		}
 	}
 }
+
+DECOMP_PAD(LegoroiSetFrame, 0, 1, 5)
 
 // FUNCTION: LEGO1 0x100a90f0
 // FUNCTION: BETA10 0x1018ada8
@@ -938,31 +950,7 @@ inline void ViewROI::SetGeometryTransformation()
 	}
 }
 
-// DECOMP: For ReproBit only, see the top of the file.
+DECOMP_PAD(LegoroiEnd, 6, 1, 3)
+
 #undef MATRIX4D_H
-#undef VECTOR4D_H
 #include "realtime/matrix4d.inl.h"
-#include "realtime/vector4d.inl.h"
-
-// FUNCTION: LEGO1 0x100a9eb0
-inline float ViewROI::IntrinsicImportance() const
-{
-	return .5;
-}
-
-// FUNCTION: LEGO1 0x100aa340
-// FUNCTION: BETA10 0x1018cca0
-inline float LegoROI::IntrinsicImportance() const
-{
-	return .5;
-}
-
-inline double ViewLOD::AveragePolyArea() const
-{
-	return 2 * 3.14159 * 10.0 / NumPolys();
-}
-
-inline float LegoLOD::VTable0x10()
-{
-	return 0.0;
-}

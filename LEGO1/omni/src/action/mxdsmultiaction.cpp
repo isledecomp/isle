@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxdsmultiactionPrologue, 1, 1, 0)
+
 #include "mxdsmultiaction.h"
 
 #include "mxdebug.h"
@@ -434,6 +437,8 @@ MxDSSelectAction& MxDSSelectAction::operator=(MxDSSelectAction& p_dsSelectAction
 	return *this;
 }
 
+DECOMP_PAD(MxdsmultiactionClone, 5, 3, 9)
+
 // FUNCTION: LEGO1 0x100cbd80
 // FUNCTION: BETA10 0x1015a88e
 MxDSAction* MxDSSelectAction::Clone()
@@ -491,7 +496,7 @@ void MxDSSelectAction::Deserialize(MxU8*& p_source, MxS16 p_flags)
 
 		srand(Timer()->GetTime());
 		MxS16 random = rand() % value;
-		string = itoa(random, buffer, 10);
+		string = _itoa(random, buffer, 10);
 	}
 
 	p_source += strlen((char*) p_source) + 1;
@@ -532,3 +537,5 @@ void MxDSSelectAction::Deserialize(MxU8*& p_source, MxS16 p_flags)
 
 	p_source += extraFlag;
 }
+
+DECOMP_PAD(MxdsmultiactionEnd, 4, 4, 6)

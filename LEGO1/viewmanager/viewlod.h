@@ -23,14 +23,9 @@ public:
 
 	~ViewLOD() override;
 
-	// DECOMP: ROI_INLINE_LAST is for ReproBit only, see legoroi.cpp.
 	// FUNCTION: LEGO1 0x100a6f30
 	// FUNCTION: BETA10 0x10174db0
-#ifndef ROI_INLINE_LAST
 	double AveragePolyArea() const override { return 2 * 3.14159 * 10.0 / NumPolys(); } // vtable+0x04
-#else
-	double AveragePolyArea() const override; // vtable+0x04
-#endif
 
 	// FUNCTION: LEGO1 0x100a6f50
 	// FUNCTION: BETA10 0x10174de0

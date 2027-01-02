@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegotexturepresenterFront, 0, 5, 2)
+
 #include "legotexturepresenter.h"
 
 #include "legovideomanager.h"
@@ -8,6 +11,8 @@
 #include "mxcompositepresenter.h"
 #include "mxdirectx/mxdirect3d.h"
 #include "mxdssubscriber.h"
+
+DECOMP_PAD(Legotexturepresenter, 0, 2, 8)
 
 DECOMP_SIZE_ASSERT(LegoTexturePresenter, 0x54)
 DECOMP_SIZE_ASSERT(LegoNamedTexture, 0x14)
@@ -84,6 +89,8 @@ done:
 
 	return result;
 }
+
+DECOMP_PAD(LegotexturepresenterStore, 0, 1, 9)
 
 // FUNCTION: LEGO1 0x1004f290
 MxResult LegoTexturePresenter::Store()

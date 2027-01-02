@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegoraceFront, 0, 4, 3)
+
 #include "legorace.h"
 
 #include "carrace.h"

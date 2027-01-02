@@ -8,6 +8,9 @@
 
 #include <crtdbg.h>
 #include <string.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legotree, 1, 4, 4)
 
 DECOMP_SIZE_ASSERT(LegoTreeNodeData, 0x04)
 DECOMP_SIZE_ASSERT(LegoTreeNode, 0x010)

@@ -32,6 +32,9 @@
 
 #include <isle.h>
 #include <vec.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legocarbuild, 0, 2, 7)
 
 // Names and values verified by BETA10 0x1006d742.
 // Note that these were probably hard-coded numbers in the original.
@@ -1748,3 +1751,5 @@ MxResult LegoVehicleBuildState::Serialize(LegoStorage* p_storage)
 DECOMP_SIZE_ASSERT(LegoCarBuild, 0x34c)
 DECOMP_SIZE_ASSERT(LegoVehicleBuildState, 0x50)
 DECOMP_SIZE_ASSERT(LegoCarBuild::LookupTableActions, 0x1c);
+
+DECOMP_PAD(LegocarbuildEnd, 0, 0, 5)

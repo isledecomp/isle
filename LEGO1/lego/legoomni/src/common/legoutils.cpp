@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegoutilsFront, 5, 1, 0)
+
 #include "legoutils.h"
 
 #include "3dmanager/lego3dmanager.h"
@@ -171,6 +174,8 @@ MxS16 CountTotalTreeNodes(LegoTreeNode* p_node)
 
 	return result;
 }
+
+DECOMP_PAD(LegoutilsGetTreeNode, 0, 1, 6)
 
 // FUNCTION: LEGO1 0x1003dfd0
 // FUNCTION: BETA10 0x100d3a09
@@ -889,3 +894,5 @@ void LoadFromNamedTexture(LegoNamedTexture* p_namedTexture)
 		textureInfo->LoadBits(p_namedTexture->GetTexture()->GetImage()->GetBits());
 	}
 }
+
+DECOMP_PAD(LegoutilsEnd, 0, 1, 3)

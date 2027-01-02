@@ -24,6 +24,7 @@
 #include "scripts.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(Ambulance, 0x184)
 DECOMP_SIZE_ASSERT(AmbulanceMissionState, 0x24)
@@ -92,6 +93,9 @@ MxResult Ambulance::Create(MxDSAction& p_dsAction)
 	m_time = Timer()->GetTime();
 	return result;
 }
+
+DECOMP_PAD(AmbulanceAnimate, 0, 1, 0)
+DECOMP_PAD_CALLS(AmbulanceAnimate, 3, 0)
 
 // FUNCTION: LEGO1 0x10036300
 void Ambulance::Animate(float p_time)
@@ -364,6 +368,8 @@ MxLong Ambulance::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 
 	return 0;
 }
+
+DECOMP_PAD_CALLS(AmbulanceHandleClick, 1, 8)
 
 // FUNCTION: LEGO1 0x10036ce0
 // FUNCTION: BETA10 0x10023506
@@ -667,3 +673,5 @@ AmbulanceMissionState::AmbulanceMissionState()
 	m_niHighScore = 0;
 	m_laHighScore = 0;
 }
+
+DECOMP_PAD(AmbulanceEnd, 1, 4, 2)

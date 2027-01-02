@@ -1,3 +1,37 @@
+// Nothing here needs these. VC++ 4.2 only generates the original code for the set of objects when as much has been
+// declared before it as these four headers do.
+#include <conio.h>
+#undef DECOMP_PAD_ORDER_1
+#include <limits>
+#undef DECOMP_PAD_ORDER_ONLY_THE_LENGTH_OF_THIS_NAME_MATTERS_SEE_DECOMP_PAD_H
+#include <locale.h>
+#include <tchar.h>
+
+// The order of these headers and the filler around legopathboundary.h decide the code of the template functions of
+// LegoPathActorSet and the set of objects in the same way.
+#include "mxstl/stlcompat.h"
+#include "mxpresenterlist.h"
+#include "decomp_pad.h"
+#undef DECOMP_PAD_ORDER_ONLY_THE_LENGTH_OF_THIS_NAME_MATTERS_BECAUSE_IT_MOVES_THE_VTABLES_SEE_DECOMP_PAD_H
+#undef DECOMP_PAD_ORDER_ONLY_THE_LENGTH_OF_THIS_NAME_MATTERS_BECAUSE_IT_MOVES_THE_VTABLES_SEE_DECOMP_PAD_H_FOR_DETAILS
+DECOMP_PAD(LegoworldHead, 0, 1, 2)
+#include "legomain.h"
+#include "legopathstruct.h"
+#undef DECOMP_PAD_ORDER_2
+
+#include "decomp_pad.h"
+#include "legoentitylist.h"
+#include "mxnotificationparam.h"
+#undef DECOMP_PAD_ORDER_3
+#include "legocachesoundlist.h"
+#include "legopathactor.h"
+
+// clang-format off
+DECOMP_PAD(LegoworldFront, 0, 0, 7)
+#include "legopathboundary.h"
+DECOMP_PAD(LegoworldBoundary, 2, 3, 8)
+// clang-format on
+
 #include "legoworld.h"
 
 #include "anim/legoanim.h"
@@ -20,10 +54,13 @@
 #include "mxdebug.h"
 #include "mxmisc.h"
 #include "mxnotificationmanager.h"
-#include "mxnotificationparam.h"
 #include "mxticklemanager.h"
 #include "mxutilities.h"
 #include "viewmanager/viewmanager.h"
+
+DECOMP_PAD(Legoworld, 0, 9, 8)
+DECOMP_PAD_CALLER(Legoworld)
+DECOMP_PAD_MORE_CALLS(LegoworldFirst, Legoworld, 1, 0, 1, 0)
 
 DECOMP_SIZE_ASSERT(LegoWorld, 0xf8)
 DECOMP_SIZE_ASSERT(LegoEntityList, 0x18)
@@ -444,6 +481,8 @@ MxResult LegoWorld::GetCurrPathInfo(LegoPathBoundary** p_boundaries, MxS32& p_nu
 	}
 }
 
+DECOMP_PAD_MORE_CALLS(LegoworldAdd, Legoworld, 0, 7, 1, 2)
+
 // FUNCTION: LEGO1 0x10020220
 // FUNCTION: BETA10 0x100da90b
 void LegoWorld::Add(MxCore* p_object)
@@ -708,6 +747,8 @@ MxCore* LegoWorld::Find(const MxAtomId& p_atom, MxS32 p_entityId)
 	return NULL;
 }
 
+DECOMP_PAD_MORE_CALLS(LegoworldEnable, Legoworld, 0, 0, 0, 5)
+
 // FUNCTION: LEGO1 0x10021a70
 // FUNCTION: BETA10 0x100db758
 void LegoWorld::Enable(MxBool p_enable)
@@ -904,3 +945,5 @@ void LegoWorld::ReadyWorld()
 {
 	TickleManager()->UnregisterClient(this);
 }
+
+DECOMP_PAD(LegoworldEnd, 9, 3, 9)

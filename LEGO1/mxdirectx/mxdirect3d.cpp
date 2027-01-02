@@ -1,6 +1,9 @@
 #include "mxdirect3d.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxdirect3d, 0, 9, 2)
 
 DECOMP_SIZE_ASSERT(MxAssignedDevice, 0xe4)
 DECOMP_SIZE_ASSERT(DeviceModesInfo, 0x17c)

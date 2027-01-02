@@ -9,6 +9,9 @@
 #include "mxnotificationmanager.h"
 #include "mxstillpresenter.h"
 #include "mxtransitionmanager.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Historybook, 0, 0, 6)
 
 DECOMP_SIZE_ASSERT(HistoryBook, 0x3e4)
 

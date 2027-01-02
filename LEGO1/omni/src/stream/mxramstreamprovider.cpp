@@ -5,6 +5,9 @@
 #include "mxdsfile.h"
 #include "mxmain.h"
 #include "mxstreamcontroller.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxramstreamprovider, 0, 0, 1)
 
 DECOMP_SIZE_ASSERT(MxStreamProvider, 0x10)
 DECOMP_SIZE_ASSERT(MxRAMStreamProvider, 0x24)

@@ -18,9 +18,11 @@
 #include "roi/legoroi.h"
 #include "tgl/d3drm/tglimpl.h"
 #include "viewmanager/viewroi.h"
+#include "realtime/vector4d.inl.h"
 
 #include <assert.h>
 #include <stdio.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(LegoVideoManager, 0x590)
 DECOMP_SIZE_ASSERT(MxStopWatch, 0x18)
@@ -400,6 +402,8 @@ inline void LegoVideoManager::DrawCursor()
 	ddSurface2
 		->BltFast(m_cursorXCopy, m_cursorYCopy, m_cursorSurface, &m_cursorRect, DDBLTFAST_WAIT | DDBLTFAST_SRCCOLORKEY);
 }
+
+DECOMP_PAD(LegovideomanagerDrawFPS, 0, 0, 7)
 
 // FUNCTION: LEGO1 0x1007bbc0
 void LegoVideoManager::DrawFPS()

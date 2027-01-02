@@ -3,6 +3,9 @@
 #include "decomp.h"
 #include "legostorage.h"
 #include "memory.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legoimage, 0, 1, 5)
 
 DECOMP_SIZE_ASSERT(LegoPaletteEntry, 0x03);
 DECOMP_SIZE_ASSERT(LegoImage, 0x310);

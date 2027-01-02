@@ -1,3 +1,5 @@
+#include "decomp_pad.h"
+
 #include "act2actor.h"
 
 #include "3dmanager/lego3dmanager.h"
@@ -131,6 +133,9 @@ MxResult Act2GenActor::HitActor(LegoPathActor* p_actor, MxBool)
 
 	return SUCCESS;
 }
+
+DECOMP_PAD(Act2actorAct2Actor, 0, 2, 5)
+DECOMP_PAD_CALLS(Act2actorAct2Actor, 1, 4)
 
 // FUNCTION: LEGO1 0x100187e0
 // FUNCTION: BETA10 0x1000c7fb

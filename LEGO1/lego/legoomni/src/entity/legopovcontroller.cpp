@@ -10,6 +10,7 @@
 #include "mxtimer.h"
 #include "realtime/realtime.h"
 #include "roi/legoroi.h"
+#include "realtime/vector4d.inl.h"
 
 DECOMP_SIZE_ASSERT(LegoMouseController, 0x20)
 DECOMP_SIZE_ASSERT(LegoPointOfViewController, 0x38)

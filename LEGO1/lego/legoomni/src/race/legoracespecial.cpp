@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegoracespecialFrontOfTheHeaders, 0, 4, 9)
+
 #include "legoracespecial.h"
 
 #include "geom/legowegedge.h"
@@ -9,6 +12,8 @@
 #include "mxvariabletable.h"
 
 #include <vec.h>
+
+DECOMP_PAD(Legoracespecial, 1, 5, 3)
 
 // File name verified by BETA10 0x100cedf7
 
@@ -201,6 +206,8 @@ MxS32 LegoCarRaceActor::HandleJump(LegoPathBoundary* p_boundary, LegoEdge* p_edg
 		}
 	}
 }
+
+DECOMP_PAD_CALLS(LegoracespecialSwitchBoundary, 0, 2)
 
 // FUNCTION: LEGO1 0x10080b40
 // FUNCTION: BETA10 0x100cdb3c
@@ -407,6 +414,8 @@ void LegoJetskiRaceActor::Animate(float p_time)
 	}
 }
 
+DECOMP_PAD_CALLS(LegoracespecialCheckPresenterAndActorIntersections, 1, 9)
+
 // FUNCTION: LEGO1 0x10081840
 // FUNCTION: BETA10 0x100cf680
 inline MxU32 LegoCarRaceActor::CheckPresenterAndActorIntersections(
@@ -566,3 +575,5 @@ inline MxU32 LegoJetskiRaceActor::CheckPresenterAndActorIntersections(
 
 	return 0;
 }
+
+DECOMP_PAD(LegoracespecialEnd, 0, 2, 2)

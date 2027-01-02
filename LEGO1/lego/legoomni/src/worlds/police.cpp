@@ -14,6 +14,9 @@
 #include "mxtransitionmanager.h"
 #include "police_actions.h"
 #include "scripts.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Police, 0, 1, 1)
 
 DECOMP_SIZE_ASSERT(Police, 0x110)
 DECOMP_SIZE_ASSERT(PoliceState, 0x10)

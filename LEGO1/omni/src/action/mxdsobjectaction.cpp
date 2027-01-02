@@ -1,4 +1,5 @@
 #include "mxdsobjectaction.h"
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(MxDSObjectAction, 0xb8)
 
@@ -52,3 +53,5 @@ MxDSAction* MxDSObjectAction::Clone()
 
 	return clone;
 }
+
+DECOMP_PAD(MxdsobjectactionEnd, 0, 2, 2)

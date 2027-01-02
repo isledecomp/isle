@@ -1,3 +1,6 @@
+#include "decomp_pad_large.h"
+DECOMP_PAD_LARGE(LegopathboundaryFront, 9, 9, 5, 8)
+
 #include "legopathboundary.h"
 
 #include "decomp.h"
@@ -14,6 +17,9 @@ LegoPathBoundary::LegoPathBoundary()
 {
 }
 
+DECOMP_PAD(LegopathboundaryDestroyLegoPathBoundary, 0, 8, 9)
+DECOMP_PAD_CALLS(LegopathboundaryDestroyLegoPathBoundary, 4, 3)
+
 // FUNCTION: LEGO1 0x10057260
 // FUNCTION: BETA10 0x100b140d
 LegoPathBoundary::~LegoPathBoundary()
@@ -25,6 +31,9 @@ LegoPathBoundary::~LegoPathBoundary()
 	m_actors.erase(m_actors.begin(), m_actors.end());
 }
 
+DECOMP_PAD(LegopathboundaryAddActor, 1, 5, 0)
+DECOMP_PAD_CALLS(LegopathboundaryAddActor, 8, 0)
+
 // FUNCTION: LEGO1 0x100573f0
 // FUNCTION: BETA10 0x100b1536
 MxResult LegoPathBoundary::AddActor(LegoPathActor* p_actor)
@@ -34,6 +43,8 @@ MxResult LegoPathBoundary::AddActor(LegoPathActor* p_actor)
 	return SUCCESS;
 }
 
+DECOMP_PAD_CALLS(LegopathboundaryRemoveActor, 1, 3)
+
 // FUNCTION: LEGO1 0x100574a0
 // FUNCTION: BETA10 0x100b156f
 MxResult LegoPathBoundary::RemoveActor(LegoPathActor* p_actor)
@@ -41,6 +52,9 @@ MxResult LegoPathBoundary::RemoveActor(LegoPathActor* p_actor)
 	m_actors.erase(p_actor);
 	return SUCCESS;
 }
+
+DECOMP_PAD(LegopathboundaryCheckAndCallPathTriggers, 0, 0, 8)
+DECOMP_PAD_CALLS(LegopathboundaryCheckAndCallPathTriggers, 0, 3)
 
 // FUNCTION: LEGO1 0x100575b0
 // FUNCTION: BETA10 0x100b1598
@@ -84,6 +98,8 @@ void LegoPathBoundary::CheckAndCallPathTriggers(Vector3& p_from, Vector3& p_to, 
 		}
 	}
 }
+
+DECOMP_PAD_CALLS(LegopathboundarySwitchBoundary, 0, 4)
 
 // FUNCTION: LEGO1 0x10057720
 // FUNCTION: BETA10 0x100b17ef
@@ -179,6 +195,9 @@ void LegoPathBoundary::SwitchBoundary(
 		}
 	}
 }
+
+DECOMP_PAD(LegopathboundaryIntersect, 0, 1, 7)
+DECOMP_PAD_CALLS(LegopathboundaryIntersect, 0, 1)
 
 // FUNCTION: LEGO1 0x10057950
 // FUNCTION: BETA10 0x100b1adc
@@ -347,6 +366,9 @@ MxU32 LegoPathBoundary::Intersect(
 	return 0;
 }
 
+DECOMP_PAD(LegopathboundaryAddPresenterIfInRange, 0, 3, 7)
+DECOMP_PAD_CALLS(LegopathboundaryAddPresenterIfInRange, 0, 3)
+
 // FUNCTION: LEGO1 0x10057fe0
 // FUNCTION: BETA10 0x100b2220
 MxU32 LegoPathBoundary::AddPresenterIfInRange(LegoAnimPresenter* p_presenter)
@@ -369,6 +391,9 @@ MxU32 LegoPathBoundary::AddPresenterIfInRange(LegoAnimPresenter* p_presenter)
 
 	return 0;
 }
+
+DECOMP_PAD(LegopathboundaryRemovePresenter, 0, 2, 2)
+DECOMP_PAD_CALLS(LegopathboundaryRemovePresenter, 0, 1)
 
 // FUNCTION: LEGO1 0x100586e0
 // FUNCTION: BETA10 0x100b22d1
@@ -406,3 +431,5 @@ MxU32 LegoPathBoundary::BETA_100b23bb(const Vector3& p_position, LegoOrientedEdg
 
 	return FALSE;
 }
+
+DECOMP_PAD(LegopathboundaryEnd, 0, 1, 1)

@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxatomFront, 2, 2, 0)
+
 #include "mxatom.h"
 
 #include "decomp.h"
@@ -5,6 +8,8 @@
 #include "mxmisc.h"
 
 #include <assert.h>
+
+DECOMP_PAD(Mxatom, 1, 2, 7)
 
 DECOMP_SIZE_ASSERT(MxAtomId, 0x04);
 DECOMP_SIZE_ASSERT(MxAtom, 0x14);

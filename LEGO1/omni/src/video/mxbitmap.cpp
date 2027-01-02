@@ -3,6 +3,9 @@
 #include "decomp.h"
 #include "mxpalette.h"
 #include "mxutilities.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxbitmap, 1, 7, 0)
 
 DECOMP_SIZE_ASSERT(MxBitmap, 0x20);
 DECOMP_SIZE_ASSERT(MxBITMAPINFO, 0x428);
@@ -349,6 +352,8 @@ void MxBitmap::BitBltTransparent(
 		dstStart += dstStride;
 	}
 }
+
+DECOMP_PAD(MxbitmapCreatePalette, 0, 1, 3)
 
 // FUNCTION: LEGO1 0x100bd1c0
 // FUNCTION: BETA10 0x1013d684

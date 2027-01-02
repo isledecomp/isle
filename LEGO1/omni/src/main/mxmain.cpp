@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxmainAheadOfIncludes, 2, 0, 7)
+
 #include "mxmain.h"
 
 #include "mxactionnotificationparam.h"
@@ -171,6 +174,8 @@ done:
 
 	return result;
 }
+
+DECOMP_PAD_CALLS(MxmainDestroy, 0, 8)
 
 // FUNCTION: LEGO1 0x100afe90
 // FUNCTION: BETA10 0x1012fe5b
@@ -465,3 +470,5 @@ MxOmniCreateParam::MxOmniCreateParam(
 	this->m_videoParam = p_vparam;
 	this->m_createFlags = p_flags;
 }
+
+DECOMP_PAD(MxmainEnd, 3, 1, 3)

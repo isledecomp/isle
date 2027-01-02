@@ -1,9 +1,9 @@
-// DECOMP: Retail was built with /YX, which changes the order of the constants in this file. ReproBit does not
-// accept /YX, so these inline functions are defined at the end of the file instead. Remove this with ReproBit.
-#define VECTOR4D_H
 #include "legowegedge.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legowegedge, 0, 5, 8)
 
 DECOMP_SIZE_ASSERT(LegoOrientedEdge, 0x40)
 DECOMP_SIZE_ASSERT(LegoWEGEdge, 0x54)
@@ -292,7 +292,3 @@ LegoS32 LegoWEGEdge::ValidateFacePlanarity()
 
 	return 0;
 }
-
-// DECOMP: For ReproBit only, see the top of the file.
-#undef VECTOR4D_H
-#include "realtime/vector4d.inl.h"

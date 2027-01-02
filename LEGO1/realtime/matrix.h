@@ -13,6 +13,8 @@ struct UnknownMatrixType {
 	float m_data[4][4];
 };
 
+DECOMP_PAD(Matrix, 0, 0, 2)
+
 // VTABLE: LEGO1 0x100d4350
 // VTABLE: BETA10 0x101b8340
 // SIZE 0x08
@@ -54,11 +56,14 @@ public:
 
 	// FUNCTION: LEGO1 0x100023a0
 	// FUNCTION: BETA10 0x1000fdf0
-	virtual float* Element(int p_row, int p_col) { return &m_data[p_row][p_col]; } // vtable+0x1c
+	virtual float* Element(int p_row, int p_col) { return &((float*) m_data)[p_row * 4 + p_col]; } // vtable+0x1c
 
 	// FUNCTION: LEGO1 0x100023c0
 	// FUNCTION: BETA10 0x1000fe30
-	virtual const float* Element(int p_row, int p_col) const { return &m_data[p_row][p_col]; } // vtable+0x18
+	virtual const float* Element(int p_row, int p_col) const
+	{
+		return &((float*) m_data)[p_row * 4 + p_col];
+	} // vtable+0x18
 
 	// FUNCTION: LEGO1 0x100023e0
 	// FUNCTION: BETA10 0x1000fe70

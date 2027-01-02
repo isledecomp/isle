@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegoplantmanagerFront, 4, 1, 8)
+
 #include "legoplantmanager.h"
 
 #include "3dmanager/lego3dmanager.h"
@@ -2702,3 +2705,5 @@ void LegoPlantManager::SetInitialCounters()
 		g_plantInfo[i].m_initialCounter = g_plantInfo[i].m_counter;
 	}
 }
+
+DECOMP_PAD(LegoplantmanagerEnd, 0, 2, 1)

@@ -6,6 +6,9 @@
 #include "mxtypes.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxticklemanager, 0, 3, 6)
 
 #define TICKLE_MANAGER_FLAG_DESTROY 0x01
 
@@ -63,6 +66,8 @@ MxResult MxTickleManager::Tickle()
 
 	return SUCCESS;
 }
+
+DECOMP_PAD(MxticklemanagerRegisterClient, 0, 5, 8)
 
 // FUNCTION: LEGO1 0x100bde80
 // FUNCTION: BETA10 0x1013ec5f

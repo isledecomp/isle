@@ -26,12 +26,9 @@ public:
 	// FUNCTION: BETA10 0x1018e650
 	int NumPolys() const override { return m_numPolys; } // vtable+0x0c
 
-	// DECOMP: ROI_INLINE_LAST is for ReproBit only, see legoroi.cpp.
-#ifndef ROI_INLINE_LAST
+	// FUNCTION: LEGO1 0x100aae80
+	// FUNCTION: BETA10 0x1018e670
 	float VTable0x10() override { return 0.0; } // vtable+0x10
-#else
-	float VTable0x10() override; // vtable+0x10
-#endif
 
 	LegoResult Read(Tgl::Renderer* p_renderer, LegoTextureContainer* p_textureContainer, LegoStorage* p_storage);
 	LegoLOD* Clone(Tgl::Renderer* p_renderer);

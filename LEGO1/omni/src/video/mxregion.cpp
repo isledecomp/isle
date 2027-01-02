@@ -1,6 +1,7 @@
 #include "mxregion.h"
 
 #include <limits.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(MxRegion, 0x1c)
 DECOMP_SIZE_ASSERT(MxSpan, 0x0c)
@@ -14,6 +15,9 @@ MxRegion::MxRegion()
 	m_spanList = new MxSpanList;
 	m_boundingRect = MxRect32(INT_MAX, INT_MAX, -1, -1);
 }
+
+DECOMP_PAD(MxregionDestroyMxRegion, 0, 2, 7)
+DECOMP_PAD_CALLS(MxregionDestroyMxRegion, 0, 6)
 
 // FUNCTION: LEGO1 0x100c3690
 // FUNCTION: BETA10 0x10148fe8
@@ -81,6 +85,8 @@ void MxRegion::AddRect(MxRect32& p_rect)
 
 	m_boundingRect |= p_rect;
 }
+
+DECOMP_PAD(MxregionIntersects, 0, 0, 6)
 
 // FUNCTION: LEGO1 0x100c3e20
 // FUNCTION: BETA10 0x10149535
@@ -269,6 +275,8 @@ MxRect32* MxRegionCursor::Next(MxRect32& p_rect)
 	return m_rect;
 }
 
+DECOMP_PAD(MxregionPrev, 0, 0, 3)
+
 // FUNCTION: LEGO1 0x100c4590
 // FUNCTION: BETA10 0x10149cae
 MxRect32* MxRegionCursor::Prev(MxRect32& p_rect)
@@ -294,6 +302,8 @@ MxRect32* MxRegionCursor::Prev(MxRect32& p_rect)
 
 	return m_rect;
 }
+
+DECOMP_PAD(MxregionReset, 0, 2, 9)
 
 // FUNCTION: LEGO1 0x100c4680
 // FUNCTION: BETA10 0x10149d90
@@ -400,6 +410,9 @@ void MxRegionCursor::PrevSpan(MxRect32& p_rect)
 
 	Reset();
 }
+
+DECOMP_PAD(MxregionMxSpan, 0, 2, 8)
+DECOMP_PAD_CALLS(MxregionMxSpan, 1, 5)
 
 // FUNCTION: LEGO1 0x100c4c90
 // FUNCTION: BETA10 0x1014a22a

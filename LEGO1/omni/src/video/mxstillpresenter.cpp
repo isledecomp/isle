@@ -1,3 +1,5 @@
+#include "decomp_pad.h"
+
 #include "mxstillpresenter.h"
 
 #include "decomp.h"
@@ -11,6 +13,8 @@
 #include "mxpalette.h"
 #include "mxutilities.h"
 #include "mxvideomanager.h"
+
+DECOMP_PAD(Mxstillpresenter, 3, 7, 5)
 
 DECOMP_SIZE_ASSERT(MxStillPresenter, 0x6c);
 
@@ -135,6 +139,8 @@ void MxStillPresenter::StreamingTickle()
 		}
 	}
 }
+
+DECOMP_PAD(MxstillpresenterRepeatingTickle, 0, 4, 1)
 
 // FUNCTION: LEGO1 0x100b9ff0
 void MxStillPresenter::RepeatingTickle()

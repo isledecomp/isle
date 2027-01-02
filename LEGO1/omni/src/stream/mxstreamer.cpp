@@ -9,12 +9,15 @@
 
 #include <algorithm>
 #include <assert.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(MxStreamer, 0x2c);
 DECOMP_SIZE_ASSERT(MxMemoryPool64, 0x0c);
 DECOMP_SIZE_ASSERT(MxMemoryPool128, 0x0c);
 DECOMP_SIZE_ASSERT(MxBitset<22>, 0x04);
 DECOMP_SIZE_ASSERT(MxBitset<2>, 0x04);
+
+DECOMP_PAD(MxstreamerMxStreamer, 1, 6, 5)
 
 // FUNCTION: LEGO1 0x100b8f00
 // FUNCTION: BETA10 0x10145150
@@ -119,6 +122,8 @@ MxLong MxStreamer::Close(const char* p_name)
 
 	return FAILURE;
 }
+
+DECOMP_PAD_CALLS(MxstreamerGetOpenStream, 1, 2)
 
 // FUNCTION: LEGO1 0x100b9870
 // FUNCTION: BETA10 0x1014584b
@@ -242,3 +247,5 @@ MxLong MxStreamer::Notify(MxParam& p_param)
 
 	return 0;
 }
+
+DECOMP_PAD(MxstreamerEnd, 0, 9, 7)

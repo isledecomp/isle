@@ -5,6 +5,7 @@
 #include "mxgeometry/mxmatrix.h"
 
 #include "decomp.h"
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(TglSurface, 0x70);
 
@@ -236,3 +237,5 @@ double TglSurface::Render()
 
 	return renderTimer.ElapsedSeconds();
 }
+
+DECOMP_PAD(TglsurfaceEnd, 0, 1, 4)

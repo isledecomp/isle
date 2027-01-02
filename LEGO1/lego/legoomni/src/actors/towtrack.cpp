@@ -19,6 +19,9 @@
 #include "mxtimer.h"
 #include "mxtransitionmanager.h"
 #include "mxvariabletable.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Towtrack, 0, 4, 1)
 
 DECOMP_SIZE_ASSERT(TowTrack, 0x180)
 DECOMP_SIZE_ASSERT(TowTrackMissionState, 0x28)

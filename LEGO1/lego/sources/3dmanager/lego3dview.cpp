@@ -4,6 +4,7 @@
 #include "lego3dview.h"
 
 #include "viewmanager/viewmanager.h"
+#include "realtime/vector4d.inl.h"
 
 DECOMP_SIZE_ASSERT(Lego3DView, 0xa8)
 

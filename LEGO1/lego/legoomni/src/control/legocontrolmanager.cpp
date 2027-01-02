@@ -1,3 +1,19 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegocontrolmanagerFront, 0, 0, 3)
+
+#include "compat.h"
+#include "mxparam.h"
+#include "mxtypes.h"
+#include "mxnotificationparam.h"
+DECOMP_PAD(LegocontrolmanagerBeforeIncludes, 0, 2, 4)
+DECOMP_PAD(LegocontrolmanagerFrontFiller, 0, 1, 1)
+DECOMP_PAD(LegocontrolmanagerAheadOfIncludes, 0, 0, 2)
+#include "legoeventnotificationparam.h"
+#include "decomp.h"
+#include "mxcriticalsection.h"
+#include "mxutilities.h"
+DECOMP_PAD(LegocontrolmanagerLeadIn, 0, 0, 4)
+#include "legoinputmanager.h"
 #include "legocontrolmanager.h"
 
 #include "legoeventnotificationparam.h"
@@ -61,6 +77,8 @@ void LegoControlManager::Unregister(MxCore* p_listener)
 		cursor.Detach();
 	}
 }
+
+DECOMP_PAD(LegocontrolmanagerHandleButtonDown, 0, 0, 9)
 
 // FUNCTION: LEGO1 0x10029210
 // FUNCTION: BETA10 0x1007c406

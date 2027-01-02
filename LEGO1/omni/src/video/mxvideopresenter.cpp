@@ -1,3 +1,8 @@
+#include "decomp_pad.h"
+DECOMP_PAD(MxvideopresenterFrontOfTheIncludes, 0, 1, 2)
+DECOMP_PAD(MxvideopresenterStart, 0, 0, 3)
+#undef PADAAA
+
 #include "mxvideopresenter.h"
 
 #include "decomp.h"
@@ -24,6 +29,8 @@ DECOMP_SIZE_ASSERT(MxFlcPresenter, 0x68);
 DECOMP_SIZE_ASSERT(MxSmkPresenter, 0x720);
 DECOMP_SIZE_ASSERT(MxLoopingFlcPresenter, 0x6c);
 DECOMP_SIZE_ASSERT(MxLoopingSmkPresenter, 0x724);
+
+DECOMP_PAD(MxvideopresenterAlphaMask, 0, 9, 7)
 
 // FUNCTION: LEGO1 0x100b24f0
 MxVideoPresenter::AlphaMask::AlphaMask(const MxBitmap& p_bitmap)
@@ -255,6 +262,8 @@ inline MxS32 PrepareRects(RECT& p_rectSrc, RECT& p_rectDest)
 	return 0;
 }
 
+DECOMP_PAD_CALLS(MxvideopresenterPutFrame, 2, 6)
+
 // FUNCTION: LEGO1 0x100b2a70
 void MxVideoPresenter::PutFrame()
 {
@@ -362,6 +371,8 @@ void MxVideoPresenter::PutFrame()
 		}
 	}
 }
+
+DECOMP_PAD(MxvideopresenterReadyTickle, 0, 1, 2)
 
 // FUNCTION: LEGO1 0x100b2f60
 void MxVideoPresenter::ReadyTickle()
@@ -1001,3 +1012,5 @@ void MxLoopingSmkPresenter::Destroy()
 }
 
 DECOMP_SIZE_ASSERT(MxLoopingSmkPresenter, 0x724);
+
+DECOMP_PAD(MxvideopresenterEnd, 0, 3, 4)

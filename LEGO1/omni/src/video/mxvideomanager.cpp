@@ -15,6 +15,9 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxvideomanager, 0, 1, 1)
 
 DECOMP_SIZE_ASSERT(MxVideoManager, 0x64)
 DECOMP_SIZE_ASSERT(MxVideoParamFlags, 0x02)

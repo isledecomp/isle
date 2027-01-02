@@ -1,16 +1,19 @@
-// DECOMP: Retail was built with /YX, which changes the order of the constants in this file. ReproBit does not
-// accept /YX, so these inline functions are defined at the end of the file instead. Remove this with ReproBit.
+// legoanimmath.h includes the two headers with these guards.
 #define MATRIX4D_H
 #define VECTOR4D_H
+#include <stdlib.h>
 #include "tgl/tglvector.h"
 
+#include "legoanimpad.h"
 #include "legoanim.h"
 
 #include "mxgeometry/mxmatrix.h"
 #include "mxgeometry/mxquaternion.h"
+#include "legoanimmath.h"
 
 #include <assert.h>
 #include <limits.h>
+#include "decomp_pad.h"
 
 DECOMP_SIZE_ASSERT(LegoAnimKey, 0x08)
 DECOMP_SIZE_ASSERT(LegoTranslationKey, 0x14)
@@ -472,6 +475,8 @@ void LegoAnimNodeData::SetName(LegoChar* p_name)
 	strcpy(m_name, p_name);
 }
 
+DECOMP_PAD(LegoanimCreateLocalTransform, 0, 1, 5)
+
 // FUNCTION: LEGO1 0x100a03c0
 // FUNCTION: BETA10 0x1017f254
 LegoResult LegoAnimNodeData::CreateLocalTransform(LegoFloat p_time, Matrix4& p_matrix)
@@ -748,6 +753,8 @@ LegoU32 LegoAnimNodeData::FindKeys(
 	return numKeys;
 }
 
+DECOMP_PAD(LegoanimInterpolate, 0, 1, 4)
+
 // FUNCTION: LEGO1 0x100a0b00
 // FUNCTION: BETA10 0x10180e00
 inline LegoFloat LegoAnimNodeData::Interpolate(
@@ -969,9 +976,3 @@ LegoResult LegoMorphKey::Write(LegoStorage* p_storage)
 
 	return SUCCESS;
 }
-
-// DECOMP: For ReproBit only, see the top of the file.
-#undef MATRIX4D_H
-#undef VECTOR4D_H
-#include "realtime/matrix4d.inl.h"
-#include "realtime/vector4d.inl.h"

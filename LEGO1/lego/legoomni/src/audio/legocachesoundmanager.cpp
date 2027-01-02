@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegocachesoundmanagerFront, 0, 1, 2)
+
 #include "legocachesoundmanager.h"
 
 #include "legoworld.h"
@@ -27,6 +30,9 @@ LegoCacheSoundManager::~LegoCacheSoundManager()
 		delete sound;
 	}
 }
+
+DECOMP_PAD(LegocachesoundmanagerTickle, 0, 2, 9)
+DECOMP_PAD_CALLS(LegocachesoundmanagerTickle, 0, 9)
 
 // FUNCTION: LEGO1 0x1003d050
 // STUB: BETA10 0x100652f0
@@ -104,6 +110,9 @@ LegoCacheSound* LegoCacheSoundManager::ManageSoundEntry(LegoCacheSound* p_sound)
 
 	return p_sound;
 }
+
+DECOMP_PAD(LegocachesoundmanagerPlay, 0, 9, 9)
+DECOMP_PAD_CALLS(LegocachesoundmanagerPlay, 0, 7)
 
 // FUNCTION: LEGO1 0x1003dae0
 // FUNCTION: BETA10 0x10065502
@@ -209,3 +218,5 @@ void LegoCacheSoundManager::Destroy(LegoCacheSound*& p_sound)
 		}
 	}
 }
+
+DECOMP_PAD(LegocachesoundmanagerEnd, 0, 2, 6)

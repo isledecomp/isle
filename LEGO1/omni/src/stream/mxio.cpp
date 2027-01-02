@@ -3,6 +3,9 @@
 #include "decomp.h"
 
 #include <assert.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Mxio, 0, 4, 0)
 
 // This class should be 72 bytes in size, same as the MMIOINFO struct.
 // The current implementation has MMIOINFO as the only member of the class,
@@ -332,6 +335,8 @@ MxU16 MXIOINFO::SetBuffer(char* p_buf, MxLong p_len, MxLong p_unused)
 
 	return result;
 }
+
+DECOMP_PAD(MxioFlush, 0, 1, 1)
 
 // FUNCTION: LEGO1 0x100ccc10
 // FUNCTION: BETA10 0x1015ea3e

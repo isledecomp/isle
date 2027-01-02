@@ -8,6 +8,9 @@
 #include "mxtimer.h"
 #include "mxvariabletable.h"
 #include "roi/legoroi.h"
+#include "decomp_pad.h"
+
+DECOMP_PAD(Legoraceactor, 0, 0, 3)
 
 DECOMP_SIZE_ASSERT(LegoRaceActor, 0x180)
 

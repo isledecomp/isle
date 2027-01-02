@@ -19,7 +19,7 @@
 // SIZE 0x18
 class LegoLODList : public MxPtrList<LegoLOD> {
 public:
-	LegoLODList() : MxPtrList<LegoLOD>(FALSE) {}
+	LegoLODList();
 
 	// SYNTHETIC: LEGO1 0x1007de40
 	// LegoLODList::`scalar deleting destructor'

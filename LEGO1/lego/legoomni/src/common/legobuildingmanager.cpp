@@ -1,3 +1,6 @@
+#include "decomp_pad.h"
+DECOMP_PAD(LegobuildingmanagerFront, 1, 0, 1)
+
 #include "legobuildingmanager.h"
 
 #include "3dmanager/lego3dmanager.h"

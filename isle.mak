@@ -585,6 +585,7 @@ CLEAN :
 	-@erase "$(INTDIR)\legovideomanager.obj"
 	-@erase "$(INTDIR)\legopartpresenter.obj"
 	-@erase "$(INTDIR)\jetski.obj"
+	-@erase "$(INTDIR)\legounknownsource.obj"
 	-@erase "$(INTDIR)\mxbackgroundaudiomanager.obj"
 	-@erase "$(INTDIR)\legomodelpresenter.obj"
 	-@erase "$(INTDIR)\legoracespecial.obj"
@@ -755,6 +756,7 @@ LINK32_OBJS= \
 	"$(INTDIR)\legovideomanager.obj" \
 	"$(INTDIR)\legopartpresenter.obj" \
 	"$(INTDIR)\jetski.obj" \
+	"$(INTDIR)\legounknownsource.obj" \
 	"$(INTDIR)\mxbackgroundaudiomanager.obj" \
 	"$(INTDIR)\legomodelpresenter.obj" \
 	"$(INTDIR)\legoracespecial.obj" \
@@ -896,6 +898,7 @@ CLEAN :
 	-@erase "$(INTDIR)\legovideomanager.obj"
 	-@erase "$(INTDIR)\legopartpresenter.obj"
 	-@erase "$(INTDIR)\jetski.obj"
+	-@erase "$(INTDIR)\legounknownsource.obj"
 	-@erase "$(INTDIR)\mxbackgroundaudiomanager.obj"
 	-@erase "$(INTDIR)\legomodelpresenter.obj"
 	-@erase "$(INTDIR)\legoracespecial.obj"
@@ -1065,6 +1068,7 @@ LINK32_OBJS= \
 	"$(INTDIR)\legovideomanager.obj" \
 	"$(INTDIR)\legopartpresenter.obj" \
 	"$(INTDIR)\jetski.obj" \
+	"$(INTDIR)\legounknownsource.obj" \
 	"$(INTDIR)\mxbackgroundaudiomanager.obj" \
 	"$(INTDIR)\legomodelpresenter.obj" \
 	"$(INTDIR)\legoracespecial.obj" \
@@ -4398,6 +4402,16 @@ SOURCE=.\LEGO1\lego\legoomni\src\video\legopartpresenter.cpp
 SOURCE=.\LEGO1\lego\legoomni\src\actors\jetski.cpp
 
 "$(INTDIR)\jetski.obj" : $(SOURCE) "$(INTDIR)"
+   $(CPP) $(CPP_PROJ) $(SOURCE)
+
+
+# End Source File
+################################################################################
+# Begin Source File
+
+SOURCE=.\LEGO1\lego\legoomni\src\common\legounknownsource.cpp
+
+"$(INTDIR)\legounknownsource.obj" : $(SOURCE) "$(INTDIR)"
    $(CPP) $(CPP_PROJ) $(SOURCE)
 
 

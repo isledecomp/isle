@@ -1,3 +1,5 @@
+#include "decomp_pad.h"
+
 #include "legogamestate.h"
 
 #include "3dmanager/lego3dmanager.h"
@@ -61,6 +63,8 @@
 
 #include <assert.h>
 #include <stdio.h>
+
+DECOMP_PAD(Legogamestate, 2, 5, 2)
 
 DECOMP_SIZE_ASSERT(LegoGameState::Username, 0x0e)
 DECOMP_SIZE_ASSERT(LegoGameState::ScoreItem, 0x2c)
@@ -335,6 +339,8 @@ MxResult LegoGameState::Save(MxULong p_slot)
 done:
 	return result;
 }
+
+DECOMP_PAD(LegogamestateDeleteState, 0, 1, 9)
 
 // FUNCTION: LEGO1 0x10039bf0
 MxResult LegoGameState::DeleteState()
@@ -1069,6 +1075,8 @@ void LegoGameState::SwitchArea(Area p_area)
 	}
 }
 
+DECOMP_PAD(LegogamestateSetColors, 0, 5, 6)
+
 // FUNCTION: LEGO1 0x1003ba90
 // FUNCTION: BETA10 0x1008611c
 void LegoGameState::SetColors()
@@ -1681,3 +1689,5 @@ void LegoGameState::FindLoadedAct()
 		m_loadedAct = e_actNotFound;
 	}
 }
+
+DECOMP_PAD(LegogamestateEnd, 0, 2, 9)

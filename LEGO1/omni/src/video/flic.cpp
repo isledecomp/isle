@@ -1,3 +1,5 @@
+#include "decomp_pad.h"
+
 #include "flic.h"
 
 DECOMP_SIZE_ASSERT(FLIC_CHUNK, 0x06)
@@ -116,6 +118,8 @@ int ClampLine(LPBITMAPINFOHEADER p_bitmapHeader, short& p_column, short& p_row, 
 
 	return 1;
 }
+
+DECOMP_PAD(FlicWritePixelRun, 5, 3, 1)
 
 // FUNCTION: LEGO1 0x100bd680
 // FUNCTION: BETA10 0x1013df77
@@ -267,6 +271,8 @@ void DecodeColorPacket(LPBITMAPINFOHEADER p_bitmapHeader, BYTE* p_data, short in
 		p_data += 3;
 	}
 }
+
+DECOMP_PAD(FlicDecodeColors64, 0, 3, 3)
 
 // FUNCTION: LEGO1 0x100bd940
 // FUNCTION: BETA10 0x1013e364

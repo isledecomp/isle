@@ -2,8 +2,12 @@
 
 #include "mxdirectx/mxstopwatch.h"
 #include "tgl/d3drm/tglimpl.h"
+#include "realtime/vector4d.inl.h"
 
 #include <vec.h>
+#include "decomp_pad.h"
+
+DECOMP_PAD(Viewmanager, 0, 0, 7)
 
 using namespace Tgl;
 DECOMP_SIZE_ASSERT(ViewManager, 0x1bc)
@@ -33,6 +37,8 @@ float g_viewDistance = 0.000125F;
 
 // GLOBAL: LEGO1 0x10101060
 float g_elapsedSeconds = 0;
+
+DECOMP_PAD(ViewmanagerDestroyViewLOD, 0, 0, 5)
 
 // FUNCTION: LEGO1 0x100a5e40
 // FUNCTION: BETA10 0x10171bdf
@@ -465,6 +471,9 @@ void ViewManager::RemoveROIDetailFromScene(ViewROI* p_from)
 	p_from->SetToken(ViewROI::c_tokenUnset);
 }
 
+DECOMP_PAD(ViewmanagerManageVisibilityAndDetailRecursively, 0, 0, 4)
+DECOMP_PAD_CALLS(ViewmanagerManageVisibilityAndDetailRecursively, 5, 9)
+
 // FUNCTION: LEGO1 0x100a66f0
 // FUNCTION: BETA10 0x1017297f
 void ViewManager::ManageVisibilityAndDetailRecursively(ViewROI* p_from, int p_lodLevel)
@@ -526,6 +535,9 @@ void ViewManager::ManageVisibilityAndDetailRecursively(ViewROI* p_from, int p_lo
 		}
 	}
 }
+
+DECOMP_PAD(ViewmanagerUpdate, 0, 7, 9)
+DECOMP_PAD_CALLS(ViewmanagerUpdate, 0, 5)
 
 // FUNCTION: LEGO1 0x100a6930
 void ViewManager::Update(float p_previousRenderTime, float)
@@ -637,6 +649,8 @@ inline int ViewManager::GetFirstLODIndex(ViewROI* p_roi)
 
 	return 0;
 }
+
+DECOMP_PAD(ViewmanagerUpdateViewTransformations, 0, 0, 8)
 
 // FUNCTION: LEGO1 0x100a6b90
 void ViewManager::UpdateViewTransformations()
