@@ -113,6 +113,52 @@ jobs:
           build/LEGO1.DLL
         if-no-files-found: error
 
+  exact-wine:
+    name: Identical to retail (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - { name: Linux, runner: ubuntu-24.04 }
+        - { name: macOS, runner: macos-15 }
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Install Wine (Linux)
+      if: runner.os == 'Linux'
+      run: |
+        sudo dpkg --add-architecture i386
+        sudo apt-get update
+        sudo apt-get install --yes --no-install-recommends wine wine64 wine32:i386
+
+    - name: Install Wine (macOS)
+      if: runner.os == 'macOS'
+      env:
+        WINE: wine-stable-11.0_1-macos-x64.tar.xz
+        WINE_SHA256: b50dc50ec7f41d58b115a6b685d4d1315ba3c797bd3aa0f49213f2703cb82388
+      run: |
+        # Homebrew no longer installs Wine, this is the build that it used
+        cd "$RUNNER_TEMP"
+        curl --retry 5 --retry-all-errors -fLSsO "https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.0_1/$WINE"
+        echo "$WINE_SHA256  $WINE" | shasum -a 256 --check
+        tar -xf "$WINE"
+        echo "$RUNNER_TEMP/Wine Stable.app/Contents/Resources/wine/bin" >> "$GITHUB_PATH"
+
+    - name: Fetch MSVC 4.2
+      run: python3 tools/get_msvc420.py "$RUNNER_TEMP/msvc42"
+
+    - name: Build
+      run: tools/build_retail.sh "$RUNNER_TEMP/msvc42"
+
+    - name: Download the retail binaries
+      uses: ./.github/actions/retail-binaries
+
+    - name: Compare with retail
+      run: python3 tools/check_exact.py legobin build
+
   build:
     name: 'MSVC 4.20'
     runs-on: windows-2022
