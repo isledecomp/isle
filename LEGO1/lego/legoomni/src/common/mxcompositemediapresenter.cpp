@@ -1,6 +1,3 @@
-#include "decomp_pad.h"
-DECOMP_PAD(MxcompositemediapresenterFront, 0, 0, 7)
-
 #include "mxcompositemediapresenter.h"
 
 #include "legosoundmanager.h"
@@ -12,8 +9,6 @@ DECOMP_PAD(MxcompositemediapresenterFront, 0, 0, 7)
 #include "mxmisc.h"
 #include "mxobjectfactory.h"
 #include "mxtimer.h"
-
-DECOMP_PAD(Mxcompositemediapresenter, 0, 1, 3)
 
 DECOMP_SIZE_ASSERT(MxCompositeMediaPresenter, 0x50)
 

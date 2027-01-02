@@ -1,13 +1,8 @@
-#include "decomp_pad.h"
-DECOMP_PAD(MxramstreamcontrollerFront, 0, 1, 2)
-
 #include "mxramstreamcontroller.h"
 
 #include "mxautolock.h"
 #include "mxdsstreamingaction.h"
 #include "mxramstreamprovider.h"
-
-DECOMP_PAD(Mxramstreamcontroller, 0, 1, 5)
 
 DECOMP_SIZE_ASSERT(MxRAMStreamController, 0x98);
 

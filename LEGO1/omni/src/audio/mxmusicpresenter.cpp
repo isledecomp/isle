@@ -8,9 +8,6 @@
 #include "mxmidipresenter.h"
 #include "mxmisc.h"
 #include "mxmusicmanager.h"
-#include "decomp_pad.h"
-
-DECOMP_PAD(Mxmusicpresenter, 0, 0, 8)
 
 DECOMP_SIZE_ASSERT(MxMusicPresenter, 0x54);
 DECOMP_SIZE_ASSERT(MxMIDIPresenter, 0x58);

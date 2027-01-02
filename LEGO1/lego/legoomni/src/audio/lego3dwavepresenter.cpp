@@ -4,9 +4,6 @@
 #include "mxcompositepresenter.h"
 #include "mxdsaction.h"
 #include "mxmain.h"
-#include "decomp_pad.h"
-
-DECOMP_PAD(Lego3dwavepresenter, 0, 0, 1)
 
 DECOMP_SIZE_ASSERT(Lego3DWavePresenter, 0xa0)
 

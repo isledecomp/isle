@@ -6,9 +6,6 @@
 #include "mxdsaction.h"
 
 #include <assert.h>
-#include "decomp_pad.h"
-
-DECOMP_PAD(Legoflctexturepresenter, 0, 3, 0)
 
 DECOMP_SIZE_ASSERT(LegoFlcTexturePresenter, 0x70)
 
