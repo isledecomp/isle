@@ -1,6 +1,6 @@
 #include "decomp_pad.h"
-DECOMP_PAD(HelicopterFront, 9, 9, 9)
-DECOMP_PAD(HelicopterFront2, 0, 1, 5)
+DECOMP_PAD(HelicopterStart, 2, 9, 0)
+DECOMP_PAD(HelicopterInFrontOfTheIncludes, 7, 2, 4)
 
 #include "helicopter.h"
 

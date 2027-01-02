@@ -1,9 +1,14 @@
 #include "decomp_pad.h"
+#undef PADAAG
 DECOMP_PAD(LegopartpresenterFront, 1, 4, 8)
 
 #include "tgl/tglvector.h"
 
 #include "legopartpresenter.h"
+
+inline LegoLODList::LegoLODList() : MxPtrList<LegoLOD>(FALSE)
+{
+}
 
 #include "legovideomanager.h"
 #include "misc.h"

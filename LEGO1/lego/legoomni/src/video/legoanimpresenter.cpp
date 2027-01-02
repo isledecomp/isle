@@ -1759,14 +1759,15 @@ void LegoHideAnimPresenter::ApplyVisibility(LegoTreeNode* p_node, LegoTime p_tim
 }
 
 #if defined(_MSC_VER) && _MSC_VER == MSVC420_VERSION
-// Instantiate the map early so VC4.2 emits its tree destructor before AssignIndiciesWithMap.
-void PadHideAnimMap()
+// Instantiate the map early, but keep the helper inline so VC4.2 emits the tree destructor after AssignIndiciesWithMap.
+inline void PadHideAnimMap()
 {
 	LegoHideAnimStructMap anims;
 	DECOMP_PAD(LegoanimpresenterHideAnimMap, 0, 4, 4)
 }
 
-DECOMP_PAD(LegoanimpresenterAssignIndiciesWithMap, 0, 0, 5)
+DECOMP_PAD(LegoanimpresenterAssignIndiciesWithMap, 0, 0, 1)
+DECOMP_PAD_CALLS(LegoanimpresenterAssignIndiciesWithMap, 8, 0)
 
 // The same as above for this map's destructor and erase.
 inline void PadHideAnimDestroy()
@@ -1776,8 +1777,8 @@ inline void PadHideAnimDestroy()
 inline void _Destroy(pair<const char* const, LegoHideAnimStruct>* p_pair)
 {
 	DECOMP_PAD_C8(if (p_pair){})
-	DECOMP_PAD_T1(PadHideAnimDestroy())
-	DECOMP_PAD_C1(PadHideAnimDestroy())
+	DECOMP_PAD_T2(PadHideAnimDestroy())
+	DECOMP_PAD_C8(PadHideAnimDestroy())
 }
 #endif
 
@@ -1827,7 +1828,7 @@ void LegoHideAnimPresenter::BuildMap(LegoHideAnimStructMap& p_map, LegoTreeNode*
 }
 
 DECOMP_PAD(LegoanimpresenterCheckedAdd, 0, 3, 6)
-DECOMP_PAD_CALLS(LegoanimpresenterCheckedAdd, 1, 4)
+DECOMP_PAD_CALLS(LegoanimpresenterCheckedAdd, 2, 1)
 
 // FUNCTION: LEGO1 0x1006e470
 // FUNCTION: BETA10 0x10053520
@@ -1871,4 +1872,4 @@ void LegoHideAnimPresenter::EndAction()
 	}
 }
 
-DECOMP_PAD(LegoanimpresenterEnd, 1, 3, 6)
+DECOMP_PAD(LegoanimpresenterEnd, 1, 3, 5)

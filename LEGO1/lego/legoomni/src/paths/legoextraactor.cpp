@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegoextraactorFront, 9, 9, 9)
+DECOMP_PAD(LegoextraactorFront1, 9, 9, 9)
 DECOMP_PAD(LegoextraactorFront2, 9, 9, 9)
 DECOMP_PAD(LegoextraactorFront3, 9, 9, 9)
 DECOMP_PAD(LegoextraactorFront4, 5, 4, 3)

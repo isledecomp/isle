@@ -1,30 +1,151 @@
+// The headers are listed one by one, nested ones included, because the filler between them decides the order of the
+// vtables (see decomp_pad.h).
+#include "decomp_pad.h"
+#include "compat.h"
+#undef PADABA_FILLER_FILLER_FILLER_
+#include "mxstl/mxstl.h"
+#include "mxstl/stlcompat.h"
+#include "mxtypes.h"
+#undef PADAEA
+#undef PADAEB_FILLER_FILLER_FILLER_
+#include "mxcore.h"
+#include "mxstring.h"
+#include "mxatom.h"
+#include "mxobjectfactory.h"
 #include "legoobjectfactory.h"
 
+#include "mxcollection.h"
+#undef PADALA_FILLER_FILLER
+#include "mxlist.h"
+#include "decomp.h"
+#include "mxcriticalsection.h"
+#include "mxutilities.h"
+#undef PADAPA_FILLE
+#undef PADAPB_FILLE
+#include "mxgeometry.h"
+#undef PADAQA_FILLER_FILLER_FILLER_
+#include "mxpresenter.h"
+#undef PADARA_FILLER_FILLER_FILLER_
+#include "mxpresenterlist.h"
+#undef PADASA_FILLER_FILLER_FILLER_FILLER_FILLER_FI
+#undef PADASB_FILLE
+#include "extra.h"
+#include "mxutilitylist.h"
+#include "mxdsobject.h"
+DECOMP_PAD(LegoobjectfactoryAt41, 0, 0, 2)
+#include "legoentity.h"
+#include "legoentitylist.h"
+#include "lego3dsound.h"
+#include "legocachsound.h"
+#include "legocachesoundlist.h"
+#include "mxgeometry/mxgeometry4d.inl.h"
+#include "mxgeometry/mxgeometry4d.h"
+#include "legoactor.h"
+#include "misc/legospline.h"
+#include "legopathactor.h"
+#include "mxmain.h"
+#include "legomain.h"
+#include "lego/sources/geom/legoedge.h"
+#include "lego/sources/geom/legoweedge.h"
+#include "geom/legowegedge.h"
+#include "legoroilist.h"
+#include "legoroimaplist.h"
+#include "mxbitmap.h"
+#include "mxdschunk.h"
+#include "mxstreamchunk.h"
+#include "mxstreamchunklist.h"
+#include "mxmediapresenter.h"
+#undef PADBSA_FILLE
+DECOMP_PAD(Fit01ForTheOrder, 0, 5, 4)
+DECOMP_PAD(Fit02F, 0, 1, 3)
+#include "mxvideopresenter.h"
+DECOMP_PAD(Fit03ForTheOrderOfTheVtablesOfOb, 0, 6, 5)
+#include "legoanimpresenter.h"
+#include "legopathboundary.h"
+#include "mxparam.h"
+#include "mxnotificationparam.h"
+#include "legopathstruct.h"
+#undef PADBYA_FILLER_FILLER_FILLER_FILLER_F
+#include "legopathcontroller.h"
+#include "legopathcontrollerlist.h"
 #include "legoworld.h"
+#include "mxcompositepresenter.h"
+#include "legoentitypresenter.h"
+DECOMP_PAD(Fit04ForTheOrder, 0, 0, 7)
 #include "legoactorpresenter.h"
 #include "legopathpresenter.h"
 #include "legomodelpresenter.h"
+#include "misc/legotexture.h"
+#include "legonamedtexture.h"
+DECOMP_PAD(Fit05ForTheOrderOfTh, 0, 0, 8)
+#include "legonamedtexturelist.h"
+DECOMP_PAD(Fit06ForTheOrderOfTheVtablesOfOb, 0, 0, 6)
 #include "legotexturepresenter.h"
+#include "mxflcpresenter.h"
 #include "legophonemepresenter.h"
 #include "legoflctexturepresenter.h"
 #include "legopalettepresenter.h"
 #include "decomp.h"
+DECOMP_PAD(Fit07ForTheOrderOfTheVta, 0, 8, 2)
 #include "legoworldpresenter.h"
+#include "misc/legostorage.h"
+#include "misc/legotree.h"
+#include "anim/legoanim.h"
 #include "legocarbuildpresenter.h"
+#include "roi/legolod.h"
+DECOMP_PAD(Fit08ForTheOrderOfTheVta, 0, 1, 1)
+#include "legolodlist.h"
+#include "legonamedpart.h"
+#include "legonamedpartlist.h"
+DECOMP_PAD(Fit09For, 0, 1, 2)
 #include "legopartpresenter.h"
+#undef PADCZA_FILLER_FILLER_FILLER_
 #include "legoactor.h"
+DECOMP_PAD(Fit10ForTheOrderOfTheVtablesOfOb, 0, 3, 9)
+DECOMP_PAD(Fit11ForTheO, 0, 0, 1)
 #include "act2genactor.h"
+DECOMP_PAD(Fit12ForTheOrder, 0, 0, 6)
+DECOMP_PAD(Fit13ForTheOrderOfTheVtablesOfOb, 0, 7, 0)
 #include "legoactioncontrolpresenter.h"
+DECOMP_PAD(Fit14ForTheOrderOfTheVtablesOfOb, 0, 1, 8)
+#include "mxaudiopresenter.h"
+#include "mxsoundpresenter.h"
+#undef PADDEA_FILLER_FILLER_FILLER_FILLER_F
+DECOMP_PAD(Fit15F, 0, 0, 2)
+#include "mxwavepresenter.h"
+DECOMP_PAD(Fit16ForTheOrderOfTh, 0, 1, 1)
+#undef PADDFB
 #include "legoloadcachesoundpresenter.h"
+#undef PADDGA_FILLER_FILLER
 #include "lego3dwavepresenter.h"
+DECOMP_PAD(Fit17ForTheOrderOfTheVtablesOfOb, 0, 1, 6)
+#include "legoanimactor.h"
+#undef PADDIA_FILLER_FILLER
+#include "legoraceactor.h"
+#include "legoracespecial.h"
+#include "legoracemap.h"
 #include "legoracers.h"
+#include "actionsfwd.h"
+#include "mxvariable.h"
+#include "legogamestate.h"
+#include "legostate.h"
+#include "legorace.h"
 #include "jetskirace.h"
+DECOMP_PAD(Fit18ForTheOrder, 0, 1, 6)
+#include "mxstillpresenter.h"
+DECOMP_PAD(Fit19ForTheOrderOfTheVtablesOfOb, 0, 0, 2)
 #include "legometerpresenter.h"
+DECOMP_PAD(Fit20ForTheOrderOfTheVtablesOfObject, 0, 0, 9)
 #include "carrace.h"
 #include "legopathactor.h"
 #include "mxcontrolpresenter.h"
+#undef PADDXA_FILLER_FILLER_FILLER_
+#include "mxgeometry/mxquaternion.h"
 #include "legocarbuild.h"
+#include "misc.h"
+#include "radio.h"
 #include "infocenter.h"
+#undef PADECA_FILLER_FILLER_FILLER_
 #include "score.h"
 #include "mxpresenter.h"
 #include "registrationbook.h"
@@ -33,41 +154,79 @@
 #include "historybook.h"
 #include "elevatorbottom.h"
 #include "infocenterdoor.h"
+DECOMP_PAD(Fit21For, 0, 0, 6)
 #include "hospital.h"
+DECOMP_PAD(Fit22ForTheOrder, 0, 5, 6)
+#include "mxdsactionlist.h"
+#include "mxdsmultiaction.h"
 #include "legoanimmmpresenter.h"
+#include "legolocations.h"
+#include "legotraninfo.h"
+#include "legotraninfolist.h"
 #include "legoanimationmanager.h"
 #include "gasstation.h"
+DECOMP_PAD(Fit23For, 0, 1, 4)
+#include "islepathactor.h"
+DECOMP_PAD(Fit24ForTheOrderOfTh, 0, 0, 4)
 #include "motorcycle.h"
 #include "legoanimpresenter.h"
 #include "legoentity.h"
+#include "legonamedplane.h"
 #include "isle.h"
 #include "police.h"
+#undef PADFAA_FILLER_FILLER_FILLER_FILLER_FILLER_FI
+#include "act2brick.h"
+DECOMP_PAD(Fit25ForTheOrder, 0, 0, 6)
 #include "legoact2.h"
 #include "legoracespecial.h"
+#undef PADFDA_FILLER_FILLER_FILLER_
 #include "skateboard.h"
+DECOMP_PAD(Fit26ForTheOrderOfTh, 0, 1, 5)
 #include "helicopter.h"
+DECOMP_PAD(Fit27F, 0, 2, 8)
 #include "dunebuggy.h"
 #include "act2policestation.h"
 #include "act2brick.h"
+#include "act3ammo.h"
 #include "act3.h"
+DECOMP_PAD(Fit28ForTheOrderOfTheVta, 0, 1, 1)
 #include "doors.h"
 #include "misc.h"
 #include "racecar.h"
 #include "jetski.h"
 #include "bike.h"
+#undef PADFPA_FILLER_FILLER_FILLER_FILLER_F
 #include "ambulance.h"
 #include "towtrack.h"
 #include "act2actor.h"
 #include "act3actors.h"
 #include "bumpbouy.h"
+DECOMP_PAD(Fit29ForTheOrder, 0, 2, 1)
+#include "isleactor.h"
 #include "pizza.h"
+#undef PADFWA_FILLER_FILLER
 #include "legoanimactor.h"
 #include "pizzeria.h"
-#include "buildings.h"
+#include "buildingentity.h"
+DECOMP_PAD(Fit30ForTheOrderOfTheVtables, 0, 5, 8)
+#include "infocenterentity.h"
+DECOMP_PAD(Fit31ForTheOrderOfTh, 0, 0, 8)
+DECOMP_PAD(Fit32ForTheO, 0, 4, 7)
+#include "gasstationentity.h"
+#include "hospitalentity.h"
+#include "policeentity.h"
+#include "beachhouseentity.h"
+DECOMP_PAD(Fit33ForTheOrderOfTheVtablesOfOb, 0, 3, 7)
+#include "racestandsentity.h"
+DECOMP_PAD(Fit34For, 0, 2, 9)
+#include "jailentity.h"
+#include "caveentity.h"
+DECOMP_PAD(Fit35ForTheOrderOfTheVtables, 0, 9, 3)
 #include "jukeboxentity.h"
 #include "mxcompositemediapresenter.h"
 #include "jukebox.h"
 #include "decomp_pad.h"
+DECOMP_PAD(Legoobjectfactory, 0, 8, 0)
 
 DECOMP_SIZE_ASSERT(LegoObjectFactory, 0x1c8)
 

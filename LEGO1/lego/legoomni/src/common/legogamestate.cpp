@@ -1,5 +1,6 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegogamestateFront, 2, 2, 3)
+DECOMP_PAD(LegogamestateFrontOfTheIncludes, 1, 5, 4)
+DECOMP_PAD(LegogamestateFrontOfTheHeaders, 0, 6, 9)
 
 #include "legogamestate.h"
 

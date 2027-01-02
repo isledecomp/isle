@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxdsmultiactionFront, 0, 8, 1)
+DECOMP_PAD(MxdsmultiactionPrologue, 0, 8, 1)
 
 #include "mxdsmultiaction.h"
 

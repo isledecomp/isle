@@ -1,4 +1,6 @@
 
+#include "tgl/tglvector.h"
+
 #include "legolod.h"
 
 #include "legoroi.h"

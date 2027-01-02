@@ -1,4 +1,5 @@
 #include "decomp_pad.h"
+#undef PADAAG
 DECOMP_PAD(Act3actorsFront, 0, 2, 8)
 
 #include "act3actors.h"

@@ -3,7 +3,7 @@
 #include "mxstl/stlcompat.h"
 
 #include "decomp_pad.h"
-DECOMP_PAD(LegopathcontrollerFront, 1, 2, 6)
+DECOMP_PAD(LegopathcontrollerFrontFiller, 1, 2, 6)
 #include "legopathedgecontainer.h"
 DECOMP_PAD(LegopathcontrollerEdge, 1, 1, 5)
 #include "legopathboundary.h"

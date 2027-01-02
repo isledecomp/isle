@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxmainFront, 2, 0, 7)
+DECOMP_PAD(MxmainAheadOfIncludes, 2, 0, 7)
 
 #include "mxmain.h"
 

@@ -31,7 +31,7 @@
 #include <io.h>
 #include "decomp_pad.h"
 
-DECOMP_PAD(Legoworldpresenter, 0, 0, 6)
+DECOMP_PAD(Legoworldpresenter, 0, 1, 5)
 
 DECOMP_SIZE_ASSERT(LegoWorldPresenter, 0x54)
 
@@ -460,4 +460,4 @@ void LegoWorldPresenter::ParseExtra()
 	}
 }
 
-DECOMP_PAD(LegoworldpresenterEnd, 0, 0, 2)
+DECOMP_PAD(LegoworldpresenterEnd, 0, 0, 6)

@@ -1,12 +1,16 @@
 #include "modeldb.h"
 
+#include "tgl/tglvector.h"
+
+#include "realtime/matrix4d.inl.h"
+
 #include <assert.h>
 #include <conio.h>
 #include <io.h>
 #include <stdlib.h>
 #include "decomp_pad.h"
 
-DECOMP_PAD(Modeldb, 2, 0, 8)
+DECOMP_PAD(Modeldb, 1, 4, 3)
 
 DECOMP_SIZE_ASSERT(ModelDbWorld, 0x18)
 DECOMP_SIZE_ASSERT(ModelDbPart, 0x18)

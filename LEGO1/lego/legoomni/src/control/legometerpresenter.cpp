@@ -1,3 +1,4 @@
+#include "mxdschunk.h"
 #include "legometerpresenter.h"
 
 #include "decomp.h"

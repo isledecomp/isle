@@ -1771,7 +1771,7 @@ MxLong LegoNavController::Notify(MxParam& p_param)
 			break;
 		}
 		case 'Z': { // Make nearby plants "dance"
-			LegoWorld* world = LegoOmni::GetInstance()->GetCurrentWorld();
+			LegoWorld* world = Lego()->GetCurrentWorld();
 
 			if (world != NULL && world->GetWorldId() == LegoOmni::e_act1) {
 				LegoVideoManager* videoMgr = LegoOmni::GetInstance()->GetVideoManager();

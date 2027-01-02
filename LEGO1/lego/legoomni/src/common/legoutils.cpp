@@ -2,6 +2,7 @@
 DECOMP_PAD(LegoutilsFront, 0, 9, 2)
 
 #include "legoutils.h"
+#undef PADAAAAAAAAA
 
 #include "3dmanager/lego3dmanager.h"
 #include "anim/legoanim.h"

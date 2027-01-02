@@ -1,5 +1,7 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxvideopresenterFront, 0, 0, 1)
+DECOMP_PAD(MxvideopresenterFrontOfTheIncludes, 0, 1, 2)
+DECOMP_PAD(MxvideopresenterStart, 0, 0, 3)
+#undef PADAAA
 
 #include "mxvideopresenter.h"
 
@@ -28,7 +30,7 @@ DECOMP_SIZE_ASSERT(MxSmkPresenter, 0x720);
 DECOMP_SIZE_ASSERT(MxLoopingFlcPresenter, 0x6c);
 DECOMP_SIZE_ASSERT(MxLoopingSmkPresenter, 0x724);
 
-DECOMP_PAD(MxvideopresenterAlphaMask, 0, 2, 3)
+DECOMP_PAD(MxvideopresenterAlphaMask, 0, 0, 9)
 
 // FUNCTION: LEGO1 0x100b24f0
 MxVideoPresenter::AlphaMask::AlphaMask(const MxBitmap& p_bitmap)

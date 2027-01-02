@@ -1,24 +1,34 @@
 // Nothing here needs these. VC++ 4.2 only generates the original code for the set of objects when as much has been
 // declared before it as these four headers do.
 #include <conio.h>
+#undef PADACA_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FIL
 #include <limits>
+#undef PADADA_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLE
 #include <locale.h>
 #include <tchar.h>
 
 // The order of these headers and the filler around legopathboundary.h decide the code of the template functions of
 // LegoPathActorSet and the set of objects in the same way.
-#include "legomain.h"
-#include "legopathstruct.h"
-
-#include "decomp_pad.h"
 #include "mxstl/stlcompat.h"
 #include "mxpresenterlist.h"
+#include "decomp_pad.h"
+#undef PADALA_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_F
+#undef PADALB_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FIL
+DECOMP_PAD(LegoworldHead, 0, 1, 2)
+#include "legomain.h"
+#include "legopathstruct.h"
+#undef PADAOA_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLE
+#undef PADAOB_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_FILLER_F
+
+#include "decomp_pad.h"
 #include "legoentitylist.h"
+#include "mxnotificationparam.h"
+#undef PADASA_FILLER_FILLER_FILLER_FILLER_FILLER_FI
 #include "legocachesoundlist.h"
 #include "legopathactor.h"
 
 // clang-format off
-DECOMP_PAD(LegoworldFront, 0, 1, 9)
+DECOMP_PAD(LegoworldFront, 0, 0, 7)
 #include "legopathboundary.h"
 DECOMP_PAD(LegoworldBoundary, 2, 3, 8)
 // clang-format on
@@ -45,7 +55,6 @@ DECOMP_PAD(LegoworldBoundary, 2, 3, 8)
 #include "mxdebug.h"
 #include "mxmisc.h"
 #include "mxnotificationmanager.h"
-#include "mxnotificationparam.h"
 #include "mxticklemanager.h"
 #include "mxutilities.h"
 #include "viewmanager/viewmanager.h"

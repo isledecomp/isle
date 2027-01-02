@@ -375,6 +375,7 @@ function(add_lego_libraries NAME)
     LEGO1/lego/legoomni/src/video/legovideomanager.cpp
     LEGO1/lego/legoomni/src/video/legopartpresenter.cpp
     LEGO1/lego/legoomni/src/actors/jetski.cpp
+    LEGO1/lego/legoomni/src/common/legounknownsource.cpp
     LEGO1/lego/legoomni/src/audio/mxbackgroundaudiomanager.cpp
     LEGO1/lego/legoomni/src/video/legomodelpresenter.cpp
     LEGO1/lego/legoomni/src/race/legoracespecial.cpp

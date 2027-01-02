@@ -1,6 +1,7 @@
 // Nothing here needs these. VC++ 4.2 only generates the original code for the map when as much has been declared
 // before it as these four headers do. Filler can't go in front of the first #include in a library built with /YX.
 #include <dsound.h>
+#undef PADAAA
 #include <process.h>
 #include <signal.h>
 #include <sys/stat.h>

@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(Legoact2Front, 0, 0, 8)
+DECOMP_PAD(Legoact2Opening, 0, 0, 8)
 
 #include "legoact2.h"
 

@@ -1,5 +1,8 @@
 #include "decomp_pad.h"
-DECOMP_PAD(GasstationFront, 0, 0, 7)
+DECOMP_PAD(GasstationFront, 0, 1, 6)
+
+#include "decomp.h"
+#include "legostate.h"
 
 #include "gasstation.h"
 
@@ -35,8 +38,6 @@ MxS32 g_animationSkipCounterGasStation = 3;
 
 // GLOBAL: LEGO1 0x100f0164
 MxBool g_trackLedEnabled = FALSE;
-
-DECOMP_PAD(GasstationGasStation, 0, 4, 3)
 
 // FUNCTION: LEGO1 0x100046a0
 GasStation::GasStation()
@@ -131,6 +132,12 @@ MxLong GasStation::Notify(MxParam& p_param)
 	}
 
 	return result;
+}
+
+// Unused, but the order of the strings shows that there was something like it here.
+const char* UnusedGasStationFunction()
+{
+	return "MxStillPresenter";
 }
 
 // FUNCTION: LEGO1 0x10004b30
@@ -576,4 +583,4 @@ void GasStationState::StopActions()
 	BackgroundAudioManager()->RaiseVolume();
 }
 
-DECOMP_PAD(GasstationEnd, 0, 4, 9)
+DECOMP_PAD(GasstationEnd, 1, 2, 0)

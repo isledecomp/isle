@@ -1,10 +1,15 @@
+// legoanimmath.h includes the two headers with these guards.
+#define MATRIX4D_H
+#define VECTOR4D_H
 #include <stdlib.h>
 #include "tgl/tglvector.h"
 
+#include "legoanimpad.h"
 #include "legoanim.h"
 
 #include "mxgeometry/mxmatrix.h"
 #include "mxgeometry/mxquaternion.h"
+#include "legoanimmath.h"
 
 #include <assert.h>
 #include <limits.h>

@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegoanimmmpresenterFront, 1, 1, 0)
+DECOMP_PAD(LegoanimmmpresenterPrologue, 1, 1, 0)
 
 #include "legoanimmmpresenter.h"
 

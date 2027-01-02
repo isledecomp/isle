@@ -1,16 +1,20 @@
 #include "decomp_pad.h"
 DECOMP_PAD(LegomainFront, 0, 6, 1)
 
+#include "misc.h"
+#undef PADAAAAAAAAAAAAAAAAAAAAAAAA
+#undef PADBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
 #include "legomain.h"
 
 #include "3dmanager/lego3dmanager.h"
 #include "islepathactor.h"
 #include "legoanimationmanager.h"
 #include "legobuildingmanager.h"
-#include "legocharactermanager.h"
+#undef PADCCCCCCCCCCCCCCCCCCCCCCC
 #include "legogamestate.h"
 #include "legoinputmanager.h"
 #include "legoobjectfactory.h"
+#include "legocharactermanager.h"
 #include "legoplantmanager.h"
 #include "legosoundmanager.h"
 #include "legoutils.h"
@@ -18,7 +22,6 @@ DECOMP_PAD(LegomainFront, 0, 6, 1)
 #include "legovideomanager.h"
 #include "legoworld.h"
 #include "legoworldlist.h"
-#include "misc.h"
 #include "misc/legocontainer.h"
 #include "mxactionnotificationparam.h"
 #include "mxautolock.h"

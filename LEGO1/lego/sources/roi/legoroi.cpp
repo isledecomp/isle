@@ -1,3 +1,7 @@
+// The matrix functions follow at the end of this file, which decides the order of its constants.
+#define MATRIX4D_H
+#include "legoroipad.h"
+
 #include "legoroi.h"
 
 #include "anim/legoanim.h"
@@ -366,8 +370,8 @@ done:
 	return result;
 }
 
-DECOMP_PAD(LegoroiCreateLocalTransform, 0, 3, 7)
-DECOMP_PAD_CALLS(LegoroiCreateLocalTransform, 0, 3)
+DECOMP_PAD(LegoroiCreateLocalTransform, 0, 7, 0)
+DECOMP_PAD_CALLS(LegoroiCreateLocalTransform, 1, 2)
 
 // FUNCTION: LEGO1 0x100a8cb0
 // FUNCTION: BETA10 0x1018a7e8
@@ -946,4 +950,7 @@ inline void ViewROI::SetGeometryTransformation()
 	}
 }
 
-DECOMP_PAD(LegoroiEnd, 7, 0, 8)
+DECOMP_PAD(LegoroiEnd, 6, 1, 3)
+
+#undef MATRIX4D_H
+#include "realtime/matrix4d.inl.h"

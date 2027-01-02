@@ -10,6 +10,9 @@
 // ab calls contains nine more, cd are plain.
 // DECOMP_PAD_INLINE(id, a, b, call) does the same with ab times an existing inline call, between the inline functions of a
 // header. Only a file with DECOMP_PAD_EMIT, which takes their addresses, compiles them.
+//
+// A line like #undef PADAAA_FILLER does nothing but make the compiler remember the name. That moves the classes behind it in
+// its memory, and it writes the vtables in the order of those addresses. Only the length of the name matters.
 
 // clang-format off
 #define DECOMP_PAD_NAME(p) class p;

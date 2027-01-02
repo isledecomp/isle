@@ -1,9 +1,23 @@
 #include "decomp_pad.h"
 DECOMP_PAD(LegocontrolmanagerFront, 0, 0, 3)
 
+#include "compat.h"
+#include "mxparam.h"
+#include "mxtypes.h"
+#include "mxnotificationparam.h"
+DECOMP_PAD(LegocontrolmanagerBeforeIncludes, 0, 2, 4)
+DECOMP_PAD(LegocontrolmanagerFrontFiller, 0, 1, 1)
+DECOMP_PAD(LegocontrolmanagerAheadOfIncludes, 0, 0, 2)
+#include "legoeventnotificationparam.h"
+#include "decomp.h"
+#include "mxcriticalsection.h"
+#include "mxutilities.h"
+DECOMP_PAD(LegocontrolmanagerLeadIn, 0, 0, 4)
+#include "legoinputmanager.h"
 #include "legocontrolmanager.h"
 
 #include "legoeventnotificationparam.h"
+#include "decomp_pad.h"
 #include "legovideomanager.h"
 #include "misc.h"
 #include "mxcontrolpresenter.h"
@@ -12,7 +26,7 @@ DECOMP_PAD(LegocontrolmanagerFront, 0, 0, 3)
 #include "mxpresenter.h"
 #include "mxticklemanager.h"
 
-DECOMP_PAD(Legocontrolmanager, 0, 1, 1)
+DECOMP_PAD(Legocontrolmanager, 0, 0, 2)
 
 DECOMP_SIZE_ASSERT(LegoControlManager, 0x60)
 DECOMP_SIZE_ASSERT(LegoControlManagerNotificationParam, 0x2c)

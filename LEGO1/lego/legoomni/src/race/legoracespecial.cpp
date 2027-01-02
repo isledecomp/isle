@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegoracespecialFront, 0, 4, 9)
+DECOMP_PAD(LegoracespecialFrontOfTheHeaders, 0, 4, 9)
 
 #include "legoracespecial.h"
 

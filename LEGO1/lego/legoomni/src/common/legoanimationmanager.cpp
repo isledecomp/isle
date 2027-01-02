@@ -1,4 +1,17 @@
 
+#undef PADAAAAAAAAAAAAAAAAAAAAAAAAA
+#undef PADBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+#include "decomp.h"
+#undef PADCCCCCCC
+#include "mxtypes.h"
+#include "legolocations.h"
+#include "compat.h"
+#include "mxstl/stlcompat.h"
+#undef PADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+#include "mxcore.h"
+#include "mxatom.h"
+#include "mxdsobject.h"
+#undef PADEEE
 #include "legoanimationmanager.h"
 
 #include "3dmanager/lego3dmanager.h"
