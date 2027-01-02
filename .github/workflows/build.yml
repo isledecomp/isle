@@ -327,13 +327,22 @@ jobs:
       with:
         name: Accuracy-Report
 
+    - name: Download the build with debug information
+      uses: actions/download-artifact@v8
+      with:
+        name: CMake-MSVC420-Development
+        path: debug
+
+    - name: Pack the build with debug information
+      run: zip -jq Debug-Build.zip debug/*
+
     - name: Publish the release
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         GH_REPO: ${{ github.repository }}
       run: >-
         .github/scripts/publish-continuous-release.sh
-        build/CONFIG.EXE build/ISLE.EXE build/LEGO1.DLL
+        build/CONFIG.EXE build/ISLE.EXE build/LEGO1.DLL Debug-Build.zip
         ./*PROGRESS.json ./*PROGRESS.SVG
 
   pages:
