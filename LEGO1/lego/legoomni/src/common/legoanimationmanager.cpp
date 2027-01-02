@@ -3090,7 +3090,7 @@ AnimState::AnimState()
 	m_camAnimFired = NULL;
 }
 
-DECOMP_PAD(LegoanimationmanagerDestroyAnimState, 0, 1, 4)
+DECOMP_PAD(LegoanimationmanagerDestroyAnimState, 5, 5, 9)
 
 // FUNCTION: LEGO1 0x10065150
 // FUNCTION: BETA10 0x100462be
@@ -3250,5 +3250,3 @@ MxBool AnimState::Reset()
 
 	return FALSE;
 }
-
-DECOMP_PAD(LegoanimationmanagerEnd, 5, 4, 5)

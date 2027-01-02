@@ -2706,4 +2706,4 @@ void LegoPlantManager::SetInitialCounters()
 	}
 }
 
-DECOMP_PAD(LegoplantmanagerEnd, 5, 7, 2)
+DECOMP_PAD(LegoplantmanagerEnd, 0, 2, 1)

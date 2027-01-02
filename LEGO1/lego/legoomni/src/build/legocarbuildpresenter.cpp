@@ -323,7 +323,6 @@ MxResult LegoCarBuildAnimPresenter::Serialize(LegoStorage* p_storage)
 	return SUCCESS;
 }
 
-DECOMP_PAD(LegocarbuildpresenterMakePartPlaced, 0, 6, 4)
 DECOMP_PAD_CALLS(LegocarbuildpresenterMakePartPlaced, 1, 5)
 
 // FUNCTION: LEGO1 0x10079050
@@ -544,7 +543,7 @@ LegoTreeNode* LegoCarBuildAnimPresenter::FindNodeByName(LegoTreeNode* p_treeNode
 	return NULL;
 }
 
-DECOMP_PAD(LegocarbuildpresenterAddPartToBuildByName, 0, 1, 8)
+DECOMP_PAD(LegocarbuildpresenterAddPartToBuildByName, 1, 4, 8)
 
 // FUNCTION: LEGO1 0x10079790
 // FUNCTION: BETA10 0x100720a3
@@ -733,5 +732,3 @@ const BoundingSphere& LegoCarBuildAnimPresenter::GetTargetBoundingSphere()
 	LegoROI* roi = m_carBuildEntity->GetROI();
 	return roi->FindChildROI(m_parts[m_placedPartCount].m_wiredName, roi)->GetWorldBoundingSphere();
 }
-
-DECOMP_PAD(LegocarbuildpresenterEnd, 0, 6, 6)

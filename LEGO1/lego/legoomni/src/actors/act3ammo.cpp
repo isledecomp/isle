@@ -31,7 +31,7 @@ static const float g_hitAnimationDelay = 2000.0f;
 // GLOBAL: LEGO1 0x10104f08
 Mx3DPointFloat Act3Ammo::g_hitTranslation = Mx3DPointFloat(0.0, 5.0, 0.0);
 
-DECOMP_PAD(Act3ammoAct3Ammo, 0, 0, 6)
+DECOMP_PAD(Act3ammoAct3Ammo, 0, 0, 5)
 
 // FUNCTION: LEGO1 0x100537f0
 // FUNCTION: BETA10 0x1001d648

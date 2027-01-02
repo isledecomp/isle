@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegopathactorFront, 0, 4, 6)
 
 #include "legopathactor.h"
 
@@ -22,7 +21,7 @@ DECOMP_PAD(LegopathactorFront, 0, 4, 6)
 #include <mxdebug.h>
 #include <vec.h>
 
-DECOMP_PAD(Legopathactor, 1, 8, 2)
+DECOMP_PAD(Legopathactor, 2, 2, 8)
 
 DECOMP_SIZE_ASSERT(LegoPathActor, 0x154)
 DECOMP_SIZE_ASSERT(LegoPathEdgeContainer, 0x3c)
@@ -873,9 +872,6 @@ void LegoPathActor::GetWalkingBehavior(MxBool& p_countCounterclockWise, MxS32& p
 	}
 }
 
-DECOMP_PAD(LegopathactorApplyLocal2World, 0, 5, 4)
-DECOMP_PAD_CALLS(LegopathactorApplyLocal2World, 0, 2)
-
 // FUNCTION: LEGO1 0x1002f700
 // FUNCTION: BETA10 0x100afe4c
 void LegoPathActor::ApplyLocal2World()
@@ -901,8 +897,6 @@ void LegoPathActor::UpdatePlane(LegoNamedPlane& p_namedPlane)
 	p_namedPlane.SetUp(GetWorldUp());
 }
 
-DECOMP_PAD_CALLS(LegopathactorPlaceActor, 1, 9)
-
 // FUNCTION: LEGO1 0x1002f830
 void LegoPathActor::PlaceActor(LegoNamedPlane& p_namedPlane)
 {
@@ -913,4 +907,4 @@ void LegoPathActor::PlaceActor(LegoNamedPlane& p_namedPlane)
 	}
 }
 
-DECOMP_PAD(LegopathactorEnd, 0, 8, 6)
+DECOMP_PAD(LegopathactorEnd, 1, 5, 2)

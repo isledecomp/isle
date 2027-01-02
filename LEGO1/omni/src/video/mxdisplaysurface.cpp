@@ -1446,4 +1446,4 @@ LPDIRECTDRAWSURFACE MxDisplaySurface::CreateOffscreenSurface(MxS32 p_width, MxS3
 	return surface;
 }
 
-DECOMP_PAD(MxdisplaysurfaceEnd, 1, 9, 6)
+DECOMP_PAD(MxdisplaysurfaceEnd, 0, 0, 4)

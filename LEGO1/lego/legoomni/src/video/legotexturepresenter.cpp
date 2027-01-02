@@ -90,7 +90,7 @@ done:
 	return result;
 }
 
-DECOMP_PAD(LegotexturepresenterStore, 0, 5, 1)
+DECOMP_PAD(LegotexturepresenterStore, 0, 1, 9)
 
 // FUNCTION: LEGO1 0x1004f290
 MxResult LegoTexturePresenter::Store()

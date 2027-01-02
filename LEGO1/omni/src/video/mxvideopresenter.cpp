@@ -30,7 +30,7 @@ DECOMP_SIZE_ASSERT(MxSmkPresenter, 0x720);
 DECOMP_SIZE_ASSERT(MxLoopingFlcPresenter, 0x6c);
 DECOMP_SIZE_ASSERT(MxLoopingSmkPresenter, 0x724);
 
-DECOMP_PAD(MxvideopresenterAlphaMask, 0, 0, 9)
+DECOMP_PAD(MxvideopresenterAlphaMask, 0, 9, 7)
 
 // FUNCTION: LEGO1 0x100b24f0
 MxVideoPresenter::AlphaMask::AlphaMask(const MxBitmap& p_bitmap)
@@ -262,7 +262,6 @@ inline MxS32 PrepareRects(RECT& p_rectSrc, RECT& p_rectDest)
 	return 0;
 }
 
-DECOMP_PAD(MxvideopresenterPutFrame, 0, 8, 8)
 DECOMP_PAD_CALLS(MxvideopresenterPutFrame, 2, 6)
 
 // FUNCTION: LEGO1 0x100b2a70
@@ -1014,4 +1013,4 @@ void MxLoopingSmkPresenter::Destroy()
 
 DECOMP_SIZE_ASSERT(MxLoopingSmkPresenter, 0x724);
 
-DECOMP_PAD(MxvideopresenterEnd, 0, 3, 6)
+DECOMP_PAD(MxvideopresenterEnd, 0, 3, 4)

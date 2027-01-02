@@ -1010,4 +1010,4 @@ MxBool Act3::Escape()
 	return TRUE;
 }
 
-DECOMP_PAD(Act3End, 1, 3, 7)
+DECOMP_PAD(Act3End, 0, 0, 9)

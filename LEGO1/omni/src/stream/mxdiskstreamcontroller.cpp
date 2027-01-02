@@ -13,7 +13,7 @@
 
 DECOMP_SIZE_ASSERT(MxDiskStreamController, 0xc8);
 
-DECOMP_PAD(MxdiskstreamcontrollerMxDiskStreamController, 0, 4, 0)
+DECOMP_PAD(MxdiskstreamcontrollerMxDiskStreamController, 0, 0, 8)
 
 // FUNCTION: LEGO1 0x100c7120
 MxDiskStreamController::MxDiskStreamController()

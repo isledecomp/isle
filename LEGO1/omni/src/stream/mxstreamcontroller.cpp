@@ -392,4 +392,4 @@ MxNextActionDataStart* MxNextActionDataStartList::FindAndErase(MxU32 p_id, MxS16
 	return match;
 }
 
-DECOMP_PAD(MxstreamcontrollerEnd, 1, 1, 1)
+DECOMP_PAD(MxstreamcontrollerEnd, 0, 7, 7)

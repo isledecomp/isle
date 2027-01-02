@@ -1,227 +1,117 @@
-// The include order and the lengths of the filler names determine the order of the vtables in VC++ 4.2.
-// Some nested headers are included explicitly to place filler between them (see decomp_pad.h).
+// The filler between the headers gives the vtables the order they have in the original, see decomp_pad.h.
 #include "decomp_pad.h"
-#include "compat.h"
-#undef PAD_OBJECT_FACTORY_VTABLES01
-#include "mxstl/mxstl.h"
-#include "mxstl/stlcompat.h"
-#include "mxtypes.h"
-#undef PAD_02
-#undef PAD_OBJECT_FACTORY_VTABLES03
-#include "mxcore.h"
-#include "mxstring.h"
-#include "mxatom.h"
 #include "legoobjectfactory.h"
 
-#include "mxcollection.h"
-#undef PAD_OBJECT_FACTORY_VTABLE_ORDERING04
-#include "mxlist.h"
 #include "decomp.h"
-#include "mxcriticalsection.h"
-#include "mxutilities.h"
-#undef PAD_VTABLE05
-#undef PAD_VTABLE06
-#include "mxgeometry.h"
-#undef PAD_OBJECT_FACTORY_VTABLES07
+DECOMP_PAD(Legoobjectfactory01, 0, 0, 3)
 #include "mxpresenter.h"
-#undef PAD_OBJECT_FACTORY_VTABLES08
-#include "mxpresenterlist.h"
-#undef PAD_FACTORY_VTABLE_ORDER_FOR_LEGO_OBJECTS_09
-#undef PAD_VTABLE10
-#include "extra.h"
-#include "mxutilitylist.h"
-#include "mxdsobject.h"
-DECOMP_PAD(LegoobjectfactoryAt41, 0, 0, 2)
+DECOMP_PAD(Legoobjectfactory02, 0, 0, 2)
 #include "legoentity.h"
-#include "legoentitylist.h"
-#include "lego3dsound.h"
-#include "legocachsound.h"
-#include "legocachesoundlist.h"
-#include "mxgeometry/mxgeometry4d.inl.h"
-#include "mxgeometry/mxgeometry4d.h"
-#include "legoactor.h"
-#include "misc/legospline.h"
 #include "legopathactor.h"
-#include "mxmain.h"
-#include "legomain.h"
-#include "lego/sources/geom/legoedge.h"
-#include "lego/sources/geom/legoweedge.h"
-#include "geom/legowegedge.h"
-#include "legoroilist.h"
-#include "legoroimaplist.h"
-#include "mxbitmap.h"
-#include "mxdschunk.h"
-#include "mxstreamchunk.h"
-#include "mxstreamchunklist.h"
+DECOMP_PAD(Legoobjectfactory03, 0, 8, 7)
 #include "mxmediapresenter.h"
-#undef PAD_VTABLE11
-DECOMP_PAD(FactoryVtables01, 0, 5, 4)
-DECOMP_PAD(Slot02, 0, 1, 3)
+DECOMP_PAD(Legoobjectfactory04, 2, 1, 9)
 #include "mxvideopresenter.h"
-DECOMP_PAD(LegoObjectFactoryVtablePadding03, 0, 6, 5)
+DECOMP_PAD(Legoobjectfactory05, 0, 0, 1)
 #include "legoanimpresenter.h"
-#include "legopathboundary.h"
-#include "mxparam.h"
-#include "mxnotificationparam.h"
-#include "legopathstruct.h"
-#undef PAD_OBJECT_FACTORY_VTABLE_ORDERING12
-#include "legopathcontroller.h"
-#include "legopathcontrollerlist.h"
 #include "legoworld.h"
-#include "mxcompositepresenter.h"
-#include "legoentitypresenter.h"
-DECOMP_PAD(FactoryVtables04, 0, 0, 7)
 #include "legoactorpresenter.h"
 #include "legopathpresenter.h"
+DECOMP_PAD(Legoobjectfactory06, 0, 0, 8)
 #include "legomodelpresenter.h"
-#include "misc/legotexture.h"
-#include "legonamedtexture.h"
-DECOMP_PAD(ObjectFactoryOrder05, 0, 0, 8)
-#include "legonamedtexturelist.h"
-DECOMP_PAD(LegoObjectFactoryVtablePadding06, 0, 0, 6)
+DECOMP_PAD(Legoobjectfactory07, 0, 5, 0)
 #include "legotexturepresenter.h"
-#include "mxflcpresenter.h"
 #include "legophonemepresenter.h"
 #include "legoflctexturepresenter.h"
 #include "legopalettepresenter.h"
-DECOMP_PAD(ObjectFactoryTableSlot07, 0, 8, 2)
 #include "legoworldpresenter.h"
-#include "misc/legostorage.h"
-#include "misc/legotree.h"
-#include "anim/legoanim.h"
 #include "legocarbuildpresenter.h"
-#include "roi/legolod.h"
-DECOMP_PAD(ObjectFactoryTableSlot08, 0, 1, 1)
-#include "legolodlist.h"
-#include "legonamedpart.h"
-#include "legonamedpartlist.h"
-DECOMP_PAD(Vtable09, 0, 1, 2)
+DECOMP_PAD(Legoobjectfactory08, 1, 7, 0)
 #include "legopartpresenter.h"
-#undef PAD_OBJECT_FACTORY_VTABLES13
-DECOMP_PAD(LegoObjectFactoryVtablePadding10, 0, 3, 9)
-DECOMP_PAD(VtableSlot11, 0, 0, 1)
+#include "legoactor.h"
+DECOMP_PAD(Legoobjectfactory09, 0, 3, 3)
 #include "act2genactor.h"
-DECOMP_PAD(FactoryVtables12, 0, 0, 6)
-DECOMP_PAD(LegoObjectFactoryVtablePadding13, 0, 7, 0)
+DECOMP_PAD(Legoobjectfactory10, 2, 4, 5)
 #include "legoactioncontrolpresenter.h"
-DECOMP_PAD(LegoObjectFactoryVtablePadding14, 0, 1, 8)
+DECOMP_PAD(Legoobjectfactory11, 0, 4, 1)
 #include "mxaudiopresenter.h"
+DECOMP_PAD(Legoobjectfactory12, 0, 5, 5)
 #include "mxsoundpresenter.h"
-#undef PAD_OBJECT_FACTORY_VTABLE_ORDERING14
-DECOMP_PAD(Slot15, 0, 0, 2)
+DECOMP_PAD(Legoobjectfactory13, 1, 7, 5)
 #include "mxwavepresenter.h"
-DECOMP_PAD(ObjectFactoryOrder16, 0, 1, 1)
-#undef PAD_15
 #include "legoloadcachesoundpresenter.h"
-#undef PAD_FACTORY_VTABLE16
+DECOMP_PAD(Legoobjectfactory14, 0, 8, 5)
 #include "lego3dwavepresenter.h"
-DECOMP_PAD(LegoObjectFactoryVtablePadding17, 0, 1, 6)
-#include "legoanimactor.h"
-#undef PAD_OBJECT_FACTORY_VTABLE_ORDERING17
-#include "legoraceactor.h"
-#include "legoracespecial.h"
-#include "legoracemap.h"
 #include "legoracers.h"
-#include "actionsfwd.h"
-#include "legogamestate.h"
-#include "legostate.h"
-#include "legorace.h"
+DECOMP_PAD(Legoobjectfactory15, 1, 1, 1)
 #include "jetskirace.h"
-DECOMP_PAD(FactoryVtables18, 0, 1, 6)
-#include "mxstillpresenter.h"
-DECOMP_PAD(LegoObjectFactoryVtablePadding19, 0, 0, 2)
 #include "legometerpresenter.h"
-DECOMP_PAD(LegoObjectFactoryVtableOrderFiller20, 0, 0, 9)
+DECOMP_PAD(Legoobjectfactory16, 1, 3, 7)
 #include "carrace.h"
-#include "legopathactor.h"
 #include "mxcontrolpresenter.h"
-#undef PAD_OBJECT_FACTORY_VTABLES18
-#include "mxgeometry/mxquaternion.h"
 #include "legocarbuild.h"
-#include "misc.h"
-#include "radio.h"
 #include "infocenter.h"
-#undef PAD_OBJECT_FACTORY_VTABLES19
+DECOMP_PAD(Legoobjectfactory17, 0, 1, 1)
 #include "score.h"
-#include "mxpresenter.h"
 #include "registrationbook.h"
 #include "raceskel.h"
 #include "legoentitypresenter.h"
 #include "historybook.h"
 #include "elevatorbottom.h"
 #include "infocenterdoor.h"
-DECOMP_PAD(Vtable21, 0, 0, 6)
 #include "hospital.h"
-DECOMP_PAD(FactoryVtables22, 0, 5, 6)
-#include "mxdsactionlist.h"
-#include "mxdsmultiaction.h"
 #include "legoanimmmpresenter.h"
-#include "legolocations.h"
-#include "legotraninfo.h"
-#include "legotraninfolist.h"
 #include "legoanimationmanager.h"
 #include "gasstation.h"
-DECOMP_PAD(Vtable23, 0, 1, 4)
-#include "islepathactor.h"
-DECOMP_PAD(ObjectFactoryOrder24, 0, 0, 4)
 #include "motorcycle.h"
-#include "legoanimpresenter.h"
-#include "legoentity.h"
-#include "legonamedplane.h"
 #include "isle.h"
 #include "police.h"
-#undef PAD_FACTORY_VTABLE_ORDER_FOR_LEGO_OBJECTS_20
-#include "act2brick.h"
-DECOMP_PAD(FactoryVtables25, 0, 0, 6)
+DECOMP_PAD(Legoobjectfactory18, 0, 9, 6)
 #include "legoact2.h"
 #include "legoracespecial.h"
-#undef PAD_OBJECT_FACTORY_VTABLES21
 #include "skateboard.h"
-DECOMP_PAD(ObjectFactoryOrder26, 0, 1, 5)
 #include "helicopter.h"
-DECOMP_PAD(Slot27, 0, 2, 8)
 #include "dunebuggy.h"
+DECOMP_PAD(Legoobjectfactory19, 0, 7, 7)
 #include "act2policestation.h"
 #include "act2brick.h"
-#include "act3ammo.h"
+DECOMP_PAD(Legoobjectfactory20, 0, 0, 7)
 #include "act3.h"
-DECOMP_PAD(ObjectFactoryTableSlot28, 0, 1, 1)
+DECOMP_PAD(Legoobjectfactory21, 0, 6, 0)
 #include "doors.h"
 #include "misc.h"
 #include "racecar.h"
 #include "jetski.h"
 #include "bike.h"
-#undef PAD_OBJECT_FACTORY_VTABLE_ORDERING22
 #include "ambulance.h"
 #include "towtrack.h"
 #include "act2actor.h"
 #include "act3actors.h"
 #include "bumpbouy.h"
-DECOMP_PAD(FactoryVtables29, 0, 2, 1)
-#include "isleactor.h"
+DECOMP_PAD(Legoobjectfactory22, 0, 6, 9)
 #include "pizza.h"
-#undef PAD_FACTORY_VTABLE23
-#include "legoanimactor.h"
 #include "pizzeria.h"
 #include "buildingentity.h"
-DECOMP_PAD(LegoObjectFactoryTableSlot30, 0, 5, 8)
+DECOMP_PAD(Legoobjectfactory23, 0, 1, 8)
 #include "infocenterentity.h"
-DECOMP_PAD(ObjectFactoryOrder31, 0, 0, 8)
-DECOMP_PAD(VtableSlot32, 0, 4, 7)
+DECOMP_PAD(Legoobjectfactory24, 0, 4, 2)
 #include "gasstationentity.h"
+DECOMP_PAD(Legoobjectfactory25, 0, 0, 7)
 #include "hospitalentity.h"
+DECOMP_PAD(Legoobjectfactory26, 1, 1, 5)
 #include "policeentity.h"
+DECOMP_PAD(Legoobjectfactory27, 1, 1, 0)
 #include "beachhouseentity.h"
-DECOMP_PAD(LegoObjectFactoryVtablePadding33, 0, 3, 7)
+DECOMP_PAD(Legoobjectfactory28, 0, 5, 7)
 #include "racestandsentity.h"
-DECOMP_PAD(Vtable34, 0, 2, 9)
+DECOMP_PAD(Legoobjectfactory29, 0, 0, 3)
 #include "jailentity.h"
 #include "caveentity.h"
-DECOMP_PAD(LegoObjectFactoryTableSlot35, 0, 9, 3)
 #include "jukeboxentity.h"
 #include "mxcompositemediapresenter.h"
+DECOMP_PAD(Legoobjectfactory30, 0, 1, 3)
 #include "jukebox.h"
-DECOMP_PAD(Legoobjectfactory, 0, 8, 0)
+DECOMP_PAD(Legoobjectfactory31, 0, 0, 6)
 
 DECOMP_SIZE_ASSERT(LegoObjectFactory, 0x1c8)
 
@@ -654,4 +544,4 @@ void LegoObjectFactory::Destroy(MxCore* p_object)
 	delete p_object;
 }
 
-DECOMP_PAD(LegoobjectfactoryEnd, 0, 2, 7)
+DECOMP_PAD(LegoobjectfactoryEnd, 0, 9, 6)

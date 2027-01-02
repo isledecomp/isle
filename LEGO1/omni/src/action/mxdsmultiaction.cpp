@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(MxdsmultiactionPrologue, 0, 8, 1)
+DECOMP_PAD(MxdsmultiactionPrologue, 1, 1, 0)
 
 #include "mxdsmultiaction.h"
 
@@ -13,8 +13,6 @@ DECOMP_PAD(MxdsmultiactionPrologue, 0, 8, 1)
 #include "mxvariabletable.h"
 
 #include <assert.h>
-
-DECOMP_PAD(Mxdsmultiaction, 1, 2, 5)
 
 DECOMP_SIZE_ASSERT(MxDSMultiAction, 0x9c)
 DECOMP_SIZE_ASSERT(MxDSActionList, 0x1c);

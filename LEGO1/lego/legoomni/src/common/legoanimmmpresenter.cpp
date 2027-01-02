@@ -431,7 +431,7 @@ MxBool LegoAnimMMPresenter::WaitForPresenterIdle(MxLong p_time)
 	return TRUE;
 }
 
-DECOMP_PAD(LegoanimmmpresenterPlaceUserActor, 1, 4, 8)
+DECOMP_PAD(LegoanimmmpresenterPlaceUserActor, 0, 1, 1)
 
 // FUNCTION: LEGO1 0x1004b6d0
 // FUNCTION: BETA10 0x1004ce18
@@ -543,4 +543,4 @@ void LegoAnimMMPresenter::RestoreUserActor()
 	PlaceUserActor(0);
 }
 
-DECOMP_PAD(LegoanimmmpresenterEnd, 8, 0, 9)
+DECOMP_PAD(LegoanimmmpresenterEnd, 0, 0, 4)

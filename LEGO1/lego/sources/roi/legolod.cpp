@@ -526,7 +526,7 @@ LegoResult LegoLOD::SetTextureInfo(LegoTextureInfo* p_textureInfo)
 	return SUCCESS;
 }
 
-DECOMP_PAD(LegolodUpdateTextureInfo, 0, 0, 8)
+DECOMP_PAD(LegolodUpdateTextureInfo, 0, 0, 7)
 
 // FUNCTION: LEGO1 0x100aad70
 // FUNCTION: BETA10 0x1018e32c
@@ -566,7 +566,7 @@ LegoResult LegoLOD::GetTextureInfo(LegoTextureInfo*& p_textureInfo)
 	return FAILURE;
 }
 
-DECOMP_PAD(LegolodHasInhPrefix, 1, 8, 2)
+DECOMP_PAD(LegolodHasInhPrefix, 0, 2, 7)
 
 // FUNCTION: LEGO1 0x100aae20
 // FUNCTION: BETA10 0x1018e46d

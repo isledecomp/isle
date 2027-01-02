@@ -271,7 +271,7 @@ void MxCompositePresenter::Enable(MxBool p_enable)
 	}
 }
 
-DECOMP_PAD(MxcompositepresenterHasTickleStatePassed, 0, 0, 8)
+DECOMP_PAD(MxcompositepresenterHasTickleStatePassed, 0, 0, 7)
 
 // FUNCTION: LEGO1 0x100b6c80
 MxBool MxCompositePresenter::HasTickleStatePassed(TickleState p_tickleState)

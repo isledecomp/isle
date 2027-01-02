@@ -317,4 +317,4 @@ void LegoAnimActor::ParseAction(char* p_extra)
 	}
 }
 
-DECOMP_PAD(LegoanimactorEnd, 1, 5, 8)
+DECOMP_PAD(LegoanimactorEnd, 1, 2, 4)

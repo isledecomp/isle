@@ -722,8 +722,6 @@ void LegoOmni::Pause()
 	SetAppCursor(e_cursorNo);
 }
 
-DECOMP_PAD(LegomainResume, 0, 4, 7)
-
 // FUNCTION: LEGO1 0x1005b650
 void LegoOmni::Resume()
 {
@@ -732,10 +730,10 @@ void LegoOmni::Resume()
 }
 
 DECOMP_PAD(LegomainEnd, 9, 9, 9)
+DECOMP_PAD(LegomainEnd1, 9, 9, 9)
 DECOMP_PAD(LegomainEnd2, 9, 9, 9)
 DECOMP_PAD(LegomainEnd3, 9, 9, 9)
 DECOMP_PAD(LegomainEnd4, 9, 9, 9)
 DECOMP_PAD(LegomainEnd5, 9, 9, 9)
 DECOMP_PAD(LegomainEnd6, 9, 9, 9)
-DECOMP_PAD(LegomainEnd7, 9, 9, 9)
-DECOMP_PAD(LegomainEnd8, 6, 5, 1)
+DECOMP_PAD(LegomainEnd7, 6, 9, 8)

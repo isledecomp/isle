@@ -1504,7 +1504,8 @@ void Infocenter::StartCredits()
 	SetAppCursor(e_cursorArrow);
 }
 
-DECOMP_PAD(InfocenterStopCredits, 5, 0, 5)
+DECOMP_PAD(InfocenterStopCredits, 9, 9, 9)
+DECOMP_PAD(InfocenterStopCredits1, 0, 5, 0)
 
 // FUNCTION: LEGO1 0x10071250
 void Infocenter::StopCredits()
@@ -1605,5 +1606,3 @@ InfocenterState::~InfocenterState()
 		i++;
 	} while (i < (MxS16) sizeOfArray(m_letters));
 }
-
-DECOMP_PAD(InfocenterEnd, 5, 2, 7)

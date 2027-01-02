@@ -7,7 +7,7 @@
 #include <new.h>
 #include <stdio.h> // for vsprintf
 
-DECOMP_PAD(Legodxinfo, 1, 4, 8)
+DECOMP_PAD(Legodxinfo, 1, 1, 4)
 
 // File name validated by BETA10 0x1011cba3; directory unknown
 
@@ -117,7 +117,7 @@ int LegoDeviceEnumerate::GetDevice(int p_deviceNum, MxDriver*& p_driver, Direct3
 	return -1;
 }
 
-DECOMP_PAD(LegodxinfoFormatDeviceName, 2, 3, 2)
+DECOMP_PAD(LegodxinfoFormatDeviceName, 0, 0, 9)
 
 // FUNCTION: CONFIG 0x004027d0
 // FUNCTION: BETA10 0x1011cb70
@@ -209,7 +209,7 @@ int LegoDeviceEnumerate::GetBestDevice()
 	return k;
 }
 
-DECOMP_PAD(LegodxinfoSupportsMMX, 2, 8, 1)
+DECOMP_PAD(LegodxinfoSupportsMMX, 0, 0, 7)
 
 // FUNCTION: CONFIG 0x00402930
 // FUNCTION: LEGO1 0x1009d1a0

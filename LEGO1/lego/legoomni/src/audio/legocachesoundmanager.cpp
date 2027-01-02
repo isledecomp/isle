@@ -219,4 +219,4 @@ void LegoCacheSoundManager::Destroy(LegoCacheSound*& p_sound)
 	}
 }
 
-DECOMP_PAD(LegocachesoundmanagerEnd, 0, 2, 7)
+DECOMP_PAD(LegocachesoundmanagerEnd, 0, 2, 6)

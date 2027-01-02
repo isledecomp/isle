@@ -248,4 +248,4 @@ MxLong MxStreamer::Notify(MxParam& p_param)
 	return 0;
 }
 
-DECOMP_PAD(MxstreamerEnd, 1, 3, 1)
+DECOMP_PAD(MxstreamerEnd, 0, 9, 7)

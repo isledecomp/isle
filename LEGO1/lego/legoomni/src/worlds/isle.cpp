@@ -543,8 +543,7 @@ MxLong Isle::HandlePathStruct(LegoPathStructNotificationParam& p_param)
 	return result;
 }
 
-DECOMP_PAD(IsleEnable, 1, 1, 4)
-DECOMP_PAD_CALLS(IsleEnable, 2, 2)
+DECOMP_PAD(IsleEnable, 0, 1, 5)
 
 // FUNCTION: LEGO1 0x10031820
 // FUNCTION: BETA10 0x10034158
@@ -1845,4 +1844,4 @@ void Act1State::PlaceActors()
 	}
 }
 
-DECOMP_PAD(IsleEnd, 0, 4, 2)
+DECOMP_PAD(IsleEnd, 0, 0, 9)

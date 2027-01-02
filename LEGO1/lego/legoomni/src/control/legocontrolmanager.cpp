@@ -26,8 +26,6 @@ DECOMP_PAD(LegocontrolmanagerLeadIn, 0, 0, 4)
 #include "mxpresenter.h"
 #include "mxticklemanager.h"
 
-DECOMP_PAD(Legocontrolmanager, 0, 0, 2)
-
 DECOMP_SIZE_ASSERT(LegoControlManager, 0x60)
 DECOMP_SIZE_ASSERT(LegoControlManagerNotificationParam, 0x2c)
 DECOMP_SIZE_ASSERT(LegoEventNotificationParam, 0x20)
@@ -81,7 +79,7 @@ void LegoControlManager::Unregister(MxCore* p_listener)
 	}
 }
 
-DECOMP_PAD(LegocontrolmanagerHandleButtonDown, 0, 1, 0)
+DECOMP_PAD(LegocontrolmanagerHandleButtonDown, 0, 0, 9)
 
 // FUNCTION: LEGO1 0x10029210
 // FUNCTION: BETA10 0x1007c406

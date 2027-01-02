@@ -1,8 +1,7 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegoutilsFront, 0, 9, 2)
+DECOMP_PAD(LegoutilsFront, 5, 1, 0)
 
 #include "legoutils.h"
-#undef PADAAAAAAAAA
 
 #include "3dmanager/lego3dmanager.h"
 #include "anim/legoanim.h"
@@ -39,8 +38,6 @@ DECOMP_PAD(LegoutilsFront, 0, 9, 2)
 #include <string.h>
 #include <vec.h>
 
-DECOMP_PAD(Legoutils, 2, 0, 6)
-
 // FUNCTION: LEGO1 0x1003dd70
 // FUNCTION: BETA10 0x100d3410
 LegoROI* PickROI(MxLong p_x, MxLong p_y)
@@ -52,8 +49,6 @@ LegoROI* PickROI(MxLong p_x, MxLong p_y)
 
 // GLOBAL: LEGO1 0x100f407c
 undefined4 g_unk0x100f407c = 2;
-
-DECOMP_PAD(LegoutilsPickRootROI, 2, 1, 3)
 
 // FUNCTION: LEGO1 0x1003dd90
 // FUNCTION: BETA10 0x100d3449
@@ -180,7 +175,7 @@ MxS16 CountTotalTreeNodes(LegoTreeNode* p_node)
 	return result;
 }
 
-DECOMP_PAD(LegoutilsGetTreeNode, 0, 8, 4)
+DECOMP_PAD(LegoutilsGetTreeNode, 0, 1, 6)
 
 // FUNCTION: LEGO1 0x1003dfd0
 // FUNCTION: BETA10 0x100d3a09
@@ -690,8 +685,6 @@ void SetAppCursor(Cursor p_cursor)
 	PostMessage(MxOmni::GetInstance()->GetWindowHandle(), WM_ISLE_SETCURSOR, p_cursor, 0);
 }
 
-DECOMP_PAD_CALLS(LegoutilsCanExit, 1, 3)
-
 // FUNCTION: LEGO1 0x1003ef60
 MxBool CanExit()
 {
@@ -902,4 +895,4 @@ void LoadFromNamedTexture(LegoNamedTexture* p_namedTexture)
 	}
 }
 
-DECOMP_PAD(LegoutilsEnd, 4, 6, 7)
+DECOMP_PAD(LegoutilsEnd, 0, 1, 3)

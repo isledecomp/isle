@@ -1,6 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegogamestateFrontOfTheIncludes, 1, 5, 4)
-DECOMP_PAD(LegogamestateFrontOfTheHeaders, 0, 6, 9)
 
 #include "legogamestate.h"
 
@@ -66,7 +64,7 @@ DECOMP_PAD(LegogamestateFrontOfTheHeaders, 0, 6, 9)
 #include <assert.h>
 #include <stdio.h>
 
-DECOMP_PAD(Legogamestate, 0, 2, 9)
+DECOMP_PAD(Legogamestate, 2, 5, 2)
 
 DECOMP_SIZE_ASSERT(LegoGameState::Username, 0x0e)
 DECOMP_SIZE_ASSERT(LegoGameState::ScoreItem, 0x2c)
@@ -1692,4 +1690,4 @@ void LegoGameState::FindLoadedAct()
 	}
 }
 
-DECOMP_PAD(LegogamestateEnd, 5, 8, 0)
+DECOMP_PAD(LegogamestateEnd, 0, 2, 9)
