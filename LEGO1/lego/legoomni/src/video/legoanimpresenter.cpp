@@ -438,13 +438,6 @@ LegoROI* LegoAnimPresenter::FindROI(const LegoChar* p_name)
 DECOMP_PAD_CALLS(LegoanimpresenterBuildROIMap, 3, 5)
 
 #if defined(_MSC_VER) && _MSC_VER == MSVC420_VERSION
-// Instantiate the map early, so the filler in here counts for the map and the filler below only for BuildROIMap.
-inline void PadAnimMap()
-{
-	LegoAnimStructMap anims;
-	DECOMP_PAD(LegoanimpresenterAnimMap, 0, 5, 5)
-}
-
 // Destroying the pair does nothing. The empty statements move VC4.2's counter inside the map's destructor and erase,
 // so their register choices can match alongside BuildROIMap.
 inline void _Destroy(pair<const char* const, LegoAnimStruct>* p_pair)
@@ -453,13 +446,15 @@ inline void _Destroy(pair<const char* const, LegoAnimStruct>* p_pair)
 }
 #endif
 
-DECOMP_PAD(LegoanimpresenterBuildROIMap, 0, 1, 3)
+DECOMP_PAD(LegoanimpresenterBuildROIMap, 0, 2, 6)
 
 // FUNCTION: LEGO1 0x10069b10
 // FUNCTION: BETA10 0x1004f976
 void LegoAnimPresenter::BuildROIMap()
 {
 	LegoAnimStructMap anims;
+	// The map goes by the names in front of it, this function by two more.
+	DECOMP_PAD(LegoanimpresenterAnimMap, 0, 0, 2)
 
 	if (m_ptAtCamROI != NULL) {
 		memset(m_ptAtCamROI, 0, m_ptAtCamCount * sizeof(*m_ptAtCamROI));
@@ -495,7 +490,7 @@ void LegoAnimPresenter::BuildROIMap()
 	}
 }
 
-DECOMP_PAD(LegoanimpresenterUpdateStructMapAndROIIndex, 0, 1, 5)
+DECOMP_PAD(LegoanimpresenterUpdateStructMapAndROIIndex, 0, 6, 3)
 
 // FUNCTION: LEGO1 0x1006a3c0
 // FUNCTION: BETA10 0x1004fc10
