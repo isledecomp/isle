@@ -41,6 +41,9 @@ set INCLUDE=M:\include;M:\mfc\include
 set LIB=M:\lib;M:\mfc\lib
 pushd L:\
 if not exist build mkdir build
+rem With a precompiled header from an earlier build, the constants of a file come in
+rem another order.
+if exist build\*.pch del build\*.pch
 set TMP=L:\build
 set TEMP=L:\build
 cmake -S . -B build -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DISLE_RETAIL_LINK=%RETAIL_LINK% && cmake --build build
