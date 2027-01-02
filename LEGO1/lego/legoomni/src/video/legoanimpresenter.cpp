@@ -1,5 +1,4 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegoanimpresenterFront, 0, 0, 4)
 
 #include "legoanimpresenter.h"
 
@@ -30,7 +29,7 @@ DECOMP_PAD(LegoanimpresenterFront, 0, 0, 4)
 #include "realtime/realtime.h"
 #include "viewmanager/viewmanager.h"
 
-DECOMP_PAD(Legoanimpresenter, 0, 1, 9)
+DECOMP_PAD(Legoanimpresenter, 0, 2, 3)
 
 DECOMP_SIZE_ASSERT(LegoAnimPresenter, 0xbc)
 DECOMP_SIZE_ASSERT(LegoLoopingAnimPresenter, 0xc0)
@@ -233,11 +232,9 @@ LegoChar* LegoAnimPresenter::GetActorName(const LegoChar* p_name)
 	return str;
 }
 
-DECOMP_PAD(LegoanimpresenterCreateManagedActors, 1, 9, 2)
-DECOMP_PAD_CALLS(LegoanimpresenterCreateManagedActors, 9, 9)
-DECOMP_PAD_CALLS(LegoanimpresenterCreateManagedActors2, 9, 9)
-DECOMP_PAD_CALLS(LegoanimpresenterCreateManagedActors3, 9, 9)
-DECOMP_PAD_CALLS(LegoanimpresenterCreateManagedActors4, 9, 3)
+DECOMP_PAD(LegoanimpresenterCreateManagedActors, 2, 0, 2)
+DECOMP_PAD_CALLER(Legoanimpresenter)
+DECOMP_PAD_MORE_CALLS(LegoanimpresenterCreateManagedActors, Legoanimpresenter, 2, 0, 1, 6)
 
 // FUNCTION: LEGO1 0x100692b0
 // FUNCTION: BETA10 0x1004efb6
@@ -1766,19 +1763,15 @@ inline void PadHideAnimMap()
 	DECOMP_PAD(LegoanimpresenterHideAnimMap, 0, 4, 4)
 }
 
-DECOMP_PAD(LegoanimpresenterAssignIndiciesWithMap, 0, 0, 1)
+DECOMP_PAD(LegoanimpresenterAssignIndiciesWithMap, 0, 0, 3)
 DECOMP_PAD_CALLS(LegoanimpresenterAssignIndiciesWithMap, 8, 0)
 
 // The same as above for this map's destructor and erase.
-inline void PadHideAnimDestroy()
-{
-}
-
 inline void _Destroy(pair<const char* const, LegoHideAnimStruct>* p_pair)
 {
 	DECOMP_PAD_C8(if (p_pair){})
-	DECOMP_PAD_T2(PadHideAnimDestroy())
-	DECOMP_PAD_C8(PadHideAnimDestroy())
+	DECOMP_PAD_T2(PadCallLegoanimpresenter())
+	DECOMP_PAD_C8(PadCallLegoanimpresenter())
 }
 #endif
 
@@ -1827,7 +1820,6 @@ void LegoHideAnimPresenter::BuildMap(LegoHideAnimStructMap& p_map, LegoTreeNode*
 	}
 }
 
-DECOMP_PAD(LegoanimpresenterCheckedAdd, 0, 3, 6)
 DECOMP_PAD_CALLS(LegoanimpresenterCheckedAdd, 2, 1)
 
 // FUNCTION: LEGO1 0x1006e470
@@ -1872,4 +1864,4 @@ void LegoHideAnimPresenter::EndAction()
 	}
 }
 
-DECOMP_PAD(LegoanimpresenterEnd, 1, 3, 5)
+DECOMP_PAD(LegoanimpresenterEnd, 1, 7, 7)
