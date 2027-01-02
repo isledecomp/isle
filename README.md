@@ -35,15 +35,25 @@ tools\build_retail.cmd C:\msvc420
 python tools\check_exact.py legobin build
 ```
 
+On Linux and macOS, install [Wine](https://www.winehq.org/) instead of CMake. It
+has to be able to run 32-bit programs, which takes the package `wine32` on Debian
+and Ubuntu:
+
+```console
+python3 tools/get_msvc420.py ~/msvc420
+tools/build_retail.sh ~/msvc420
+python3 tools/check_exact.py legobin build
+```
+
 The first one fetches the compiler and is only needed once. The last one
 compares the result with your English 1.1 retail files, which have to be in
 `legobin`.
 
 The order of some tables in the files depends on the length of the paths that
-the compiler is given. That's why `build_retail.cmd` always builds the source as
-drive `L:` with the compiler as drive `M:`. Both have to be free, and the files
-end up in `build`. To compare the code with
-[reccmp](/tools/README.md), add `debug` to get the debug information it needs:
+the compiler is given. That's why the source is always built as drive `L:` with
+the compiler as drive `M:`. On Windows both have to be free. The files end up in
+`build`. To compare the code with [reccmp](/tools/README.md), add `debug` to get
+the debug information it needs:
 
 ```console
 tools\build_retail.cmd C:\msvc420 debug
