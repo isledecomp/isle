@@ -98,6 +98,29 @@ public:
 		MxS32 p_dest,
 		float p_destScale
 	);
+
+private:
+	LegoPathBoundary* m_boundaries; // 0x08
+	LegoPathCtrlEdge* m_edges;      // 0x0c
+	Mx3DPointFloat* m_nodes;        // 0x10
+	LegoPathStruct* m_structs;      // 0x14
+	MxU16 m_numL;                   // 0x18 Number of boundaries
+	MxU16 m_numE;                   // 0x1a Number of edges
+	MxU16 m_numN;                   // 0x1c Number of nodes
+	MxU16 m_numT;                   // 0x1e Number of structs
+	LegoPathCtrlEdgeSet m_pfsE;     // 0x20
+	LegoPathActorSet m_actors;      // 0x30
+
+	// Names verified by BETA10
+	static CtrlBoundary* g_ctrlBoundariesA;
+	static CtrlEdge* g_ctrlEdgesA;
+
+	static const char* g_ctrlBoundariesNamesA[];
+	static const char* g_ctrlBoundariesNamesB[];
+	static CtrlBoundary* g_ctrlBoundariesB;
+	static CtrlEdge* g_ctrlEdgesB;
+
+public:
 	MxResult PlaceActor(
 		LegoPathActor* p_actor,
 		LegoAnimPresenter* p_presenter,
@@ -195,26 +218,6 @@ private:
 			return p_v1 > p_v2;
 		}
 	}
-
-	LegoPathBoundary* m_boundaries; // 0x08
-	LegoPathCtrlEdge* m_edges;      // 0x0c
-	Mx3DPointFloat* m_nodes;        // 0x10
-	LegoPathStruct* m_structs;      // 0x14
-	MxU16 m_numL;                   // 0x18 Number of boundaries
-	MxU16 m_numE;                   // 0x1a Number of edges
-	MxU16 m_numN;                   // 0x1c Number of nodes
-	MxU16 m_numT;                   // 0x1e Number of structs
-	LegoPathCtrlEdgeSet m_pfsE;     // 0x20
-	LegoPathActorSet m_actors;      // 0x30
-
-	// Names verified by BETA10
-	static CtrlBoundary* g_ctrlBoundariesA;
-	static CtrlEdge* g_ctrlEdgesA;
-
-	static const char* g_ctrlBoundariesNamesA[];
-	static const char* g_ctrlBoundariesNamesB[];
-	static CtrlBoundary* g_ctrlBoundariesB;
-	static CtrlEdge* g_ctrlEdgesB;
 };
 
 // clang-format off

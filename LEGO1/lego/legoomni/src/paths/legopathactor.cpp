@@ -1,5 +1,5 @@
 #include "decomp_pad.h"
-DECOMP_PAD(LegopathactorFront, 0, 3, 4)
+DECOMP_PAD(LegopathactorFront, 0, 4, 6)
 
 #include "legopathactor.h"
 
@@ -22,7 +22,7 @@ DECOMP_PAD(LegopathactorFront, 0, 3, 4)
 #include <mxdebug.h>
 #include <vec.h>
 
-DECOMP_PAD(Legopathactor, 0, 0, 8)
+DECOMP_PAD(Legopathactor, 1, 8, 2)
 
 DECOMP_SIZE_ASSERT(LegoPathActor, 0x154)
 DECOMP_SIZE_ASSERT(LegoPathEdgeContainer, 0x3c)
@@ -100,6 +100,8 @@ MxResult LegoPathActor::SetSpline(
 		return FAILURE;
 	}
 }
+
+DECOMP_PAD_CALLS(LegopathactorSetTransformAndDestinationFromEdge, 0, 1)
 
 // FUNCTION: LEGO1 0x1002d9c0
 // FUNCTION: BETA10 0x100ae9da
@@ -260,6 +262,8 @@ MxResult LegoPathActor::SetTransformAndDestinationFromPoints(
 	m_local2World = m_roi->GetLocal2World();
 	return SUCCESS;
 }
+
+DECOMP_PAD(LegopathactorCalculateTransform, 0, 6, 6)
 
 // FUNCTION: LEGO1 0x1002e100
 // FUNCTION: BETA10 0x100b0520
@@ -427,6 +431,8 @@ void LegoPathActor::ApplyTransform(Matrix4& p_transform)
 	}
 }
 
+DECOMP_PAD_CALLS(LegopathactorAnimate, 0, 1)
+
 // FUNCTION: LEGO1 0x1002e790
 // FUNCTION: BETA10 0x100af208
 void LegoPathActor::Animate(float p_time)
@@ -473,6 +479,8 @@ void LegoPathActor::Animate(float p_time)
 	}
 }
 
+DECOMP_PAD(LegopathactorSwitchBoundary, 0, 1, 2)
+
 // FUNCTION: LEGO1 0x1002e8b0
 // FUNCTION: BETA10 0x100af2f7
 void LegoPathActor::SwitchBoundary(LegoPathBoundary*& p_boundary, LegoOrientedEdge*& p_edge, float& p_scale)
@@ -480,6 +488,8 @@ void LegoPathActor::SwitchBoundary(LegoPathBoundary*& p_boundary, LegoOrientedEd
 	assert(m_boundary);
 	m_boundary->SwitchBoundary(this, p_boundary, p_edge, p_scale);
 }
+
+DECOMP_PAD_CALLS(LegopathactorCheckPresenterAndActorIntersections, 0, 6)
 
 // FUNCTION: LEGO1 0x1002e8d0
 // FUNCTION: BETA10 0x100b1010
@@ -650,7 +660,7 @@ inline MxU32 LegoPathActor::CheckIntersectionBothFaces(
 	return 0;
 }
 
-DECOMP_PAD(LegopathactorCheckIntersections, 0, 0, 1)
+DECOMP_PAD(LegopathactorCheckIntersections, 0, 1, 8)
 
 // FUNCTION: LEGO1 0x1002ebe0
 MxS32 LegoPathActor::CheckIntersections(Vector3& p_rayOrigin, Vector3& p_rayEnd, Vector3& p_intersectionPoint)
@@ -684,6 +694,8 @@ MxS32 LegoPathActor::CheckIntersections(Vector3& p_rayOrigin, Vector3& p_rayEnd,
 	);
 }
 #endif
+
+DECOMP_PAD_CALLS(LegopathactorParseAction, 8, 4)
 
 // FUNCTION: LEGO1 0x1002f020
 // FUNCTION: BETA10 0x100af54a
@@ -828,6 +840,8 @@ MxResult LegoPathActor::CalculateSpline()
 	return FAILURE;
 }
 
+DECOMP_PAD_CALLS(LegopathactorGetWalkingBehavior, 0, 2)
+
 // FUNCTION: LEGO1 0x1002f650
 // FUNCTION: BETA10 0x100afd67
 void LegoPathActor::GetWalkingBehavior(MxBool& p_countCounterclockWise, MxS32& p_selectedEdgeIndex)
@@ -861,6 +875,9 @@ void LegoPathActor::GetWalkingBehavior(MxBool& p_countCounterclockWise, MxS32& p
 	}
 }
 
+DECOMP_PAD(LegopathactorApplyLocal2World, 0, 4, 8)
+DECOMP_PAD_CALLS(LegopathactorApplyLocal2World, 0, 2)
+
 // FUNCTION: LEGO1 0x1002f700
 // FUNCTION: BETA10 0x100afe4c
 void LegoPathActor::ApplyLocal2World()
@@ -886,6 +903,8 @@ void LegoPathActor::UpdatePlane(LegoNamedPlane& p_namedPlane)
 	p_namedPlane.SetUp(GetWorldUp());
 }
 
+DECOMP_PAD_CALLS(LegopathactorPlaceActor, 1, 9)
+
 // FUNCTION: LEGO1 0x1002f830
 void LegoPathActor::PlaceActor(LegoNamedPlane& p_namedPlane)
 {
@@ -896,4 +915,4 @@ void LegoPathActor::PlaceActor(LegoNamedPlane& p_namedPlane)
 	}
 }
 
-DECOMP_PAD(LegopathactorEnd, 5, 2, 5)
+DECOMP_PAD(LegopathactorEnd, 0, 8, 6)

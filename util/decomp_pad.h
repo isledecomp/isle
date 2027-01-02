@@ -6,6 +6,8 @@
 //
 // DECOMP_PAD(id, a, b, c) declares abc names that nothing uses.
 // DECOMP_PAD_CALLS(id, a, b) defines a function with ab inlined calls. Nothing calls it, so the linker drops it.
+// DECOMP_PAD_CALLER(id) and DECOMP_PAD_MORE_CALLS(id, caller, a, b, c, d) are for larger steps with fewer names: each of the
+// ab calls contains nine more, cd are plain.
 // DECOMP_PAD_INLINE(id, a, b, call) does the same with ab times an existing inline call, between the inline functions of a
 // header. Only a file with DECOMP_PAD_EMIT, which takes their addresses, compiles them.
 
@@ -45,6 +47,8 @@
 #define DECOMP_PAD_T8(f) DECOMP_PAD_T7(f) DECOMP_PAD_C9(f) f;
 #define DECOMP_PAD_T9(f) DECOMP_PAD_T8(f) DECOMP_PAD_C9(f) f;
 #define DECOMP_PAD_CALLS(id, a, b) inline void PadCall##id() {} void PadCalls##id() { DECOMP_PAD_T##a(PadCall##id()) DECOMP_PAD_C##b(PadCall##id()) }
+#define DECOMP_PAD_CALLER(id) inline void PadCall##id() {} inline void PadNine##id() { DECOMP_PAD_C9(PadCall##id()) }
+#define DECOMP_PAD_MORE_CALLS(id, caller, a, b, c, d) void PadCalls##id() { DECOMP_PAD_T##a(PadNine##caller()) DECOMP_PAD_C##b(PadNine##caller()) DECOMP_PAD_T##c(PadCall##caller()) DECOMP_PAD_C##d(PadCall##caller()) }
 #define DECOMP_PAD_INLINE(id, a, b, call) inline void PadInline##id() { DECOMP_PAD_T##a(call) DECOMP_PAD_C##b(call) }
 #define DECOMP_PAD_EMIT(id, x, y, z) void PadEmit##id(void (**p)()) { p[0] = PadInline##x; p[1] = PadInline##y; p[2] = PadInline##z; }
 // clang-format on
