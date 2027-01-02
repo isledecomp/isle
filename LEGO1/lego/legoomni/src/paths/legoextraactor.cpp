@@ -4,6 +4,9 @@ DECOMP_PAD(LegoextraactorFront2, 9, 9, 9)
 DECOMP_PAD(LegoextraactorFront3, 9, 9, 9)
 DECOMP_PAD(LegoextraactorFront4, 5, 4, 3)
 
+// Filler between the two sets of LegoPathBoundary, see legopathboundary.h
+#define LEGOPATHBOUNDARY_PAD DECOMP_PAD(LegopathboundaryActors, 0, 1, 8)
+
 #include "legoextraactor.h"
 
 #include "anim/legoanim.h"
@@ -18,7 +21,7 @@ DECOMP_PAD(LegoextraactorFront4, 5, 4, 3)
 
 #include <assert.h>
 
-DECOMP_PAD(Legoextraactor, 0, 5, 5)
+DECOMP_PAD(Legoextraactor, 0, 3, 7)
 
 DECOMP_SIZE_ASSERT(LegoExtraActor, 0x1dc)
 
@@ -412,7 +415,7 @@ void LegoExtraActor::Animate(float p_time)
 	}
 }
 
-DECOMP_PAD_CALLS(LegoextraactorApplyTransform, 4, 8)
+DECOMP_PAD_CALLS(LegoextraactorApplyTransform, 2, 9)
 
 // FUNCTION: LEGO1 0x1002b5d0
 // FUNCTION: BETA10 0x10081c8a
@@ -459,6 +462,8 @@ MxS32 LegoExtraActor::CheckIntersections(Vector3& p_rayOrigin, Vector3& p_rayEnd
 {
 	return LegoPathActor::CheckIntersections(p_rayOrigin, p_rayEnd, p_intersectionPoint);
 }
+
+DECOMP_PAD(LegoextraactorIntersections, 0, 5, 5)
 
 // FUNCTION: LEGO1 0x1002b980
 inline MxU32 LegoExtraActor::CheckPresenterAndActorIntersections(
@@ -571,9 +576,16 @@ inline MxU32 LegoExtraActor::CheckPresenterAndActorIntersections(
 		m_hitBlockCounter--;
 	}
 
+	// Filler: nothing is compiled from this, but without the two unused objects VC++ 4.2 picks other registers here
+	// and in the functions of LegoPathActorSet behind this one.
+	if (0) {
+		Mx3DPointFloat pad0;
+		Mx3DPointFloat pad1;
+	}
+
 	return 0;
 }
 
 DECOMP_PAD(LegoextraactorEnd, 9, 9, 9)
 DECOMP_PAD(LegoextraactorEnd2, 9, 9, 9)
-DECOMP_PAD(LegoextraactorEnd3, 5, 7, 5)
+DECOMP_PAD(LegoextraactorEnd3, 5, 1, 7)

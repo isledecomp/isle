@@ -69,7 +69,12 @@ private:
 
 public:
 	MxResult AddActor(LegoPathActor* p_actor);
+	// clang-format off
+#ifdef LEGOPATHBOUNDARY_PAD
+	LEGOPATHBOUNDARY_PAD // filler of legoextraactor.cpp
+#endif
 	MxResult RemoveActor(LegoPathActor* p_actor);
+	// clang-format on
 
 private:
 	LegoAnimPresenterSet m_presenters; // 0x64
